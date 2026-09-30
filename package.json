@@ -1,0 +1,29 @@
+{
+  "name": "cloudrag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pinned S3 retrieval baseline: corpus, contracts, and benchmark",
+  "engines": {
+    "node": ">=22.8"
+  },
+  "scripts": {
+    "validate": "node backend/scripts/validateBaseline.js",
+    "test": "node --test --test-isolation=none backend/tests/*.test.js",
+    "chunks:preview": "node backend/scripts/previewChunks.js",
+    "embeddings:verify": "node backend/scripts/verifyEmbeddings.js",
+    "ingest": "node backend/scripts/ingest.js",
+    "search": "node backend/scripts/search.js",
+    "evaluate:retrieval": "node backend/scripts/evaluateRetrieval.js",
+    "qdrant:start": "powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/startQdrant.ps1",
+    "qdrant:install": "powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/installQdrant.ps1",
+    "ingestion:verify": "node backend/scripts/verifyIngestion.js"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+evaluation/results/
+data/generated/
+.scratch/
+
+.tools/
+.local/
+.qdrant-initialized

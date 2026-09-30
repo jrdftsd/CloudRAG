@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-09-30T04:23:31.898Z",
+  "collection": "cloudrag-local",
+  "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+  "staleReadinessRejected": true,
+  "replacement": {
+    "documentId": "terraform-aws-s3-bucket",
+    "upserted": 8,
+    "staleDeleted": 1
+  },
+  "repeat": {
+    "documentId": "terraform-aws-s3-bucket",
+    "upserted": 8,
+    "staleDeleted": 0
+  },
+  "finalPointCount": 24,
+  "note": "Live stale-point cleanup and unchanged re-ingestion checked against local Qdrant. Other failure paths are covered by unit tests."
+}

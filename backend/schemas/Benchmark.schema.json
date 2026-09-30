@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudrag.local/schemas/Benchmark.schema.json",
+  "title": "Benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "benchmarkVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "corpusVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "ks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "question",
+          "answerable",
+          "relevantEvidence",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s3-[0-9]{2}$"
+          },
+          "category": {
+            "enum": [
+              "direct",
+              "paraphrase",
+              "cross-section",
+              "out-of-corpus"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answerable": {
+            "type": "boolean"
+          },
+          "relevantEvidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "answerable": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "relevantEvidence": {
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "category": {
+                  "enum": [
+                    "direct",
+                    "paraphrase",
+                    "cross-section"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "relevantEvidence": {
+                  "maxItems": 0,
+                  "type": "array"
+                },
+                "category": {
+                  "const": "out-of-corpus"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "benchmarkVersion",
+    "corpusVersion",
+    "ks",
+    "questions"
+  ]
+}

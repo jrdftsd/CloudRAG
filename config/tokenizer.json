@@ -1,0 +1,19 @@
+{
+  "model": "nomic-ai/nomic-embed-text-v1.5",
+  "revision": "hf:nomic-ai/nomic-embed-text-v1.5@e9b6763023c676ca8431644204f50c2b100d9aab;tokenizers-js@0.2.0",
+  "sourceRevision": "e9b6763023c676ca8431644204f50c2b100d9aab",
+  "files": [
+    {
+      "name": "tokenizer.json",
+      "localPath": "data/tokenizers/nomic-embed-text-v1.5/tokenizer.json",
+      "contentHash": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "downloadUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5/resolve/e9b6763023c676ca8431644204f50c2b100d9aab/tokenizer.json"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "localPath": "data/tokenizers/nomic-embed-text-v1.5/tokenizer_config.json",
+      "contentHash": "d7e0000bcc80134debd2222220427e6bf5fa20a669f40a0d0d1409cc18e0a9bc",
+      "downloadUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5/resolve/e9b6763023c676ca8431644204f50c2b100d9aab/tokenizer_config.json"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "benchmarkVersion": "0.1.0",
+  "corpusVersion": "0.1.0",
+  "ks": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "questions": [
+    {
+      "id": "s3-01",
+      "category": "direct",
+      "question": "Show the Terraform resource for creating an S3 bucket with tags.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_BUCKET_EXAMPLE"
+      ],
+      "rationale": "Exact creation example."
+    },
+    {
+      "id": "s3-02",
+      "category": "direct",
+      "question": "How do I enable S3 versioning in Terraform?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "rationale": "Enabled status resource example."
+    },
+    {
+      "id": "s3-03",
+      "category": "direct",
+      "question": "Which lifecycle block deletes current S3 objects after a specified number of days?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_LIFECYCLE_EXPIRATION"
+      ],
+      "rationale": "Expiration block semantics."
+    },
+    {
+      "id": "s3-04",
+      "category": "direct",
+      "question": "Which fields select AWS KMS encryption and its key in aws_s3_bucket_server_side_encryption_configuration?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_ENCRYPTION_CONFIG"
+      ],
+      "rationale": "Algorithm and KMS key fields."
+    },
+    {
+      "id": "s3-05",
+      "category": "direct",
+      "question": "Show Terraform that enables all four S3 bucket public access block settings.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "rationale": "All four flags in the code example."
+    },
+    {
+      "id": "s3-06",
+      "category": "paraphrase",
+      "question": "I overwrote a file in S3. What bucket feature would let me recover the previous copy?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY"
+      ],
+      "rationale": "Recovery guidance, not only syntax."
+    },
+    {
+      "id": "s3-07",
+      "category": "paraphrase",
+      "question": "How do I automatically remove old noncurrent object versions after 90 days?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "rationale": "Noncurrent expiration configuration."
+    },
+    {
+      "id": "s3-08",
+      "category": "paraphrase",
+      "question": "What is the difference between rejecting public ACLs and ignoring them on an S3 bucket?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "rationale": "block_public_acls versus ignore_public_acls."
+    },
+    {
+      "id": "s3-09",
+      "category": "paraphrase",
+      "question": "Can I turn a bucket back into an unversioned bucket after versioning was enabled?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "rationale": "Disabled is not a supported transition from Enabled."
+    },
+    {
+      "id": "s3-10",
+      "category": "cross-section",
+      "question": "Show Terraform examples to enable bucket versioning and turn on all public access block settings.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_EXAMPLE",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "rationale": "Both examples are required evidence."
+    },
+    {
+      "id": "s3-11",
+      "category": "cross-section",
+      "question": "Why do I need noncurrent version expiration after enabling versioning, and what Terraform fields configure it?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "rationale": "AWS behavior plus Terraform syntax."
+    },
+    {
+      "id": "s3-12",
+      "category": "cross-section",
+      "question": "What does AWS recommend to prevent public bucket access, and which Terraform example configures the protections?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "rationale": "Architectural guidance plus implementation."
+    },
+    {
+      "id": "s3-13",
+      "category": "out-of-corpus",
+      "question": "How do I configure an RDS Multi-AZ database using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "rationale": "RDS configuration is outside the indexed S3 corpus."
+    },
+    {
+      "id": "s3-14",
+      "category": "out-of-corpus",
+      "question": "How do I create an EKS managed node group using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "rationale": "EKS provisioning is outside the indexed S3 corpus."
+    },
+    {
+      "id": "s3-15",
+      "category": "out-of-corpus",
+      "question": "How do I provision an Azure Blob Storage account using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "rationale": "Azure provisioning is outside the indexed AWS S3 corpus."
+    }
+  ]
+}

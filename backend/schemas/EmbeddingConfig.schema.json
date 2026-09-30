@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudrag.local/schemas/EmbeddingConfig.schema.json",
+  "title": "EmbeddingConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "draft",
+        "ready"
+      ]
+    },
+    "provider": {
+      "const": "ollama"
+    },
+    "model": {
+      "enum": [
+        "nomic-embed-text",
+        "nomic-embed-text:v1.5"
+      ]
+    },
+    "modelDigest": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "dimensions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "distance": {
+      "const": "Cosine"
+    },
+    "preprocessingVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "chunkerVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "documentPrefix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "queryPrefix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "truncate": {
+      "const": false
+    },
+    "maxInputTokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "tokenizerRevision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "required": [
+    "status",
+    "provider",
+    "model",
+    "modelDigest",
+    "dimensions",
+    "distance",
+    "preprocessingVersion",
+    "chunkerVersion",
+    "documentPrefix",
+    "queryPrefix",
+    "truncate",
+    "maxInputTokens",
+    "tokenizerRevision"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "modelDigest": {
+            "type": "string"
+          },
+          "maxInputTokens": {
+            "type": "integer"
+          },
+          "tokenizerRevision": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

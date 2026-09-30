@@ -1,0 +1,162 @@
+{
+  "corpusVersion": "0.1.0",
+  "evidence": [
+    {
+      "evidenceId": "S3_BUCKET_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Example Usage",
+        "Private Bucket With Tags"
+      ],
+      "includeDescendants": false,
+      "description": "Create a bucket with tags."
+    },
+    {
+      "evidenceId": "S3_BUCKET_ARGUMENTS",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "description": "Bucket arguments and force_destroy behavior."
+    },
+    {
+      "evidenceId": "S3_VERSIONING_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Example Usage",
+        "With Versioning Enabled"
+      ],
+      "includeDescendants": false,
+      "description": "Enable versioning through the dedicated resource."
+    },
+    {
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Argument Reference",
+        "`versioning_configuration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Allowed versioning states and status constraints."
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`expiration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Expire current objects using lifecycle expiration."
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`noncurrent_version_expiration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Expire noncurrent object versions."
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Example Usage",
+        "Creating a Lifecycle Configuration for a bucket with versioning"
+      ],
+      "includeDescendants": false,
+      "description": "Combine versioning and lifecycle configuration."
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "description": "Default encryption example; excludes the child SSE-C example."
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Argument Reference",
+        "`apply_server_side_encryption_by_default` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Configure the encryption algorithm and KMS key."
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "description": "Enable all four bucket public access protections."
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "description": "Semantics of public access block settings."
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning"
+      ],
+      "includeDescendants": false,
+      "description": "Recover from accidental overwrites or deletes using object versions."
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning",
+        "Using S3 Versioning with S3 Lifecycle"
+      ],
+      "includeDescendants": false,
+      "description": "Noncurrent expiration is required to permanently delete old versions."
+    },
+    {
+      "evidenceId": "AWS_S3_DURABILITY",
+      "documentId": "aws-s3-data-protection",
+      "headingPath": [
+        "Data protection in Amazon S3"
+      ],
+      "includeDescendants": false,
+      "description": "Durability, availability-zone storage, and data protection overview."
+    },
+    {
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "includeDescendants": false,
+      "startText": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**",
+      "endText": "**Keep server-side encryption with customer-provided keys (SSE-C) disabled unless your workload requires it**",
+      "description": "Scoped guidance on avoiding public access; markers are inclusive start/exclusive end."
+    }
+  ]
+}

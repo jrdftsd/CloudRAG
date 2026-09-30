@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-09-30T03:55:11.920Z",
+  "ollamaVersion": "0.34.4",
+  "model": "nomic-embed-text:v1.5",
+  "modelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimensions": 768,
+  "effectiveInputTokens": 2048,
+  "advertisedParameters": "num_ctx                        8192",
+  "template": "{{ .Prompt }}",
+  "vocabularySize": 30522,
+  "vocabularyIdsMatch": true,
+  "countParityProbes": [
+    {
+      "text": "How do I enable S3 versioning?",
+      "tokens": 15
+    },
+    {
+      "text": "Café naïve résumé 中文 punctuation!?",
+      "tokens": 16
+    },
+    {
+      "text": "resource \"aws_s3_bucket\" \"demo\" {\n bucket = \"example-bucket\"\n}",
+      "tokens": 28
+    },
+    {
+      "text": "AWS_S3 hello-world\twith whitespace\n",
+      "tokens": 17
+    }
+  ],
+  "boundaryAcceptedTokens": 2048,
+  "overLimitRejected": true,
+  "corpusChunksEmbedded": 24,
+  "benchmarkQueriesEmbedded": 15,
+  "corpusAndQueryTokenCountsMatch": true,
+  "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+  "note": "Embedding verification only; no Qdrant writes or retrieval evaluation."
+}

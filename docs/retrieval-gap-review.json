@@ -1,0 +1,767 @@
+{
+  "capturedAt": "2026-09-30T04:49:25.205Z",
+  "kind": "development-diagnostic",
+  "collection": "cloudrag-local",
+  "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+  "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+  "pointCount": 24,
+  "benchmarkVersion": "0.1.0",
+  "relevantEvidence": [
+    "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+    "S3_PUBLIC_ACCESS_EXAMPLE"
+  ],
+  "inspectedChunks": [
+    {
+      "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "chunkIndex": 0,
+      "sourceType": "terraform",
+      "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+      "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+      "chunkerVersion": "1.0.0",
+      "content": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+      "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6",
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+    },
+    {
+      "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "chunkIndex": 0,
+      "sourceType": "aws",
+      "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+      "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "chunkerVersion": "1.0.0",
+      "content": "# Security best practices for Amazon S3\n## Amazon S3 security best practices\n\n**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**  \nUnless you explicitly require anyone on the internet to be able to read or write to your S3 bucket, make sure that your S3 bucket is not public. The following are some of the steps that you can take to block public access:\n\n+ Use S3 Block Public Access. With S3 Block Public Access, you can easily set up centralized controls to limit public access to your Amazon S3 resources. These centralized controls are enforced regardless of how the resources are created. For organizations managing multiple AWS accounts, you can now use organization-level enforcement through AWS Organizations to centrally manage S3 Block Public Access settings across your entire organization with a single policy configuration.\n\nFor more information, see [Blocking public access to your Amazon S3 storage](access-control-block-public-access.md).\n\n+ Identify Amazon S3 bucket policies that allow a wildcard identity such as `\"Principal\": \"*\"` (which effectively means \"anyone\"). Also look for policies that allow a wildcard action `\"*\"` (which effectively allows the user to perform any action in the Amazon S3 bucket).\n\n+ Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\"\n\n+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.\n\n+ Use [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html#trusted-advisor) to inspect your Amazon S3 implementation.",
+      "contentHash": "94616bb331d2051c83cddee97b928f8011bd2eba83f33c70db3f63b179984c84",
+      "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+    },
+    {
+      "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "chunkIndex": 1,
+      "sourceType": "aws",
+      "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+      "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "chunkerVersion": "1.0.0",
+      "content": "# Security best practices for Amazon S3\n## Amazon S3 security best practices\n\n+ Consider implementing ongoing detective controls by using the [s3-bucket-public-read-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html) and [s3-bucket-public-write-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-write-prohibited.html) managed AWS Config Rules.\n**For organizations with multiple AWS accounts, consider using organization-level Block Public Access management:**\n\n+ Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs).\n\n+ Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.\n\n+ Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations.\n\n+ Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md).",
+      "contentHash": "d10f3ac2b6c37317fda2f2ab6a84889979f25190ed5ea12dbd6a3e204f91625c",
+      "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+    }
+  ],
+  "runs": [
+    {
+      "id": "original",
+      "question": "What does AWS recommend to prevent public bucket access, and which Terraform example configures the protections?",
+      "ranking": [
+        {
+          "rank": 1,
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.821306,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 2,
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.7677946,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 3,
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.76598585,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 4,
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.7638471,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 5,
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.7632458,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 6,
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.76307684,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 7,
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.76092625,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 8,
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.76023763,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 9,
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.752445,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 10,
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.7375339,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 11,
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.7363411,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 12,
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.7341269,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 13,
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "score": 0.73281527,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 14,
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.7146901,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 15,
+          "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+          "score": 0.70244354,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 16,
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.6907902,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 17,
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.67160994,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 18,
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.65686715,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 19,
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "score": 0.6550274,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 20,
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "score": 0.65411156,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 21,
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.6230542,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 22,
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.6183915,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "documentId": "aws-s3-versioning"
+        },
+        {
+          "rank": 23,
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.60842115,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 24,
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.5844247,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "documentId": "aws-s3-versioning"
+        }
+      ]
+    },
+    {
+      "id": "aws-only",
+      "question": "What does AWS recommend to prevent public bucket access?",
+      "ranking": [
+        {
+          "rank": 1,
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.80117655,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 2,
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "score": 0.7727493,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 3,
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.76382947,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 4,
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.7546922,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 5,
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.72289026,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 6,
+          "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+          "score": 0.7190163,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 7,
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.7112155,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 8,
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.7051239,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 9,
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.70269954,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 10,
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.6968011,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 11,
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.6966374,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 12,
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.68470776,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 13,
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.6829505,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 14,
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.6733212,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 15,
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.6719323,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 16,
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.6674094,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 17,
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "score": 0.6624009,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 18,
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.6580884,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 19,
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.6369177,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 20,
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "score": 0.6363141,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 21,
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.629393,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "documentId": "aws-s3-versioning"
+        },
+        {
+          "rank": 22,
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.62242156,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 23,
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.5966431,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 24,
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.57913494,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "documentId": "aws-s3-versioning"
+        }
+      ]
+    },
+    {
+      "id": "explicit-protection",
+      "question": "What are the Amazon S3 security best practices for using S3 Block Public Access?",
+      "ranking": [
+        {
+          "rank": 1,
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "score": 0.90425396,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 2,
+          "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+          "score": 0.89544487,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 3,
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "score": 0.79995024,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 4,
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "score": 0.7793418,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 5,
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.77895963,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 6,
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.74019456,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 7,
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.7337568,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 8,
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.714664,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 9,
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.70654136,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "documentId": "aws-s3-versioning"
+        },
+        {
+          "rank": 10,
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.6907074,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 11,
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.6849833,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 12,
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.68299204,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 13,
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.6793922,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 14,
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.67927384,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 15,
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.67835593,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 16,
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.6706612,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 17,
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.66964483,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 18,
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.6621502,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 19,
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.66050524,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 20,
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.65648746,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 21,
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.6465012,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 22,
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.63799965,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 23,
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.6162555,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 24,
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.6138568,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "documentId": "aws-s3-versioning"
+        }
+      ]
+    },
+    {
+      "id": "terraform-only",
+      "question": "Which Terraform example configures S3 public access protections?",
+      "ranking": [
+        {
+          "rank": 1,
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.76293695,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 2,
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.73045725,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 3,
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.72664523,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 4,
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.71421564,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 5,
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.7133589,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 6,
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.70856464,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 7,
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.7045897,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 8,
+          "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+          "score": 0.7021777,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 9,
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "score": 0.7002306,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 10,
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.699594,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 11,
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "score": 0.69621027,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "documentId": "aws-s3-security"
+        },
+        {
+          "rank": 12,
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.6929673,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 13,
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.67791677,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 14,
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.66431457,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 15,
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.6565908,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket"
+        },
+        {
+          "rank": 16,
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "score": 0.65370685,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "documentId": "aws-s3-data-protection"
+        },
+        {
+          "rank": 17,
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.6485704,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-public-access-block"
+        },
+        {
+          "rank": 18,
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.6476338,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 19,
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.6379993,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "documentId": "aws-s3-versioning"
+        },
+        {
+          "rank": 20,
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.6332594,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration"
+        },
+        {
+          "rank": 21,
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.6152694,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-versioning"
+        },
+        {
+          "rank": 22,
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.61063695,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        },
+        {
+          "rank": 23,
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.6082089,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "documentId": "aws-s3-versioning"
+        },
+        {
+          "rank": 24,
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.5907444,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration"
+        }
+      ]
+    }
+  ]
+}

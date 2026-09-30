@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudrag.local/schemas/Chunk.schema.json",
+  "title": "Chunk",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pointId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "documentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "headingPath": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "chunkIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sourceType": {
+      "enum": [
+        "terraform",
+        "aws"
+      ]
+    },
+    "canonicalUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sourceRevision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chunkerVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "content": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "documentContentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "embeddingConfigId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "pointId",
+    "evidenceId",
+    "documentId",
+    "headingPath",
+    "chunkIndex",
+    "sourceType",
+    "canonicalUrl",
+    "sourceRevision",
+    "chunkerVersion",
+    "content",
+    "contentHash",
+    "documentContentHash",
+    "embeddingConfigId"
+  ]
+}

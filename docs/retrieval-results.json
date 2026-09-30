@@ -1,0 +1,1534 @@
+{
+  "evaluatedAt": "2026-09-30T04:21:52.336Z",
+  "corpusVersion": "0.1.0",
+  "benchmarkVersion": "0.1.0",
+  "profile": {
+    "collection": "cloudrag-local",
+    "url": "http://127.0.0.1:6333",
+    "profile": {
+      "status": "ready",
+      "provider": "ollama",
+      "model": "nomic-embed-text:v1.5",
+      "modelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "dimensions": 768,
+      "distance": "Cosine",
+      "preprocessingVersion": "1.0.0",
+      "chunkerVersion": "1.0.0",
+      "documentPrefix": "search_document: ",
+      "queryPrefix": "search_query: ",
+      "truncate": false,
+      "maxInputTokens": 2048,
+      "tokenizerRevision": "hf:nomic-ai/nomic-embed-text-v1.5@e9b6763023c676ca8431644204f50c2b100d9aab;tokenizers-js@0.2.0"
+    },
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+    "corpusVersion": "0.1.0"
+  },
+  "qdrantVersion": "1.19.1",
+  "nodeVersion": "v24.19.0",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 5500GT with Radeon Graphics        ",
+    "logicalCpus": 12,
+    "memoryGiB": 31.37299346923828,
+    "os": "win32",
+    "osRelease": "10.0.26200"
+  },
+  "trials": 3,
+  "questions": 15,
+  "answerableQuestions": 12,
+  "warmupMs": 65.0421,
+  "warmupNote": "One preliminary embedding/search excluded from metrics. This is not a controlled cold-start measurement.",
+  "cachePolicy": "No application vector/query cache. Ollama model and Qdrant remain warm between trials.",
+  "aggregate": {
+    "1": {
+      "hit": 0.9166666666666666,
+      "recall": 0.7916666666666666,
+      "meanDuplicateEvidenceCount": 0
+    },
+    "3": {
+      "hit": 1,
+      "recall": 0.9583333333333334,
+      "meanDuplicateEvidenceCount": 0.5
+    },
+    "5": {
+      "hit": 1,
+      "recall": 0.9583333333333334,
+      "meanDuplicateEvidenceCount": 1.25
+    },
+    "8": {
+      "hit": 1,
+      "recall": 0.9583333333333334,
+      "meanDuplicateEvidenceCount": 2.75
+    }
+  },
+  "byCategory": {
+    "direct": {
+      "1": {
+        "hit": 0.8,
+        "recall": 0.8,
+        "meanDuplicateEvidenceCount": 0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 0.6
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 1.8
+      },
+      "8": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 3.2
+      }
+    },
+    "paraphrase": {
+      "1": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 0.5
+      },
+      "5": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 1
+      },
+      "8": {
+        "hit": 1,
+        "recall": 1,
+        "meanDuplicateEvidenceCount": 2.5
+      }
+    },
+    "cross-section": {
+      "1": {
+        "hit": 1,
+        "recall": 0.5,
+        "meanDuplicateEvidenceCount": 0
+      },
+      "3": {
+        "hit": 1,
+        "recall": 0.8333333333333334,
+        "meanDuplicateEvidenceCount": 0.3333333333333333
+      },
+      "5": {
+        "hit": 1,
+        "recall": 0.8333333333333334,
+        "meanDuplicateEvidenceCount": 0.6666666666666666
+      },
+      "8": {
+        "hit": 1,
+        "recall": 0.8333333333333334,
+        "meanDuplicateEvidenceCount": 2.3333333333333335
+      }
+    }
+  },
+  "latency": {
+    "embedding": {
+      "samples": 45,
+      "medianMs": 61.75799999999981,
+      "p95Ms": 82.88149999999996
+    },
+    "search": {
+      "samples": 45,
+      "medianMs": 13.358899999999721,
+      "p95Ms": 29.739299999999957
+    },
+    "combined": {
+      "samples": 45,
+      "medianMs": 75.9639000000002,
+      "p95Ms": 100.39419999999996
+    }
+  },
+  "perQuestion": [
+    {
+      "id": "s3-01",
+      "category": "direct",
+      "question": "Show the Terraform resource for creating an S3 bucket with tags.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_BUCKET_EXAMPLE"
+      ],
+      "ranking": [
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.87194663,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.8194305,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.81866974,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.81474775,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name begi"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.810892,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.80542576,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.80042505,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.77754307,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        }
+      ]
+    },
+    {
+      "id": "s3-02",
+      "category": "direct",
+      "question": "How do I enable S3 versioning in Terraform?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "ranking": [
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.7685944,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.75371206,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Example Usage",
+            "With Versioning Enabled"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Example Usage\n### With Versioning Enabled\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.7239112,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.7164161,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.7122185,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n## Using S3 Versioning with S3 Lifecycle\n\n<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-li"
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.70860445,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.7000079,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.6918055,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        }
+      ]
+    },
+    {
+      "id": "s3-03",
+      "category": "direct",
+      "question": "Which lifecycle block deletes current S3 objects after a specified number of days?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_LIFECYCLE_EXPIRATION"
+      ],
+      "ranking": [
+        {
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.7910244,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `expiration` Block\n\nThe `expiration` configuration block supports the following arguments:\n\n* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/h"
+        },
+        {
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.77009076,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `noncurrent_version_expiration` Block\n\nThe `noncurrent_version_expiration` configuration block supports the following arguments:\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.733526,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n## Using S3 Versioning with S3 Lifecycle\n\n<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-li"
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.68916696,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Argument Reference\n\n* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block b"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.6859619,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the buc"
+        },
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.6800173,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        },
+        {
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "score": 0.67071784,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "headingPath": [
+            "Data protection in Amazon S3"
+          ],
+          "contentPreview": "# Data protection in Amazon S3\n\n<a name=\"DataDurability\"></a>\n\nAmazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive "
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.65801615,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        }
+      ]
+    },
+    {
+      "id": "s3-04",
+      "category": "direct",
+      "question": "Which fields select AWS KMS encryption and its key in aws_s3_bucket_server_side_encryption_configuration?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_ENCRYPTION_CONFIG"
+      ],
+      "ranking": [
+        {
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.86561835,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Argument Reference",
+            "`apply_server_side_encryption_by_default` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Argument Reference\n### `apply_server_side_encryption_by_default` Block\n\nThe `apply_server_side_encryption_by_default` configuration block supports the following arguments:\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS enc"
+        },
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.8415581,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.74883497,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.71507853,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name begi"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.69851935,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.6945869,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "score": 0.6884316,
+          "evidenceId": "AWS_S3_DURABILITY",
+          "headingPath": [
+            "Data protection in Amazon S3"
+          ],
+          "contentPreview": "# Data protection in Amazon S3\n\nFor data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties.\n\nIf you require FIPS 140-2 validated cry"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.6851668,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        }
+      ]
+    },
+    {
+      "id": "s3-05",
+      "category": "direct",
+      "question": "Show Terraform that enables all four S3 bucket public access block settings.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "ranking": [
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.829102,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.79738116,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.79678595,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.79530334,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.791757,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.7885277,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.7881342,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.7679038,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket"
+        }
+      ]
+    },
+    {
+      "id": "s3-06",
+      "category": "paraphrase",
+      "question": "I overwrote a file in S3. What bucket feature would let me recover the previous copy?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY"
+      ],
+      "ranking": [
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.7524838,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.70888907,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.7086691,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name begi"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.70360875,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.70309675,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the buc"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.700756,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.6993129,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Argument Reference\n\n* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block b"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.6926557,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        }
+      ]
+    },
+    {
+      "id": "s3-07",
+      "category": "paraphrase",
+      "question": "How do I automatically remove old noncurrent object versions after 90 days?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "ranking": [
+        {
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.7182513,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `noncurrent_version_expiration` Block\n\nThe `noncurrent_version_expiration` configuration block supports the following arguments:\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.66295,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n## Using S3 Versioning with S3 Lifecycle\n\n<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-li"
+        },
+        {
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "score": 0.6536409,
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `expiration` Block\n\nThe `expiration` configuration block supports the following arguments:\n\n* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/h"
+        },
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.6258528,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        },
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.5865487,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Argument Reference",
+            "`versioning_configuration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Argument Reference\n### `versioning_configuration` Block\n\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from "
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.58079493,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the buc"
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.5701488,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.5572535,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        }
+      ]
+    },
+    {
+      "id": "s3-08",
+      "category": "paraphrase",
+      "question": "What is the difference between rejecting public ACLs and ignoring them on an S3 bucket?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "ranking": [
+        {
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.76018995,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Argument Reference\n\nThis resource supports the following arguments:\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, P"
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.6993427,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Argument Reference\n\n* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block b"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.67723703,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.67019176,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        },
+        {
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "score": 0.6662448,
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "headingPath": [
+            "Security best practices for Amazon S3",
+            "Amazon S3 security best practices"
+          ],
+          "contentPreview": "# Security best practices for Amazon S3\n## Amazon S3 security best practices\n\n**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**  \nUnless you explicitly require anyone on the internet to be able to read or write to your S3 bucket, make sure that your S3 bucket is not public."
+        },
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.6648821,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Argument Reference",
+            "`versioning_configuration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Argument Reference\n### `versioning_configuration` Block\n\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from "
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.6488031,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the buc"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.63908505,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name begi"
+        }
+      ]
+    },
+    {
+      "id": "s3-09",
+      "category": "paraphrase",
+      "question": "Can I turn a bucket back into an unversioned bucket after versioning was enabled?",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "ranking": [
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.77706265,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Argument Reference",
+            "`versioning_configuration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Argument Reference\n### `versioning_configuration` Block\n\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from "
+        },
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.73330665,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.7228362,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Example Usage",
+            "With Versioning Enabled"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Example Usage\n### With Versioning Enabled\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example"
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.7092363,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.7064811,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n## Using S3 Versioning with S3 Lifecycle\n\n<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-li"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.68017733,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.65574753,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the buc"
+        },
+        {
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.6479955,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `noncurrent_version_expiration` Block\n\nThe `noncurrent_version_expiration` configuration block supports the following arguments:\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero"
+        }
+      ]
+    },
+    {
+      "id": "s3-10",
+      "category": "cross-section",
+      "question": "Show Terraform examples to enable bucket versioning and turn on all public access block settings.",
+      "answerable": true,
+      "relevantEvidence": [
+        "S3_VERSIONING_EXAMPLE",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "ranking": [
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.83328104,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.81863415,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Example Usage",
+            "With Versioning Enabled"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Example Usage\n### With Versioning Enabled\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.79429543,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.7851918,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.77747744,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.7621162,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.75958496,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.75759995,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        }
+      ]
+    },
+    {
+      "id": "s3-11",
+      "category": "cross-section",
+      "question": "Why do I need noncurrent version expiration after enabling versioning, and what Terraform fields configure it?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "ranking": [
+        {
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "score": 0.73440033,
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Argument Reference\n### `noncurrent_version_expiration` Block\n\nThe `noncurrent_version_expiration` configuration block supports the following arguments:\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "score": 0.7041397,
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n## Using S3 Versioning with S3 Lifecycle\n\n<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-li"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.6927748,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "score": 0.69212615,
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Example Usage",
+            "With Versioning Enabled"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Example Usage\n### With Versioning Enabled\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example"
+        },
+        {
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "score": 0.6887386,
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_lifecycle_configuration\n## Example Usage\n### Creating a Lifecycle Configuration for a bucket with versioning\n\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nre"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.6688908,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "score": 0.64957774,
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Argument Reference",
+            "`versioning_configuration` Block"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_versioning\n## Argument Reference\n### `versioning_configuration` Block\n\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from "
+        },
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "score": 0.6423659,
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning"
+          ],
+          "contentPreview": "# Retaining multiple versions of objects with S3 Versioning\n\n<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With ver"
+        }
+      ]
+    },
+    {
+      "id": "s3-12",
+      "category": "cross-section",
+      "question": "What does AWS recommend to prevent public bucket access, and which Terraform example configures the protections?",
+      "answerable": true,
+      "relevantEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "ranking": [
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.821306,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.7677946,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.76598585,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "score": 0.7638471,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Argument Reference\n\nThis resource supports the following arguments:\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, P"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.7632458,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.76307684,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.76092625,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.76023763,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        }
+      ]
+    },
+    {
+      "id": "s3-13",
+      "category": "out-of-corpus",
+      "question": "How do I configure an RDS Multi-AZ database using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "ranking": [
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.61144763,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.5843882,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.5759456,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.5759377,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.57152563,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.56986535,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.55685854,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.5483229,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        }
+      ]
+    },
+    {
+      "id": "s3-14",
+      "category": "out-of-corpus",
+      "question": "How do I create an EKS managed node group using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "ranking": [
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.59500027,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.5920743,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.58618057,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.5685471,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.5676703,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.5649354,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.5621892,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.5607295,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        }
+      ]
+    },
+    {
+      "id": "s3-15",
+      "category": "out-of-corpus",
+      "question": "How do I provision an Azure Blob Storage account using Terraform?",
+      "answerable": false,
+      "relevantEvidence": [],
+      "ranking": [
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.62654346,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constant"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.6105213,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a "
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.6098497,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `S"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.60791206,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "score": 0.5917669,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.5903083,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name begi"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "score": 0.5815915,
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Example Usage",
+            "Private Bucket With Tags"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket\n## Example Usage\n### Private Bucket With Tags\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.57703936,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ],
+          "contentPreview": "# Resource: aws_s3_bucket_public_access_block\n## Example Usage\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls  "
+        }
+      ]
+    }
+  ],
+  "note": "Evidence-label retrieval metrics on the development benchmark. Scores are not confidence probabilities. Out-of-corpus questions are excluded from Hit/Recall aggregates. Claim-level grounding and generation are not evaluated."
+}

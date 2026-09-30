@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudrag.local/schemas/Document.schema.json",
+  "title": "Document",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "documentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "sourceType": {
+      "enum": [
+        "terraform",
+        "aws"
+      ]
+    },
+    "resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonicalUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "downloadUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sourceRevision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revisionType": {
+      "enum": [
+        "git-commit",
+        "content-snapshot"
+      ]
+    },
+    "sourceVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "localPath": {
+      "type": "string",
+      "pattern": "^data/(terraform|aws)/[A-Za-z0-9_.-]+\\.md$"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "documentId",
+    "sourceType",
+    "canonicalUrl",
+    "downloadUrl",
+    "sourceRevision",
+    "revisionType",
+    "sourceVersion",
+    "contentHash",
+    "localPath",
+    "capturedAt",
+    "rights"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "revisionType": {
+            "const": "git-commit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRevision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "revisionType": {
+            "const": "content-snapshot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceRevision": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}
