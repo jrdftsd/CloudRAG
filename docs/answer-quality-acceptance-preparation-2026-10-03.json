@@ -1,0 +1,51 @@
+{
+  "verifiedOn": "2026-10-03",
+  "kind": "offline-answer-acceptance-preparation-verification",
+  "setId": "answer-acceptance-v1",
+  "setSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+  "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+  "frozenFileCount": 61,
+  "caseCount": 18,
+  "expectedAnswered": 12,
+  "expectedAbstained": 6,
+  "criterionCount": 50,
+  "goldSectionCount": 13,
+  "packet": {
+    "path": "evaluation/results/acceptance-preparation-v1/packet.json",
+    "sha256": "378643a21d001a8e5e5a413a8028cf3069114281f86df4095d6ee23748bd5eb6",
+    "snapshotsVerified": true,
+    "sectionHashesVerified": true
+  },
+  "reviewTemplates": {
+    "trackedPath": "evaluation/answer-acceptance-v1-review-template.json",
+    "localPath": "evaluation/results/acceptance-preparation-v1/review-template.json",
+    "identical": true,
+    "allGrades": "unreviewed",
+    "reviewer": null
+  },
+  "checks": {
+    "baselineValidation": "passed: 8 pinned documents, 15 evidence labels, 15 retrieval questions",
+    "tests": {
+      "passed": 105,
+      "failed": 0,
+      "newWorkflowTests": 6
+    },
+    "productionBuild": "passed",
+    "acceptanceVerify": "passed: 18 cases and 50 criteria",
+    "acceptancePrepare": "passed: packet and blank ledger only",
+    "executionNote": "Final HTTP tests and acceptance path resolution required execution outside Windows sandbox. No model/network calls in verify/prepare."
+  },
+  "answerObservations": 0,
+  "hostedGenerationRequests": 0,
+  "semanticGrades": 0,
+  "independentAcceptance": false,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress",
+  "historicalDevelopmentResult": {
+    "fullPass": 23,
+    "partial": 1,
+    "unchanged": true
+  },
+  "decision": "Preparation verified; independent human grading and real-user testing remain pending.",
+  "limitations": "Agent-authored frozen set and preparation peer review. No inference, acceptance scores, p95 or participant results."
+}

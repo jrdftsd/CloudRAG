@@ -1,0 +1,111 @@
+import { markdownBlocks } from '../chunking/markdown.js';
+
+export const SELECTION_PROTOCOL = 'source-selections-1.2.0';
+
+// Temporary selection IDs belong only to this prompt. Persistent evidence IDs
+// and source bytes remain unchanged. Complete prose atoms preserve exceptions.
+export function passageChoices(sources) {
+  return sources.flatMap((source) => markdownBlocks(source.content).filter((block) =>
+    block.kind === 'code' || (!/^\s*(?:#{1,6}\s|<a\s)/.test(block.text) && block.text.length >= 12)
+  ).map((block, index) => {
+    if (block.text.length > 3800) throw new Error('A complete source passage exceeds the answer display limit; it cannot be truncated.');
+    return { selectionId: `${source.sourceId}.P${index + 1}`, sourceId: source.sourceId, kind: block.kind, text: block.text };
+  }));
+}
+
+export function compactSchema(sources) {
+  const ids = passageChoices(sources).map((choice) => choice.selectionId);
+  return {
+    type: 'object', additionalProperties: false, required: ['status', 'selections'],
+    properties: {
+      status: { type: 'string', enum: ['answered', 'abstained'] },
+      selections: { type: 'array', maxItems: 6, uniqueItems: true, items: { type: 'string', ...(ids.length ? { enum: ids } : { const: '__no_available_passage__' }) } },
+    },
+    allOf: [
+      { if: { properties: { status: { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
+      { if: { properties: { status: { const: 'abstained' } } }, then: { properties: { selections: { type: 'array', maxItems: 0 } } } },
+    ],
+  };
+}
+
+function displayProse(text) {
+  // Keep words and negations. Link destinations stay in the inspected source;
+  // links are not generated or exposed as free-form answer URLs.
+  return text.replace(/\[([^\]]+)\]\([^\s)]+\)/g, '$1').replace(/https?:\/\/[^\s<>]+/g, '[source link]');
+}
+
+const argumentName = (choice) => choice.kind === 'prose' ? choice.text.match(/^[*+-]\s+`([A-Za-z_][A-Za-z0-9_]*)`\s*-/)?.[1] : undefined;
+const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function requestedBareFields(question, definitions) {
+  const names = new Map([...definitions.keys()].map((name) => [name.toLowerCase(), name]));
+  const references = [...question.matchAll(/`([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)`|(?<![A-Za-z0-9_`])([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)(?![A-Za-z0-9_`])/g)].flatMap((match) => {
+    const written = match[1] ?? match[2];
+    const name = names.get(written.split('.').at(-1).toLowerCase());
+    return name ? [{ name, start: match.index, end: match.index + match[0].length, explicit: Boolean(match[1]) || /[_.]/.test(written) }] : [];
+  });
+  const requested = new Set();
+  for (let index = 0; index < references.length;) {
+    const list = [references[index++]];
+    while (index < references.length && /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or|versus|vs\.?)\s+)$/i.test(question.slice(list.at(-1).end, references[index].start))) list.push(references[index++]);
+    const before = question.slice(0, list[0].start);
+    const after = question.slice(list.at(-1).end);
+    const completeList = /^\s*(?:$|[?.;:,!)]|(?:fields?|arguments?|parameters?|definitions?|meanings?|requiredness|optionality|constraints?|for|in|is|are)\b)/i.test(after);
+    const request = /\b(?:explain|describe|define|compare|list|state|clarify)\s+(?:the\s+)?(?:(?:requiredness|optionality|valid\s+values?|meanings?|definitions?|constraints?)\s+(?:of|for)\s+(?:the\s+)?)?$/i.test(before) || /\b(?:state|show|tell\s+me)\s+(?:whether|what)\s+$/i.test(before);
+    const fieldRequest = /\b(?:explain|describe|define|compare|list|state|clarify)\s+(?:the\s+)?(?:fields?|arguments?|parameters?)\s*:?\s*$/i.test(before) || (request && /^\s+(?:fields?|arguments?|parameters?)\b/i.test(after));
+    // A bare common word needs field/argument wording, or a contiguous requested
+    // name list anchored by an underscore, backtick or dotted field reference.
+    // Merely mentioning bucket/status/days elsewhere never activates coverage;
+    // a trailing noun phrase such as "bucket versioning" is not a field list.
+    if (completeList && (fieldRequest || (request && list.length > 1 && list.some((reference) => reference.explicit)))) for (const reference of list) requested.add(reference.name);
+  }
+  return requested;
+}
+
+function coverNamedFields(selected, available, sources, question) {
+  const sourceMap = new Map(sources.map((source) => [source.sourceId, source]));
+  const definitions = new Map();
+  for (const choice of available) {
+    const name = argumentName(choice);
+    if (!name || sourceMap.get(choice.sourceId)?.sourceType !== 'terraform') continue;
+    // Prefer an explicitly non-deprecated definition if both are in context.
+    if (!definitions.has(name) || (definitions.get(name).text.includes('Deprecated') && !choice.text.includes('Deprecated'))) definitions.set(name,choice);
+  }
+  const bareFields = requestedBareFields(question, definitions);
+  const required = [...definitions].filter(([name]) => {
+    const escaped = escapePattern(name);
+    return bareFields.has(name) || (name.includes('_') && new RegExp(`\\b${escaped}\\b`,'i').test(question)) || question.includes('`'+name+'`') || new RegExp(`\\b(?:[A-Za-z_]\\w*\\.)+${escaped}\\b`,'i').test(question);
+  }).map(([,choice])=>choice);
+  if (!required.length) return selected;
+  // Keep selected dependencies mentioned by exact field name in required
+  // definitions, plus warnings/code. Never manufacture an absent definition.
+  const allowed = new Set(required.map(argumentName));
+  for (const choice of required) for (const name of definitions.keys()) if (choice.text.includes('`'+name+'`')) allowed.add(name);
+  const relevant = selected.filter((choice) => {
+    const name = argumentName(choice);
+    return name ? allowed.has(name) : !/^(?:This resource|The `[^`]+` configuration block) supports the following arguments:/.test(choice.text);
+  });
+  const ids = new Set(relevant.map((choice)=>choice.selectionId));
+  return [...relevant,...required.filter((choice)=>!ids.has(choice.selectionId))];
+}
+
+export function expandDraft(draft, sources, question = '') {
+  const available = passageChoices(sources);
+  const choices = new Map(available.map((choice) => [choice.selectionId, choice]));
+  const sourceMap = new Map(sources.map((source) => [source.sourceId, source]));
+  if (!Array.isArray(draft.selections)) throw new Error('Missing source selections');
+  const selected = draft.selections.map((id) => {
+    const choice = choices.get(id);
+    if (!choice) throw new Error('Unknown source selection');
+    return choice;
+  });
+  if (draft.status === 'abstained') return { status:'abstained',reason:'Missing evidence',blocks:[] };
+  const covered = coverNamedFields(selected,available,sources,question);
+  if (covered.length > 6) return { status:'abstained',reason:'The requested complete passages exceed the answer block limit.',blocks:[] };
+  return { status: draft.status, reason: '', blocks: covered.map((choice) => {
+    const source = sourceMap.get(choice.sourceId);
+    const heading = source.headingPath?.at(-1) ?? 'Selected documentation';
+    const text = choice.kind === 'code' ? choice.text : `${heading}\n\n${displayProse(choice.text)}`;
+    return { text, citations: [{ sourceId: choice.sourceId, quote: choice.text }] };
+  }) };
+}

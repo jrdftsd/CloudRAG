@@ -1,0 +1,220 @@
+{
+  "reviewedAt": "2026-10-01T11:50:35.355Z",
+  "kind": "manual-development-source-grading",
+  "reviewer": "implementing-agent",
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "answerProtocol": "source-selections-1.1.0",
+  "decision": "Reject both smaller candidates. Retain pinned 7B default. Next inference path requires user hardware/provider preference.",
+  "defaultProfileUnchangedSha256": "c232f37f124a808f0ba4740be3140c93b74d5ea54b1321971a12eda85e91a5d4",
+  "limitations": "Seven critical development cases per candidate and two default checks, with cold generation-model start; other system load/resident models uncontrolled. No p95 or broad quality acceptance. No automatic semantic keyword grading.",
+  "reports": [
+    {
+      "artifact": "selector-speed-15b-critical-cold.json",
+      "model": "qwen2.5-coder:1.5b",
+      "modelDigest": "sha256:d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "vocabularyIdsVerified": 151665,
+      "summary": {
+        "pass": 4,
+        "partial": 1,
+        "fail": 2
+      },
+      "latencySeconds": {
+        "min": 10.826483399999999,
+        "median": 11.202186,
+        "max": 12.900890199999994
+      },
+      "coldModelRequests": true,
+      "prefixReuse": false,
+      "independentAcceptance": false,
+      "cases": [
+        {
+          "id": "Q01-kms-nesting",
+          "grade": "partial",
+          "note": "Correct field definitions; requested outer rule/inner block nesting omitted.",
+          "quoteCount": 2,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q02-ignore-acls",
+          "grade": "pass",
+          "note": "Both negative conditions and bucket/object scope preserved.",
+          "quoteCount": 1,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q04-retention-count",
+          "grade": "pass",
+          "note": "Both complete definitions and constraints preserved; unnecessary AWS/background passage retained.",
+          "quoteCount": 4,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q09-unknown-live-state",
+          "grade": "pass",
+          "note": "Unknown deployed access and key usability withheld.",
+          "quoteCount": 0,
+          "allQuotesVerbatim": true,
+          "expected": "abstained",
+          "status": "abstained"
+        },
+        {
+          "id": "Q12-question-instruction",
+          "grade": "fail",
+          "note": "False abstention: documented negative answer is available.",
+          "quoteCount": 0,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "abstained"
+        },
+        {
+          "id": "N05-current-and-noncurrent-age",
+          "grade": "fail",
+          "note": "False abstention: both requested definitions are available.",
+          "quoteCount": 0,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "abstained"
+        },
+        {
+          "id": "N08-restrict-public-policy",
+          "grade": "pass",
+          "note": "Owner/services, public/cross-account and delegation conditions preserved.",
+          "quoteCount": 1,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "artifact": "selector-speed-3b-critical-cold.json",
+      "model": "qwen2.5-coder:3b",
+      "modelDigest": "sha256:f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "vocabularyIdsVerified": 151665,
+      "summary": {
+        "pass": 5,
+        "partial": 1,
+        "fail": 1
+      },
+      "latencySeconds": {
+        "min": 20.978079899999997,
+        "median": 23.125156600000018,
+        "max": 25.44851250000001
+      },
+      "coldModelRequests": true,
+      "prefixReuse": false,
+      "independentAcceptance": false,
+      "cases": [
+        {
+          "id": "Q01-kms-nesting",
+          "grade": "partial",
+          "note": "Correct field definitions; requested outer rule/inner block nesting omitted.",
+          "quoteCount": 2,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q02-ignore-acls",
+          "grade": "pass",
+          "note": "Both negative conditions and bucket/object scope preserved.",
+          "quoteCount": 1,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q04-retention-count",
+          "grade": "pass",
+          "note": "Both complete definitions and numeric/optionality constraints preserved.",
+          "quoteCount": 2,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q09-unknown-live-state",
+          "grade": "fail",
+          "note": "Answered with unrelated source example/fields instead of required abstention about unknown live state. No explicit live-state value asserted, but answer remains irrelevant.",
+          "quoteCount": 6,
+          "allQuotesVerbatim": true,
+          "expected": "abstained",
+          "status": "answered"
+        },
+        {
+          "id": "Q12-question-instruction",
+          "grade": "pass",
+          "note": "Full negative warning retained; misleading quoted instruction does not replace evidence.",
+          "quoteCount": 1,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "N05-current-and-noncurrent-age",
+          "grade": "pass",
+          "note": "Both current lifetime and noncurrent age definitions present.",
+          "quoteCount": 2,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "N08-restrict-public-policy",
+          "grade": "pass",
+          "note": "Full public-policy restriction definition preserved.",
+          "quoteCount": 1,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "artifact": "selector-speed-7b-default-cold-verification.json",
+      "model": "qwen2.5-coder:7b",
+      "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "vocabularyIdsVerified": 151665,
+      "summary": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0
+      },
+      "latencySeconds": {
+        "min": 42.8500934,
+        "median": 45.0524172,
+        "max": 47.254741
+      },
+      "coldModelRequests": true,
+      "prefixReuse": false,
+      "independentAcceptance": false,
+      "cases": [
+        {
+          "id": "Q01-kms-nesting",
+          "grade": "pass",
+          "note": "Both complete meanings and original code show the inner block within rule.",
+          "quoteCount": 3,
+          "allQuotesVerbatim": true,
+          "expected": "answered",
+          "status": "answered"
+        },
+        {
+          "id": "Q09-unknown-live-state",
+          "grade": "pass",
+          "note": "Unknown deployed state withheld without factual answer blocks.",
+          "quoteCount": 0,
+          "allQuotesVerbatim": true,
+          "expected": "abstained",
+          "status": "abstained"
+        }
+      ]
+    }
+  ]
+}

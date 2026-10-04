@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-10-01T17:01:49.262Z",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "keyPresent": true,
+  "requests": [
+    {
+      "endpoint": "models",
+      "httpStatus": 200,
+      "elapsedMs": 774.6909
+    },
+    {
+      "endpoint": "responses",
+      "httpStatus": 429,
+      "elapsedMs": 6963.668900000001,
+      "errorCode": "credit_balance_exhausted"
+    }
+  ],
+  "generationVerified": false,
+  "modelVisible": true,
+  "failure": "OpenAI preflight HTTP 429; credit_balance_exhausted."
+}

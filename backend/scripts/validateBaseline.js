@@ -22,7 +22,7 @@ export async function loadValidators() {
   const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false });
   addFormats(ajv);
   const validators = {};
-  for (const name of ['Document', 'Evidence', 'Chunk', 'EmbeddingConfig', 'Benchmark']) {
+  for (const name of ['Document', 'Evidence', 'Chunk', 'EmbeddingConfig', 'Benchmark', 'GeneratedAnswer', 'VersioningReviewRequest', 'VersioningReviewReport', 'PublicAccessReviewRequest', 'PublicAccessReviewReport', 'RetentionReviewRequest', 'RetentionReviewReport']) {
     validators[name] = ajv.compile(await json(`backend/schemas/${name}.schema.json`));
   }
   return validators;

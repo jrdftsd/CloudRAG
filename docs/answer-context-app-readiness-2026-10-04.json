@@ -1,0 +1,24 @@
+{
+  "verifiedOn": "2026-10-04",
+  "kind": "local-application-readiness-and-input-contract-check",
+  "answerProtocol": "source-selections-1.2.0",
+  "answerContextProtocol": "document-scoped-context-1.0.0",
+  "commandRequestProtocol": "command-request-1.0.0",
+  "readiness": {
+    "httpStatus": 200,
+    "ready": true,
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "collection": "cloudrag-local"
+  },
+  "frontendHttpStatus": 200,
+  "supplementalSourceLabelServed": true,
+  "rawRankingLabelServed": true,
+  "httpProfilePathRejectedStatus": 400,
+  "newAnswerGenerationRequests": 0,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "Readiness, served labels and input rejection do not establish browser interaction, semantic acceptance or latency.",
+  "checksPassed": true
+}

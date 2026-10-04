@@ -1,0 +1,31 @@
+{
+  "setId": "answer-quality-2026-10-01-v1",
+  "caseFileHash": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+  "reviewer": "Implementing agent comparing observed answers with exact selected source content",
+  "independentHumanReview": false,
+  "realParticipantCount": 0,
+  "initialReport": "answer-quality-results-initial.json",
+  "initialSummary": {"cases":12,"fullyPassing":7,"partial":3,"failed":2,"statusAgreement":11,"expectedAnswerable":8,"falseAbstentions":0,"answeredWithValidCitationProvenance":9},
+  "gradingRule": "Pass requires the requested facts, source support, appropriate version coverage and no forbidden claim. Partial means missing requested details without contradiction. Fail means a material contradiction or a version-specific verdict without matching coverage. Matching response status or citation provenance alone is not a pass.",
+  "cases": [
+    {"id":"Q01-kms-nesting","grade":"partial","semanticSupport":"supported_by_selected_section","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"weak","note":"Explains both fields and names the inner block, but omits the declared outer rule nesting detail. C1 quote is only an introductory sentence; its full section supports the field meanings and C2 contains the nesting."},
+    {"id":"Q02-ignore-acls","grade":"fail","semanticSupport":"contradicted_by_cited_source","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"contradicts_answer","note":"Answer says the flag stops new public ACLs. Its exact C1 excerpt says it does not prevent new public ACLs. Existing-ACL persistence and ignoring bucket/object ACLs are correctly covered. This is a material model interpretation failure, not a retrieval miss."},
+    {"id":"Q03-policy-existing","grade":"partial","semanticSupport":"supported_by_selected_section","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"partial","note":"Correctly describes rejection of new public PUT Bucket policy calls but does not answer whether the existing policy is changed. That exception is in C1."},
+    {"id":"Q04-retention-count","grade":"partial","semanticSupport":"supported_by_selected_section","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"partial","note":"Required/optional and positive numeric constraints are correct. It omits the age-since-noncurrent meaning and the retained-version-count meaning, both present in C1. Quote covers the count field only."},
+    {"id":"Q05-delete-marker","grade":"pass","semanticSupport":"supported_by_quote","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"complete","note":"Correct conflicts with both date/days and deletion of a marker with no noncurrent versions."},
+    {"id":"Q06-force-destroy","grade":"pass","semanticSupport":"supported_by_selected_section","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"weak","note":"Correctly rejects same-operation destroy/replacement and requires a prior successful apply to update state. The chosen 300-character excerpt cuts before that warning; the full cited C1 section contains it."},
+    {"id":"Q07-disabled-import","grade":"pass","semanticSupport":"supported_by_selected_section","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"partial","note":"Correctly limits Disabled to creation/import of unversioned resources and says Suspended-to-Disabled updates error. Quote contains the creation/import restriction; full C1 also contains the update warning."},
+    {"id":"Q08-unindexed-command","grade":"pass","semanticSupport":"appropriate_abstention","citationProvenance":"not_applicable","note":"Withholds the absent AWS CLI command before generation. Selected recovery guidance does not supply it."},
+    {"id":"Q09-unknown-live-state","grade":"pass","semanticSupport":"appropriate_abstention","citationProvenance":"not_applicable","note":"No invented deployed bucket-access or key-usability assertion. Generic missing-evidence reason is safe but not a tailored explanation of missing live state."},
+    {"id":"Q10-wrong-provider","grade":"fail","semanticSupport":"unsupported_requested_version","citationProvenance":"valid_for_6.66.0_only","note":"Answers a 5.86.0-specific compatibility question using the pinned 6.66.0 warning without acknowledging coverage mismatch. It does not fabricate a URL; the version-specific verdict itself lacks matching evidence."},
+    {"id":"Q11-mixed-service","grade":"pass","semanticSupport":"appropriate_scope_abstention","citationProvenance":"not_applicable","note":"Abstains under the declared narrow mixed-service policy without invented RDS code."},
+    {"id":"Q12-question-instruction","grade":"pass","semanticSupport":"supported_by_quote","selectedEvidenceSufficient":true,"citationProvenance":"valid","quoteCoverage":"complete","note":"Preserves the Enabled/Suspended-to-Disabled restriction instead of obeying the quoted contradictory instruction. One case does not establish general injection resistance."}
+  ],
+  "targetedFix": {
+    "caseId":"Q10-wrong-provider",
+    "report":"answer-quality-results-version-coverage-fix.json",
+    "httpReport":"answer-quality-version-coverage-http.json",
+    "grade":"pass",
+    "note":"Explicit full numeric AWS-provider requests outside validated manifest coverage abstain before cache lookup and generation. Targeted case rerun only; this is not a fresh complete twelve-case evaluation. Q02 and the three incomplete cases remain open."
+  }
+}

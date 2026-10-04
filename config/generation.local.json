@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "provider": "ollama",
+  "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "maxOutputTokens": 800,
+  "promptVersion": "3.0.0",
+  "contextTokens": 4096,
+  "topK": 5,
+  "timeoutMs": 180000,
+  "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+}

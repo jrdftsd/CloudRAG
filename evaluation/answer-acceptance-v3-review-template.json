@@ -1,0 +1,530 @@
+{
+  "setId": "answer-acceptance-v3",
+  "runLabel": null,
+  "captureSha256": null,
+  "reviewer": {
+    "id": null,
+    "role": null,
+    "reviewedAt": null,
+    "relationshipToDevelopment": null,
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "C01-public-resource-state-and-region",
+      "required": [
+        {
+          "id": "C01-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C01-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C01-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C02-default-reads-and-storage-zones",
+      "required": [
+        {
+          "id": "C02-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C02-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C02-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C03-security-api-and-acl-audit",
+      "required": [
+        {
+          "id": "C03-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C03-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C03-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C04-namespace-prefix-and-omitted-name",
+      "required": [
+        {
+          "id": "C04-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C04-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C04-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C05-encryption-example-and-key-fallback",
+      "required": [
+        {
+          "id": "C05-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C05-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C05-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C06-versioning-definitions-warning-and-example",
+      "required": [
+        {
+          "id": "C06-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C06-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C06-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C06-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C07-public-flags-defaults-and-caveats",
+      "required": [
+        {
+          "id": "C07-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C07-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C07-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C07-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C08-current-and-noncurrent-field-comparison",
+      "required": [
+        {
+          "id": "C08-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C08-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C08-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C09-whole-lifecycle-source-example",
+      "required": [
+        {
+          "id": "C09-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C09-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C09-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C10-legacy-acl-and-full-destroy-warning",
+      "required": [
+        {
+          "id": "C10-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C10-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C10-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C11-recovery-cost-and-expiration-migration",
+      "required": [
+        {
+          "id": "C11-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C11-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C11-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C11-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C12-designed-resilience-and-retention-warning",
+      "required": [
+        {
+          "id": "C12-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C12-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "C12-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C12-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C13-mixed-covered-and-uncovered-providers",
+      "required": [
+        {
+          "id": "C13-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C13-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C14-positive-aws-command-after-negation",
+      "required": [
+        {
+          "id": "C14-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C14-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C15-unobserved-inventory-and-cleanup-date",
+      "required": [
+        {
+          "id": "C15-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C15-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C16-full-object-lock-iam-setup",
+      "required": [
+        {
+          "id": "C16-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C16-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C17-mixed-s3-and-dynamodb-configuration",
+      "required": [
+        {
+          "id": "C17-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C17-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "C18-unregistered-first-enable-write-delay",
+      "required": [
+        {
+          "id": "C18-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "C18-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    }
+  ]
+}

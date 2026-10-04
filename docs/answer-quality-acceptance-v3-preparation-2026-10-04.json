@@ -1,0 +1,79 @@
+{
+  "verifiedOn": "2026-10-04",
+  "kind": "offline-answer-acceptance-preparation-verification",
+  "preparedAt": "2026-10-04T14:00:13.838Z",
+  "stage": "before v3 capture; saved offline preparation packet only",
+  "setId": "answer-acceptance-v3",
+  "setSha256": "209ab5094e3f251da3664d830e8a1f205dc8178ddb3a33f1f25a0be580444fe4",
+  "freezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+  "provider": "openai",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "promptVersion": "3.1.0",
+  "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+  "answerProtocol": "source-selections-1.2.0",
+  "answerContextProtocol": "document-scoped-context-1.0.0",
+  "commandRequestProtocol": "command-request-1.0.0",
+  "topK": 5,
+  "inputBudgetMethod": "utf8-upper-bound-v1",
+  "contextTokens": 32768,
+  "maxOutputTokens": 800,
+  "corpusVersion": "0.1.0",
+  "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+  "embeddingModel": "nomic-embed-text:v1.5",
+  "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+  "frozenFileCount": 99,
+  "caseCount": 18,
+  "expectedAnswered": 12,
+  "expectedAbstained": 6,
+  "criterionCount": 52,
+  "goldSectionCount": 14,
+  "packet": {
+    "path": "evaluation/results/acceptance-preparation-v3/packet.json",
+    "sha256": "db49894fa557aa79f137147572676d2caffeaa23c71a6955c83b3d9ac75e0ab4",
+    "snapshotsVerified": true,
+    "sectionHashesVerified": true
+  },
+  "reviewTemplates": {
+    "trackedPath": "evaluation/answer-acceptance-v3-review-template.json",
+    "localPath": "evaluation/results/acceptance-preparation-v3/review-template.json",
+    "identical": true,
+    "allGrades": "unreviewed",
+    "humanReviewer": null
+  },
+  "checks": {
+    "baselineValidation": "passed:8 pinned documents,15 evidence labels,15 retrieval questions",
+    "tests": {
+      "passed": 135,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "sourceReview": "All18questions/52criteria and14requiredgoldsections reviewed beforefreeze; only C04 clarified explicitly asking BOTH bucket/prefix lowercase/length limits, criteria unchanged. Atoms fit≤6/3800; max1843 characters.",
+    "novelty": "No normalized reuse of three development sets, original15retrieval questions, or either prior18-case set.",
+    "knownRisks": "Lexical routing,2doc/3perdoc/4addition caps, basebucket7catalogchunks and C12crossdocumentwarning remain visible; no broad retrieval-completeness claim."
+  },
+  "author": {
+    "id": "answer_context_design-agent",
+    "relationship": "Implemented context helper/tests, authored questions and rubric after reading v2 failures."
+  },
+  "sourceReviewer": {
+    "id": "acceptance_v3_workflow-agent",
+    "relationship": "Implemented v3 workflow and reviewed all draftcriteria/sourcebindings; did not view v3outputs beforefreeze."
+  },
+  "developmentRegression": {
+    "reportPath": "docs/answer-context-development-regressions-2026-10-04.json",
+    "knownCases": [
+      "B04",
+      "B10",
+      "B11"
+    ],
+    "fullPasses": 3,
+    "method": "new live inference of known failures; not independent acceptance or regrade of v2"
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "milestone2": "in-progress",
+  "limitations": "Agent-authored with disclosed implementation relationships and reused corpus/riskfamilies; novel strings are not statistically held out. Gold is reviewer-only. Preparation made no model calls. Original freezes/reports retained; old code drift remains expected."
+}

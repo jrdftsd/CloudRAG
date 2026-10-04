@@ -1,7 +1,25 @@
 # CloudRAG
 
 An AWS and Terraform retrieval assistant under development. The current scope
-is **Milestone 1: Retrieval Baseline**, with the local retrieval baseline implemented and reviewed.
+is **Milestone 2: Local RAG Application**, building on the reviewed retrieval baseline.
+
+The first bounded change-review prototype is implemented: enter the provider
+version, observed current versioning state, and proposed state to check the
+documented Enabled/Suspended → Disabled restriction. It shows missing state,
+unsupported provider versions, and inspectable source evidence. This one rule
+uses no model generation; local HTTP checks measured a 10.6 ms median response.
+See [versioning review](docs/versioning-review.md) for scope and measurement limits.
+
+A second fast review compares the four proposed bucket public-access flags with
+the user's selected all-four-enabled project requirement. It identifies conflicts,
+keeps unknown values visible, and explains each flag with pinned documentation.
+See [public-access review](docs/public-access-review.md). Matching the requirement
+does not establish effective access or approve deployment.
+
+A third fast review distinguishes current-object expiration from noncurrent
+version cleanup. It compares supplied days and retained-version counts with an
+explicit age-only project threshold. See [retention review](docs/retention-review.md).
+Matching fields do not prove effective deletion or rule coverage.
 
 ## Current state
 
@@ -14,7 +32,7 @@ is **Milestone 1: Retrieval Baseline**, with the local retrieval baseline implem
 - Fifteen stable evidence labels bound to actual source sections.
 - Fifteen benchmark questions: five direct, four paraphrased, three cross-section,
   and three out-of-corpus.
-- Offline integrity validation and thirty-four passing tests.
+- Offline integrity validation and generation, streaming, and retrieval tests.
 - A Markdown-aware chunker with deterministic UUIDv5 IDs and preserved fenced code.
 - A pinned, hash-verified Nomic tokenizer and an offline chunk preview command.
 
@@ -31,7 +49,7 @@ cross-source question still misses its AWS guidance; see the results report.
 
 ## Validate the foundation
 
-Requires Node.js 22.8 or newer; Node.js 24 is recommended for this scaffold.
+Requires Node.js 22.12 or newer; Node.js 24 is recommended for this scaffold.
 No model server, vector database, API key, or Python installation is required.
 
 ```sh
@@ -64,12 +82,18 @@ data/
   tokenizers/      Pinned offline tokenizer assets
 evaluation/        Fifteen-question retrieval benchmark
 docs/              Public architecture, contracts, evaluation, and ADRs
-frontend/          Milestone 2 placeholder
+frontend/          React app, POST SSE parser, and Vite configuration
 ```
 
 ## Project contracts
 
 - [Architecture and milestone status](docs/architecture.md)
+- [Product direction and bounded review prototype](docs/product-direction.md)
+- [Synthetic S3 review validation kit](docs/review-validation-kit.md)
+- [Implemented versioning review and measured checks](docs/versioning-review.md)
+- [Public-access requirement review and measured checks](docs/public-access-review.md)
+- [Noncurrent retention review and measured checks](docs/retention-review.md)
+- [Versioning user-test guide and blank feedback sheet](docs/versioning-user-test.md)
 - [Source, evidence, and chunk contracts](docs/ingestion-contract.md)
 - [Chunker implementation and preview](docs/chunking.md)
 - [Embedding identity and collection compatibility](docs/embedding-contract.md)
@@ -78,6 +102,15 @@ frontend/          Milestone 2 placeholder
 - [Local Qdrant setup](docs/qdrant.md)
 - [Measured retrieval results](docs/retrieval-results.md)
 - [Phase 1 acceptance and gap review](docs/phase-1-review.md)
+- [Local RAG app and answer contract](docs/local-rag.md)
+- [Milestone 2 development checks](docs/milestone-2-checks.md)
+- [Local answer performance and quality review](docs/answer-performance.md)
+- [Preserved separate answer-quality evaluation](docs/answer-quality-review.md)
+- [Source-selection correction and development checks](docs/source-selection-answers.md)
+- [Measured source-selector inference decision](docs/selector-inference-decision.md)
+- [Hosted inference and API access status](docs/hosted-inference.md)
+- [Frozen answer-quality acceptance set and grading workflow](docs/answer-quality-acceptance.md)
+- [Measured agent review of the frozen answer-quality candidate](docs/answer-acceptance-agent-review-2026-10-03.md)
 - [Corpus attribution](data/NOTICE.md)
 
 ## Run the retrieval baseline on Windows
@@ -101,13 +134,125 @@ ignored by Git. Do not copy the project while the database is writing.
 `npm run ingestion:verify` performs a controlled live stale-point cleanup test.
 `npm run embeddings:verify` rechecks local model behavior; no API keys are needed.
 
-## Next task
+## Run the answer app locally
 
-Phase 1 acceptance and the known gap review are complete; see docs/phase-1-review.md.
-The next milestone introduces local grounded generation, citations, and abstention. No generation,
-SSE, React UI, application containers, or hosted deployment is implemented yet.
+Save `OPENAI_API_KEY` in the Git-ignored `.env.local` on the server. `npm start`
+loads that file with Node's `--env-file` flag; do not put the key in frontend
+variables. API usage is billed. Ollama still supplies local embeddings and
+Qdrant still stores the existing index.
+
+```powershell
+npm run qdrant:start
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:3001. The default versioning-review view verifies pinned
+documents offline and does not require a running model or vector database.
+Choose **S3 questions** for OpenAI answers using pinned GPT-4.1 mini, with Ollama
+embeddings and Qdrant running. The interface supports source citations,
+abstention, cancellation, and retrieval inspection. Answer text is buffered until
+citation validation completes. The view displays the provider and explains that
+questions and selected sources go to OpenAI. Provider/billing failures are visible.
+For the pinned local Qwen 7B alternative, run `npm run start:local`; it requires
+the installed generation model and no API key. There is no automatic fallback.
+History is display-only. See docs/local-rag.md for the contracts and validation limits.
+Use `npm run review:verify` against the running app to repeat synthetic review checks.
+Use `npm run review:public-access:verify` for the public-access requirement checks.
+Use `npm run review:retention:verify` for the noncurrent-retention checks.
+Use `npm run evaluate:quality -- another-run` for the separate predeclared answer
+evaluation. A saved run label cannot be overwritten; capture success is not a
+semantic-quality pass. See the quality report for grading and timing limits.
+
+Milestone 1 is complete. Milestone 2 local implementation and initial development
+checks are complete. The separate twelve-case quality evaluation found an ACL
+contradiction, three incomplete answers, and a provider-coverage error. Coverage
+and the observed answer failures have been corrected in development checks.
+Answers now copy complete selected passages, with bounded named-field coverage;
+source copying still requires completeness/relevance review. Independent acceptance
+remains unresolved. Broad answer quality and abstention are not calibrated. Docker,
+CI and deployment remain later milestones.
+
+The user authorized hosted app activation on 2026-10-03. `npm start` now uses
+`config/generation.openai.json`; the local alternative remains available. The API
+key is stored in ignored `.env.local`; validation, 99 tests and build pass, and
+the actual key is absent from the frontend build. After the replacement key, generation
+passed. Hosted prompt 3.1.0 took 2.12–2.78 seconds (2.34-second median) across
+20 model-backed development requests; four other cases used pre-generation
+gates. Source review gives 23 full passes and one retained MFA-detail partial
+across the 24 cases. Browser activation checks returned fresh answers in 2.7s
+and 3.3s, with an identical cached repeat in 0.8s; a final restart check took 4.4s.
+The final cached repeat took 1.2s. These observations are not a latency guarantee.
+Independent acceptance remains pending. See
+[hosted inference](docs/hosted-inference.md) and
+[app activation](docs/hosted-app-activation-2026-10-03.md) for checks and limits.
+
+The original separate v1 acceptance candidate fixed 18 questions, source-backed
+criteria, a SHA-256 freeze and an offline reviewer packet before inference. Its
+[historical workflow](docs/answer-quality-acceptance.md) preserves that preparation
+stage and quality gate. It does not change the 23-pass/one-partial development
+result or accept Milestone 2.
+
+The user subsequently authorized capture and agent review while no human testers
+are available. Two separate review agents agree on 17 full passes and one partial
+across the frozen 18 cases. The versioning answer loses the selected `status`
+definition during named-field filtering, so the 18/18 quality gate is not met.
+All 15 model-backed requests take 2.39–5.34 seconds; status agreement and exact
+citation checks pass, but do not erase that completeness failure. Sources,
+questions, criteria and inference code remained unchanged during that v1 run. See the
+[agent review report](docs/answer-acceptance-agent-review-2026-10-03.md).
+Independent human acceptance and real-user testing remain pending with zero
+participants; the original development grades and failure reports are preserved.
+
+The subsequently authorized correction uses `source-selections-1.2.0` and
+preserves explicit bare fields through bounded catalog/list syntax. Offline A03
+replay retains the formerly lost `status` definition; 116 tests, source validation
+and production build pass. The separately frozen v2 run and two disclosed agent
+reviews give **15 full passes, two partials and one failure**: two retrieval
+omissions and one false command-negation abstention. Its 18/18 gate is not met.
+Model-backed service samples take 2.180–4.496 seconds. See the
+[correction and v2 report](docs/answer-acceptance-v2-agent-review-2026-10-03.md)
+for exact criteria, provenance, timing and limitations. Human acceptance and user
+testing remain pending with zero participants; Milestone 2 stays in progress.
+
+At that stage, npm acceptance aliases selected v2; its prepared run already exists.
+Read [v2's frozen rubric](docs/answer-quality-acceptance-v2.md) for its historical
+evaluation. The plain CLI retains v1 selection; both original locks correctly
+reject current-code drift and must never be refreshed to hide a changed candidate.
+
+The authorized 2026-10-04 correction handles immediate negated command requests
+and retrieves bounded extra chunks from explicitly named indexed documents.
+Raw top-five rankings, pinned sources, model/prompt, complete warnings/code and
+the server-only key boundary remain. The three original B04/B10/B11 questions
+pass new live development checks; their original v2 failures remain intact.
+Source validation, **135 tests** and production build pass, and the corrected app
+is running with verified readiness and HTTP profile/path rejection.
+
+Separately frozen v3 has 18 new questions, 52 criteria and 99 file hashes. One
+capture and two disclosed agent source reviews agree on **18 full passes**:
+34 required items met, 18 forbidden items absent. Its bounded agent quality gate
+and 54 mechanical audit checks pass. Fourteen model-backed requests take
+2.259–4.479 seconds, median 2.577 seconds. See the
+[v3 report](docs/answer-acceptance-v3-agent-review-2026-10-04.md) and
+[correction contract](docs/answer-context-correction-2026-10-04.md).
+The set reuses corpus/facts and implementing-team authors/graders; it is not
+statistically held out or independent human acceptance. Human reviewers and
+participants remain zero; Milestone 2 remains in progress.
+
+`npm run acceptance:verify` and `npm run acceptance:prepare` now select allowlisted
+v3, without provider calls. Preparation is create-only and already exists.
+Read [v3's frozen rubric](docs/answer-quality-acceptance-v3.md) before any follow-up;
+explicit `--v2` remains available to expose its historical drift. Keep all three
+locks and original reports. Broader representative evaluation and human review/
+usability remain open; a changed candidate needs a fresh freeze before evaluation.
 
 Repository documentation is the project source of truth; Obsidian is a personal
 engineering notebook stored separately from this repository.
+
+The [checkpoint publication checks](docs/checkpoint-publication-2026-10-04.md)
+verify this state in a fresh Git checkout: validation, 135 tests, build and the
+99-file v3 freeze pass. Git preserves literal bytes for checksum-bound paths,
+including their existing LF/CRLF endings. Keep historical locks intact. Ignored
+keys, vector data, raw packets and the separate vault remain local.
 
 GitHub repository: [jrdftsd/CloudRAG](https://github.com/jrdftsd/CloudRAG).

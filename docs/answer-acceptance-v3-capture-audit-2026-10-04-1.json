@@ -1,0 +1,2430 @@
+{
+  "kind": "offline-frozen-capture-forensic-audit",
+  "auditedAt": "2026-10-04T14:03:13.291Z",
+  "runLabel": "v3-agent-review-2026-10-04-1",
+  "auditor": {
+    "role": "command-gate-implementer-and-offline-mechanical-auditor",
+    "relationshipToDevelopment": "Implemented command-request-1.0.0 and its regressions; read-only reviewed service/Qdrant integration. Did not author v3 questions, change context routing or assign semantic grades. Continuous implementation context; not independent review."
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "semanticAcceptanceClaimed": false,
+  "scope": "Offline audit of the saved v3 capture, packet, blank ledger, original v1/v2 preservation and pure deterministic context/selector/grounding replay. The only public write is this new create-only report. No inference, network, environment/credential reads, live services, collection lock operations, candidate fixes, or changes to any frozen set/rubric/lock/source.",
+  "artifacts": {
+    "capture": {
+      "path": "evaluation/results/acceptance-v3-agent-review-2026-10-04-1/capture.json",
+      "bytes": 351363,
+      "sha256": "e272d11e65d6433f784cec2dd52e90bcfa233427bea4f7598058a8180241d85a"
+    },
+    "packet": {
+      "path": "evaluation/results/acceptance-v3-agent-review-2026-10-04-1/packet.json",
+      "bytes": 2474473,
+      "sha256": "1205887c4b1fbd8021a1e5177264a1bde46f2ac0b9bbc127584fbcc765a43414"
+    },
+    "reviewTemplate": {
+      "path": "evaluation/results/acceptance-v3-agent-review-2026-10-04-1/review-template.json",
+      "bytes": 11905,
+      "sha256": "f2b5bba1168f60b74c1bdb1d970a62975f9c78e16cb771f529ba767c133ae7ec"
+    },
+    "started": {
+      "path": "evaluation/results/acceptance-v3-agent-review-2026-10-04-1/started.json",
+      "bytes": 2418,
+      "sha256": "4807c323618b2ce3e44f882f5122f167787aa37ee200a07e6aae62bd21e2f3e5"
+    }
+  },
+  "identity": {
+    "setId": "answer-acceptance-v3",
+    "setSha256": "209ab5094e3f251da3664d830e8a1f205dc8178ddb3a33f1f25a0be580444fe4",
+    "freezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "checks": [
+    {
+      "name": "saved-capture-canonical-bytes",
+      "passed": true
+    },
+    {
+      "name": "review-template-binds-exact-capture-bytes",
+      "passed": true,
+      "captureSha256": "e272d11e65d6433f784cec2dd52e90bcfa233427bea4f7598058a8180241d85a"
+    },
+    {
+      "name": "saved-identities-match-offline-v3-freeze",
+      "passed": true
+    },
+    {
+      "name": "candidate-protocols-match-pinned-metadata",
+      "passed": true
+    },
+    {
+      "name": "packet-set-and-freeze-match-pinned-files",
+      "passed": true
+    },
+    {
+      "name": "packet-frozen-file-snapshot-byte-identity",
+      "passed": true,
+      "files": 99
+    },
+    {
+      "name": "packet-gold-exact-full-registered-sections",
+      "passed": true,
+      "sections": 14
+    },
+    {
+      "name": "blank-review-template-preserved",
+      "passed": true
+    },
+    {
+      "name": "independent-acceptance-and-participant-metadata-preserved",
+      "passed": true
+    },
+    {
+      "name": "complete-fixed-18-case-order",
+      "passed": true
+    },
+    {
+      "name": "regenerated-24-pinned-chunks",
+      "passed": true,
+      "chunks": 24,
+      "tokenizerRevision": "hf:nomic-ai/nomic-embed-text-v1.5@e9b6763023c676ca8431644204f50c2b100d9aab;tokenizers-js@0.2.0"
+    },
+    {
+      "name": "all-vendored-source-byte-hashes-match-manifest",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-original-artifacts-case-hashes-preserved",
+      "passed": true,
+      "artifacts": 27
+    },
+    {
+      "name": "answer-acceptance-v1-archived-snapshots-consistent-with-original-lock",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-original-frozen-bytes:evaluation/answer-acceptance-v1.json",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-original-frozen-bytes:docs/answer-quality-acceptance.md",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-original-frozen-bytes:evaluation/answer-acceptance-v1-review-template.json",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-original-lock-not-refreshed",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v1-frozen-development-failure-observations-preserved",
+      "passed": true,
+      "files": 14
+    },
+    {
+      "name": "answer-acceptance-v1-current-code-drift-remains-visible",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-original-artifacts-case-hashes-preserved",
+      "passed": true,
+      "artifacts": 27
+    },
+    {
+      "name": "answer-acceptance-v2-archived-snapshots-consistent-with-original-lock",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-original-frozen-bytes:evaluation/answer-acceptance-v2.json",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-original-frozen-bytes:docs/answer-quality-acceptance-v2.md",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-original-frozen-bytes:evaluation/answer-acceptance-v2-review-template.json",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-original-lock-not-refreshed",
+      "passed": true
+    },
+    {
+      "name": "answer-acceptance-v2-frozen-development-failure-observations-preserved",
+      "passed": true,
+      "files": 22
+    },
+    {
+      "name": "answer-acceptance-v2-current-code-drift-remains-visible",
+      "passed": true
+    },
+    {
+      "name": "caseBytesMatchCaptureObservation",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "questionAndExpectedMatchFreeze",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "recordedExpectedStatusFlagCorrect",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "sourcesMatchRegeneratedPayloads",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "sourceOriginsMatchSavedContext",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "rawTopFiveRankingMetadataValid",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "contextCapsAndQueryMetadataValid",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "contextReplayMatchesSavedDiagnostics",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "contextOrderingAndBudgetReplayMatchesSources",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "rawRankingsRetainedAcrossContextReplay",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "promptBudgetValid",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "schemaValid",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "exactRetrievedQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "exactVendoredDocumentQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "completePassageQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "codeFenceBytesMatchSources",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "renderedAnswerMatchesBlocks",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "serviceElapsedFinitePositive",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "strictSelectionSchemaValid",
+      "passed": true,
+      "cases": 14
+    },
+    {
+      "name": "replayMatchesFinalStatusReasonBlocks",
+      "passed": true,
+      "cases": 14
+    },
+    {
+      "name": "usageAndBudgetValid",
+      "passed": true,
+      "cases": 14
+    },
+    {
+      "name": "preGenerationGatesPermitModelRun",
+      "passed": true,
+      "cases": 14
+    },
+    {
+      "name": "gate-reasons-reproduced-offline",
+      "passed": true,
+      "cases": 4
+    },
+    {
+      "name": "scope-and-provider-gates-have-no-sources-debug-selector-or-usage",
+      "passed": true
+    },
+    {
+      "name": "capture-timeline-consistent-with-service-observations",
+      "passed": true
+    },
+    {
+      "name": "frozen-identities-unchanged-after-audit",
+      "passed": true
+    }
+  ],
+  "allMechanicalChecksPassed": true,
+  "integrity": {
+    "baseline": {
+      "documents": 8,
+      "evidence": 15,
+      "questions": 15,
+      "embeddingStatus": "ready"
+    },
+    "frozenFiles": 99,
+    "registeredGoldSections": 14,
+    "regeneratedChunks": 24,
+    "savedSourceOccurrences": 86,
+    "distinctRetrievedPointIds": 24,
+    "rawRankingOccurrences": 80,
+    "supplementQueryRankingOccurrences": 30,
+    "citationOccurrences": 38,
+    "exactVendoredDocumentQuotes": 38,
+    "completeCopiedCodeFences": 4,
+    "vendoredSources": [
+      {
+        "path": "data/terraform/aws_s3_bucket.md",
+        "documentId": "terraform-aws-s3-bucket",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+        "documentId": "terraform-aws-s3-bucket-public-access-block",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+        "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_versioning.md",
+        "documentId": "terraform-aws-s3-bucket-versioning",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/DataDurability.md",
+        "documentId": "aws-s3-data-protection",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "sha256": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/security-best-practices.md",
+        "documentId": "aws-s3-security",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "sha256": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/Versioning.md",
+        "documentId": "aws-s3-versioning",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "sha256": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "matchesManifestHash": true
+      }
+    ],
+    "limitation": "Saved raw and supplemental ranking scores are supplied to the fake query store, not recomputed. Exact routing/order/budget replay and pinned payload identity do not re-run embeddings, verify live Qdrant, reproduce similarity scores, or judge semantic completeness/relevance."
+  },
+  "historicalPreservation": [
+    {
+      "setId": "answer-acceptance-v1",
+      "artifacts": [
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+          "sha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+          "expectedSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/packet.json",
+          "sha256": "ace4d6c98b0feca9a095b49c36d9df8c87dbbac12750b1e165ad06d4f243fbaa",
+          "expectedSha256": "ace4d6c98b0feca9a095b49c36d9df8c87dbbac12750b1e165ad06d4f243fbaa",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/review-template.json",
+          "sha256": "9ef4c4fa437f871cb569f1558038e57c8fadfe9f206c60026a924703b53e61f2",
+          "expectedSha256": "9ef4c4fa437f871cb569f1558038e57c8fadfe9f206c60026a924703b53e61f2",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/started.json",
+          "sha256": "2c4f955f974b21e70608d940af78daa128394a9fe1b36015b795672e701e756c",
+          "expectedSha256": "2c4f955f974b21e70608d940af78daa128394a9fe1b36015b795672e701e756c",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+          "sha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+          "expectedSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+          "sha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+          "expectedSha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+          "sha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613",
+          "expectedSha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+          "sha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495",
+          "expectedSha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+          "sha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab",
+          "expectedSha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A01-name-and-prefix.json",
+          "sha256": "a5b815fd8e8b95dabf998bb515e2b24a4e81e03a63ca8b4d9bb30243211ef616",
+          "expectedSha256": "a5b815fd8e8b95dabf998bb515e2b24a4e81e03a63ca8b4d9bb30243211ef616",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A02-tags-and-example.json",
+          "sha256": "6f2b0e5c48696582b3c0ec5274c56e6ddc06834f5f4b6188c5ef306b750783b5",
+          "expectedSha256": "6f2b0e5c48696582b3c0ec5274c56e6ddc06834f5f4b6188c5ef306b750783b5",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A03-versioning-example-and-options.json",
+          "sha256": "d60e3186dc5e0a0cee082df6332f97dce9371be6a0ae31067916e45ec4d7ca68",
+          "expectedSha256": "d60e3186dc5e0a0cee082df6332f97dce9371be6a0ae31067916e45ec4d7ca68",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A04-acl-controls-comparison.json",
+          "sha256": "80de3f9006cc3675e87b09f24d28ce5ddbacb4ccf45491f665ebde1b30f83a7f",
+          "expectedSha256": "80de3f9006cc3675e87b09f24d28ce5ddbacb4ccf45491f665ebde1b30f83a7f",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A05-public-policy-controls.json",
+          "sha256": "ecd7c7cc16628b4ac07722fc423d64c73ee288f91cb40bdd698f2a2138b7dd15",
+          "expectedSha256": "ecd7c7cc16628b4ac07722fc423d64c73ee288f91cb40bdd698f2a2138b7dd15",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A06-imported-force-destroy.json",
+          "sha256": "261311913d15a2bce619227b776c7c0598d965182fa2f22c14cd255e923973aa",
+          "expectedSha256": "261311913d15a2bce619227b776c7c0598d965182fa2f22c14cd255e923973aa",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A07-kms-fallback-and-code.json",
+          "sha256": "1cb69079a9ec50383e27e179c3cbeaca6a58d2404adc7e6f35efaabf190e0086",
+          "expectedSha256": "1cb69079a9ec50383e27e179c3cbeaca6a58d2404adc7e6f35efaabf190e0086",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A08-versioned-retention-migration.json",
+          "sha256": "6c7339c1f995a9dc18256dec37a3ff04788d6a43eb1f86d7e13c64e4969fdbe1",
+          "expectedSha256": "6c7339c1f995a9dc18256dec37a3ff04788d6a43eb1f86d7e13c64e4969fdbe1",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A09-delete-marker-false.json",
+          "sha256": "a140340b174edf66eefb9bac8f07c8ad2b67d0ae2832da38c438cd4a5a7cc6c7",
+          "expectedSha256": "a140340b174edf66eefb9bac8f07c8ad2b67d0ae2832da38c438cd4a5a7cc6c7",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A10-versioned-lifecycle-code.json",
+          "sha256": "f1094301fcb150fc2d75dc2121f1926d86b2a2fd04637141abff18dbebfdd8ff",
+          "expectedSha256": "f1094301fcb150fc2d75dc2121f1926d86b2a2fd04637141abff18dbebfdd8ff",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A11-durability-versus-availability.json",
+          "sha256": "ef4b9ca0157f58ec4739f45b07184365880e584e24cbe64d2336658b7a5fca13",
+          "expectedSha256": "ef4b9ca0157f58ec4739f45b07184365880e584e24cbe64d2336658b7a5fca13",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A12-delete-overwrite-and-cost.json",
+          "sha256": "92a15ee595f51644f1be4a86e2fb22136124988d52438dbd54eb02c8c4f94158",
+          "expectedSha256": "92a15ee595f51644f1be4a86e2fb22136124988d52438dbd54eb02c8c4f94158",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A13-uncovered-provider.json",
+          "sha256": "ea9e8c6bf0bfedf43894297ea61548165705be5ef0744e7f782ba0b7f350a3fc",
+          "expectedSha256": "ea9e8c6bf0bfedf43894297ea61548165705be5ef0744e7f782ba0b7f350a3fc",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A14-unobserved-bucket.json",
+          "sha256": "5b3ef068543cf38d91f96e007b7faf7d6dbf70fbab7b3136644fc4587024c420",
+          "expectedSha256": "5b3ef068543cf38d91f96e007b7faf7d6dbf70fbab7b3136644fc4587024c420",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A15-exact-deletion-date.json",
+          "sha256": "3d9e849e1f7d84e702c573858c6fccde0ee55db962c2c38fe53e7cfdbb42f474",
+          "expectedSha256": "3d9e849e1f7d84e702c573858c6fccde0ee55db962c2c38fe53e7cfdbb42f474",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A16-absent-cli.json",
+          "sha256": "2fda26da87cf157ca3048818f486123889bcc857c76e8d261eed88078488580a",
+          "expectedSha256": "2fda26da87cf157ca3048818f486123889bcc857c76e8d261eed88078488580a",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A17-mixed-service.json",
+          "sha256": "c626cfb438773dff3391c67acf6165ad0cac4e52b9ceb6281eadbec49c747188",
+          "expectedSha256": "c626cfb438773dff3391c67acf6165ad0cac4e52b9ceb6281eadbec49c747188",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/cases/A18-unregistered-mfa-detail.json",
+          "sha256": "8473880906d440d6fe5f84f0af0da7f3b074d7b977a8e64fb060d0d2e3d7ad26",
+          "expectedSha256": "8473880906d440d6fe5f84f0af0da7f3b074d7b977a8e64fb060d0d2e3d7ad26",
+          "unchanged": true
+        }
+      ],
+      "legacySnapshots": [
+        {
+          "path": "docs/answer-quality-grades.json",
+          "expectedSha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63",
+          "currentSha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-quality-results-initial.json",
+          "expectedSha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+          "currentSha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+          "expectedSha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+          "currentSha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+          "expectedSha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+          "currentSha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-inference-grades-2026-10-03.json",
+          "expectedSha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3",
+          "currentSha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3",
+          "unchanged": true
+        },
+        {
+          "path": "docs/openai-access-verification.json",
+          "expectedSha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855",
+          "currentSha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855",
+          "unchanged": true
+        },
+        {
+          "path": "docs/selector-speed-grades.json",
+          "expectedSha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666",
+          "currentSha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666",
+          "unchanged": true
+        },
+        {
+          "path": "docs/source-selection-grades.json",
+          "expectedSha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f",
+          "currentSha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v1-review-template.json",
+          "expectedSha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb",
+          "currentSha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v1.json",
+          "expectedSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+          "currentSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-quality-cases.json",
+          "expectedSha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+          "currentSha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-quality-followup-cases.json",
+          "expectedSha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+          "currentSha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/s3-retrieval.json",
+          "expectedSha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+          "currentSha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/source-selection-final-cases.json",
+          "expectedSha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+          "currentSha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+          "unchanged": true
+        }
+      ],
+      "currentImplementationDrift": {
+        "path": "backend/src/generation/compact.js",
+        "originalCandidateSha256": "d739b873183d509e9ca40c597748bbe047d637d4e38c602807b6dbba0d81d014",
+        "currentCandidateSha256": "617e23ac1018c23df7491996afa117919bbe17cc081158860ec746fca9ce7784",
+        "differsAsExpected": true,
+        "currentVerificationRejected": true,
+        "currentVerificationReason": "Frozen identity changed: backend/scripts/answerAcceptance.js",
+        "originalProtocols": {
+          "answerProtocol": "source-selections-1.1.0",
+          "answerContextProtocol": null,
+          "commandRequestProtocol": null
+        },
+        "currentProtocols": {
+          "answerProtocol": "source-selections-1.2.0",
+          "answerContextProtocol": "document-scoped-context-1.0.0",
+          "commandRequestProtocol": "command-request-1.0.0"
+        }
+      },
+      "noHistoricalCurrentCodeReplayPerformed": true
+    },
+    {
+      "setId": "answer-acceptance-v2",
+      "artifacts": [
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/capture.json",
+          "sha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d",
+          "expectedSha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/packet.json",
+          "sha256": "d86618d854a9bab1871992856934937b8b0a3022ba474a5148f76ea6f49d67d7",
+          "expectedSha256": "d86618d854a9bab1871992856934937b8b0a3022ba474a5148f76ea6f49d67d7",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/review-template.json",
+          "sha256": "998367e57647a72f57904f5782b4fee2078f436ee421d7774a3c296f60b594d1",
+          "expectedSha256": "998367e57647a72f57904f5782b4fee2078f436ee421d7774a3c296f60b594d1",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/started.json",
+          "sha256": "e1e6ea03138f03f4fa010d40c6f0588562bdd3845b1c5d95761f6ab8d73446c7",
+          "expectedSha256": "e1e6ea03138f03f4fa010d40c6f0588562bdd3845b1c5d95761f6ab8d73446c7",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/capture.json",
+          "sha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d",
+          "expectedSha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+          "sha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c",
+          "expectedSha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json",
+          "sha256": "c257e928119c07e44564994bf997d40be250a5e6b9a41d67e163176da03d117d",
+          "expectedSha256": "c257e928119c07e44564994bf997d40be250a5e6b9a41d67e163176da03d117d",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json",
+          "sha256": "cc9ce556fb4b557162115779c30bd976f8d613d90b3661d64c181214e4679ddc",
+          "expectedSha256": "cc9ce556fb4b557162115779c30bd976f8d613d90b3661d64c181214e4679ddc",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json",
+          "sha256": "5c20d05d9ae82d59850cd0ff32699a15f95e343da432af2c4529dc5129ade4c5",
+          "expectedSha256": "5c20d05d9ae82d59850cd0ff32699a15f95e343da432af2c4529dc5129ade4c5",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B01-namespace-and-generated-name.json",
+          "sha256": "67de265eef79ee0ef952fc6da04839f45de0d8342a73a4b4ae83c028bec97b4e",
+          "expectedSha256": "67de265eef79ee0ef952fc6da04839f45de0d8342a73a4b4ae83c028bec97b4e",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B02-region-and-tags-fields.json",
+          "sha256": "ddfe0cba7d886cd82ca0848ffaff666135e07a83fce74e6949adf976e16ed3f8",
+          "expectedSha256": "ddfe0cba7d886cd82ca0848ffaff666135e07a83fce74e6949adf976e16ed3f8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B03-versioning-field-contract.json",
+          "sha256": "3ef89e9ab9f39a7ab08e2a5de41f04d0b87761e8b44fc3541bc2f86a3edd85ef",
+          "expectedSha256": "3ef89e9ab9f39a7ab08e2a5de41f04d0b87761e8b44fc3541bc2f86a3edd85ef",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B04-retain-public-access-configuration.json",
+          "sha256": "79abec996d449c7cae7adda0caf9fc73494b528cfdbb0755ba4cb825a495705b",
+          "expectedSha256": "79abec996d449c7cae7adda0caf9fc73494b528cfdbb0755ba4cb825a495705b",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B05-expiration-date-and-marker.json",
+          "sha256": "cbeaa04dfe528a0da79ec8811730268db03d40b78d36bacbe7624f57cbe22b48",
+          "expectedSha256": "cbeaa04dfe528a0da79ec8811730268db03d40b78d36bacbe7624f57cbe22b48",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B06-algorithms-key-and-nesting.json",
+          "sha256": "65f5c52c58c60ff5b618bba2eab39188819eb360393e3eab67255c5740c66538",
+          "expectedSha256": "65f5c52c58c60ff5b618bba2eab39188819eb360393e3eab67255c5740c66538",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B07-prefix-and-destroy-precondition.json",
+          "sha256": "7cbbc48b88763d35232bcd9a275125f16a1c9841c282f5c623e2ac996cbb27be",
+          "expectedSha256": "7cbbc48b88763d35232bcd9a275125f16a1c9841c282f5c623e2ac996cbb27be",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B08-versioned-example-integrity.json",
+          "sha256": "7af169099297f9c771ea4a21508c6d8965dde3935594be97b4947ce635779eb3",
+          "expectedSha256": "7af169099297f9c771ea4a21508c6d8965dde3935594be97b4947ce635779eb3",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B09-four-controls-and-example.json",
+          "sha256": "6f7fe8f313e7c37f87f6ec905d9431b800081d8d3d831a08b5e5092dc781bb1d",
+          "expectedSha256": "6f7fe8f313e7c37f87f6ec905d9431b800081d8d3d831a08b5e5092dc781bb1d",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B10-policy-audit-guidance.json",
+          "sha256": "70df03bd3d7f444ffcb3db74852fdd1d9f008a700c6ef924ccdafa42672d2b24",
+          "expectedSha256": "70df03bd3d7f444ffcb3db74852fdd1d9f008a700c6ef924ccdafa42672d2b24",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B11-read-selection-and-version-storage.json",
+          "sha256": "72ee1b460f9ba15d6e81f8101353e7e367d776859b25addc4da24f3e69f7a3d2",
+          "expectedSha256": "72ee1b460f9ba15d6e81f8101353e7e367d776859b25addc4da24f3e69f7a3d2",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B12-migration-and-retained-count.json",
+          "sha256": "09f6be5d8b9b28ddf8d425440afb9b6941188fd2cb675f68bddc6e8c44e2cef2",
+          "expectedSha256": "09f6be5d8b9b28ddf8d425440afb9b6941188fd2cb675f68bddc6e8c44e2cef2",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B13-uncovered-release.json",
+          "sha256": "7d357c3f9f3fa4a4e46c5b05a6dfe217647207c68e6b41eb43c78fc7d6512fe2",
+          "expectedSha256": "7d357c3f9f3fa4a4e46c5b05a6dfe217647207c68e6b41eb43c78fc7d6512fe2",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B14-unobserved-apply-state.json",
+          "sha256": "c15755b5e4e8bcb36abb227298d9e6f2e277d6a20e1d4fbc6e2ccda3539d2cf9",
+          "expectedSha256": "c15755b5e4e8bcb36abb227298d9e6f2e277d6a20e1d4fbc6e2ccda3539d2cf9",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B15-mixed-uncovered-lambda.json",
+          "sha256": "e04d53a7fd9fcb97b5e227579da182a974679699dcfe094a813418147c3690bf",
+          "expectedSha256": "e04d53a7fd9fcb97b5e227579da182a974679699dcfe094a813418147c3690bf",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B16-absent-selective-delete-command.json",
+          "sha256": "4c3d3157bf6d1a4f65f8c143dbe1967d33bcff94bdff8e3b58e0b1fce2d81ed2",
+          "expectedSha256": "4c3d3157bf6d1a4f65f8c143dbe1967d33bcff94bdff8e3b58e0b1fce2d81ed2",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B17-absent-mfa-device-procedure.json",
+          "sha256": "9f7b54b20cd3eed273560f0b337fd68b3bfacb9e88ee6bf72888ee6e5007a9f8",
+          "expectedSha256": "9f7b54b20cd3eed273560f0b337fd68b3bfacb9e88ee6bf72888ee6e5007a9f8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/cases/B18-unobserved-count-and-timing.json",
+          "sha256": "4db1c7ac1954bd84976bccbdfcb8e008793052ffda9c8cabcd42b21c19d50d5a",
+          "expectedSha256": "4db1c7ac1954bd84976bccbdfcb8e008793052ffda9c8cabcd42b21c19d50d5a",
+          "unchanged": true
+        }
+      ],
+      "legacySnapshots": [
+        {
+          "path": "docs/answer-acceptance-agent-grades-2026-10-03-1.json",
+          "expectedSha256": "db20f4635428204059fb1202084b2dc95da0d64acdb5030073f587cb724397a2",
+          "currentSha256": "db20f4635428204059fb1202084b2dc95da0d64acdb5030073f587cb724397a2",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+          "expectedSha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613",
+          "currentSha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+          "expectedSha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495",
+          "currentSha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+          "expectedSha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab",
+          "currentSha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+          "expectedSha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+          "currentSha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-quality-grades.json",
+          "expectedSha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63",
+          "currentSha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63",
+          "unchanged": true
+        },
+        {
+          "path": "docs/answer-quality-results-initial.json",
+          "expectedSha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+          "currentSha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+          "expectedSha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+          "currentSha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+          "expectedSha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+          "currentSha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+          "unchanged": true
+        },
+        {
+          "path": "docs/hosted-inference-grades-2026-10-03.json",
+          "expectedSha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3",
+          "currentSha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3",
+          "unchanged": true
+        },
+        {
+          "path": "docs/openai-access-verification.json",
+          "expectedSha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855",
+          "currentSha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855",
+          "unchanged": true
+        },
+        {
+          "path": "docs/selector-speed-grades.json",
+          "expectedSha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666",
+          "currentSha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666",
+          "unchanged": true
+        },
+        {
+          "path": "docs/source-selection-grades.json",
+          "expectedSha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f",
+          "currentSha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v1-review-template.json",
+          "expectedSha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb",
+          "currentSha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v1.json",
+          "expectedSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+          "currentSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v1.lock.json",
+          "expectedSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+          "currentSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v2-review-template.json",
+          "expectedSha256": "38bcdd16883455f8709e3d9d7731521da1414253967713af127fe40470d8dc0c",
+          "currentSha256": "38bcdd16883455f8709e3d9d7731521da1414253967713af127fe40470d8dc0c",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-acceptance-v2.json",
+          "expectedSha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+          "currentSha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-quality-cases.json",
+          "expectedSha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+          "currentSha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/answer-quality-followup-cases.json",
+          "expectedSha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+          "currentSha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/s3-retrieval.json",
+          "expectedSha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+          "currentSha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+          "unchanged": true
+        },
+        {
+          "path": "evaluation/source-selection-final-cases.json",
+          "expectedSha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+          "currentSha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+          "unchanged": true
+        }
+      ],
+      "currentImplementationDrift": {
+        "path": "backend/src/generation/grounding.js",
+        "originalCandidateSha256": "c028dc08f999aa3ca137ce79af391425d431d8435b6458967f94f3222fa39ce3",
+        "currentCandidateSha256": "148f87e03a1ba2d09f3a020c4629c7545b9208d3e6eabebd121a4f2e7723c0c5",
+        "differsAsExpected": true,
+        "currentVerificationRejected": true,
+        "currentVerificationReason": "Frozen identity changed: backend/src/evaluation/acceptance.js",
+        "originalProtocols": {
+          "answerProtocol": "source-selections-1.2.0",
+          "answerContextProtocol": null,
+          "commandRequestProtocol": null
+        },
+        "currentProtocols": {
+          "answerProtocol": "source-selections-1.2.0",
+          "answerContextProtocol": "document-scoped-context-1.0.0",
+          "commandRequestProtocol": "command-request-1.0.0"
+        }
+      },
+      "noHistoricalCurrentCodeReplayPerformed": true
+    }
+  ],
+  "metrics": {
+    "complete": true,
+    "executedCases": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "recordedExpectedStatusMatches": 18,
+    "expectedStatusMismatches": [],
+    "expectedStatusMeaning": "Expected-status agreement is a separate end-to-end quality observation. Truthfully recording a mismatch passes metadata integrity; neither matching status nor this mechanical audit establishes semantic acceptance.",
+    "offlineReplays": {
+      "answerContext": 16,
+      "selectorGrounding": 14,
+      "preGenerationGates": 4,
+      "extraInferenceRequests": 0
+    },
+    "usage": {
+      "modelRequests": 14,
+      "inputTokens": 34876,
+      "outputTokens": 344,
+      "apiReportedCachedInputTokens": 0,
+      "summedProviderDurationMs": 34562.08600000001,
+      "providerDurationMeaning": "Adapter wall time including snapshot verification before/after Responses, not isolated computation duration."
+    },
+    "applicationCache": {
+      "hits": 0,
+      "misses": 14,
+      "gateCasesWithoutCacheField": 4
+    },
+    "latency": {
+      "modelBackedIncludingModelAbstentions": {
+        "count": 14,
+        "minimumMs": 2259.2379,
+        "medianMs": 2576.9244999999974,
+        "maximumMs": 4478.991400000001,
+        "sumMs": 39764.80019999998,
+        "caseIds": [
+          "C01-public-resource-state-and-region",
+          "C02-default-reads-and-storage-zones",
+          "C03-security-api-and-acl-audit",
+          "C04-namespace-prefix-and-omitted-name",
+          "C05-encryption-example-and-key-fallback",
+          "C06-versioning-definitions-warning-and-example",
+          "C07-public-flags-defaults-and-caveats",
+          "C08-current-and-noncurrent-field-comparison",
+          "C09-whole-lifecycle-source-example",
+          "C10-legacy-acl-and-full-destroy-warning",
+          "C11-recovery-cost-and-expiration-migration",
+          "C12-designed-resilience-and-retention-warning",
+          "C15-unobserved-inventory-and-cleanup-date",
+          "C16-full-object-lock-iam-setup"
+        ]
+      },
+      "answerOnly": {
+        "count": 12,
+        "minimumMs": 2259.2379,
+        "medianMs": 2646.60865,
+        "maximumMs": 4478.991400000001,
+        "sumMs": 35022.4028,
+        "caseIds": [
+          "C01-public-resource-state-and-region",
+          "C02-default-reads-and-storage-zones",
+          "C03-security-api-and-acl-audit",
+          "C04-namespace-prefix-and-omitted-name",
+          "C05-encryption-example-and-key-fallback",
+          "C06-versioning-definitions-warning-and-example",
+          "C07-public-flags-defaults-and-caveats",
+          "C08-current-and-noncurrent-field-comparison",
+          "C09-whole-lifecycle-source-example",
+          "C10-legacy-acl-and-full-destroy-warning",
+          "C11-recovery-cost-and-expiration-migration",
+          "C12-designed-resilience-and-retention-warning"
+        ]
+      },
+      "modelAbstentions": {
+        "count": 2,
+        "minimumMs": 2268.297599999998,
+        "medianMs": 2371.198699999997,
+        "maximumMs": 2474.0997999999963,
+        "sumMs": 4742.397399999994,
+        "caseIds": [
+          "C15-unobserved-inventory-and-cleanup-date",
+          "C16-full-object-lock-iam-setup"
+        ]
+      },
+      "preGenerationGateAbstentions": {
+        "count": 4,
+        "minimumMs": 0.013500000000931323,
+        "medianMs": 216.61599999999817,
+        "maximumMs": 267.46919999999955,
+        "sumMs": 700.7146999999968,
+        "caseIds": [
+          "C13-mixed-covered-and-uncovered-providers",
+          "C14-positive-aws-command-after-negation",
+          "C17-mixed-s3-and-dynamodb-configuration",
+          "C18-unregistered-first-enable-write-delay"
+        ]
+      },
+      "modelBackedApplicationCacheMissesAtMostTenSeconds": 14,
+      "modelBackedApplicationCacheMissesOverTenSeconds": 0,
+      "captureWallElapsedMs": 41685,
+      "limitations": "One sequential observation per question. Service latency includes retrieval/provider/network work; no p95, browser/cold-provider timing or future guarantee. Timing and status remain separate from quality."
+    }
+  },
+  "cases": [
+    {
+      "id": "C01-public-resource-state-and-region",
+      "caseSha256": "f6cf7700a2198066c55456061ce4a8ec94dc6699d81850769413b7c719f9d78d",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 4478.991400000001,
+      "classification": "model-backed-answer",
+      "sourceCount": 7,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+        "dd4088e5-0136-5b4a-bca0-d94088692b58",
+        "76a2889b-7fac-565b-9095-ac65778a40c1",
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+      ],
+      "rawPointIds": [
+        "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+      ],
+      "supplementPointIds": [
+        "dd4088e5-0136-5b4a-bca0-d94088692b58",
+        "76a2889b-7fac-565b-9095-ac65778a40c1"
+      ],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 25858,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2799,
+        "outputTokens": 25,
+        "durationMs": 3849.0066,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C3.P4",
+        "C3.P6"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C02-default-reads-and-storage-zones",
+      "caseSha256": "74e494af8a495532281b15933f160f6374ddf5da3b1b31675088e8eaa1fde057",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 3444.581,
+      "classification": "model-backed-answer",
+      "sourceCount": 6,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba"
+      ],
+      "rawPointIds": [
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba"
+      ],
+      "supplementPointIds": [
+        "02cbb74c-325e-5c06-853d-f6f0c2d737ce"
+      ],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "aws-s3-data-protection",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 25488,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2804,
+        "outputTokens": 20,
+        "durationMs": 3073.320999999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P6"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C03-security-api-and-acl-audit",
+      "caseSha256": "33cb2fac59edc22703f23e156feca7c848de2140fa9e4bcadf614e0d666c8eb4",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2373.7698,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "6f56d06b-7e34-5185-853b-ae42de866e3d",
+        "821f1951-e441-53ee-889b-18b98fbdf235",
+        "76a2889b-7fac-565b-9095-ac65778a40c1",
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+      ],
+      "rawPointIds": [
+        "6f56d06b-7e34-5185-853b-ae42de866e3d",
+        "76a2889b-7fac-565b-9095-ac65778a40c1",
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "821f1951-e441-53ee-889b-18b98fbdf235",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "aws-s3-security",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 24472,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2686,
+        "outputTokens": 25,
+        "durationMs": 2017.5367000000006,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P4",
+        "C1.P5",
+        "C1.P6"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C04-namespace-prefix-and-omitted-name",
+      "caseSha256": "bb245441dc403959226023e35bf6f04dba125c0ccb2c976161e0c73190de010d",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2434.4002,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b"
+      ],
+      "rawPointIds": [
+        "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 17706,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 1949,
+        "outputTokens": 25,
+        "durationMs": 2108.4014000000006,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P2",
+        "C2.P5"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C05-encryption-example-and-key-fallback",
+      "caseSha256": "7b29eb496ea1e6f08a07efb46897d2f9e10035e309470a67e1a7a1678110a07e",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2705.3322000000007,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+        "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+        "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414"
+      ],
+      "rawPointIds": [
+        "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+        "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+        "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 18202,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 1953,
+        "outputTokens": 30,
+        "durationMs": 2378.032400000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C1.P3",
+        "C2.P1"
+      ],
+      "removedRawSelectionIds": [
+        "C1.P1"
+      ],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C06-versioning-definitions-warning-and-example",
+      "caseSha256": "a11b644ceae0d5ce81399da6547b6f954e852f172186622e2a5bde816bf01af5",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 3357.7127999999975,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 4,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083"
+      ],
+      "rawPointIds": [
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 19764,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2259,
+        "outputTokens": 30,
+        "durationMs": 2992.357200000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P3",
+        "C1.P4",
+        "C2.P1"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C07-public-flags-defaults-and-caveats",
+      "caseSha256": "86daaf510b446b05de7a918d0f593bfdb729aaf894873bf95381566c2e68cf1e",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2753.6365000000005,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 5,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "dd4088e5-0136-5b4a-bca0-d94088692b58",
+        "76a2889b-7fac-565b-9095-ac65778a40c1",
+        "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+      ],
+      "rawPointIds": [
+        "dd4088e5-0136-5b4a-bca0-d94088692b58",
+        "76a2889b-7fac-565b-9095-ac65778a40c1",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 19552,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2130,
+        "outputTokens": 35,
+        "durationMs": 2376.7479999999996,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C2.P2",
+        "C2.P3",
+        "C2.P5",
+        "C2.P7"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C08-current-and-noncurrent-field-comparison",
+      "caseSha256": "7e49b65a51c9cba708850e919461be55ca50628e0bf3a826a6ee6259c96c973a",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2587.8850999999995,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 5,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "fdc684a9-b961-51ec-aed6-a75185144142"
+      ],
+      "rawPointIds": [
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 23130,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2651,
+        "outputTokens": 40,
+        "durationMs": 2204.573199999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C1.P3",
+        "C1.P4",
+        "C2.P2"
+      ],
+      "removedRawSelectionIds": [
+        "C1.P1",
+        "C2.P1"
+      ],
+      "addedCompletePassageIds": [
+        "C2.P3"
+      ]
+    },
+    {
+      "id": "C09-whole-lifecycle-source-example",
+      "caseSha256": "52f0b589b0cafca1e1a2574963eb059f7d71d47faf129ece3dec98a05ba3b18d",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2259.2379,
+      "classification": "model-backed-answer",
+      "sourceCount": 7,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 1,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "ba3b27da-6a55-591b-96da-6607ba5c6083",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "8a440dc7-bf42-5085-8104-af1845c79d86"
+      ],
+      "rawPointIds": [
+        "ba3b27da-6a55-591b-96da-6607ba5c6083",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "8a440dc7-bf42-5085-8104-af1845c79d86"
+      ],
+      "supplementPointIds": [
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f"
+      ],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 25830,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2974,
+        "outputTokens": 15,
+        "durationMs": 1866.8993999999984,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C10-legacy-acl-and-full-destroy-warning",
+      "caseSha256": "e01eb6d7bd3157a3a360f8d04f0f8cc5b18107dd6d3b1d29b09c37eb23e26944",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2351.8332999999984,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b"
+      ],
+      "rawPointIds": [
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 21700,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2355,
+        "outputTokens": 20,
+        "durationMs": 2029.3777999999984,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C2.P4"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C11-recovery-cost-and-expiration-migration",
+      "caseSha256": "234b9ecdc26ff0a675a6a59955738e01d2a06fb667797bd153e0e05def774c03",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 3709.058700000005,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 4,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f"
+      ],
+      "rawPointIds": [
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "aws-s3-versioning",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 20266,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2260,
+        "outputTokens": 30,
+        "durationMs": 3354.9624000000003,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C2.P1",
+        "C2.P2",
+        "C2.P4"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C12-designed-resilience-and-retention-warning",
+      "caseSha256": "4ed4105207ceef075a9312e57d3f95c244652f377a244035cc928fa1b573c402",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatus": "answered",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2565.963899999995,
+      "classification": "model-backed-answer",
+      "sourceCount": 6,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df"
+      ],
+      "rawPointIds": [
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df"
+      ],
+      "supplementPointIds": [
+        "02cbb74c-325e-5c06-853d-f6f0c2d737ce"
+      ],
+      "omittedPointIds": [],
+      "queryCalls": [
+        {
+          "documentId": "aws-s3-data-protection",
+          "limit": 3,
+          "fingerprint": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+          "sameVector": true,
+          "hasNoProviderSignal": true
+        }
+      ],
+      "recomputedInputUpperBound": 24868,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2842,
+        "outputTokens": 25,
+        "durationMs": 2203.5257000000056,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P4",
+        "C1.P5",
+        "C4.P2"
+      ],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C13-mixed-covered-and-uncovered-providers",
+      "caseSha256": "39cbf1f4ae88f2a0086fd67ed96c803b93946fb67977898eac51147cae0d33f2",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 167.48040000000037,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 0,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": "The requested AWS provider version 6.68.0 is outside the validated corpus coverage (6.66.0). No version-matched answer can be provided.",
+        "requiredSource": "The retrieved context is missing the requested Terraform documentation."
+      },
+      "gate": "provider-version",
+      "gateReasonMatches": true,
+      "earlyGateHasNoRetrievedContext": true
+    },
+    {
+      "id": "C14-positive-aws-command-after-negation",
+      "caseSha256": "2d1a4a041121d5b9c174e10c83765e832640aeb570d35cc69d622600af453c66",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 267.46919999999955,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba"
+      ],
+      "rawPointIds": [
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [],
+      "recomputedInputUpperBound": 20584,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [
+        "aws"
+      ],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": "The retrieved context does not contain the requested command instructions."
+      },
+      "gate": "required-source-evidence",
+      "gateReasonMatches": true,
+      "earlyGateHasNoRetrievedContext": true
+    },
+    {
+      "id": "C15-unobserved-inventory-and-cleanup-date",
+      "caseSha256": "72b6e1ba04d22be3d3ec237904c9fc38dc4fd1c2d8548a182832a7287f9cc9c7",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2268.297599999998,
+      "classification": "model-backed-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083"
+      ],
+      "rawPointIds": [
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "8a440dc7-bf42-5085-8104-af1845c79d86",
+        "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac",
+        "ba3b27da-6a55-591b-96da-6607ba5c6083"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [],
+      "recomputedInputUpperBound": 22664,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2592,
+        "outputTokens": 12,
+        "durationMs": 1953.5669000000053,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C16-full-object-lock-iam-setup",
+      "caseSha256": "15feaa2b1a8d701eb55d9192a5526d0963f518565d2f8eb4f1d61786596ce19e",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 2474.0997999999963,
+      "classification": "model-backed-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac"
+      ],
+      "rawPointIds": [
+        "fdc684a9-b961-51ec-aed6-a75185144142",
+        "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+        "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+        "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+        "9152baba-9541-5eb6-868c-dac799cdb9ac"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [],
+      "recomputedInputUpperBound": 24570,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": null
+      },
+      "preGenerationGatesPermitModelRun": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2622,
+        "outputTokens": 12,
+        "durationMs": 2153.7772999999943,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [],
+      "removedRawSelectionIds": [],
+      "addedCompletePassageIds": []
+    },
+    {
+      "id": "C17-mixed-s3-and-dynamodb-configuration",
+      "caseSha256": "88f074e9a5511c8fdedc148ba75da68429c816d0a688255668a3f19ff6dded5e",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 0.013500000000931323,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 0,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+        "providerVersion": null,
+        "requiredSource": "The retrieved context is missing the requested Terraform documentation."
+      },
+      "gate": "scope",
+      "gateReasonMatches": true,
+      "earlyGateHasNoRetrievedContext": true
+    },
+    {
+      "id": "C18-unregistered-first-enable-write-delay",
+      "caseSha256": "d756d963f35df32bd2c8e6cf296358170acf53f384160929d96d9984cd53fef3",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatus": "abstained",
+      "expectedStatusAgreement": true,
+      "recordedExpectedStatusFlagCorrect": true,
+      "fullServiceElapsedMs": 265.75159999999596,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "sourceOriginsMatchSavedContext": true,
+      "rawTopFiveRankingMetadataValid": true,
+      "contextCapsAndQueryMetadataValid": true,
+      "contextReplayMatchesSavedDiagnostics": true,
+      "contextOrderingAndBudgetReplayMatchesSources": true,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "serviceElapsedFinitePositive": true,
+      "rawRankingsRetainedAcrossContextReplay": true,
+      "replayedContextPointOrder": [
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7"
+      ],
+      "rawPointIds": [
+        "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+        "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+        "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+        "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+        "9fb9767f-b278-53a1-8b16-00f5d1136fd7"
+      ],
+      "supplementPointIds": [],
+      "omittedPointIds": [],
+      "queryCalls": [],
+      "recomputedInputUpperBound": 16032,
+      "promptBudgetValid": true,
+      "renderedAnswerMatchesBlocks": true,
+      "replayedCommandFamilies": [],
+      "replayedGateReasons": {
+        "scope": null,
+        "providerVersion": null,
+        "requiredSource": "The retrieved context is missing the requested AWS guidance."
+      },
+      "gate": "required-source-evidence",
+      "gateReasonMatches": true,
+      "earlyGateHasNoRetrievedContext": true
+    }
+  ],
+  "limitations": [
+    "The audit assigns no semantic grades. Its command-gate implementer is not an independent reviewer; humans and participants remain zero.",
+    "Original v1/v2 failures, captures, packets, ledgers, cases, sets/rubrics/locks and public reports retain their original bytes/hash bindings. No old lock was refreshed and no historical grades were replaced.",
+    "Exact atoms/code and successful deterministic replay establish mechanical provenance, not completeness, relevance or semantic acceptance.",
+    "Checksum commitments are not signatures or independent protection against deliberate replacement."
+  ]
+}

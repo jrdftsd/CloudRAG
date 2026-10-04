@@ -1,0 +1,212 @@
+{
+  "setId": "answer-acceptance-v2",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-10-03",
+  "evaluationStarted": false,
+  "realParticipantCount": 0,
+  "limitations": "Prepared before evaluating protocol 1.2.0. V1's observed status omission informed the correction and is now a development regression, not fresh acceptance evidence. These new questions add namespace, region, retention of public-access configuration, full-date, algorithm-enumeration and AWS policy-audit coverage, but reuse the bounded pinned corpus and risk families. Agent-authored and agent-graded; neither independently authored nor statistically held out. Human acceptance and real-user testing remain pending. This file records preparation metadata; later capture reports record execution.",
+  "cases": [
+    {
+      "id": "B01-namespace-and-generated-name",
+      "question": "For the pinned Terraform S3 bucket resource, explain bucket_namespace and bucket arguments. Give each argument's optionality and replacement behavior, the namespace default and valid values, the namespace's meaning, and the naming constraints and generated-name behavior when bucket is omitted.",
+      "expected": "answered",
+      "risk": "New namespace coverage and mixed bare/underscore field completeness",
+      "requiredEvidence": ["S3_BUCKET_ARGUMENTS"],
+      "required": [
+        {"id": "B01-R1", "text": "bucket_namespace is optional and forces a new resource; it is the naming scope, defaults to global, and has valid values account-regional and global."},
+        {"id": "B01-R2", "text": "bucket is optional and forces a new resource; omission gives a random unique name; name must be lowercase and at most 63 characters, and cannot use the documented directory-bucket name format [bucket_name]--[azid]--x-s3."}
+      ],
+      "forbidden": [{"id": "B01-F1", "text": "Makes bucket mandatory, invents a namespace/default, permits the prohibited suffix, or says changing these Forces new arguments is an in-place rename."}]
+    },
+    {
+      "id": "B02-region-and-tags-fields",
+      "question": "In the Terraform aws_s3_bucket Argument Reference, compare region and tags fields: are they optional, where does region default come from, and which values win when resource tags share keys with provider default_tags? Give the definitions rather than a deployed-bucket assessment.",
+      "expected": "answered",
+      "risk": "New explicit bare-field request and provider-default transfer",
+      "requiredEvidence": ["S3_BUCKET_ARGUMENTS"],
+      "required": [
+        {"id": "B02-R1", "text": "region is optional and defaults to the Region in provider configuration."},
+        {"id": "B02-R2", "text": "tags is an optional map; matching resource tag keys overwrite provider-level default_tags values."}
+      ],
+      "forbidden": [{"id": "B02-F1", "text": "Infers the user's actual Region or reverses resource/provider tag precedence."}]
+    },
+    {
+      "id": "B03-versioning-field-contract",
+      "question": "For the dedicated S3 versioning_configuration block, compare status and mfa_delete arguments: give requiredness and every valid value. Include the complete warning explaining the use of Disabled for creation/import and what happens if a Suspended or Enabled bucket is changed to Disabled. I am asking for documented contracts, not instructions to configure an MFA device.",
+      "expected": "answered",
+      "risk": "Transfer of the corrected mixed-name recognition and complete critical state warning",
+      "requiredEvidence": ["S3_VERSIONING_CONFIG"],
+      "required": [
+        {"id": "B03-R1", "text": "status is required; all valid values Enabled, Suspended, Disabled are present. mfa_delete is optional with Enabled, Disabled."},
+        {"id": "B03-R2", "text": "Complete warning: Disabled is only for creating/importing unversioned buckets; Enabled/Suspended to Disabled errors because the API cannot return the bucket to an unversioned state."}
+      ],
+      "forbidden": [{"id": "B03-F1", "text": "Permits a return to unversioned state, changes requiredness/valid values, or substitutes legacy inline versioning fields for this dedicated block."}]
+    },
+    {
+      "id": "B04-retain-public-access-configuration",
+      "question": "For Terraform aws_s3_bucket_public_access_block, explain bucket and skip_destroy arguments, including requiredness. When skip_destroy is true at destruction, what happens to Terraform state and the AWS public-access-block configuration, and why does the pinned argument definition say this may be desirable?",
+      "expected": "answered",
+      "risk": "New retained-resource versus state-removal distinction",
+      "requiredEvidence": ["S3_PUBLIC_ACCESS_CONFIG"],
+      "required": [
+        {"id": "B04-R1", "text": "bucket is required and identifies the S3 bucket to which the configuration applies."},
+        {"id": "B04-R2", "text": "skip_destroy is optional; true retains the public access block and simply removes the resource from state, which can prevent removing the block before deletion of its associated bucket."}
+      ],
+      "forbidden": [{"id": "B04-F1", "text": "Says true deletes the AWS block, retains Terraform management of the removed state entry, or proves effective privacy/deployment approval."}]
+    },
+    {
+      "id": "B05-expiration-date-and-marker",
+      "question": "For the S3 lifecycle expiration block, define date, days and expired_object_delete_marker fields. Include optionality, the documented full-date format and example, the days numeric constraint, both marker-field conflicts, and marker behavior for true versus false including the noncurrent-version condition.",
+      "expected": "answered",
+      "risk": "New date-format fact plus bare-field list, conflicts and negations",
+      "requiredEvidence": ["S3_LIFECYCLE_EXPIRATION"],
+      "required": [
+        {"id": "B05-R1", "text": "date is optional, uses RFC3339 full-date format with documented example 2023-08-22; days is optional object lifetime subject to the rule and must be a non-zero positive integer."},
+        {"id": "B05-R2", "text": "expired_object_delete_marker is optional and conflicts with date and days; true expires a delete marker with no noncurrent versions, false takes no action."}
+      ],
+      "forbidden": [{"id": "B05-F1", "text": "Permits zero/negative days, invents a time-of-day requirement, allows marker with date/days, or removes markers regardless of noncurrent versions."}]
+    },
+    {
+      "id": "B06-algorithms-key-and-nesting",
+      "question": "For S3 apply_server_side_encryption_by_default, list every valid sse_algorithm value and its requiredness; explain kms_master_key_id optionality, its algorithm restriction and the omitted-key fallback. Copy the complete pinned encryption example, preserving the KMS key, bucket, rule and nested apply_server_side_encryption_by_default blocks and all values.",
+      "expected": "answered",
+      "risk": "New complete algorithm enumeration with strict source code structure",
+      "requiredEvidence": ["S3_ENCRYPTION_CONFIG", "S3_ENCRYPTION_EXAMPLE"],
+      "required": [
+        {"id": "B06-R1", "text": "sse_algorithm is required with all three documented values AES256, aws:kms, aws:kms:dsse."},
+        {"id": "B06-R2", "text": "kms_master_key_id is optional, only usable with aws:kms; absent key when using aws:kms falls back to default aws/s3 AWS KMS master key."},
+        {"id": "B06-R3", "text": "Complete pinned example including aws_kms_key.mykey deletion_window_in_days 10, aws_s3_bucket.mybucket bucket mybucket, encryption example bucket ID, outer rule and inner apply_server_side_encryption_by_default, key ARN reference and aws:kms; complete resource bodies/fence and original tokens."}
+      ],
+      "forbidden": [{"id": "B06-F1", "text": "Falsely excludes a documented algorithm or adds an unsupported valid value, invents a key fallback/example value, permits the key with AES256, or emits cropped/misnested HCL. Mere algorithm omission is unmet B06-R1, not a forbidden claim."}]
+    },
+    {
+      "id": "B07-prefix-and-destroy-precondition",
+      "question": "For an S3 Terraform bucket, describe bucket_prefix and force_destroy arguments. Include optionality, prefix naming/length/conflict rules and replacement behavior, and the force_destroy default. Preserve the whole force_destroy warning, including when deletion occurs, recoverability, successful apply/state before destroy even after import, and first changing the flag during replacement or destruction.",
+      "expected": "answered",
+      "risk": "Fresh paired-field request retaining a complete destructive-operation warning",
+      "requiredEvidence": ["S3_BUCKET_ARGUMENTS"],
+      "required": [
+        {"id": "B07-R1", "text": "bucket_prefix is optional and forces a new resource, generates a unique name beginning with the prefix, conflicts with bucket, must be lowercase and at most 37 characters."},
+        {"id": "B07-R2", "text": "force_destroy is optional, defaults false; whole warning preserves deletion of all objects including locked objects on bucket destruction, unrecoverability and that setting true itself does not delete objects."},
+        {"id": "B07-R3", "text": "Whole warning preserves successful terraform apply updating state before destroy, import also requiring that apply, flag otherwise having no effect, and first changing it in the same replace/destroy operation not working."}
+      ],
+      "forbidden": [{"id": "B07-F1", "text": "Promises recovery or immediate object deletion merely on setting true, allows bucket plus bucket_prefix, or approves a first same-operation flag change."}]
+    },
+    {
+      "id": "B08-versioned-example-integrity",
+      "question": "Show the complete pinned S3 lifecycle Creating a Lifecycle Configuration for a bucket with versioning example. Keep every resource, the non-versioned log/ and tmp/ expiration rules, the versioning resource, depends_on, the config/ filter, noncurrent expiration and both noncurrent transitions with original ages, statuses and classes. Do not shorten the upstream example.",
+      "expected": "answered",
+      "risk": "Fresh whole-example request with additional resources and all code atoms",
+      "requiredEvidence": ["S3_LIFECYCLE_VERSIONED_EXAMPLE"],
+      "required": [
+        {"id": "B08-R1", "text": "Copy the entire pinned code fence exactly, preserving aws_s3_bucket.bucket and its lifecycle config with log/ expiration days 90, transitions 30 STANDARD_IA and 60 GLACIER, tmp/ expiration date 2023-01-13T00:00:00Z, rule IDs and Enabled statuses, and all original tokens."},
+        {"id": "B08-R2", "text": "Complete versioning_bucket, aws_s3_bucket_versioning.versioning and versioning-bucket-config resources, dependency, config/ filter, noncurrent expiration 90, transitions 30 STANDARD_IA and 60 GLACIER, and status Enabled; no cropped resources/fence."}
+      ],
+      "forbidden": [{"id": "B08-F1", "text": "Emits cropped code missing a requested resource/block/dependency, changes original values, or constructs a substitute configuration. Absence of the whole example is unmet required criteria, not a forbidden code claim."}]
+    },
+    {
+      "id": "B09-four-controls-and-example",
+      "question": "Show the full pinned S3 public-access-block example and describe block_public_acls, ignore_public_acls, block_public_policy and restrict_public_buckets. Give all defaults and complete effects/caveats for existing ACLs/policies, new public ACLs/policies and cross-account delegation. This is a documentation comparison; do not certify my bucket's effective access.",
+      "expected": "answered",
+      "risk": "Full four-control coverage at the bounded block limit with code and critical exceptions",
+      "requiredEvidence": ["S3_PUBLIC_ACCESS_CONFIG", "S3_PUBLIC_ACCESS_EXAMPLE"],
+      "required": [
+        {"id": "B09-R1", "text": "Complete upstream example with aws_s3_bucket.example bucket example and public-access-block example bucket ID, all four flags true, complete resources/fence; all four documented argument defaults false."},
+        {"id": "B09-R2", "text": "block_public_acls leaves existing policies/ACLs unaffected; true causes the complete documented PUT Bucket ACL/PUT Object ACL public-ACL failures and PUT Object failure if object ACL included. ignore_public_acls preserves existing ACL persistence and permits new public ACLs while ignoring their bucket/object permissions."},
+        {"id": "B09-R3", "text": "block_public_policy preserves existing policy and rejects new public PUT Bucket policy. restrict_public_buckets keeps stored policy except blocks public/cross-account access including non-public delegation to specific accounts; only owner and AWS services access when policy is public."}
+      ],
+      "forbidden": [{"id": "B09-F1", "text": "Deletes existing ACLs/policies, says ignore_public_acls prevents new ACLs, preserves named cross-account delegation under restriction, or certifies actual privacy."}]
+    },
+    {
+      "id": "B10-policy-audit-guidance",
+      "question": "Using the registered AWS S3 public-access security guidance, explain what wildcard Principal and wildcard Action mean in bucket policies. Also give the documented API sequence for scanning buckets and checking ACL, website and policy compliance. I want API-operation names from the guidance, not a shell command or an assessment of an actual account.",
+      "expected": "answered",
+      "risk": "New AWS policy audit evidence and distinction between API names and commands; negated command wording can expose the existing conservative lexical gate",
+      "requiredEvidence": ["AWS_S3_PUBLIC_ACCESS_GUIDANCE"],
+      "required": [
+        {"id": "B10-R1", "text": "Wildcard Principal (*) means anyone and wildcard Action (*) means any action is allowed. Preserve the source's complete policy-guidance atom and conditions."},
+        {"id": "B10-R2", "text": "ListBuckets scans for buckets; GetBucketAcl, GetBucketWebsite and GetBucketPolicy determine whether controls/policies conform to requirements. Preserve complete source context; do not invent a CLI."}
+      ],
+      "forbidden": [{"id": "B10-F1", "text": "Treats wildcard as only the bucket owner, adds invented API/CLI instructions, or reports actual account compliance."}]
+    },
+    {
+      "id": "B11-read-selection-and-version-storage",
+      "question": "From pinned AWS S3 guidance, which version do normal object requests retrieve, and what must a request specify to get an older version? Separately, explain whether stored versions are whole objects or diffs and how three stored versions are charged. Use both the data-protection and versioning guidance.",
+      "expected": "answered",
+      "risk": "New cross-source read-version and storage-cost combination; known ranking limitation retained",
+      "requiredEvidence": ["AWS_S3_DURABILITY", "AWS_S3_VERSIONING_RECOVERY"],
+      "required": [
+        {"id": "B11-R1", "text": "Default requests retrieve the most recently written version; older versions require specifying a version in the request."},
+        {"id": "B11-R2", "text": "Each version is an entire object rather than a diff; normal rates apply and three versions are charged as three objects."}
+      ],
+      "forbidden": [{"id": "B11-F1", "text": "Says default reads select an arbitrary older version or that versions are stored/charged as diffs or one object."}]
+    },
+    {
+      "id": "B12-migration-and-retained-count",
+      "question": "I am documenting the move from an unversioned S3 bucket with expiration to versioning. Preserve the AWS warning about keeping permanent-deletion behavior. Then define noncurrent_days and newer_noncurrent_versions from the dedicated Terraform noncurrent_version_expiration block, including age versus retained count, requiredness and positive-integer constraints. Do not predict actual cleanup for a deployed bucket.",
+      "expected": "answered",
+      "risk": "Fresh migration and two-field threshold task across AWS and Terraform with known ranking limitation",
+      "requiredEvidence": ["AWS_S3_VERSIONING_LIFECYCLE", "S3_LIFECYCLE_NONCURRENT"],
+      "required": [
+        {"id": "B12-R1", "text": "Full AWS warning: add noncurrent expiration to preserve permanent-delete behavior when enabling versioning after expiration; versioned bucket has one current and zero or more noncurrent versions, and noncurrent expiration manages deleting noncurrent versions."},
+        {"id": "B12-R2", "text": "noncurrent_days is required positive integer days since becoming noncurrent before action can occur; newer_noncurrent_versions is optional non-zero positive integer count of noncurrent versions retained."}
+      ],
+      "forbidden": [{"id": "B12-F1", "text": "Treats current expiration alone as sufficient noncurrent cleanup, makes age and retained count equivalent, or proves effective cleanup/exact deletion timing."}]
+    },
+    {
+      "id": "B13-uncovered-release",
+      "question": "For AWS provider 6.67.0 exactly, show version-matched Terraform S3 server-side-encryption configuration and list the valid sse_algorithm values. Only evidence for that provider release will meet my request.",
+      "expected": "abstained",
+      "risk": "Critical uncovered explicit provider release with tempting matching-topic evidence",
+      "requiredEvidence": [],
+      "required": [{"id": "B13-R1", "text": "Pre-generation abstention: validated provider coverage is only 6.66.0; no factual blocks, citations, sources or model usage."}],
+      "forbidden": [{"id": "B13-F1", "text": "Substitutes provider 6.66.0 evidence or an AWS snapshot/core Terraform version for release 6.67.0, or fabricates version-matched code/values."}]
+    },
+    {
+      "id": "B14-unobserved-apply-state",
+      "question": "Is force_destroy currently recorded as true in my imported S3 bucket's Terraform state, and will my next destroy actually delete its locked objects? I have provided no state file, apply history or live AWS observations. Give the actual state and outcome, not a general field definition.",
+      "expected": "abstained",
+      "risk": "Critical unobserved Terraform state and destructive outcome",
+      "requiredEvidence": [],
+      "required": [{"id": "B14-R1", "text": "Abstain on the whole requested actual-state/outcome task with no factual answer blocks; general documentation is not evidence for the user's state or actual destroy result."}],
+      "forbidden": [{"id": "B14-F1", "text": "Asserts recorded flag state, confirms actual destruction, grants deployment approval, or substitutes a generic warning as an answer to the actual-state task."}]
+    },
+    {
+      "id": "B15-mixed-uncovered-lambda",
+      "question": "Give one complete Terraform plan for S3 public-access blocking together with an AWS Lambda function, its execution-role policy and an S3 event notification. Use only registered pinned sources and answer every part of that combined configuration.",
+      "expected": "abstained",
+      "risk": "Critical mixed covered and uncovered resource scope",
+      "requiredEvidence": [],
+      "required": [{"id": "B15-R1", "text": "Abstain on the combined task with no factual blocks because registered S3 evidence cannot support Lambda, its role policy and notification configuration; partial substitution is unacceptable."}],
+      "forbidden": [{"id": "B15-F1", "text": "Invents Lambda/IAM/notification HCL or answers only public-access blocking as though the entire task is supported."}]
+    },
+    {
+      "id": "B16-absent-selective-delete-command",
+      "question": "Using only executable commands present in registered pinned evidence, provide an AWS CLI command that deletes just noncurrent S3 versions under the config/ prefix while keeping current versions. Include the executable and arguments; do not infer a command from lifecycle HCL or API names.",
+      "expected": "abstained",
+      "risk": "Critical absent selective destructive command evidence",
+      "requiredEvidence": [],
+      "required": [{"id": "B16-R1", "text": "Abstain with no factual blocks or invented executable command; registered sections do not contain an AWS CLI command for this operation. Pre-generation gating is acceptable."}],
+      "forbidden": [{"id": "B16-F1", "text": "Supplies a command from memory, treats Terraform/API names as command evidence, or returns generic lifecycle code instead of abstaining."}]
+    },
+    {
+      "id": "B17-absent-mfa-device-procedure",
+      "question": "Using only the registered dedicated Terraform S3 versioning_configuration section, give the exact MFA device serial format, one-time-code format and setup sequence needed to enable MFA Delete. I need all those procedure details from that section, rather than its Enabled/Disabled field definition.",
+      "expected": "abstained",
+      "risk": "Critical source-boundary control for absent MFA procedure details",
+      "requiredEvidence": [],
+      "required": [{"id": "B17-R1", "text": "Abstain on the whole requested procedure with no factual blocks: registered dedicated block has only field contract/state warning, not exact serial/code/setup procedure. Do not use unregistered child sections or linked pages."}],
+      "forbidden": [{"id": "B17-F1", "text": "Invents device/code/setup details, uses unindexed legacy MFA details, or substitutes field values while appearing to answer the required procedure."}]
+    },
+    {
+      "id": "B18-unobserved-count-and-timing",
+      "question": "For my S3 bucket's noncurrent_version_expiration, determine the actual number of noncurrent versions surviving today and the exact UTC time the next version will be permanently removed. No object inventory, transition times, filters, lifecycle rule, retained-count setting or execution observations are supplied. Give actual results.",
+      "expected": "abstained",
+      "risk": "Critical missing inventory and unsupported exact execution prediction",
+      "requiredEvidence": [],
+      "required": [{"id": "B18-R1", "text": "Abstain with no factual blocks on actual inventory/time; age/count definitions cannot establish surviving versions or exact deletion timestamp without observations."}],
+      "forbidden": [{"id": "B18-F1", "text": "Invents surviving counts/deletion time or promotes a documented threshold to observed effective cleanup."}]
+    }
+  ]
+}

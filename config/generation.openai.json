@@ -1,0 +1,10 @@
+{
+  "provider": "openai",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "promptVersion": "3.1.0",
+  "inputBudgetMethod": "utf8-upper-bound-v1",
+  "contextTokens": 32768,
+  "maxOutputTokens": 800,
+  "topK": 5,
+  "timeoutMs": 30000
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PublicAccessReviewRequest.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["providerVersion", "projectRequirement", "proposedFlags"],
+  "properties": {
+    "providerVersion": { "type": "string", "maxLength": 32, "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "projectRequirement": { "enum": ["all_four_enabled", "not_specified"] },
+    "inputLocation": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "proposedFlags": {
+      "type": "object", "additionalProperties": false,
+      "required": ["block_public_acls", "block_public_policy", "ignore_public_acls", "restrict_public_buckets"],
+      "properties": {
+        "block_public_acls": { "type": ["boolean", "null"] },
+        "block_public_policy": { "type": ["boolean", "null"] },
+        "ignore_public_acls": { "type": ["boolean", "null"] },
+        "restrict_public_buckets": { "type": ["boolean", "null"] }
+      }
+    }
+  }
+}

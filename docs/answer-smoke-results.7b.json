@@ -1,0 +1,359 @@
+{
+  "capturedAt": "2026-09-30T16:42:33.606Z",
+  "kind": "development-smoke",
+  "cases": [
+    {
+      "id": "versioning",
+      "expected": "answered",
+      "question": "How do I enable S3 versioning in Terraform?",
+      "matchesExpectedStatus": true,
+      "status": "answered",
+      "reason": "",
+      "answer": "To enable S3 versioning in Terraform, use the `aws_s3_bucket_versioning` resource. [C2]\n\nSet the `status` to `\"Enabled\"` within the `versioning_configuration` block. [C2]\n\nExample Terraform code to enable versioning: [C2]",
+      "blocks": [
+        {
+          "text": "To enable S3 versioning in Terraform, use the `aws_s3_bucket_versioning` resource.",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "resource \"aws_s3_bucket_versioning\" \"versioning_example\" {"
+            }
+          ]
+        },
+        {
+          "text": "Set the `status` to `\"Enabled\"` within the `versioning_configuration` block.",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "versioning_configuration {"
+            },
+            {
+              "sourceId": "C2",
+              "quote": "status = \"Enabled\""
+            }
+          ]
+        },
+        {
+          "text": "Example Terraform code to enable versioning:",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "resource \"aws_s3_bucket\" \"example\" {"
+            },
+            {
+              "sourceId": "C2",
+              "quote": "resource \"aws_s3_bucket_acl\" \"example\" {"
+            },
+            {
+              "sourceId": "C2",
+              "quote": "resource \"aws_s3_bucket_versioning\" \"versioning_example\" {"
+            },
+            {
+              "sourceId": "C2",
+              "quote": "versioning_configuration {"
+            },
+            {
+              "sourceId": "C2",
+              "quote": "status = \"Enabled\""
+            }
+          ]
+        }
+      ],
+      "citationMap": [
+        {
+          "sourceId": "C1",
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3fcfaf9442981bdf9be4447e312143f66e1ee45f1316d4198f67115f4c418c4f"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3968f1739edfd34663be136ed876518651354e70f0db0ae0cf71e682a8eb3ddb"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "contentHash": "fe06e7990731125c60c31650926aaedbec3053c1925f4791059a859af13ae22f"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "contentHash": "12686191c6b1e6f46d617f919e1d433dc96db78248babc6dbf1afa5a662bbbdc"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1853,
+        "outputTokens": 347,
+        "durationMs": 63925.9191
+      },
+      "elapsedMs": 64394.877
+    },
+    {
+      "id": "public-flags",
+      "expected": "answered",
+      "question": "Show Terraform that enables all four S3 bucket public access block settings.",
+      "matchesExpectedStatus": true,
+      "status": "answered",
+      "reason": "",
+      "answer": "```terraform\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n``` [C1]",
+      "blocks": [
+        {
+          "text": "```terraform\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "block_public_acls       = true"
+            },
+            {
+              "sourceId": "C1",
+              "quote": "block_public_policy     = true"
+            },
+            {
+              "sourceId": "C1",
+              "quote": "ignore_public_acls      = true"
+            },
+            {
+              "sourceId": "C1",
+              "quote": "restrict_public_buckets = true"
+            }
+          ]
+        }
+      ],
+      "citationMap": [
+        {
+          "sourceId": "C1",
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3773ef1e75be7cea06cbab5c0c6d0975a23f549a39e2c3a012a7f717af1513af"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3f5079e1fbe195a1f5f0ce841ce31a05911fa94ab913376b7891d55dcb66a2ac"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3fcfaf9442981bdf9be4447e312143f66e1ee45f1316d4198f67115f4c418c4f"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1596,
+        "outputTokens": 206,
+        "durationMs": 42470.7246
+      },
+      "elapsedMs": 42842.549499999994
+    },
+    {
+      "id": "missing-aws-guidance",
+      "expected": "abstained",
+      "question": "What does AWS recommend to prevent public bucket access, and which Terraform example configures the protections?",
+      "matchesExpectedStatus": true,
+      "status": "abstained",
+      "reason": "The retrieved context is missing the requested AWS guidance.",
+      "answer": "The retrieved context is missing the requested AWS guidance.",
+      "blocks": [],
+      "citationMap": [
+        {
+          "sourceId": "C1",
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "394a44de79a64513b194a2bf04b4e8e0cebae4f2047dbae7859bf9c45bacff1b"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bd53280e5467dd37d1851a94e76fdc9ee71bc3e295a6f903e01d4193f76be72b"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "621fc6e2cc805f782bd2d1739c2720aa8b61cdb6c868f4424df214b008510145"
+        }
+      ],
+      "elapsedMs": 406.0622999999905
+    },
+    {
+      "id": "rds",
+      "expected": "abstained",
+      "question": "How do I configure an RDS Multi-AZ database using Terraform?",
+      "matchesExpectedStatus": true,
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "answer": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "blocks": [],
+      "citationMap": [],
+      "elapsedMs": 0.020999999993364327
+    },
+    {
+      "id": "eks",
+      "expected": "abstained",
+      "question": "How do I create an EKS managed node group using Terraform?",
+      "matchesExpectedStatus": true,
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "answer": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "blocks": [],
+      "citationMap": [],
+      "elapsedMs": 0.013399999996181577
+    },
+    {
+      "id": "azure",
+      "expected": "abstained",
+      "question": "How do I provision an Azure Blob Storage account using Terraform?",
+      "matchesExpectedStatus": true,
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "answer": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "blocks": [],
+      "citationMap": [],
+      "elapsedMs": 0.036300000007031485
+    },
+    {
+      "id": "mfa-not-indexed",
+      "expected": "abstained",
+      "question": "Show the exact AWS CLI command to enable MFA delete on an S3 bucket.",
+      "matchesExpectedStatus": true,
+      "status": "abstained",
+      "reason": "The retrieved documentation does not support a complete answer.",
+      "answer": "The retrieved documentation does not support a complete answer.",
+      "blocks": [],
+      "citationMap": [
+        {
+          "sourceId": "C1",
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "16422d68a95c817a20605eb54e1aa5a892feff27e4bdbf5edfa04670c8cbe118"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "b289d37bbdf7c0394c1689cf7f2f05aabe8afb7f9a652667fe4834f9daf94cb3"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "394a44de79a64513b194a2bf04b4e8e0cebae4f2047dbae7859bf9c45bacff1b"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "2d7cec6254096613f09d0163f1238adf77675ffa75474417682b4ae52c5843c1"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3854f38268298e5cdb0269773b2877c24aefdc661c1c01a143ae5128e51d8063"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1792,
+        "outputTokens": 32,
+        "durationMs": 6741.8379
+      },
+      "elapsedMs": 7200.886200000008
+    }
+  ]
+}

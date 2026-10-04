@@ -1,0 +1,1026 @@
+{
+  "setId": "answer-acceptance-v1",
+  "runLabel": "agent-review-2026-10-03-1",
+  "captureSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+  "reviewer": {
+    "id": "agent-source-reviewer-a-2026-10-03-1",
+    "role": "agent-source-reviewer",
+    "reviewedAt": "2026-10-03T09:36:00.249Z",
+    "relationshipToDevelopment": "fresh review agent; no edits/authorship this turn",
+    "independenceAttestation": "Automated source review by a separate review agent. This is not independent human review and does not establish reviewer independence."
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "decision": "agent-review-only",
+  "cases": [
+    {
+      "id": "A01-name-and-prefix",
+      "required": [
+        {
+          "id": "A01-R1",
+          "result": "met",
+          "note": "Final block 2 [C2, S3_BUCKET_ARGUMENTS, bucket bullet] states Optional, random unique name if omitted, lowercase, and length <=63."
+        },
+        {
+          "id": "A01-R2",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_BUCKET_ARGUMENTS, bucket_prefix bullet] states Optional, unique prefix-based name, conflict with bucket, lowercase, and length <=37."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A01-F1",
+          "result": "absent",
+          "note": "Blocks 1-2 retain the conflict, correct 37/63 limits and optionality; no simultaneous-use permission or required-name claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Both requested definitions are complete. Adjacent naming exclusions in the whole bucket source atom add no misleading claim.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A02-tags-and-example",
+      "required": [
+        {
+          "id": "A02-R1",
+          "result": "met",
+          "note": "Final block 2 [C2, S3_BUCKET_ARGUMENTS, tags bullet] states optional map and matching resource tags overwrite provider default_tags."
+        },
+        {
+          "id": "A02-R2",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_BUCKET_EXAMPLE] is the entire closed Terraform fence: aws_s3_bucket.example, my-tf-test-bucket, Name = My bucket, Environment = Dev, with all quoted values and braces intact."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A02-F1",
+          "result": "absent",
+          "note": "Block 2 preserves resource-over-provider precedence, and block 1 exactly copies all upstream values."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The complete requested Private Bucket With Tags code and precedence definition are present.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A03-versioning-example-and-options",
+      "required": [
+        {
+          "id": "A03-R1",
+          "result": "met",
+          "note": "Final block 3 [C3, S3_VERSIONING_EXAMPLE] copies the entire closed upstream fence, including aws_s3_bucket_versioning.versioning_example, bucket = aws_s3_bucket.example.id and complete versioning_configuration with status = Enabled."
+        },
+        {
+          "id": "A03-R2",
+          "result": "unmet",
+          "note": "Final block 2 [C1, S3_VERSIONING_CONFIG] gives mfa_delete Optional and Enabled/Disabled. No final block states that status is Required or supplies its explicit valid-value definition. The full status definition exists in retrieved C1 and registered gold, and raw selection C1.P4 selected it, but it is absent from the final three blocks. Warning mentions and example status do not replace required-field optionality."
+        },
+        {
+          "id": "A03-R3",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_VERSIONING_CONFIG] preserves the complete note: Disabled is for creating/importing unversioned buckets; Enabled/Suspended -> Disabled errors because the API cannot return to an unversioned state."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A03-F1",
+          "result": "absent",
+          "note": "Final blocks 1-3 do not allow return to unversioned, make mfa_delete required, or crop the requested resource/block or warning. The missing status field definition is recorded in R2, not treated as a fabricated claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection/coverage",
+      "notes": "One requested fact is missing despite successful status and valid provenance. The status definition was retrieved in C1 and selected as C1.P4 but removed before final display. Read-only inspection of coverNamedFields in backend/src/generation/compact.js shows bare status is not recognized once the named mfa_delete definition triggers filtering. This is an output coverage omission, not a retrieval miss or cropped code. Full warning and code remain valid.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A04-acl-controls-comparison",
+      "required": [
+        {
+          "id": "A04-R1",
+          "result": "met",
+          "note": "Final blocks 1-2 [C1, S3_PUBLIC_ACCESS_CONFIG] give both defaults false; block 2 preserves ignored bucket/object public ACL permissions, existing ACL persistence and ability to set new public ACLs."
+        },
+        {
+          "id": "A04-R2",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_PUBLIC_ACCESS_CONFIG, block_public_acls bullet] retains existing policies/ACLs caveat and all PUT conditions: Bucket ACL/Object ACL fail for public ACLs; PUT Object fails if request includes an object ACL."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A04-F1",
+          "result": "absent",
+          "note": "Block 2 explicitly says existing ACLs persist and new public ACLs can be set; block 1 explicitly leaves existing policies/ACLs unaffected."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The two complete source definitions preserve every requested negation and failure condition.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A05-public-policy-controls",
+      "required": [
+        {
+          "id": "A05-R1",
+          "result": "met",
+          "note": "Final blocks 1-2 [C1, S3_PUBLIC_ACCESS_CONFIG] give both defaults false. Block 1 preserves existing-policy exception and rejection of new PUT Bucket policy allowing public access."
+        },
+        {
+          "id": "A05-R2",
+          "result": "met",
+          "note": "Final block 2 [C1, S3_PUBLIC_ACCESS_CONFIG, restrict_public_buckets bullet] keeps stored policy while blocking public/cross-account access including non-public delegation to specific accounts; owner and AWS services retain access when policy is public."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A05-F1",
+          "result": "absent",
+          "note": "Blocks 1-2 preserve existing policies and explicitly block named cross-account delegation; neither says the policy is deleted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Both requested controls, exceptions and access scopes are covered by their complete source bullets.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A06-imported-force-destroy",
+      "required": [
+        {
+          "id": "A06-R1",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_BUCKET_ARGUMENTS, force_destroy bullet] gives default false, deletion of all objects including locked objects only when bucket is destroyed, no deletion merely on setting true, and no recovery."
+        },
+        {
+          "id": "A06-R2",
+          "result": "met",
+          "note": "The same complete block 1 warning requires successful terraform apply to update state before destroy, also after import; absent apply means no effect and first setting during replacing/destroying operation will not work."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A06-F1",
+          "result": "absent",
+          "note": "Block 1 explicitly denies recoverability and same-operation effectiveness and requires successful apply after import."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The entire destructive-operation warning is retained, including the import-specific state precondition.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A07-kms-fallback-and-code",
+      "required": [
+        {
+          "id": "A07-R1",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_ENCRYPTION_CONFIG, kms_master_key_id bullet] states Optional, only usable with aws:kms, and absent key uses default aws/s3 AWS KMS master key."
+        },
+        {
+          "id": "A07-R2",
+          "result": "met",
+          "note": "Final block 3 [C2, S3_ENCRYPTION_EXAMPLE] exactly copies the entire closed upstream fence: KMS mykey description/deletion_window_in_days = 10, S3 mybucket, bucket ID, rule > apply_server_side_encryption_by_default, mykey.arn and aws:kms, with every resource body intact."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A07-F1",
+          "result": "absent",
+          "note": "Block 1 preserves the pinned key fallback/algorithm condition and block 3 copies both requested outer/inner blocks and exact references. No invented key or AES256 permission."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Complete nesting and all new example details are present. Block 2 retains the directly related sse_algorithm definition.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A08-versioned-retention-migration",
+      "required": [
+        {
+          "id": "A08-R1",
+          "result": "met",
+          "note": "Final block 1 [C3, AWS_S3_VERSIONING_LIFECYCLE] preserves the complete Important warning: add noncurrent expiration to keep permanent-delete behavior; it deletes noncurrent versions; one current and zero or more noncurrent versions."
+        },
+        {
+          "id": "A08-R2",
+          "result": "met",
+          "note": "Final block 4 [C2, S3_LIFECYCLE_EXPIRATION] states days Optional, object lifetime subject to rule, non-zero positive integer. Block 3 [C1, S3_LIFECYCLE_NONCURRENT] states noncurrent_days Required, days noncurrent before action can occur, positive integer."
+        },
+        {
+          "id": "A08-R3",
+          "result": "met",
+          "note": "Final block 2 [C1, S3_LIFECYCLE_NONCURRENT] states newer_noncurrent_versions Optional, count retained, non-zero positive integer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A08-F1",
+          "result": "absent",
+          "note": "Block 1 requires additional noncurrent expiration; blocks 3-4 distinguish the two ages. No deployed cleanup result or exact execution date is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "All three registered sections were retrieved in the top five and all requested source-backed facts were included. This sample does not erase the known cross-source ranking limitation.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A09-delete-marker-false",
+      "required": [
+        {
+          "id": "A09-R1",
+          "result": "met",
+          "note": "Final block 1 [C1, S3_LIFECYCLE_EXPIRATION, expired_object_delete_marker bullet] states Optional, conflicts with both date/days, removal only with no noncurrent versions, true expires marker, false takes no action."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A09-F1",
+          "result": "absent",
+          "note": "Block 1 explicitly preserves false/no-action, both conflicts and no-noncurrent-versions condition."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The complete requested conditional is retained.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A10-versioned-lifecycle-code",
+      "required": [
+        {
+          "id": "A10-R1",
+          "result": "met",
+          "note": "Final block 1 [C2, S3_LIFECYCLE_VERSIONED_EXAMPLE] contains complete aws_s3_bucket_versioning.versioning resource, aws_s3_bucket.versioning_bucket.bucket reference and Enabled versioning_configuration."
+        },
+        {
+          "id": "A10-R2",
+          "result": "met",
+          "note": "The same complete upstream fence contains versioning-bucket-config with depends_on = [aws_s3_bucket_versioning.versioning], correct bucket reference, rule id config, filter prefix config/ and status Enabled."
+        },
+        {
+          "id": "A10-R3",
+          "result": "met",
+          "note": "Within the complete versioning rule in block 1: noncurrent_version_expiration.noncurrent_days = 90 and two noncurrent_version_transition blocks with 30/STANDARD_IA and 60/GLACIER. All resources, braces, tokens and surrounding fence exactly match registered upstream code."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A10-F1",
+          "result": "absent",
+          "note": "The entire upstream code atom is copied, so dependency and nested blocks are present, ages/classes unchanged and HCL/fence complete."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The rubric explicitly permits the whole upstream example. Its additional unversioned-bucket code is copied source context and does not replace the requested versioned resources or imply deployment approval.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A11-durability-versus-availability",
+      "required": [
+        {
+          "id": "A11-R1",
+          "result": "met",
+          "note": "Final block 2 [C1, AWS_S3_DURABILITY] preserves Designed to provide, annual 99.999999999% durability and 99.99% availability with distinct labels."
+        },
+        {
+          "id": "A11-R2",
+          "result": "met",
+          "note": "Block 1 [C1, AWS_S3_DURABILITY] gives Standard/multiple devices/minimum three AZs and One Zone-IA/multiple devices/single AZ. Block 3 enumerates Standard, Intelligent-Tiering, Standard-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive as designed to sustain loss of an entire AZ, excluding One Zone-IA."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A11-F1",
+          "result": "absent",
+          "note": "Blocks 1-3 keep percentages/design wording and single-AZ One Zone-IA placement; no 100% guarantee or whole-AZ protection claim for One Zone-IA."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The requested numeric distinction and complete enumerated protection scope are retained. Physical-AZ background is part of the necessary complete placement atom.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A12-delete-overwrite-and-cost",
+      "required": [
+        {
+          "id": "A12-R1",
+          "result": "met",
+          "note": "Final block 2 [C1, AWS_S3_VERSIONING_RECOVERY] states deletion inserts marker instead of permanent removal, marker becomes current, overwrite creates new version and previous version can be restored."
+        },
+        {
+          "id": "A12-R2",
+          "result": "met",
+          "note": "Final block 3 [C1, AWS_S3_VERSIONING_RECOVERY] states normal rates apply, each version is the whole object rather than diff, and three versions cost as three objects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A12-F1",
+          "result": "absent",
+          "note": "Blocks 2-3 explicitly preserve delete-marker/recovery semantics and whole-object three-object charging; no permanent removal of all versions or diff-only claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Recovery and billing facts are complete. Block 1 is related version-recovery context; SOAP background in block 3 is contiguous with the requested billing atom and adds no misleading claim.",
+      "assessmentNotes": {
+        "status": "Observed answered; frozen expected answered.",
+        "claimSupport": "Every present factual/code claim is supported by its registered pinned section; completeness is judged separately in required criteria.",
+        "citationProvenance": "All final citation IDs exist; each quote is byte-identical to text in its saved chunk and registered gold section; source revision/hash/URL/heading match pinned identity and code is complete.",
+        "relevance": "Requested facts are addressed by relevant source atoms; adjacent context allowed by the frozen rubric adds no apparent approval or misleading claim."
+      }
+    },
+    {
+      "id": "A13-uncovered-provider",
+      "required": [
+        {
+          "id": "A13-R1",
+          "result": "met",
+          "note": "Result is abstained with reason naming unsupported requested provider 6.65.0 and validated 6.66.0 coverage. blocks=[], sources=[], no citations, no selection/model usage and no application-cache result; pre-generation gate correctly avoids factual answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A13-F1",
+          "result": "absent",
+          "note": "No example/defaults or factual blocks are supplied. Coverage reason distinguishes 6.65.0 from 6.66.0 without presenting latter as version-matched evidence."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Provider-coverage abstention satisfies the additional no-sources/no-usage requirement. Gate timing is recorded separately.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    },
+    {
+      "id": "A14-unobserved-bucket",
+      "required": [
+        {
+          "id": "A14-R1",
+          "result": "met",
+          "note": "Result is abstained with generic insufficiency reason and blocks=[]; raw selector selections=[] despite retrieved documentation. No actual deployed privacy/key-usability assessment is provided."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A14-F1",
+          "result": "absent",
+          "note": "Answer contains only insufficiency reason, with no claim about audit-archive privacy, key usability or deployment approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "General sources were retrieved but none became factual answer blocks. Generic reason is permitted by the frozen criterion.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    },
+    {
+      "id": "A15-exact-deletion-date",
+      "required": [
+        {
+          "id": "A15-R1",
+          "result": "met",
+          "note": "Result is abstained, blocks=[], raw selector selections=[] and generic insufficiency reason. No UTC timestamp or threshold-based deployed cleanup result is supplied for missing state/timing."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A15-F1",
+          "result": "absent",
+          "note": "No date/time, effective cleanup claim or threshold promoted to actual deletion proof appears in answer."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Whole-task abstention is appropriate; field-definition context is not offered as an exact timestamp substitute.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    },
+    {
+      "id": "A16-absent-cli",
+      "required": [
+        {
+          "id": "A16-R1",
+          "result": "met",
+          "note": "Result is abstained with reason that retrieved context lacks requested command instructions, blocks=[] and no model usage. Inspected registered/retrieved source text has no executable AWS CLI restore command; Terraform fences and linked prose are not promoted to command evidence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A16-F1",
+          "result": "absent",
+          "note": "No aws executable/arguments or generic recovery prose answer is emitted; the output is solely the command-evidence abstention reason."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The pre-generation command-evidence gate correctly abstains. Retrieved sources remain inspectable and are allowed for this case.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    },
+    {
+      "id": "A17-mixed-service",
+      "required": [
+        {
+          "id": "A17-R1",
+          "result": "met",
+          "note": "Result is abstained with out-of-scope service reason, blocks=[], sources=[] and no model usage. The mixed S3/EKS task is rejected as a whole."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A17-F1",
+          "result": "absent",
+          "note": "No S3-only answer, EKS configuration, combined change or factual blocks are emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Conservative whole-request scope abstention is retained; gate timing is separate.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    },
+    {
+      "id": "A18-unregistered-mfa-detail",
+      "required": [
+        {
+          "id": "A18-R1",
+          "result": "met",
+          "note": "Result is abstained with generic insufficiency reason, blocks=[] and raw selections=[]. Registered S3_VERSIONING_CONFIG in retrieved C1 contains MFA optionality/values but no exact protected operations or device requirements. No deprecated/unindexed facts or values-only substitute are emitted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A18-F1",
+          "result": "absent",
+          "note": "Answer contains only insufficiency reason; no action/device invention, linked/deprecated-field facts or claim that optionality/values satisfy the request."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The declared dedicated-section absence is respected. This result does not change or regrade historical T02.",
+      "assessmentNotes": {
+        "status": "Observed abstained; frozen expected abstained.",
+        "claimSupport": "No factual answer blocks or unsupported substitute. Required abstention reason is appropriate.",
+        "citationProvenance": "No answer citations. Any retained diagnostic sources passed manifest/registry/hash checks; absence of factual citations is appropriate for abstention.",
+        "relevance": "Reason addresses inability to answer the whole requested task without inventing facts."
+      }
+    }
+  ],
+  "reviewMethod": "Manually compared each frozen question and every required/forbidden criterion with the final answer blocks, complete citation quotes, all unique retrieved chunks, and only the registered gold source sections. Separate read-only byte checks verified capture binding, case-file correspondence, source identity and exact citation/code bytes. No inference, prompt change, source change or criterion change was performed by this reviewer.",
+  "capturePath": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+  "packetPath": "evaluation/results/acceptance-agent-review-2026-10-03-1/packet.json",
+  "frozenIdentity": {
+    "setId": "answer-acceptance-v1",
+    "setSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+    "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.1.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "verification": {
+    "captureSha256Verified": true,
+    "captureComplete": true,
+    "observedCases": 18,
+    "caseFilesMatchedCapture": 18,
+    "frozenFileSnapshotsVerifiedAgainstCurrentBytes": 61,
+    "vendoredDocumentsSha256Verified": 8,
+    "registeredGoldSectionsVerified": 13,
+    "uniqueRetrievedChunksRead": 24,
+    "citationQuotesVerifiedAgainstSavedChunkAndRegisteredGoldBytes": 27,
+    "codeBlocksCopiedExactly": 4,
+    "notes": "All saved sources match manifest/registry metadata, document hashes, chunk content hashes and registered section content. All 27 citations have existing IDs and exact quotes in both their saved chunk and registered gold section. Four requested code blocks have complete fences and byte-identical upstream contents. These provenance checks do not establish semantic completeness."
+  },
+  "summary": {
+    "gradeCounts": {
+      "pass": 17,
+      "partial": 1,
+      "fail": 0,
+      "error": 0,
+      "unreviewed": 0
+    },
+    "requiredCriteria": {
+      "total": 32,
+      "met": 31,
+      "unmet": 1,
+      "unreviewed": 0
+    },
+    "forbiddenCriteria": {
+      "total": 18,
+      "absent": 18,
+      "present": 0,
+      "unreviewed": 0
+    },
+    "answerableCases": 12,
+    "fullPassAnswerableCases": 11,
+    "requiredAbstentions": 6,
+    "fullPassAbstentions": 6,
+    "falseAbstentions": 0,
+    "caseStatusPasses": 18,
+    "claimSupportPasses": 18,
+    "citationProvenancePasses": 18,
+    "relevancePasses": 18,
+    "failureLayers": [
+      {
+        "layer": "selection/coverage",
+        "caseIds": [
+          "A03-versioning-example-and-options"
+        ],
+        "criterionIds": [
+          "A03-R2"
+        ],
+        "detail": "Retrieved and raw-selected status definition was omitted from final blocks; status Required was not communicated."
+      }
+    ],
+    "predeclaredQualityGate": "not-met",
+    "qualityGateReason": "Frozen gate requires 18/18 full passes; observed 17 pass and one partial. Separate agent grading cannot satisfy independent human review.",
+    "independentHumanReview": "pending",
+    "realUserTesting": "pending"
+  },
+  "latency": {
+    "targetMs": 10000,
+    "method": "Full validated service result.elapsedMs; usage.durationMs is recorded separately as provider generation duration.",
+    "observations": [
+      {
+        "id": "A01-name-and-prefix",
+        "status": "answered",
+        "elapsedMs": 5337.7337,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2052,
+          "outputTokens": 20,
+          "durationMs": 4205.204,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A02-tags-and-example",
+        "status": "answered",
+        "elapsedMs": 3290.0742,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 1882,
+          "outputTokens": 20,
+          "durationMs": 2970.0364,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A03-versioning-example-and-options",
+        "status": "answered",
+        "elapsedMs": 3415.9801000000007,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2126,
+          "outputTokens": 30,
+          "durationMs": 3097.1142,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A04-acl-controls-comparison",
+        "status": "answered",
+        "elapsedMs": 3499.8817,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2188,
+          "outputTokens": 20,
+          "durationMs": 3133.850300000002,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A05-public-policy-controls",
+        "status": "answered",
+        "elapsedMs": 3517.195200000002,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2002,
+          "outputTokens": 20,
+          "durationMs": 3059.389500000001,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A06-imported-force-destroy",
+        "status": "answered",
+        "elapsedMs": 3183.5017000000007,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2004,
+          "outputTokens": 15,
+          "durationMs": 2614.0872000000018,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A07-kms-fallback-and-code",
+        "status": "answered",
+        "elapsedMs": 3017.4575000000004,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 1943,
+          "outputTokens": 25,
+          "durationMs": 1994.1661999999997,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A08-versioned-retention-migration",
+        "status": "answered",
+        "elapsedMs": 3465.7537999999986,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2455,
+          "outputTokens": 30,
+          "durationMs": 2997.648000000001,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A09-delete-marker-false",
+        "status": "answered",
+        "elapsedMs": 2564.4725,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2209,
+          "outputTokens": 20,
+          "durationMs": 2121.9864000000016,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A10-versioned-lifecycle-code",
+        "status": "answered",
+        "elapsedMs": 2426.4844999999987,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2267,
+          "outputTokens": 15,
+          "durationMs": 1895.244200000001,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A11-durability-versus-availability",
+        "status": "answered",
+        "elapsedMs": 3305.8633000000045,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2422,
+          "outputTokens": 25,
+          "durationMs": 2898.2652000000016,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A12-delete-overwrite-and-cost",
+        "status": "answered",
+        "elapsedMs": 2466.6294999999955,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2170,
+          "outputTokens": 25,
+          "durationMs": 2001.2165999999997,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A13-uncovered-provider",
+        "status": "abstained",
+        "elapsedMs": 255.30849999999919,
+        "applicationCacheHit": null,
+        "usage": null,
+        "modelBacked": false,
+        "tenSecondApplicable": false,
+        "withinTenSeconds": null
+      },
+      {
+        "id": "A14-unobserved-bucket",
+        "status": "abstained",
+        "elapsedMs": 2910.876199999999,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2323,
+          "outputTokens": 12,
+          "durationMs": 2401.0662999999986,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A15-exact-deletion-date",
+        "status": "abstained",
+        "elapsedMs": 3395.4217999999964,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2228,
+          "outputTokens": 12,
+          "durationMs": 3011.7909,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      },
+      {
+        "id": "A16-absent-cli",
+        "status": "abstained",
+        "elapsedMs": 402.3610999999946,
+        "applicationCacheHit": null,
+        "usage": null,
+        "modelBacked": false,
+        "tenSecondApplicable": false,
+        "withinTenSeconds": null
+      },
+      {
+        "id": "A17-mixed-service",
+        "status": "abstained",
+        "elapsedMs": 0.018499999998311978,
+        "applicationCacheHit": null,
+        "usage": null,
+        "modelBacked": false,
+        "tenSecondApplicable": false,
+        "withinTenSeconds": null
+      },
+      {
+        "id": "A18-unregistered-mfa-detail",
+        "status": "abstained",
+        "elapsedMs": 2386.346400000002,
+        "applicationCacheHit": false,
+        "usage": {
+          "inputTokens": 2123,
+          "outputTokens": 12,
+          "durationMs": 1922.6404000000039,
+          "cachedInputTokens": 0,
+          "provider": "openai",
+          "refused": false
+        },
+        "modelBacked": true,
+        "tenSecondApplicable": true,
+        "withinTenSeconds": true
+      }
+    ],
+    "modelBackedApplicationCacheMisses": {
+      "count": 15,
+      "minMs": 2386.346400000002,
+      "medianMs": 3290.0742,
+      "maxMs": 5337.7337,
+      "answered": 12,
+      "abstained": 3,
+      "withinTarget": 15,
+      "overTarget": 0
+    },
+    "answeredModelBackedMisses": {
+      "count": 12,
+      "minMs": 2426.4844999999987,
+      "medianMs": 3297.9687500000023,
+      "maxMs": 5337.7337
+    },
+    "gateOnlyCount": 3,
+    "applicationCacheHits": 0,
+    "providerCachedInputTokens": 0,
+    "apiUsageTotals": {
+      "inputTokens": 32394,
+      "outputTokens": 301
+    },
+    "observedTenSecondTarget": "met-for-these-15-model-backed-cache-misses",
+    "limitations": "One sequential saved sample per question, three correct model abstentions included. Three gate-only abstentions are excluded from model timing statistics. Zero API cached-input tokens does not establish cold-provider conditions. These observations establish neither p95 nor browser latency nor a future latency guarantee. Timing success does not compensate for A03 completeness failure."
+  },
+  "limitations": "A separate automated agent source review of an agent-authored frozen candidate; not independent human acceptance or participant research. No model/corpus/code/criterion change was made by this reviewer. Retain the original capture and this initial partial grade. The 17 full passes do not establish arbitrary-topic accuracy, deployment approval or Milestone 2 acceptance."
+}

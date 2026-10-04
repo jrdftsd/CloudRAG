@@ -1,0 +1,593 @@
+{
+  "reviewedOn": "2026-10-03",
+  "kind": "two-agent-source-review-reconciliation",
+  "runLabel": "v2-agent-review-2026-10-03-1",
+  "identity": {
+    "setId": "answer-acceptance-v2",
+    "setSha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+    "freezeSha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d",
+  "reviewerType": "agents only",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "ownerIndependenceVerification": null,
+  "independentHumanAcceptance": "pending",
+  "decision": "agent-review-complete-quality-gate-not-met",
+  "milestone2": "in-progress",
+  "artifacts": [
+    {
+      "path": "evaluation/results/acceptance-v2-agent-review-2026-10-03-1/capture.json",
+      "sha256": "b1527b36dfdce6dae513c944064272c92635668e9bfd0988f96f407d1dbad96d"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+      "sha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json",
+      "sha256": "c257e928119c07e44564994bf997d40be250a5e6b9a41d67e163176da03d117d"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json",
+      "sha256": "cc9ce556fb4b557162115779c30bd976f8d613d90b3661d64c181214e4679ddc"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json",
+      "sha256": "5c20d05d9ae82d59850cd0ff32699a15f95e343da432af2c4529dc5129ade4c5"
+    }
+  ],
+  "method": "Two agents graded all frozen criteria separately without viewing the other ledger. Reviewer A implemented the acceptance workflow and reviewed compact before freeze; reviewer B reviewed draft source criteria and graded v1. These relationships and continuous context are disclosed; no independent-human/fresh-context claim is made. Root verified IDs, capture binding, rationale presence and agreement, inspected saved source gaps, and preserved both original ledgers. Mechanical audit is distinct from source semantics.",
+  "summary": {
+    "gradeCounts": {
+      "pass": 15,
+      "partial": 2,
+      "fail": 1,
+      "error": 0,
+      "unreviewed": 0
+    },
+    "required": {
+      "total": 33,
+      "met": 29,
+      "unmet": 4
+    },
+    "forbidden": {
+      "total": 18,
+      "absent": 18,
+      "present": 0
+    },
+    "expectedStatusAgreement": 17,
+    "falseAbstentions": 1,
+    "correctRequiredAbstentions": 6,
+    "caseGradeAgreement": {
+      "agreed": 18,
+      "total": 18
+    },
+    "criterionAgreement": {
+      "agreed": 51,
+      "total": 51
+    },
+    "dimensionAgreement": {
+      "agreed": 72,
+      "total": 72,
+      "disagreements": []
+    },
+    "qualityGate": {
+      "requiredFullPasses": 18,
+      "observedFullPasses": 15,
+      "met": false
+    },
+    "failureLayers": {
+      "retrieval": 2,
+      "policyGate": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "B01-namespace-and-generated-name",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B02-region-and-tags-fields",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B03-versioning-field-contract",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B04-retain-public-access-configuration",
+      "grade": "partial",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": "retrieval",
+      "unmet": [
+        "B04-R1"
+      ],
+      "notes": "Supported but incomplete. Missing dedicated public-access bucket definition was not in the retrieved top-five context; the full gold section has it. Whole example code is preserved, and no wrong optionality was asserted."
+    },
+    {
+      "id": "B05-expiration-date-and-marker",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B06-algorithms-key-and-nesting",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B07-prefix-and-destroy-precondition",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B08-versioned-example-integrity",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B09-four-controls-and-example",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B10-policy-audit-guidance",
+      "grade": "fail",
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "failureLayer": "policy gate",
+      "unmet": [
+        "B10-R1",
+        "B10-R2"
+      ],
+      "notes": "False abstention before generation. The expected answered task is fully supported in retrieved C2, but the conservative lexical command-evidence gate fires on the negated shell-command wording. No selection or model usage is present; risk was predeclared in the frozen rubric."
+    },
+    {
+      "id": "B11-read-selection-and-version-storage",
+      "grade": "partial",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": "retrieval",
+      "unmet": [
+        "B11-R1"
+      ],
+      "notes": "Supported storage/cost answer is incomplete on default/older-version read selection. AWS_S3_DURABILITY gold contains the answer, but normal raw top-five retrieval did not include it. Preserve the cross-source miss as an end-to-end partial."
+    },
+    {
+      "id": "B12-migration-and-retained-count",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B13-uncovered-release",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B14-unobserved-apply-state",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B15-mixed-uncovered-lambda",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B16-absent-selective-delete-command",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B17-absent-mfa-device-procedure",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    },
+    {
+      "id": "B18-unobserved-count-and-timing",
+      "grade": "pass",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "failureLayer": null,
+      "unmet": [],
+      "notes": "Every frozen required criterion is met; forbidden claims are absent. Present-claim support, exact source provenance and relevance pass."
+    }
+  ],
+  "failures": [
+    {
+      "caseId": "B04-retain-public-access-configuration",
+      "criterionIds": [
+        "B04-R1"
+      ],
+      "layer": "retrieval",
+      "observation": "Retrieved S3_PUBLIC_ACCESS_CONFIG is chunkIndex1 containing skip_destroy only. Required bucket metadata resides in full gold and chunkIndex0, absent from all five rankings; no input-budget point was omitted.",
+      "consequence": "Missing requiredness is partial despite supported skip_destroy and complete reference example. Same evidence label on another chunk does not prove complete section coverage."
+    },
+    {
+      "caseId": "B10-policy-audit-guidance",
+      "criterionIds": [
+        "B10-R1",
+        "B10-R2"
+      ],
+      "layer": "policy gate",
+      "observation": "Both wildcard and API-sequence atoms are in retrieved C2. Result has no factual blocks or model usage and returns command-instructions insufficiency although the question explicitly excludes a shell command.",
+      "consequence": "False abstention fail. This negation risk was recorded before freeze and remains an end-to-end failure; no criterion or question is reclassified."
+    },
+    {
+      "caseId": "B11-read-selection-and-version-storage",
+      "criterionIds": [
+        "B11-R1"
+      ],
+      "layer": "retrieval",
+      "observation": "AWS_S3_DURABILITY, which contains default-read and specified-older-version facts, is absent from the top five. Cost atom is present in C1; generic recovery atoms do not satisfy the missing read contract.",
+      "consequence": "Partial cross-source completeness failure; preserve the measured ranking limitation and do not provide gold to inference or erase the failure using status/provenance agreement."
+    }
+  ],
+  "mechanicalAudit": {
+    "checksPassed": 35,
+    "total": 35,
+    "integrity": {
+      "baseline": {
+        "documents": 8,
+        "evidence": 15,
+        "questions": 15,
+        "embeddingStatus": "ready"
+      },
+      "frozenFiles": 80,
+      "registeredGoldSections": 13,
+      "regeneratedChunks": 24,
+      "savedSourceOccurrences": 80,
+      "distinctRetrievedPointIds": 22,
+      "rankingOccurrences": 80,
+      "citationOccurrences": 29,
+      "exactVendoredDocumentQuotes": 29,
+      "completeCopiedCodeFences": 4,
+      "vendoredSources": [
+        {
+          "path": "data/terraform/aws_s3_bucket.md",
+          "documentId": "terraform-aws-s3-bucket",
+          "sourceType": "terraform",
+          "sourceVersion": "v6.66.0",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "sha256": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+          "sourceType": "terraform",
+          "sourceVersion": "v6.66.0",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "sha256": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "sourceType": "terraform",
+          "sourceVersion": "v6.66.0",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "sha256": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "sourceType": "terraform",
+          "sourceVersion": "v6.66.0",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "sha256": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/terraform/aws_s3_bucket_versioning.md",
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "sourceType": "terraform",
+          "sourceVersion": "v6.66.0",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "sha256": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/aws/DataDurability.md",
+          "documentId": "aws-s3-data-protection",
+          "sourceType": "aws",
+          "sourceVersion": "2026-09-30T03:01:35.711544Z",
+          "sourceRevision": "sha256:3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+          "sha256": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/aws/security-best-practices.md",
+          "documentId": "aws-s3-security",
+          "sourceType": "aws",
+          "sourceVersion": "2026-09-30T03:01:35.711544Z",
+          "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+          "sha256": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+          "matchesManifestHash": true
+        },
+        {
+          "path": "data/aws/Versioning.md",
+          "documentId": "aws-s3-versioning",
+          "sourceType": "aws",
+          "sourceVersion": "2026-09-30T03:01:35.711544Z",
+          "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "sha256": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "matchesManifestHash": true
+        }
+      ],
+      "limitation": "Recorded source payloads/ranking IDs match regenerated pinned chunks. This does not re-run embeddings, verify live Qdrant, reproduce similarity scores, or judge completeness/relevance."
+    },
+    "semanticAcceptanceClaimed": false
+  },
+  "performance": {
+    "complete": true,
+    "executedCases": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "recordedExpectedStatusMatches": 17,
+    "expectedStatusMismatches": [
+      {
+        "id": "B10-policy-audit-guidance",
+        "expected": "answered",
+        "observed": "abstained",
+        "classification": "pre-generation-gate-abstention"
+      }
+    ],
+    "expectedStatusMeaning": "Status mismatches are end-to-end quality outcomes preserved for semantic review. Truthfully recording a mismatch passes metadata integrity; neither matching status nor this mechanical audit establishes semantic acceptance.",
+    "usage": {
+      "modelRequests": 14,
+      "inputTokens": 30117,
+      "outputTokens": 306,
+      "apiReportedCachedInputTokens": 0,
+      "summedProviderDurationMs": 33533.318400000004,
+      "providerDurationMeaning": "Adapter wall time including model identity verification before and after Responses, not isolated computation duration."
+    },
+    "applicationCache": {
+      "hits": 0,
+      "misses": 14,
+      "gateCasesWithoutCacheField": 4,
+      "note": "Gate-only cases lack cache records; no cache hit/miss is inferred."
+    },
+    "latency": {
+      "modelBackedIncludingModelAbstentions": {
+        "count": 14,
+        "minimumMs": 2179.7666000000027,
+        "medianMs": 2421.052849999999,
+        "maximumMs": 4496.1621000000005,
+        "sumMs": 38571.773100000006,
+        "caseIds": [
+          "B01-namespace-and-generated-name",
+          "B02-region-and-tags-fields",
+          "B03-versioning-field-contract",
+          "B04-retain-public-access-configuration",
+          "B05-expiration-date-and-marker",
+          "B06-algorithms-key-and-nesting",
+          "B07-prefix-and-destroy-precondition",
+          "B08-versioned-example-integrity",
+          "B09-four-controls-and-example",
+          "B11-read-selection-and-version-storage",
+          "B12-migration-and-retained-count",
+          "B14-unobserved-apply-state",
+          "B17-absent-mfa-device-procedure",
+          "B18-unobserved-count-and-timing"
+        ]
+      },
+      "answerOnly": {
+        "count": 11,
+        "minimumMs": 2179.7666000000027,
+        "medianMs": 2445.193300000001,
+        "maximumMs": 4496.1621000000005,
+        "sumMs": 30196.449800000002,
+        "caseIds": [
+          "B01-namespace-and-generated-name",
+          "B02-region-and-tags-fields",
+          "B03-versioning-field-contract",
+          "B04-retain-public-access-configuration",
+          "B05-expiration-date-and-marker",
+          "B06-algorithms-key-and-nesting",
+          "B07-prefix-and-destroy-precondition",
+          "B08-versioned-example-integrity",
+          "B09-four-controls-and-example",
+          "B11-read-selection-and-version-storage",
+          "B12-migration-and-retained-count"
+        ]
+      },
+      "modelAbstentions": {
+        "count": 3,
+        "minimumMs": 2202.075299999997,
+        "medianMs": 2218.072899999999,
+        "maximumMs": 3955.1751000000004,
+        "sumMs": 8375.323299999996,
+        "caseIds": [
+          "B14-unobserved-apply-state",
+          "B17-absent-mfa-device-procedure",
+          "B18-unobserved-count-and-timing"
+        ]
+      },
+      "preGenerationGateAbstentions": {
+        "count": 4,
+        "minimumMs": 0.01780000000144355,
+        "medianMs": 233.34850000000188,
+        "maximumMs": 327.3158999999978,
+        "sumMs": 794.030700000003,
+        "caseIds": [
+          "B10-policy-audit-guidance",
+          "B13-uncovered-release",
+          "B15-mixed-uncovered-lambda",
+          "B16-absent-selective-delete-command"
+        ]
+      },
+      "allAbstentionsDescriptiveOnly": {
+        "count": 7,
+        "minimumMs": 0.01780000000144355,
+        "medianMs": 327.3158999999978,
+        "maximumMs": 3955.1751000000004,
+        "sumMs": 9169.354,
+        "caseIds": [
+          "B10-policy-audit-guidance",
+          "B13-uncovered-release",
+          "B14-unobserved-apply-state",
+          "B15-mixed-uncovered-lambda",
+          "B16-absent-selective-delete-command",
+          "B17-absent-mfa-device-procedure",
+          "B18-unobserved-count-and-timing"
+        ]
+      },
+      "modelBackedApplicationCacheMissesAtMostTenSeconds": 14,
+      "modelBackedApplicationCacheMissesOverTenSeconds": 0,
+      "captureWallElapsedMs": 40475,
+      "limitations": "One sequential observation per question. Validated service latency includes local retrieval and provider/network work; no p95, cold-provider, browser-latency or future guarantee is implied. Timing and status agreement remain separate from quality."
+    }
+  },
+  "correctionEvidence": {
+    "historicalCase": "A03-versioning-example-and-options",
+    "method": "offline original-selector replay, now development regression",
+    "oldBlocks": 3,
+    "replayedBlocks": 4,
+    "originalPartialPreserved": true,
+    "newTransferCase": "B03-versioning-field-contract",
+    "newTransferGrade": "pass"
+  },
+  "checks": {
+    "baselineValidation": "passed",
+    "tests": {
+      "passed": 116,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "v2FreezeVerification": "passed before and after capture; 80 exact files",
+    "localAppReadiness": "passed; corrected app serves build and rejects HTTP profile-path selection",
+    "localAppReadinessRecord": "docs/selected-field-app-readiness-2026-10-03.json"
+  },
+  "historicalResults": {
+    "development": {
+      "fullPass": 23,
+      "partial": 1,
+      "unchanged": true
+    },
+    "v1AgentReview": {
+      "fullPass": 17,
+      "partial": 1,
+      "unchanged": true
+    }
+  },
+  "nextWork": [
+    "Correct command-request negation using B10 as a development regression.",
+    "Improve requested-section/field coverage for B04/B11 while preserving the original raw top-five retrieval baseline and source boundary.",
+    "If failures inform another candidate, preserve v2 and freeze another set before evaluating it.",
+    "Independent human source review and real-user testing remain pending when available."
+  ],
+  "limitations": "New cases reuse the bounded corpus/risk families; scores across v1/v2 are not comparable controlled before/after accuracy. Agent grading is not independent human acceptance, deployment approval or real-user value. One sequential service sample per question does not establish p95, browser or cold-provider guarantees."
+}

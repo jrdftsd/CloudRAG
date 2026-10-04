@@ -1,0 +1,1586 @@
+{
+  "verifiedAt": "2026-10-01T09:39:44.431Z",
+  "kind": "synthetic-development-check",
+  "realParticipantCount": 0,
+  "method": "documented_rule",
+  "ruleVersion": "1.0.0",
+  "providerVersion": "6.66.0",
+  "count": 42,
+  "distinctCases": 14,
+  "firstResponseMs": 60.44449999999998,
+  "medianResponseMs": 11.514199999999988,
+  "minResponseMs": 5.128999999999905,
+  "maxResponseMs": 60.44449999999998,
+  "invalidInputRejected": true,
+  "results": [
+    {
+      "round": 0,
+      "caseId": "R4_current_only",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "absent",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_gap",
+      "status": "requirement_gap",
+      "responseMs": 60.44449999999998,
+      "serverMs": 14.598900000011781,
+      "issues": [
+        {
+          "code": "missing_noncurrent_block",
+          "message": "This supplied proposal lacks a noncurrent_version_expiration block for your 30-day requirement; expiration.days is not a substitute.",
+          "sourceIds": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "matching_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "threshold_matches",
+      "status": "threshold_matches",
+      "responseMs": 9.219999999999999,
+      "serverMs": 5.42269999999553,
+      "issues": [],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "earlier_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 15,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.759999999999991,
+      "serverMs": 5.127500000002328,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 15; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "later_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 15.181999999999988,
+      "serverMs": 5.3263999999908265,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "retained_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": 3,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.33789999999999,
+      "serverMs": 4.72630000000936,
+      "issues": [
+        {
+          "code": "retained_newer_versions",
+          "message": "Proposed newer_noncurrent_versions = 3 retains noncurrent versions by count. That qualifier conflicts with the supplied requirement to use the age threshold without retaining newer versions by count. Matching days alone is insufficient.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unknown_state",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Unknown",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.907999999999959,
+      "serverMs": 4.713799999997718,
+      "issues": [],
+      "missingInformation": [
+        "The observed bucket versioning state; it is not detected from your configuration."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unknown_block",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "unknown",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 13.324799999999982,
+      "serverMs": 4.515599999984261,
+      "issues": [],
+      "missingInformation": [
+        "Whether the reviewed proposal contains a noncurrent_version_expiration block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unknown_days",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.487599999999986,
+      "serverMs": 4.073899999988498,
+      "issues": [],
+      "missingInformation": [
+        "The proposed noncurrent_days value in the reviewed block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unknown_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 22.13439999999997,
+      "serverMs": 4.5363000000070315,
+      "issues": [],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unknown_requirement",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": null,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.191400000000044,
+      "serverMs": 4.030100000003586,
+      "issues": [],
+      "missingInformation": [
+        "Your required noncurrent age threshold, in days, without retaining newer noncurrent versions by count."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "unsupported_provider",
+      "input": {
+        "providerVersion": "5.86.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_version",
+      "status": "unsupported_version",
+      "responseMs": 21.328300000000013,
+      "serverMs": 4.503900000010617,
+      "issues": [],
+      "missingInformation": [
+        "Documentation and a reviewed check for your selected provider version."
+      ],
+      "sourceHashes": []
+    },
+    {
+      "round": 0,
+      "caseId": "suspended_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Suspended",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 11.682199999999966,
+      "serverMs": 4.356499999994412,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "disabled_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Disabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 21.526899999999955,
+      "serverMs": 4.630999999993946,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "caseId": "partial_conflict",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.293700000000001,
+      "serverMs": 4.106200000009267,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "R4_current_only",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "absent",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_gap",
+      "status": "requirement_gap",
+      "responseMs": 12.33850000000001,
+      "serverMs": 4.8734999999869615,
+      "issues": [
+        {
+          "code": "missing_noncurrent_block",
+          "message": "This supplied proposal lacks a noncurrent_version_expiration block for your 30-day requirement; expiration.days is not a substitute.",
+          "sourceIds": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "matching_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "threshold_matches",
+      "status": "threshold_matches",
+      "responseMs": 15.151700000000005,
+      "serverMs": 4.343600000021979,
+      "issues": [],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "earlier_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 15,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.66029999999995,
+      "serverMs": 4.497700000007171,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 15; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "later_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.836000000000013,
+      "serverMs": 4.158199999976205,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "retained_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": 3,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 21.80189999999999,
+      "serverMs": 4.3818000000028405,
+      "issues": [
+        {
+          "code": "retained_newer_versions",
+          "message": "Proposed newer_noncurrent_versions = 3 retains noncurrent versions by count. That qualifier conflicts with the supplied requirement to use the age threshold without retaining newer versions by count. Matching days alone is insufficient.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unknown_state",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Unknown",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.832400000000007,
+      "serverMs": 3.7932999999902677,
+      "issues": [],
+      "missingInformation": [
+        "The observed bucket versioning state; it is not detected from your configuration."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unknown_block",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "unknown",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.313599999999951,
+      "serverMs": 4.381200000003446,
+      "issues": [],
+      "missingInformation": [
+        "Whether the reviewed proposal contains a noncurrent_version_expiration block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unknown_days",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 15.831500000000005,
+      "serverMs": 4.368799999996554,
+      "issues": [],
+      "missingInformation": [
+        "The proposed noncurrent_days value in the reviewed block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unknown_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.724800000000016,
+      "serverMs": 4.567099999985658,
+      "issues": [],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unknown_requirement",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": null,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.150700000000029,
+      "serverMs": 3.763600000005681,
+      "issues": [],
+      "missingInformation": [
+        "Your required noncurrent age threshold, in days, without retaining newer noncurrent versions by count."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "unsupported_provider",
+      "input": {
+        "providerVersion": "5.86.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_version",
+      "status": "unsupported_version",
+      "responseMs": 16.623700000000042,
+      "serverMs": 4.805800000001909,
+      "issues": [],
+      "missingInformation": [
+        "Documentation and a reviewed check for your selected provider version."
+      ],
+      "sourceHashes": []
+    },
+    {
+      "round": 1,
+      "caseId": "suspended_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Suspended",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 11.37749999999994,
+      "serverMs": 4.223100000002887,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "disabled_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Disabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 21.786199999999894,
+      "serverMs": 4.605799999990268,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "caseId": "partial_conflict",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.215100000000007,
+      "serverMs": 4.028200000000652,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "R4_current_only",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "absent",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_gap",
+      "status": "requirement_gap",
+      "responseMs": 22.178199999999947,
+      "serverMs": 4.825899999996182,
+      "issues": [
+        {
+          "code": "missing_noncurrent_block",
+          "message": "This supplied proposal lacks a noncurrent_version_expiration block for your 30-day requirement; expiration.days is not a substitute.",
+          "sourceIds": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "matching_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "threshold_matches",
+      "status": "threshold_matches",
+      "responseMs": 11.160200000000032,
+      "serverMs": 4.089800000016112,
+      "issues": [],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "earlier_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 15,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 21.91809999999998,
+      "serverMs": 4.649399999994785,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 15; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "later_threshold",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.54079999999999,
+      "serverMs": 4.374400000000605,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "retained_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": 3,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 21.41210000000001,
+      "serverMs": 4.370699999999488,
+      "issues": [
+        {
+          "code": "retained_newer_versions",
+          "message": "Proposed newer_noncurrent_versions = 3 retains noncurrent versions by count. That qualifier conflicts with the supplied requirement to use the age threshold without retaining newer versions by count. Matching days alone is insufficient.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unknown_state",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Unknown",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.080799999999954,
+      "serverMs": 4.176399999996647,
+      "issues": [],
+      "missingInformation": [
+        "The observed bucket versioning state; it is not detected from your configuration."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unknown_block",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "unknown",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.895299999999907,
+      "serverMs": 4.2515000000130385,
+      "issues": [],
+      "missingInformation": [
+        "Whether the reviewed proposal contains a noncurrent_version_expiration block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unknown_days",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 16.1798,
+      "serverMs": 4.735899999999674,
+      "issues": [],
+      "missingInformation": [
+        "The proposed noncurrent_days value in the reviewed block."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unknown_count",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.612500000000068,
+      "serverMs": 4.279500000004191,
+      "issues": [],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unknown_requirement",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": null,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 21.375,
+      "serverMs": 4.188200000004144,
+      "issues": [],
+      "missingInformation": [
+        "Your required noncurrent age threshold, in days, without retaining newer noncurrent versions by count."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "unsupported_provider",
+      "input": {
+        "providerVersion": "5.86.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_version",
+      "status": "unsupported_version",
+      "responseMs": 5.128999999999905,
+      "serverMs": 4.07139999998617,
+      "issues": [],
+      "missingInformation": [
+        "Documentation and a reviewed check for your selected provider version."
+      ],
+      "sourceHashes": []
+    },
+    {
+      "round": 2,
+      "caseId": "suspended_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Suspended",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 6.378100000000018,
+      "serverMs": 4.017399999982445,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "disabled_context",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Disabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "unsupported_context",
+      "status": "unsupported_context",
+      "responseMs": 21.51940000000002,
+      "serverMs": 4.446600000024773,
+      "issues": [],
+      "missingInformation": [
+        "A review covering your supplied versioning context; do not change the state merely to obtain a result."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "caseId": "partial_conflict",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 30,
+        "currentExpirationDays": 30,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 60,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "synthetic/retention.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.873199999999997,
+      "serverMs": 3.7124999999941792,
+      "issues": [
+        {
+          "code": "day_mismatch",
+          "message": "Proposed noncurrent_days = 60; your supplied requirement is an age threshold of 30 days. This check uses an exact threshold comparison, not a maximum or minimum retention policy.",
+          "sourceIds": [
+            "L2"
+          ]
+        }
+      ],
+      "missingInformation": [
+        "Whether newer_noncurrent_versions is configured, and its retained-version count if it is."
+      ],
+      "sourceHashes": [
+        {
+          "sourceId": "L1",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L2",
+          "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+        },
+        {
+          "sourceId": "L3",
+          "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+        }
+      ]
+    }
+  ]
+}

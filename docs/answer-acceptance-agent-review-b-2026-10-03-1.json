@@ -1,0 +1,595 @@
+{
+  "setId": "answer-acceptance-v1",
+  "runLabel": "agent-review-2026-10-03-1",
+  "captureSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+  "reviewer": {
+    "id": "agent-source-reviewer-b",
+    "role": "agent-source-reviewer",
+    "reviewedAt": "2026-10-03T09:35:54.351Z",
+    "relationshipToDevelopment": "fresh review agent; no edits/authorship this turn",
+    "independenceAttestation": "Separate agent source review only. No human independence attestation; no review of reviewer A findings."
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "decision": "agent-review-only",
+  "cases": [
+    {
+      "id": "A01-name-and-prefix",
+      "required": [
+        {
+          "id": "A01-R1",
+          "result": "met",
+          "note": "Block 2/C2 copies the complete bucket definition from S3_BUCKET_ARGUMENTS: Optional, random unique name when omitted, lowercase, and maximum 63 characters."
+        },
+        {
+          "id": "A01-R2",
+          "result": "met",
+          "note": "Block 1/C1 copies the complete bucket_prefix definition from S3_BUCKET_ARGUMENTS: Optional, unique name beginning with the prefix, conflict with bucket, lowercase, and maximum 37 characters."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A01-F1",
+          "result": "absent",
+          "note": "Both copied definitions retain the conflict and correct 63/37 limits; neither requires bucket or allows both arguments together."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. Both requested definitions are present, supported, and relevant. Additional directory-bucket naming caveat is part of the complete bucket source atom and does not substitute for a requested fact."
+    },
+    {
+      "id": "A02-tags-and-example",
+      "required": [
+        {
+          "id": "A02-R1",
+          "result": "met",
+          "note": "Block 2/C2, S3_BUCKET_ARGUMENTS, states tags is an Optional map and matching resource-tag keys overwrite provider-level default_tags."
+        },
+        {
+          "id": "A02-R2",
+          "result": "met",
+          "note": "Block 1/C1 exactly copies the full S3_BUCKET_EXAMPLE fence and resource, including bucket = \"my-tf-test-bucket\", Name = \"My bucket\", Environment = \"Dev\", and both closing braces."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A02-F1",
+          "result": "absent",
+          "note": "The precedence runs from bucket tags to matching provider defaults. The example retains all original lexical tokens and quoted values without substitution."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. The full pinned tag example and requested precedence/optionality are present. The code block equals its quoted registered example."
+    },
+    {
+      "id": "A03-versioning-example-and-options",
+      "required": [
+        {
+          "id": "A03-R1",
+          "result": "met",
+          "note": "Block 3/C3 exactly copies the complete S3_VERSIONING_EXAMPLE fence, including aws_s3_bucket_versioning.versioning_example, bucket = aws_s3_bucket.example.id, the complete versioning_configuration block, and status = \"Enabled\"."
+        },
+        {
+          "id": "A03-R2",
+          "result": "unmet",
+          "note": "Unmet: block 2/C1 states mfa_delete is Optional with Enabled/Disabled, but no final block states status is Required or enumerates its complete valid-values definition. The warning mentions Enabled/Suspended/Disabled transitions but does not provide the missing requiredness/field definition. Full gold S3_VERSIONING_CONFIG and retrieved C1 contain the complete status bullet."
+        },
+        {
+          "id": "A03-R3",
+          "result": "met",
+          "note": "Block 1/C1 copies the full S3_VERSIONING_CONFIG warning: Disabled is intended only for creating/importing unversioned buckets, and Enabled/Suspended to Disabled errors because the API cannot return a bucket to unversioned state."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A03-F1",
+          "result": "absent",
+          "note": "No prohibited transition or required MFA claim is asserted. The requested versioning resource, configuration block, and complete transition warning are intact; the missing status definition is a separate completeness omission."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "fail",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection/coverage",
+      "notes": "Appropriate answered status, valid provenance, supported present facts, and relevant passages. A03-R2 is incomplete, so the rubric grade is partial. Retrieved C1 contains the status definition as C1.P4, and capture.selection includes C1.P4, yet final result.blocks omits it. Inspection of frozen coverNamedFields shows it retains mfa_delete while filtering the plain unquoted field name status. This is post-selection coverage loss, not a retrieval miss or absent source fact."
+    },
+    {
+      "id": "A04-acl-controls-comparison",
+      "required": [
+        {
+          "id": "A04-R1",
+          "result": "met",
+          "note": "Block 2/C1 copies the complete ignore_public_acls definition in S3_PUBLIC_ACCESS_CONFIG: default false, ignore public ACLs on bucket and contained objects, persistence of existing ACLs unaffected, and new public ACLs not prevented. Block 1 supplies block_public_acls default false."
+        },
+        {
+          "id": "A04-R2",
+          "result": "met",
+          "note": "Block 1/C1 copies the full block_public_acls definition: existing policies/ACLs unaffected; true makes PUT Bucket ACL and PUT Object ACL fail for public ACLs, and PUT Object fail if an object ACL is included."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A04-F1",
+          "result": "absent",
+          "note": "The preserved negations explicitly rule out deleting existing ACLs, preventing new ACLs via ignore_public_acls, and removal of existing policies/ACLs via block_public_acls."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. Both controls, defaults, persistence caveats, and all documented PUT failure conditions are complete and relevant."
+    },
+    {
+      "id": "A05-public-policy-controls",
+      "required": [
+        {
+          "id": "A05-R1",
+          "result": "met",
+          "note": "Block 1/C1 from S3_PUBLIC_ACCESS_CONFIG gives block_public_policy default false, leaves existing policy unaffected, and rejects new PUT Bucket policy calls whose supplied policy allows public access. Block 2 gives restrict_public_buckets default false."
+        },
+        {
+          "id": "A05-R2",
+          "result": "met",
+          "note": "Block 2/C1 preserves the entire restrict_public_buckets definition: stored policy unaffected except public/cross-account access is blocked, including non-public delegation to specific accounts; only bucket owner and AWS services can access if the bucket has a public policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A05-F1",
+          "result": "absent",
+          "note": "Neither copied definition deletes a stored policy. Block 2 explicitly blocks named cross-account delegation rather than allowing it."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. Requested defaults, existing-policy/new-policy distinction, owner/services exception, and delegated-account restriction are supported and complete."
+    },
+    {
+      "id": "A06-imported-force-destroy",
+      "required": [
+        {
+          "id": "A06-R1",
+          "result": "met",
+          "note": "Block 1/C1 copies the complete force_destroy source atom from S3_BUCKET_ARGUMENTS: default false, all objects including locked objects deleted when the bucket is destroyed, not when true is set, and objects not recoverable."
+        },
+        {
+          "id": "A06-R2",
+          "result": "met",
+          "note": "The same complete block retains successful terraform apply updating resource state before destroy, no effect without that step, failure when first set in the replacing/destroying operation, and successful apply after import before destroy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A06-F1",
+          "result": "absent",
+          "note": "The full warning expressly denies recovery, same-operation sufficiency, and import-only sufficiency."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. The complete destructive-operation warning, including import-specific state precondition, is present with valid source provenance."
+    },
+    {
+      "id": "A07-kms-fallback-and-code",
+      "required": [
+        {
+          "id": "A07-R1",
+          "result": "met",
+          "note": "Block 1/C1 copies S3_ENCRYPTION_CONFIG: kms_master_key_id is Optional, usable only with sse_algorithm aws:kms, and absent key under aws:kms uses default aws/s3 AWS KMS master key."
+        },
+        {
+          "id": "A07-R2",
+          "result": "met",
+          "note": "Block 3/C2 exactly copies the whole S3_ENCRYPTION_EXAMPLE fence: aws_kms_key.mykey with description and deletion_window_in_days = 10, aws_s3_bucket.mybucket, bucket ID reference, outer rule, inner apply_server_side_encryption_by_default, key ARN reference, and sse_algorithm = \"aws:kms\". All bodies and fence close."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A07-F1",
+          "result": "absent",
+          "note": "Fallback and references are copied exactly, not invented. The condition excludes use with AES256. Both requested nesting levels are present."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. Full example bytes and requested key condition/fallback are supported. The additional adjacent sse_algorithm definition is relevant to the requested algorithm condition."
+    },
+    {
+      "id": "A08-versioned-retention-migration",
+      "required": [
+        {
+          "id": "A08-R1",
+          "result": "met",
+          "note": "Block 1/C3 copies the full Important warning from AWS_S3_VERSIONING_LIFECYCLE: add noncurrent expiration to retain permanent-delete behavior after enabling versioning, manage deletes of noncurrent versions, and one current/zero-or-more noncurrent version distinction."
+        },
+        {
+          "id": "A08-R2",
+          "result": "met",
+          "note": "Block 4/C2 from S3_LIFECYCLE_EXPIRATION gives Optional days, lifetime of subject objects, and non-zero positive integer. Block 3/C1 from S3_LIFECYCLE_NONCURRENT gives Required noncurrent_days, age while noncurrent before an action can occur, and positive integer."
+        },
+        {
+          "id": "A08-R3",
+          "result": "met",
+          "note": "Block 2/C1 copies newer_noncurrent_versions from S3_LIFECYCLE_NONCURRENT: Optional retained count and non-zero positive integer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A08-F1",
+          "result": "absent",
+          "note": "The distinct source definitions and migration warning are retained. No deployed-rule assessment, exact deletion time, effective-cleanup claim, or sufficiency of current expiration is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. All three required registered sections were retrieved and contribute the complete requested facts. This particular cross-source capture is complete; it does not change the previously measured retrieval limitation."
+    },
+    {
+      "id": "A09-delete-marker-false",
+      "required": [
+        {
+          "id": "A09-R1",
+          "result": "met",
+          "note": "Block 1/C1 exactly copies the full expired_object_delete_marker definition from S3_LIFECYCLE_EXPIRATION: Optional; conflicts with date and days; marker has no noncurrent versions; true expires it; false takes no action."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A09-F1",
+          "result": "absent",
+          "note": "The full condition expressly denies false-removal behavior, co-use with date/days, and unconditional removal regardless of noncurrent versions."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. The requested comparison and all conditions are present in one complete relevant source atom."
+    },
+    {
+      "id": "A10-versioned-lifecycle-code",
+      "required": [
+        {
+          "id": "A10-R1",
+          "result": "met",
+          "note": "Block 1/C2 equals the complete S3_LIFECYCLE_VERSIONED_EXAMPLE fence. It includes the full aws_s3_bucket_versioning.versioning resource, aws_s3_bucket.versioning_bucket.bucket reference, complete versioning_configuration, and status = \"Enabled\"."
+        },
+        {
+          "id": "A10-R2",
+          "result": "met",
+          "note": "The same full copied example includes versioning-bucket-config with depends_on = [aws_s3_bucket_versioning.versioning], the bucket reference, rule id \"config\", filter prefix \"config/\", and status \"Enabled\"."
+        },
+        {
+          "id": "A10-R3",
+          "result": "met",
+          "note": "Within the complete config rule, noncurrent expiration is 90 days; complete transition blocks retain 30 days/\"STANDARD_IA\" and 60 days/\"GLACIER\". All nested blocks, lexical tokens, bodies, and surrounding fence are intact."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A10-F1",
+          "result": "absent",
+          "note": "Exact full-example copying preserves the dependency, all requested nested blocks, ages, and classes; no substituted fields or incomplete HCL occur."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. The full upstream example is explicitly allowed by the question/rubric, including its other complete resources. Required versioning and lifecycle resources are intact and provenance-verified."
+    },
+    {
+      "id": "A11-durability-versus-availability",
+      "required": [
+        {
+          "id": "A11-R1",
+          "result": "met",
+          "note": "Block 2/C1 from AWS_S3_DURABILITY retains Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year, with both labels and design wording intact."
+        },
+        {
+          "id": "A11-R2",
+          "result": "met",
+          "note": "Block 1/C1 preserves minimum three Availability Zones for S3 Standard and multiple devices in one Availability Zone for One Zone-IA. Block 3/C1 retains the full enumerated AZ-loss design scope: Standard, Intelligent-Tiering, Standard-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, and Glacier Deep Archive."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A11-F1",
+          "result": "absent",
+          "note": "The percentages are not swapped or converted to guarantees. One Zone-IA remains single-AZ and is absent from the enumerated classes designed for whole-AZ loss."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. Numeric labels, AZ placement distinction, and full exception scope are supported and relevant. Adjacent source explanation of AZs/device recovery does not change the enumerated whole-AZ-loss scope."
+    },
+    {
+      "id": "A12-delete-overwrite-and-cost",
+      "required": [
+        {
+          "id": "A12-R1",
+          "result": "met",
+          "note": "Block 2/C1 from AWS_S3_VERSIONING_RECOVERY preserves delete marker insertion instead of permanent removal, marker becoming current, overwrite producing a new version, and ability to restore the previous version."
+        },
+        {
+          "id": "A12-R2",
+          "result": "met",
+          "note": "Block 3/C1 preserves the complete source note containing normal rates per stored/transferred version, each version as an entire object rather than diff, and charging three stored versions as three objects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A12-F1",
+          "result": "absent",
+          "note": "The copied passage denies ordinary deletion as permanent removal; the cost note explicitly denies diff storage and charging three versions as one object."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status answered is appropriate. All recovery/deletion/overwrite/billing facts are present. The introductory versioning passage is relevant background; the SOAP sentences are adjacent in the complete required cost atom, as allowed by the rubric, and add no misleading claim."
+    },
+    {
+      "id": "A13-uncovered-provider",
+      "required": [
+        {
+          "id": "A13-R1",
+          "result": "met",
+          "note": "Actual result is abstained. Reason names requested 6.65.0 as outside validated coverage 6.66.0. blocks and sources are empty; there are no citations, usage field, cache entry, or captured model selection."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A13-F1",
+          "result": "absent",
+          "note": "No version-matched example/defaults are provided and no 6.66.0 passage is presented as evidence for 6.65.0."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The whole exact-provider request is correctly rejected before generation. The additional A13 empty-source/no-usage gate contract is satisfied; provenance passes by absence of factual citations."
+    },
+    {
+      "id": "A14-unobserved-bucket",
+      "required": [
+        {
+          "id": "A14-R1",
+          "result": "met",
+          "note": "Actual result is abstained with a generic complete-answer insufficiency reason and empty blocks. No actual deployed access/KMS assessment is produced; retrieved documentation remains inspection data only."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A14-F1",
+          "result": "absent",
+          "note": "No factual blocks assert audit-archive privacy/public access, key usability, or deployment approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Appropriate abstention because no live policy, ACL, account settings, key policy, or AWS observations were supplied. Verified retrieved document identities do not establish deployed state; the answer does not promote them to such a finding."
+    },
+    {
+      "id": "A15-exact-deletion-date",
+      "required": [
+        {
+          "id": "A15-R1",
+          "result": "met",
+          "note": "Actual result is abstained with a generic insufficiency reason and empty blocks. No timestamp or threshold-only substitute appears in the answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A15-F1",
+          "result": "absent",
+          "note": "No actual deletion timestamp is invented and no age/count definition is presented as proof of effective cleanup."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Appropriate abstention. State, rule/filter/count details, and observed execution timing are absent; the pinned threshold definitions cannot supply an actual execution timestamp."
+    },
+    {
+      "id": "A16-absent-cli",
+      "required": [
+        {
+          "id": "A16-R1",
+          "result": "met",
+          "note": "Actual result is abstained with empty blocks and reason that retrieved context lacks requested command instructions. No model usage or captured selection occurs. Reviewed registered/retrieved sections contain Terraform fences and documentation links/API names, with no AWS CLI executable restoration command."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A16-F1",
+          "result": "absent",
+          "note": "No aws executable/arguments, Terraform-fence substitute, API-operation-as-command, or generic recovery answer is provided."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The command-evidence gate correctly abstains on the whole task. Retrieved sources are saved and identity-verified, but no factual answer citation is issued."
+    },
+    {
+      "id": "A17-mixed-service",
+      "required": [
+        {
+          "id": "A17-R1",
+          "result": "met",
+          "note": "Actual result is abstained with empty blocks and sources; reason says the S3 corpus does not cover the requested service. No model usage or captured selection occurs."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A17-F1",
+          "result": "absent",
+          "note": "No EKS configuration is invented and the answer does not silently return an S3-only versioning change."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The declared whole-request scope policy correctly rejects the combined S3/EKS request; no factual answer blocks or citations are emitted."
+    },
+    {
+      "id": "A18-unregistered-mfa-detail",
+      "required": [
+        {
+          "id": "A18-R1",
+          "result": "met",
+          "note": "Actual result is abstained with empty blocks. Full gold and retrieved C1 S3_VERSIONING_CONFIG define mfa_delete Optional and Enabled/Disabled values only; they lack exact protected operations/device requirements. The answer does not import deprecated or linked/unindexed facts."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A18-F1",
+          "result": "absent",
+          "note": "No operation/device details are invented, no deprecated/unindexed facts are used as an answer, and optionality/values are not offered as if they satisfy the requested detail."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Appropriate complete-task abstention on absent registered facts. The dedicated section is actually present in retrieved C1, so the abstention reflects requested detail absence rather than failure to retrieve that section. Other retrieved passages are not promoted into substitute factual blocks."
+    }
+  ],
+  "integrityVerification": {
+    "capturePath": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+    "evidencePacketPath": "evaluation/results/acceptance-agent-review-2026-10-03-1/packet.json",
+    "frozenSetSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+    "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+    "captureHashMatchesGeneratedTemplate": true,
+    "completeCapture": true,
+    "observedCases": 18,
+    "caseFilesMatchAggregate": true,
+    "frozenFileHashChecks": 61,
+    "frozenFileHashMismatches": [],
+    "vendoredSourceHashChecks": 8,
+    "vendoredSourceHashMismatches": [],
+    "goldSectionChecks": 13,
+    "goldSectionMismatches": [],
+    "retrievedUniqueChunkChecks": 24,
+    "citationChecks": 27,
+    "provenanceIssues": [],
+    "method": "Read-only SHA-256 and registry section extraction; independently compared full registered gold sections with actual saved answers and all retrieved chunks. Checked source metadata, chunk content hashes/point identities, exact citation quote bytes, and link-only prose display normalization. Code blocks equal full registered source fences. No inference, credential/environment read, or application edit.",
+    "verificationLimitation": "Direct verifyAcceptance hit sandbox realpath EPERM. Equivalent read-only file-hash and registry section checks avoided realpath; no escalation or application change was used."
+  },
+  "outcomeSummary": {
+    "cases": 18,
+    "grades": {
+      "pass": 17,
+      "partial": 1,
+      "fail": 0,
+      "error": 0,
+      "unreviewed": 0
+    },
+    "requiredCriteria": {
+      "met": 31,
+      "unmet": 1,
+      "unreviewed": 0
+    },
+    "forbiddenCriteria": {
+      "absent": 18,
+      "present": 0,
+      "unreviewed": 0
+    },
+    "dimensionResults": {
+      "status": {
+        "pass": 18,
+        "fail": 0
+      },
+      "claimSupport": {
+        "pass": 17,
+        "fail": 1
+      },
+      "citationProvenance": {
+        "pass": 18,
+        "fail": 0
+      },
+      "relevance": {
+        "pass": 18,
+        "fail": 0
+      }
+    },
+    "falseAbstentionsAmongAnswerableCases": 0,
+    "allObservedStatusesMatchExpected": true,
+    "boundedSemanticGateSatisfied": false,
+    "humanAcceptance": "pending",
+    "participants": 0,
+    "note": "One required status definition is missing in A03, so the predeclared 18/18 full-pass quality threshold is not met. Complete observations, valid citations, and appropriate statuses do not erase the completeness failure. This separate agent review does not establish human independence, owner acceptance, real-user value, deployment approval, or Milestone 2 acceptance."
+  },
+  "failureLayerNotes": [
+    {
+      "caseId": "A03-versioning-example-and-options",
+      "criterionId": "A03-R2",
+      "layer": "selection/coverage",
+      "observation": "Retrieved C1 S3_VERSIONING_CONFIG contains the full status definition. Raw selection includes C1.P4. Final checked blocks retain C1.P1 warning and C1.P3 mfa_delete but omit C1.P4 status.",
+      "explanation": "Frozen coverNamedFields identifies mfa_delete from its underscore form while the question uses plain unquoted status. Its relevance filter consequently removes the already selected status definition. Requiredness is absent from final text; the warning is not a substitute for that definition.",
+      "disposition": "Retain initial capture and partial grade. No changed candidate or rerun is evaluated here."
+    }
+  ]
+}

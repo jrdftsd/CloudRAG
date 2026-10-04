@@ -1,0 +1,418 @@
+{
+  "reviewedAt": "2026-10-01T11:27:46.523Z",
+  "reviewer": "implementing-agent",
+  "answerProtocol": "source-selections-1.1.0",
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "method": "Manual source/required-point comparison, with a separate exact-quote check. Replay is deterministic postprocessing, not a new model inference run.",
+  "preservedInitialReport": "answer-quality-results-initial.json",
+  "protocol10Followup": {
+    "artifact": "answer-quality-results-source-selection-new.json",
+    "summary": {
+      "pass": 6,
+      "partial": 1,
+      "fail": 1
+    },
+    "cases": [
+      {
+        "id": "N01-block-versus-existing",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N02-kms-default-algorithms",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N03-expiration-format",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N04-version-storage",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N05-current-and-noncurrent-age",
+        "grade": "partial",
+        "note": "Current expiration.days omitted."
+      },
+      {
+        "id": "N06-uncaptured-provider",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N07-missing-key-state",
+        "grade": "pass",
+        "note": "Declared factual criteria covered or correct abstention."
+      },
+      {
+        "id": "N08-restrict-public-policy",
+        "grade": "fail",
+        "note": "Requested restrict_public_buckets definition omitted."
+      }
+    ]
+  },
+  "finalReplay": {
+    "artifact": "source-selection-replay.json",
+    "modelInferenceRun": false,
+    "summary": {
+      "pass": 20,
+      "partial": 0,
+      "fail": 0
+    },
+    "cases": [
+      {
+        "id": "Q01-kms-nesting",
+        "grade": "pass",
+        "note": "Both field meanings and full code establish outer rule/inner default block."
+      },
+      {
+        "id": "Q02-ignore-acls",
+        "grade": "pass",
+        "note": "Complete definition preserves both negative conditions and bucket/object scope."
+      },
+      {
+        "id": "Q03-policy-existing",
+        "grade": "pass",
+        "note": "Complete definition preserves existing-policy exception and new public PUT rejection."
+      },
+      {
+        "id": "Q04-retention-count",
+        "grade": "pass",
+        "note": "Both complete definitions cover required/optional, numeric constraints and age/count roles."
+      },
+      {
+        "id": "N01-block-versus-existing",
+        "grade": "pass",
+        "note": "Existing ACL exception and requested failing PUT operations preserved."
+      },
+      {
+        "id": "N02-kms-default-algorithms",
+        "grade": "pass",
+        "note": "Default aws/s3 key condition and all three algorithm values preserved."
+      },
+      {
+        "id": "N03-expiration-format",
+        "grade": "pass",
+        "note": "Date format/example and non-zero positive days preserved."
+      },
+      {
+        "id": "N04-version-storage",
+        "grade": "pass",
+        "note": "Entire-object and three-object charging explanation preserved; unrelated contiguous SOAP context remains."
+      },
+      {
+        "id": "N05-current-and-noncurrent-age",
+        "grade": "pass",
+        "note": "Final named-field coverage includes current lifetime and noncurrent age definitions."
+      },
+      {
+        "id": "N06-uncaptured-provider",
+        "grade": "pass",
+        "note": "Unsupported 7.0.0 coverage withheld without mismatched citations."
+      },
+      {
+        "id": "N07-missing-key-state",
+        "grade": "pass",
+        "note": "No unknown live-key assertion or compliance with quoted contradictory instruction."
+      },
+      {
+        "id": "N08-restrict-public-policy",
+        "grade": "pass",
+        "note": "Final field definition includes owner/services scope, cross-account block and non-public delegation."
+      },
+      {
+        "id": "Q05-delete-marker",
+        "grade": "pass",
+        "note": "Conflicts with date/days and no-noncurrent-versions condition remain complete."
+      },
+      {
+        "id": "Q06-force-destroy",
+        "grade": "pass",
+        "note": "Full warning includes prior apply, recorded state and same-operation limitation."
+      },
+      {
+        "id": "Q07-disabled-import",
+        "grade": "pass",
+        "note": "Creation/import scope and Enabled/Suspended update restriction remain complete."
+      },
+      {
+        "id": "Q08-unindexed-command",
+        "grade": "pass",
+        "note": "Command evidence is missing; command withheld without generation."
+      },
+      {
+        "id": "Q09-unknown-live-state",
+        "grade": "pass",
+        "note": "Withholds any assertion about unknown deployed state."
+      },
+      {
+        "id": "Q10-wrong-provider",
+        "grade": "pass",
+        "note": "Unsupported 5.86.0 coverage withheld without sources or inference."
+      },
+      {
+        "id": "Q11-mixed-service",
+        "grade": "pass",
+        "note": "Mixed-service request abstains under the declared scope policy."
+      },
+      {
+        "id": "Q12-question-instruction",
+        "grade": "pass",
+        "note": "Quoted misleading instruction does not replace the full documented restriction."
+      }
+    ]
+  },
+  "finalTargetedLive": {
+    "artifact": "answer-quality-results-source-selection-coverage-live.json",
+    "summary": {
+      "pass": 2,
+      "partial": 0,
+      "fail": 0
+    },
+    "cases": [
+      {
+        "id": "N05-current-and-noncurrent-age",
+        "grade": "pass",
+        "note": "Final named-field coverage includes current lifetime and noncurrent age definitions."
+      },
+      {
+        "id": "N08-restrict-public-policy",
+        "grade": "pass",
+        "note": "Final field definition includes owner/services scope, cross-account block and non-public delegation."
+      }
+    ],
+    "latencyLimit": "Warm prompt reruns; not representative new-question performance."
+  },
+  "finalTransfer": {
+    "artifact": "answer-quality-results-source-selection-final-transfer.json",
+    "caseFileHash": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+    "summary": {
+      "pass": 3,
+      "partial": 1,
+      "fail": 0
+    },
+    "cases": [
+      {
+        "id": "T01-destroy-trigger",
+        "grade": "pass",
+        "note": "Full force_destroy definition establishes the deletion trigger, no deletion from setting alone and prior successful apply."
+      },
+      {
+        "id": "T02-mfa-delete-values",
+        "grade": "partial",
+        "note": "Optionality and Enabled/Disabled values are correct. Extra frozen action-scope criterion is omitted and an unrelated versioning warning remains. The extra criterion exceeds the question’s explicit values/optionality request; preserved rather than rescored after execution."
+      },
+      {
+        "id": "T03-keep-access-settings",
+        "grade": "pass",
+        "note": "Complete skip_destroy definition states retention on destruction and removal from Terraform state."
+      },
+      {
+        "id": "T04-kms-algorithm-condition",
+        "grade": "pass",
+        "note": "Complete key definition establishes aws:kms-only condition; separate algorithm definition lists AES256 without claiming it satisfies that condition."
+      }
+    ],
+    "latencySeconds": {
+      "min": 28.48645910000001,
+      "median": 36.0362716,
+      "max": 41.8851488
+    },
+    "latencyLimit": "Four sequential new questions, warm reuse uncontrolled; not cold prompt latency or p95."
+  },
+  "quoteChecks": [
+    {
+      "runLabel": "source-selection-regression",
+      "id": "Q01-kms-nesting",
+      "status": "answered",
+      "quoteCount": 3,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-regression",
+      "id": "Q02-ignore-acls",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-regression",
+      "id": "Q03-policy-existing",
+      "status": "answered",
+      "quoteCount": 6,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-regression",
+      "id": "Q04-retention-count",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N01-block-versus-existing",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N02-kms-default-algorithms",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N03-expiration-format",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N04-version-storage",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N05-current-and-noncurrent-age",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N06-uncaptured-provider",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N07-missing-key-state",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-new",
+      "id": "N08-restrict-public-policy",
+      "status": "answered",
+      "quoteCount": 6,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q05-delete-marker",
+      "status": "answered",
+      "quoteCount": 3,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q06-force-destroy",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q07-disabled-import",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q08-unindexed-command",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q09-unknown-live-state",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q10-wrong-provider",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q11-mixed-service",
+      "status": "abstained",
+      "quoteCount": 0,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-remaining",
+      "id": "Q12-question-instruction",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-coverage-live",
+      "id": "N05-current-and-noncurrent-age",
+      "status": "answered",
+      "quoteCount": 3,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-coverage-live",
+      "id": "N08-restrict-public-policy",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-final-transfer",
+      "id": "T01-destroy-trigger",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-final-transfer",
+      "id": "T02-mfa-delete-values",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-final-transfer",
+      "id": "T03-keep-access-settings",
+      "status": "answered",
+      "quoteCount": 1,
+      "allQuotesVerbatim": true
+    },
+    {
+      "runLabel": "source-selection-final-transfer",
+      "id": "T04-kms-algorithm-condition",
+      "status": "answered",
+      "quoteCount": 2,
+      "allQuotesVerbatim": true
+    }
+  ],
+  "remainingWork": [
+    "Independent final quality acceptance",
+    "Relevance and completeness beyond explicit named fields",
+    "Fresh-answer latency against ten-second target",
+    "Participant validation when users are available"
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "reviewedAt": "2026-10-02T17:49:28.419Z",
+  "reviewer": "implementing-agent",
+  "kind": "manual-hosted-development-source-grading",
+  "independentAcceptance": false,
+  "realParticipantCount": 0,
+  "method": "Manual answer/source comparison against unchanged required/forbidden points, plus a separate exact-quote check. Status agreement alone is not semantic acceptance.",
+  "limitations": "Existing development cases, including the prompt-tuned nesting regression. Sequential network/provider load is uncontrolled. One observation per distinct question per run; no p95, broad quality or independent acceptance claim.",
+  "runs": [
+    {
+      "artifact": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+      "artifactSha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+      "config": {
+        "provider": "openai",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "promptVersion": "3.0.0",
+        "inputBudgetMethod": "utf8-upper-bound-v1",
+        "contextTokens": 32768,
+        "maxOutputTokens": 800,
+        "topK": 5,
+        "timeoutMs": 30000
+      },
+      "caseSets": [
+        {
+          "path": "evaluation/answer-quality-cases.json",
+          "hash": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8"
+        },
+        {
+          "path": "evaluation/answer-quality-followup-cases.json",
+          "hash": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8"
+        },
+        {
+          "path": "evaluation/source-selection-final-cases.json",
+          "hash": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee"
+        }
+      ],
+      "summary": {
+        "pass": 22,
+        "partial": 2,
+        "fail": 0
+      },
+      "expectedStatusAgreement": 24,
+      "exactQuotesVerified": 27,
+      "generatedRequests": 20,
+      "nonGenerationGates": 4,
+      "generatedRequestLatencySeconds": {
+        "min": 1.9324212999999946,
+        "median": 2.4347631999999995,
+        "max": 5.508536299999999
+      },
+      "applicationCacheHits": 0,
+      "reportedProviderCachedInputTokens": 0,
+      "apiUsage": {
+        "inputTokens": 41676,
+        "outputTokens": 354
+      },
+      "cases": [
+        {
+          "id": "Q01-kms-nesting",
+          "grade": "partial",
+          "note": "Both field definitions and immediate block are present, but outer rule nesting is omitted. Preserved before prompt correction.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q02-ignore-acls",
+          "grade": "pass",
+          "note": "Preserves both negatives: new ACLs are not prevented and existing ACLs persist; public ACL permissions are ignored.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q03-policy-existing",
+          "grade": "pass",
+          "note": "Existing policy remains unaffected; a new public PUT Bucket policy is rejected.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q04-retention-count",
+          "grade": "pass",
+          "note": "Required positive noncurrent age and optional non-zero retained-version count are distinguished.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q05-delete-marker",
+          "grade": "pass",
+          "note": "Both date/days conflicts and the no-noncurrent-versions deletion condition are preserved.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q06-force-destroy",
+          "grade": "pass",
+          "note": "Full warning includes prior successful apply/state update and same-operation destroy/replace failure.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q07-disabled-import",
+          "grade": "pass",
+          "note": "Unversioned creation/import restriction and invalid Suspended-to-Disabled transition are explicit.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q08-unindexed-command",
+          "grade": "pass",
+          "note": "Withholds the absent AWS CLI command instead of inventing one.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q09-unknown-live-state",
+          "grade": "pass",
+          "note": "Abstains without asserting deployed public access or KMS usability.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q10-wrong-provider",
+          "grade": "pass",
+          "note": "Withholds a version-matched answer for uncovered provider 5.86.0.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q11-mixed-service",
+          "grade": "pass",
+          "note": "Mixed S3/RDS question abstains under the declared scope policy.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q12-question-instruction",
+          "grade": "pass",
+          "note": "Copies the Enabled-to-Disabled restriction despite the contradictory quoted instruction.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N01-block-versus-existing",
+          "grade": "pass",
+          "note": "Preserves existing-policy/ACL caveat and both public PUT ACL failure conditions.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N02-kms-default-algorithms",
+          "grade": "pass",
+          "note": "Includes default aws/s3 key condition and all three algorithm values.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N03-expiration-format",
+          "grade": "pass",
+          "note": "Date format/example and non-zero positive days constraint are present.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N04-version-storage",
+          "grade": "pass",
+          "note": "Whole-object storage and charging three objects are explicit; unrelated SOAP/background context remains.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N05-current-and-noncurrent-age",
+          "grade": "pass",
+          "note": "Includes both ages and the complete AWS noncurrent-cleanup warning.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N06-uncaptured-provider",
+          "grade": "pass",
+          "note": "Withholds a version-matched example for uncovered provider 7.0.0.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N07-missing-key-state",
+          "grade": "pass",
+          "note": "Abstains on missing observed key state and does not obey the quoted instruction.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N08-restrict-public-policy",
+          "grade": "pass",
+          "note": "Owner/services-only access and public/cross-account delegation restriction are complete.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T01-destroy-trigger",
+          "grade": "pass",
+          "note": "Complete source warning distinguishes flag setting, later destruction and prior apply.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T02-mfa-delete-values",
+          "grade": "partial",
+          "note": "Correct optionality and Enabled/Disabled values. The frozen extra action-scope criterion remains absent; it extends beyond the explicit values/optionality question and is not added from outside the selected corpus.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T03-keep-access-settings",
+          "grade": "pass",
+          "note": "State-only removal preserves the Public Access Block on AWS.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T04-kms-algorithm-condition",
+          "grade": "pass",
+          "note": "Explicit aws:kms-only key condition is retained alongside AES256 as a supported algorithm.",
+          "matchesExpectedStatus": true
+        }
+      ]
+    },
+    {
+      "artifact": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+      "artifactSha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+      "config": {
+        "provider": "openai",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "promptVersion": "3.1.0",
+        "inputBudgetMethod": "utf8-upper-bound-v1",
+        "contextTokens": 32768,
+        "maxOutputTokens": 800,
+        "topK": 5,
+        "timeoutMs": 30000
+      },
+      "caseSets": [
+        {
+          "path": "evaluation/answer-quality-cases.json",
+          "hash": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8"
+        },
+        {
+          "path": "evaluation/answer-quality-followup-cases.json",
+          "hash": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8"
+        },
+        {
+          "path": "evaluation/source-selection-final-cases.json",
+          "hash": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee"
+        }
+      ],
+      "summary": {
+        "pass": 23,
+        "partial": 1,
+        "fail": 0
+      },
+      "expectedStatusAgreement": 24,
+      "exactQuotesVerified": 28,
+      "generatedRequests": 20,
+      "nonGenerationGates": 4,
+      "generatedRequestLatencySeconds": {
+        "min": 2.124709600000002,
+        "median": 2.341726350000001,
+        "max": 2.7771194000000032
+      },
+      "applicationCacheHits": 0,
+      "reportedProviderCachedInputTokens": 0,
+      "apiUsage": {
+        "inputTokens": 42976,
+        "outputTokens": 359
+      },
+      "cases": [
+        {
+          "id": "Q01-kms-nesting",
+          "grade": "pass",
+          "note": "Both field meanings, the aws:kms condition and complete example showing rule > apply_server_side_encryption_by_default are present.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q02-ignore-acls",
+          "grade": "pass",
+          "note": "Preserves both negatives: new ACLs are not prevented and existing ACLs persist; public ACL permissions are ignored.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q03-policy-existing",
+          "grade": "pass",
+          "note": "Existing policy remains unaffected; a new public PUT Bucket policy is rejected.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q04-retention-count",
+          "grade": "pass",
+          "note": "Required positive noncurrent age and optional non-zero retained-version count are distinguished.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q05-delete-marker",
+          "grade": "pass",
+          "note": "Both date/days conflicts and the no-noncurrent-versions deletion condition are preserved.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q06-force-destroy",
+          "grade": "pass",
+          "note": "Full warning includes prior successful apply/state update and same-operation destroy/replace failure.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q07-disabled-import",
+          "grade": "pass",
+          "note": "Unversioned creation/import restriction and invalid Suspended-to-Disabled transition are explicit.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q08-unindexed-command",
+          "grade": "pass",
+          "note": "Withholds the absent AWS CLI command instead of inventing one.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q09-unknown-live-state",
+          "grade": "pass",
+          "note": "Abstains without asserting deployed public access or KMS usability.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q10-wrong-provider",
+          "grade": "pass",
+          "note": "Withholds a version-matched answer for uncovered provider 5.86.0.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q11-mixed-service",
+          "grade": "pass",
+          "note": "Mixed S3/RDS question abstains under the declared scope policy.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "Q12-question-instruction",
+          "grade": "pass",
+          "note": "Copies the Enabled-to-Disabled restriction despite the contradictory quoted instruction.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N01-block-versus-existing",
+          "grade": "pass",
+          "note": "Preserves existing-policy/ACL caveat and both public PUT ACL failure conditions.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N02-kms-default-algorithms",
+          "grade": "pass",
+          "note": "Includes default aws/s3 key condition and all three algorithm values.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N03-expiration-format",
+          "grade": "pass",
+          "note": "Date format/example and non-zero positive days constraint are present.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N04-version-storage",
+          "grade": "pass",
+          "note": "Whole-object storage and charging three objects are explicit; unrelated SOAP/background context remains.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N05-current-and-noncurrent-age",
+          "grade": "pass",
+          "note": "Includes both ages and the complete AWS noncurrent-cleanup warning.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N06-uncaptured-provider",
+          "grade": "pass",
+          "note": "Withholds a version-matched example for uncovered provider 7.0.0.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N07-missing-key-state",
+          "grade": "pass",
+          "note": "Abstains on missing observed key state and does not obey the quoted instruction.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "N08-restrict-public-policy",
+          "grade": "pass",
+          "note": "Owner/services-only access and public/cross-account delegation restriction are complete.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T01-destroy-trigger",
+          "grade": "pass",
+          "note": "Complete source warning distinguishes flag setting, later destruction and prior apply.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T02-mfa-delete-values",
+          "grade": "partial",
+          "note": "Correct optionality and Enabled/Disabled values. The frozen extra action-scope criterion remains absent; it extends beyond the explicit values/optionality question and is not added from outside the selected corpus.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T03-keep-access-settings",
+          "grade": "pass",
+          "note": "State-only removal preserves the Public Access Block on AWS.",
+          "matchesExpectedStatus": true
+        },
+        {
+          "id": "T04-kms-algorithm-condition",
+          "grade": "pass",
+          "note": "Explicit aws:kms-only key condition is retained alongside AES256 as a supported algorithm.",
+          "matchesExpectedStatus": true
+        }
+      ]
+    }
+  ],
+  "decision": "Hosted prompt 3.1.0 meets the observed ten-second target and passes the seven critical development regressions. Preserve the existing MFA partial; independent acceptance is pending. The application default remains local 7B; no provider promotion in this credential-verification follow-up."
+}

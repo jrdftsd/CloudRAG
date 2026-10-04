@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Pinned S3 retrieval baseline: corpus, contracts, and benchmark",
   "engines": {
-    "node": ">=22.8"
+    "node": ">=22.12"
   },
   "scripts": {
     "validate": "node backend/scripts/validateBaseline.js",
@@ -17,13 +17,32 @@
     "evaluate:retrieval": "node backend/scripts/evaluateRetrieval.js",
     "qdrant:start": "powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/startQdrant.ps1",
     "qdrant:install": "powershell -NoProfile -ExecutionPolicy Bypass -File backend/scripts/installQdrant.ps1",
-    "ingestion:verify": "node backend/scripts/verifyIngestion.js"
+    "ingestion:verify": "node backend/scripts/verifyIngestion.js",
+    "answer": "node backend/scripts/answer.js",
+    "generation:verify": "node backend/scripts/verifyGeneration.js",
+    "start": "node --env-file=.env.local backend/scripts/serve.js",
+    "start:local": "node backend/scripts/serve.js --local",
+    "dev:frontend": "vite --config frontend/vite.config.js frontend",
+    "build": "vite build --config frontend/vite.config.js frontend",
+    "evaluate:answers": "node backend/scripts/evaluateAnswers.js",
+    "evaluate:quality": "node backend/scripts/evaluateAnswerQuality.js",
+    "acceptance:verify": "node backend/scripts/answerAcceptance.js --v3 verify",
+    "acceptance:prepare": "node backend/scripts/answerAcceptance.js --v3 prepare",
+    "chat:verify": "node backend/scripts/verifyChatTransport.js",
+    "evaluate:speed": "node backend/scripts/checkSpeed.js",
+    "review:verify": "node backend/scripts/verifyVersioningReview.js",
+    "review:public-access:verify": "node backend/scripts/verifyPublicAccessReview.js",
+    "review:retention:verify": "node backend/scripts/verifyRetentionReview.js"
   },
   "devDependencies": {
-    "ajv": "8.17.1",
-    "ajv-formats": "3.0.1"
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "vite": "8.3.1"
   },
   "dependencies": {
-    "@huggingface/tokenizers": "0.2.0"
+    "@huggingface/tokenizers": "0.2.0",
+    "express": "5.2.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "VersioningReviewRequest.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["providerVersion", "currentState", "proposedState"],
+  "properties": {
+    "providerVersion": { "type": "string", "maxLength": 32, "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "currentState": { "type": "string", "enum": ["Enabled", "Suspended", "Disabled", "Unknown"] },
+    "proposedState": { "type": "string", "enum": ["Enabled", "Suspended", "Disabled"] },
+    "inputLocation": { "type": "string", "minLength": 1, "maxLength": 200 }
+  }
+}

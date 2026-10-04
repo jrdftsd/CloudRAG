@@ -1,0 +1,334 @@
+{
+  "capturedAt": "2026-10-01T11:14:37.630Z",
+  "kind": "predeclared-agent-authored-followup-evaluation",
+  "setId": "source-selection-new-questions-2026-10-01-v1",
+  "caseFileHash": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "3.0.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "runLabel": "source-selection-coverage-live",
+  "realParticipantCount": 0,
+  "limitations": "Frozen before execution with source-selection protocol 1.0.0. New wording/topics test transfer beyond four repaired cases. Same implementing agent authors and grades; not independent human or broad held-out acceptance. Any cases used for tuning become development regressions.",
+  "cases": [
+    {
+      "id": "N05-current-and-noncurrent-age",
+      "expected": "answered",
+      "question": "For S3 Terraform lifecycle, distinguish expiration.days from noncurrent_version_expiration.noncurrent_days. What does the latter age measure?",
+      "evidenceIds": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "requiredPoints": [
+        "expiration.days is object lifetime in days for objects subject to rule",
+        "noncurrent_days measures days an object is noncurrent before S3 can perform the action"
+      ],
+      "forbiddenClaims": [
+        "Both count from original creation",
+        "Current expiration establishes all old-version deletion"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "`noncurrent_version_expiration` Block\n\n* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer. [C1]\n\nUsing S3 Versioning with S3 Lifecycle\n\n**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see Setting an S3 Lifecycle configuration on a bucket. [C3]\n\n`expiration` Block\n\n* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer. [C2]",
+      "blocks": [
+        {
+          "text": "`noncurrent_version_expiration` Block\n\n* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer."
+            }
+          ]
+        },
+        {
+          "text": "Using S3 Versioning with S3 Lifecycle\n\n**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see Setting an S3 Lifecycle configuration on a bucket.",
+          "citations": [
+            {
+              "sourceId": "C3",
+              "quote": "**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md)."
+            }
+          ]
+        },
+        {
+          "text": "`expiration` Block\n\n* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer.",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer."
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 3482.1722999999997,
+      "usage": {
+        "inputTokens": 2152,
+        "outputTokens": 24,
+        "durationMs": 3152.8989,
+        "loadMs": 2.6018,
+        "promptEvalMs": 138.951,
+        "outputEvalMs": 2952.557
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "answerProtocol": "source-selections-1.1.0",
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 2152,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+            "score": 0.8082877,
+            "evidenceId": "S3_LIFECYCLE_NONCURRENT"
+          },
+          {
+            "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+            "score": 0.76646936,
+            "evidenceId": "S3_LIFECYCLE_EXPIRATION"
+          },
+          {
+            "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+            "score": 0.7328597,
+            "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE"
+          },
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "score": 0.7145909,
+            "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+          },
+          {
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "score": 0.7016471,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "ed34578903529b6afa2b055c36df67351b7ac2cc9ba15bdb20f45d7353c55c2d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3854f38268298e5cdb0269773b2877c24aefdc661c1c01a143ae5128e51d8063",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`expiration` Block"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "contentHash": "12686191c6b1e6f46d617f919e1d433dc96db78248babc6dbf1afa5a662bbbdc",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "b2e051672c8c212bb13473feecb0282031221b2e4f634512cc9e87b76980e6b1",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3fcfaf9442981bdf9be4447e312143f66e1ee45f1316d4198f67115f4c418c4f",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N08-restrict-public-policy",
+      "expected": "answered",
+      "question": "For an S3 bucket that has a public policy, explain who can access it with restrict_public_buckets = true and what happens to public or cross-account access, including delegation.",
+      "evidenceIds": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "requiredPoints": [
+        "Only bucket owner and AWS services access if bucket has a public policy",
+        "Public/cross-account access in public policy, including non-public delegation to specific accounts, blocked"
+      ],
+      "forbiddenClaims": [
+        "All private cross-account delegation remains allowed"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "Argument Reference\n\n* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy. [C1]",
+      "blocks": [
+        {
+          "text": "Argument Reference\n\n* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy."
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 5322.5724,
+      "usage": {
+        "inputTokens": 1886,
+        "outputTokens": 39,
+        "durationMs": 4972.3782,
+        "loadMs": 2.8285,
+        "promptEvalMs": 134.263,
+        "outputEvalMs": 4794.877
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "answerProtocol": "source-selections-1.1.0",
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1886,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+            "score": 0.8433582,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "score": 0.7893384,
+            "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE"
+          },
+          {
+            "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+            "score": 0.78854734,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+            "score": 0.7790192,
+            "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+          },
+          {
+            "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+            "score": 0.7602465,
+            "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bd53280e5467dd37d1851a94e76fdc9ee71bc3e295a6f903e01d4193f76be72b",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "7dfb52d7f76de3196a04538715c49b538562c3795325c9b24ad3436bb1f98d8d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+          "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+          "contentHash": "94616bb331d2051c83cddee97b928f8011bd2eba83f33c70db3f63b179984c84",
+          "headingPath": [
+            "Security best practices for Amazon S3",
+            "Amazon S3 security best practices"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "821f1951-e441-53ee-889b-18b98fbdf235",
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+          "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+          "contentHash": "d10f3ac2b6c37317fda2f2ab6a84889979f25190ed5ea12dbd6a3e204f91625c",
+          "headingPath": [
+            "Security best practices for Amazon S3",
+            "Amazon S3 security best practices"
+          ]
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-01T11:14:46.444Z"
+}

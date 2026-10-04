@@ -1,0 +1,525 @@
+{
+  "capturedAt": "2026-09-30T17:42:14.573Z",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "2.2.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "kind": "development-review",
+  "results": [
+    {
+      "id": "versioning",
+      "question": "How do I enable S3 versioning in Terraform?",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 186.14379999999983,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 14105.4685
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "To enable S3 versioning in Terraform, use the `aws_s3_bucket_versioning` resource. Example:\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n``` [C2]",
+        "blocks": [
+          {
+            "text": "To enable S3 versioning in Terraform, use the `aws_s3_bucket_versioning` resource. Example:\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```",
+            "citations": [
+              {
+                "sourceId": "C2",
+                "quote": "resource \"aws_s3_bucket_versioning\" \"versioning_example\" {"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1821,
+          "outputTokens": 101,
+          "durationMs": 14105.4685,
+          "loadMs": 3.1758,
+          "promptEvalMs": 150.018,
+          "outputEvalMs": 13896.953
+        },
+        "elapsedMs": 14509.640300000001,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_VERSIONING_EXAMPLE",
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+            "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+            "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "public-flags",
+      "question": "Show Terraform that enables all four S3 bucket public access block settings.",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 164.83090000000084,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 17030.2718
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "To enable all four S3 bucket public access block settings in Terraform, use the `aws_s3_bucket_public_access_block` resource with the following configuration:\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n``` [C1]",
+        "blocks": [
+          {
+            "text": "To enable all four S3 bucket public access block settings in Terraform, use the `aws_s3_bucket_public_access_block` resource with the following configuration:\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+            "citations": [
+              {
+                "sourceId": "C1",
+                "quote": "resource \"aws_s3_bucket_public_access_block\" \"example\" {"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1564,
+          "outputTokens": 126,
+          "durationMs": 17030.2718,
+          "loadMs": 2.6277,
+          "promptEvalMs": 141.67,
+          "outputEvalMs": 16840.895
+        },
+        "elapsedMs": 17333.4991,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kms-fields",
+      "question": "Which fields specify a customer KMS key for default S3 bucket encryption in Terraform?",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 165.6374999999971,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 9591.2637
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "The fields that specify a customer KMS key for default S3 bucket encryption in Terraform are `kms_master_key_id` and `sse_algorithm` within the `apply_server_side_encryption_by_default` block.\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n``` [C3] [C1]",
+        "blocks": [
+          {
+            "text": "The fields that specify a customer KMS key for default S3 bucket encryption in Terraform are `kms_master_key_id` and `sse_algorithm` within the `apply_server_side_encryption_by_default` block.\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+            "citations": [
+              {
+                "sourceId": "C3",
+                "quote": "The `apply_server_side_encryption_by_default` configuration block supports the following arguments:"
+              },
+              {
+                "sourceId": "C1",
+                "quote": "apply_server_side_encryption_by_default {"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1603,
+          "outputTokens": 71,
+          "durationMs": 9591.2637,
+          "loadMs": 2.6062,
+          "promptEvalMs": 137.951,
+          "outputEvalMs": 9410.175
+        },
+        "elapsedMs": 9899.611700000001,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+            "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_ENCRYPTION_CONFIG",
+            "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noncurrent-days",
+      "question": "What Terraform field controls how many days noncurrent S3 object versions are kept?",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 225.59700000000885,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 44561.4397
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "The `noncurrent_days` field in the `noncurrent_version_expiration` block controls how many days noncurrent S3 object versions are kept. [C1]",
+        "blocks": [
+          {
+            "text": "The `noncurrent_days` field in the `noncurrent_version_expiration` block controls how many days noncurrent S3 object versions are kept.",
+            "citations": [
+              {
+                "sourceId": "C1",
+                "quote": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1704,
+          "outputTokens": 55,
+          "durationMs": 44561.4397,
+          "loadMs": 2.5795,
+          "promptEvalMs": 35468.684,
+          "outputEvalMs": 9056.459
+        },
+        "elapsedMs": 44866.3692,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+            "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+            "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cannot-unversion",
+      "question": "Can a versioning-enabled S3 bucket be made unversioned again?",
+      "repeat": {
+        "status": "abstained",
+        "elapsedMs": 3002.2657999999938,
+        "cache": {
+          "hit": false
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "abstained",
+        "reason": "The retrieved documentation does not support a complete answer.",
+        "answer": "The retrieved documentation does not support a complete answer.",
+        "blocks": [],
+        "usage": {
+          "inputTokens": 2160,
+          "outputTokens": 16,
+          "durationMs": 47044.3848,
+          "loadMs": 2.5808,
+          "promptEvalMs": 44688.122,
+          "outputEvalMs": 2322.933
+        },
+        "elapsedMs": 47433.0025,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_VERSIONING_CONFIG",
+            "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+            "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+            "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "S3_VERSIONING_EXAMPLE",
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "private-tags",
+      "question": "Show a Terraform S3 bucket resource with tags.",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 170.00380000000587,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 40130.7211
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n``` [C1]",
+        "blocks": [
+          {
+            "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```",
+            "citations": [
+              {
+                "sourceId": "C1",
+                "quote": "resource \"aws_s3_bucket\" \"example\" {"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1514,
+          "outputTokens": 82,
+          "durationMs": 40130.7211,
+          "loadMs": 2.8864,
+          "promptEvalMs": 29546.285,
+          "outputEvalMs": 10550.222
+        },
+        "elapsedMs": 40433.88089999999,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_BUCKET_EXAMPLE",
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "public-acl-behavior",
+      "question": "How does blocking public ACLs differ from ignoring them on an S3 bucket?",
+      "repeat": {
+        "status": "answered",
+        "elapsedMs": 157.12100000001374,
+        "cache": {
+          "hit": true,
+          "originalDurationMs": 44873.7113
+        },
+        "sameAnswer": true
+      },
+      "first": {
+        "status": "answered",
+        "reason": "",
+        "answer": "Blocking public ACLs prevents new public ACLs from being set and rejects existing public ACLs. Ignoring public ACLs allows existing public ACLs to persist and prevents new public ACLs from being set.\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n``` [C1] [C3]",
+        "blocks": [
+          {
+            "text": "Blocking public ACLs prevents new public ACLs from being set and rejects existing public ACLs. Ignoring public ACLs allows existing public ACLs to persist and prevents new public ACLs from being set.\n\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+            "citations": [
+              {
+                "sourceId": "C1",
+                "quote": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on th"
+              },
+              {
+                "sourceId": "C3",
+                "quote": "block_public_acls       = true"
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "inputTokens": 1767,
+          "outputTokens": 68,
+          "durationMs": 44873.7113,
+          "loadMs": 3.0988,
+          "promptEvalMs": 34725.6,
+          "outputEvalMs": 10117.119
+        },
+        "elapsedMs": 45207.023400000005,
+        "cache": {
+          "hit": false
+        },
+        "citationMap": [
+          {
+            "sourceId": "C1",
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+            "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block"
+          },
+          {
+            "sourceId": "C2",
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+            "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block"
+          },
+          {
+            "sourceId": "C3",
+            "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block"
+          },
+          {
+            "sourceId": "C4",
+            "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+            "pointId": "6f56d06b-7e34-5185-853b-ae42de866e3d",
+            "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+          },
+          {
+            "sourceId": "C5",
+            "evidenceId": "S3_BUCKET_ARGUMENTS",
+            "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket"
+          }
+        ]
+      }
+    }
+  ]
+}

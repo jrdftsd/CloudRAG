@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "RetentionReviewRequest.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["providerVersion", "versioningState", "requiredNoncurrentDays", "currentExpirationDays", "noncurrentExpirationState", "noncurrentDays", "newerNoncurrentVersions"],
+  "$defs": { "days": { "type": ["integer", "null"], "minimum": 1, "maximum": 9007199254740991 } },
+  "properties": {
+    "providerVersion": { "type": "string", "maxLength": 32, "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "versioningState": { "enum": ["Enabled", "Suspended", "Disabled", "Unknown"] },
+    "requiredNoncurrentDays": { "$ref": "#/$defs/days" },
+    "currentExpirationDays": { "$ref": "#/$defs/days" },
+    "noncurrentExpirationState": { "enum": ["present", "absent", "unknown"] },
+    "noncurrentDays": { "$ref": "#/$defs/days" },
+    "newerNoncurrentVersions": { "oneOf": [{ "const": "not_configured" }, { "type": ["integer", "null"], "minimum": 1, "maximum": 9007199254740991 }] },
+    "inputLocation": { "type": "string", "minLength": 1, "maxLength": 200 }
+  },
+  "allOf": [
+    { "if": { "properties": { "noncurrentExpirationState": { "const": "absent" } } }, "then": { "properties": { "noncurrentDays": { "type": "null" }, "newerNoncurrentVersions": { "const": "not_configured" } } } },
+    { "if": { "properties": { "noncurrentExpirationState": { "const": "unknown" } } }, "then": { "properties": { "noncurrentDays": { "type": "null" }, "newerNoncurrentVersions": { "type": "null" } } } }
+  ]
+}

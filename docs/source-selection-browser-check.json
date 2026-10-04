@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-01",
+  "kind": "manual-browser-verification",
+  "url": "http://127.0.0.1:3001/",
+  "answerProtocol": "source-selections-1.1.0",
+  "question": "For an S3 bucket, does ignore_public_acls = true stop new public ACLs from being set or remove existing ACLs? Explain what it actually ignores.",
+  "checks": {
+    "selectedSourcePassagesLabelVisible": true,
+    "existingAclPersistenceNegativePreserved": true,
+    "newPublicAclPreventionNegativePreserved": true,
+    "bucketAndObjectScopePreserved": true,
+    "citationOpensFullQuoteAndSource": true,
+    "provider666OfficialLinkVisible": true,
+    "sourceRevisionVisible": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+    "cachedRepeatPreservesCorrectedPassage": true
+  },
+  "displayedLatencySeconds": { "modelRequest": 36.6, "cachedRepeat": 0.2 },
+  "latencyLimit": "Rounded browser service timing for one request and one repeat; not broad fresh-answer performance or p95.",
+  "screenshot": "cloudrag-source-selection-correction.png",
+  "realParticipantCount": 0,
+  "independentQualityAcceptance": false
+}

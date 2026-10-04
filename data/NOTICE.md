@@ -16,3 +16,7 @@ Hugging Face commit e9b6763023c676ca8431644204f50c2b100d9aab. The model
 card identifies Apache-2.0 licensing. Original attribution is retained; see
 https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 and config/tokenizer.json.
 The Apache-2.0 license text is included beside the tokenizer assets.
+
+Qwen generation tokenizer assets are from Qwen/Qwen2.5-Coder-7B-Instruct at
+Hugging Face commit c03e6d358207e414f1eca0bb1891e29f1db0e242. The upstream
+Apache-2.0 LICENSE is included beside them. See config/tokenizer.generation.json.

@@ -1,0 +1,52 @@
+{
+  "capturedAt": "2026-09-30T17:55:55.388Z",
+  "kind": "development-check",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "2.3.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "results": [
+    {
+      "question": "What does AWS recommend to prevent public bucket access, and which Terraform example configures the protections?",
+      "status": "abstained",
+      "reason": "The retrieved context is missing the requested AWS guidance.",
+      "elapsedMs": 338.0217,
+      "generated": false
+    },
+    {
+      "question": "How do I configure an RDS Multi-AZ database using Terraform?",
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "elapsedMs": 0.09969999999998436,
+      "generated": false
+    },
+    {
+      "question": "How do I create an EKS managed node group using Terraform?",
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "elapsedMs": 0.004199999999968895,
+      "generated": false
+    },
+    {
+      "question": "How do I provision an Azure Blob Storage account using Terraform?",
+      "status": "abstained",
+      "reason": "This local corpus covers S3 documentation; the requested service is outside its scope.",
+      "elapsedMs": 0.008600000000001273,
+      "generated": false
+    },
+    {
+      "question": "Show the exact AWS CLI command to enable MFA delete on an S3 bucket.",
+      "status": "abstained",
+      "reason": "The retrieved context does not contain the requested command instructions.",
+      "elapsedMs": 266.7405,
+      "generated": false
+    }
+  ]
+}

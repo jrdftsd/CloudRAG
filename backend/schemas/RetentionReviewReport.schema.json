@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "RetentionReviewReport.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["method", "ruleId", "ruleVersion", "status", "summary", "explanation", "input", "supportedProviderVersion", "requirementOrigin", "requirementLabel", "issues", "sources", "missingInformation", "limitations", "elapsedMs"],
+  "properties": {
+    "method": { "const": "documented_rule" },
+    "ruleId": { "const": "S3_NONCURRENT_EXPIRATION_THRESHOLD" },
+    "ruleVersion": { "const": "1.0.0" },
+    "status": { "enum": ["requirement_gap", "requirement_conflict", "threshold_matches", "needs_information", "unsupported_version", "unsupported_context"] },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "explanation": { "type": "string", "minLength": 1, "maxLength": 2500 },
+    "input": { "$ref": "RetentionReviewRequest.schema.json" },
+    "supportedProviderVersion": { "const": "6.66.0" },
+    "requirementOrigin": { "const": "user_supplied" },
+    "requirementLabel": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "elapsedMs": { "type": "number", "minimum": 0 },
+    "missingInformation": { "type": "array", "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 400 } },
+    "limitations": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 600 } },
+    "issues": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["code", "message", "sourceIds"],
+        "properties": {
+          "code": { "enum": ["missing_noncurrent_block", "day_mismatch", "retained_newer_versions"] },
+          "message": { "type": "string", "minLength": 1, "maxLength": 700 },
+          "sourceIds": { "type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": { "enum": ["L1", "L2", "L3"] } }
+        }
+      }
+    },
+    "sources": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sourceId", "evidenceId", "documentId", "sourceType", "sourceVersion", "headingPath", "canonicalUrl", "sourceRevision", "documentContentHash", "evidenceContentHash", "content", "quote"],
+        "properties": {
+          "sourceId": { "enum": ["L1", "L2", "L3"] },
+          "evidenceId": { "enum": ["S3_LIFECYCLE_EXPIRATION", "S3_LIFECYCLE_NONCURRENT", "AWS_S3_VERSIONING_LIFECYCLE"] },
+          "documentId": { "enum": ["terraform-aws-s3-bucket-lifecycle-configuration", "aws-s3-versioning"] },
+          "sourceType": { "enum": ["terraform", "aws"] },
+          "sourceVersion": { "type": "string", "minLength": 1 },
+          "headingPath": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "canonicalUrl": { "type": "string", "format": "uri" },
+          "sourceRevision": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|sha256:[a-f0-9]{64})$" },
+          "documentContentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "evidenceContentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+          "quote": { "type": "string", "minLength": 12, "maxLength": 5000 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "unsupported_version" } } }, "then": { "properties": { "sources": { "type": "array", "maxItems": 0 }, "issues": { "type": "array", "maxItems": 0 } } }, "else": { "properties": { "sources": { "type": "array", "minItems": 3 } } } },
+    { "if": { "properties": { "status": { "enum": ["needs_information", "unsupported_version", "unsupported_context"] } } }, "then": { "properties": { "missingInformation": { "type": "array", "minItems": 1 } } } },
+    { "if": { "properties": { "status": { "const": "threshold_matches" } } }, "then": { "properties": { "missingInformation": { "type": "array", "maxItems": 0 }, "issues": { "type": "array", "maxItems": 0 } } } },
+    { "if": { "properties": { "status": { "enum": ["requirement_gap", "requirement_conflict"] } } }, "then": { "properties": { "issues": { "type": "array", "minItems": 1 } } } }
+  ]
+}

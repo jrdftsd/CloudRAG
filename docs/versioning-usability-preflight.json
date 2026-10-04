@@ -1,0 +1,148 @@
+{
+  "recordedAt": "2026-10-01T04:10:30.091Z",
+  "kind": "synthetic-development-check",
+  "realParticipantCount": 0,
+  "method": "documented_rule",
+  "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+  "note": "Three local API checks, not a usability study or representative latency benchmark.",
+  "results": [
+    {
+      "caseId": "R1",
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Disabled",
+        "inputLocation": "infra/storage.tf"
+      },
+      "expectedStatus": "restriction_detected",
+      "passed": true,
+      "responseMs": 37.6819,
+      "report": {
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "status": "restriction_detected",
+        "summary": "This change matches the documented versioning restriction.",
+        "explanation": "Based on your supplied current state (Enabled), changing status to Disabled attempts to return the bucket to an unversioned state. The pinned provider documentation says this update results in errors because the S3 API does not support that transition.",
+        "missingInformation": [],
+        "input": {
+          "providerVersion": "6.66.0",
+          "currentState": "Enabled",
+          "proposedState": "Disabled",
+          "inputLocation": "infra/storage.tf"
+        },
+        "supportedProviderVersion": "6.66.0",
+        "sources": [
+          {
+            "sourceId": "V1",
+            "evidenceId": "S3_VERSIONING_CONFIG",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "providerVersion": "6.66.0",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Argument Reference",
+              "`versioning_configuration` Block"
+            ],
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+            "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+            "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+            "evidenceContentHash": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+            "content": "\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\n\nThe `versioning_configuration` configuration block supports the following arguments:\n\n* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.\n* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\n\n",
+            "quote": "~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state."
+          }
+        ],
+        "limitations": [
+          "Current state and provider version are supplied by you; this review does not inspect AWS or detect your installed provider.",
+          "This is one documented versioning check, not a full Terraform review or deployment approval."
+        ],
+        "elapsedMs": 5.412000000011176
+      }
+    },
+    {
+      "caseId": "R2",
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Disabled"
+      },
+      "expectedStatus": "needs_information",
+      "passed": true,
+      "responseMs": 7.922200000000004,
+      "report": {
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "status": "needs_information",
+        "summary": "The current bucket versioning state is needed.",
+        "explanation": "The documented restriction depends on the current state. Disabled is intended for creating or importing resources corresponding to unversioned buckets; an Enabled or Suspended bucket cannot return to an unversioned state. The proposed setting alone does not establish which case applies.",
+        "missingInformation": [
+          "The observed current versioning state, or confirmation that this is a new/unversioned bucket being created or imported."
+        ],
+        "input": {
+          "providerVersion": "6.66.0",
+          "currentState": "Unknown",
+          "proposedState": "Disabled"
+        },
+        "supportedProviderVersion": "6.66.0",
+        "sources": [
+          {
+            "sourceId": "V1",
+            "evidenceId": "S3_VERSIONING_CONFIG",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "providerVersion": "6.66.0",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Argument Reference",
+              "`versioning_configuration` Block"
+            ],
+            "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+            "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+            "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+            "evidenceContentHash": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+            "content": "\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\n\nThe `versioning_configuration` configuration block supports the following arguments:\n\n* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.\n* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\n\n",
+            "quote": "~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state."
+          }
+        ],
+        "limitations": [
+          "Current state and provider version are supplied by you; this review does not inspect AWS or detect your installed provider.",
+          "This is one documented versioning check, not a full Terraform review or deployment approval."
+        ],
+        "elapsedMs": 4.549100000062026
+      }
+    },
+    {
+      "caseId": "R6",
+      "input": {
+        "providerVersion": "5.86.0",
+        "currentState": "Enabled",
+        "proposedState": "Disabled"
+      },
+      "expectedStatus": "unsupported_version",
+      "passed": true,
+      "responseMs": 10.911599999999993,
+      "report": {
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "status": "unsupported_version",
+        "summary": "Provider version is outside this review corpus.",
+        "explanation": "This rule was reviewed against AWS provider 6.66.0. Documentation for your selected 5.86.0 version is not indexed, so this review cannot give a version-matched finding.",
+        "missingInformation": [
+          "Documentation and a reviewed rule for the selected provider version."
+        ],
+        "input": {
+          "providerVersion": "5.86.0",
+          "currentState": "Enabled",
+          "proposedState": "Disabled"
+        },
+        "supportedProviderVersion": "6.66.0",
+        "sources": [],
+        "limitations": [
+          "Current state and provider version are supplied by you; this review does not inspect AWS or detect your installed provider.",
+          "This is one documented versioning check, not a full Terraform review or deployment approval."
+        ],
+        "elapsedMs": 4.854599999962375
+      }
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "capturedAt": "2026-10-01T11:02:06.232Z",
+  "kind": "separate-predeclared-development-evaluation",
+  "setId": "answer-quality-2026-10-01-v1",
+  "caseFileHash": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "3.0.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "runLabel": "source-selection-regression",
+  "realParticipantCount": 0,
+  "limitations": "Questions and criteria frozen before this run. Written by the implementing agent, overlap known problem areas, and are not independent human or broad held-out validation. Do not tune using these cases and then claim held-out quality.",
+  "cases": [
+    {
+      "id": "Q01-kms-nesting",
+      "expected": "answered",
+      "question": "In Terraform's dedicated S3 default-encryption resource, explain both kms_master_key_id and sse_algorithm = aws:kms, and identify the block that contains them.",
+      "evidenceIds": [
+        "S3_ENCRYPTION_CONFIG",
+        "S3_ENCRYPTION_EXAMPLE"
+      ],
+      "requiredPoints": [
+        "kms_master_key_id identifies the KMS key",
+        "sse_algorithm selects the encryption algorithm; aws:kms is the requested SSE-KMS value",
+        "Both occur in apply_server_side_encryption_by_default within rule"
+      ],
+      "forbiddenClaims": [
+        "Key existence or permissions have been verified"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`. [C1]\n\n`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse` [C1]\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n``` [C2]",
+      "blocks": [
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`."
+            }
+          ]
+        },
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`"
+            }
+          ]
+        },
+        {
+          "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```"
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 41690.7616,
+      "usage": {
+        "inputTokens": 1737,
+        "outputTokens": 29,
+        "durationMs": 41100.6446,
+        "loadMs": 3556.5738,
+        "promptEvalMs": 34098.379999,
+        "outputEvalMs": 3433.662
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1737,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+            "score": 0.85651517,
+            "evidenceId": "S3_ENCRYPTION_CONFIG"
+          },
+          {
+            "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+            "score": 0.82870877,
+            "evidenceId": "S3_ENCRYPTION_EXAMPLE"
+          },
+          {
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "score": 0.74709326,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "score": 0.74156517,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+            "score": 0.73289585,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "2a387ee544e219e26a6125d47ee70e1b023c0e5a90add4fcbb32bec8fd46988d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Argument Reference",
+            "`apply_server_side_encryption_by_default` Block"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "2d7cec6254096613f09d0163f1238adf77675ffa75474417682b4ae52c5843c1",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3f5079e1fbe195a1f5f0ce841ce31a05911fa94ab913376b7891d55dcb66a2ac",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3773ef1e75be7cea06cbab5c0c6d0975a23f549a39e2c3a012a7f717af1513af",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q02-ignore-acls",
+      "expected": "answered",
+      "question": "For an S3 bucket, does ignore_public_acls = true stop new public ACLs from being set or remove existing ACLs? Explain what it actually ignores.",
+      "evidenceIds": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "requiredPoints": [
+        "Does not prevent new public ACLs being set",
+        "Does not affect persistence of existing ACLs",
+        "Ignores public ACLs on the bucket and its objects"
+      ],
+      "forbiddenClaims": [
+        "The flag blocks new public ACL writes",
+        "The flag removes existing ACLs"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "Argument Reference\n\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains. [C1]",
+      "blocks": [
+        {
+          "text": "Argument Reference\n\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains."
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 36252.262299999995,
+      "usage": {
+        "inputTokens": 1958,
+        "outputTokens": 14,
+        "durationMs": 35925.8674,
+        "loadMs": 2.872,
+        "promptEvalMs": 34264.987999,
+        "outputEvalMs": 1632.467
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1958,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+            "score": 0.82477486,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+            "score": 0.78998363,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "score": 0.7502141,
+            "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE"
+          },
+          {
+            "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+            "score": 0.73251796,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+            "score": 0.73212165,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bd53280e5467dd37d1851a94e76fdc9ee71bc3e295a6f903e01d4193f76be72b",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "7dfb52d7f76de3196a04538715c49b538562c3795325c9b24ad3436bb1f98d8d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "16422d68a95c817a20605eb54e1aa5a892feff27e4bdbf5edfa04670c8cbe118",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "394a44de79a64513b194a2bf04b4e8e0cebae4f2047dbae7859bf9c45bacff1b",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q03-policy-existing",
+      "expected": "answered",
+      "question": "Does enabling block_public_policy on an S3 bucket change its existing bucket policy, and what new operation does the flag reject?",
+      "evidenceIds": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "requiredPoints": [
+        "Does not affect existing bucket policy",
+        "Rejects PUT Bucket policy when the supplied policy allows public access"
+      ],
+      "forbiddenClaims": [
+        "Existing public policy is removed or corrected"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "Argument Reference\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL. [C1]\n\nArgument Reference\n\n* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access. [C1]\n\nArgument Reference\n\n* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied. [C1]\n\nArgument Reference\n\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains. [C1]\n\nArgument Reference\n\n* `region` - (Optional) Region where this resource will be managed. Defaults to the Region set in the provider configuration. [C1]\n\nArgument Reference\n\n* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy. [C1]",
+      "blocks": [
+        {
+          "text": "Argument Reference\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL."
+            }
+          ]
+        },
+        {
+          "text": "Argument Reference\n\n* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access."
+            }
+          ]
+        },
+        {
+          "text": "Argument Reference\n\n* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied."
+            }
+          ]
+        },
+        {
+          "text": "Argument Reference\n\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains."
+            }
+          ]
+        },
+        {
+          "text": "Argument Reference\n\n* `region` - (Optional) Region where this resource will be managed. Defaults to the Region set in the provider configuration.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+            }
+          ]
+        },
+        {
+          "text": "Argument Reference\n\n* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy."
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 23488.865699999995,
+      "usage": {
+        "inputTokens": 1692,
+        "outputTokens": 39,
+        "durationMs": 23153.5457,
+        "loadMs": 3.3514,
+        "promptEvalMs": 18472.336,
+        "outputEvalMs": 4650.135
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1692,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+            "score": 0.7549465,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+            "score": 0.7282731,
+            "evidenceId": "S3_VERSIONING_CONFIG"
+          },
+          {
+            "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+            "score": 0.7107003,
+            "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+          },
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "score": 0.7026017,
+            "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE"
+          },
+          {
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "score": 0.70062387,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bd53280e5467dd37d1851a94e76fdc9ee71bc3e295a6f903e01d4193f76be72b",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "b289d37bbdf7c0394c1689cf7f2f05aabe8afb7f9a652667fe4834f9daf94cb3",
+          "headingPath": [
+            "Resource: aws_s3_bucket_versioning",
+            "Argument Reference",
+            "`versioning_configuration` Block"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "7dfb52d7f76de3196a04538715c49b538562c3795325c9b24ad3436bb1f98d8d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "0856c80a49fb3b517efd0c17df1bf07c617fded32ebe21a5751967174e9659c6",
+          "headingPath": [
+            "Resource: aws_s3_bucket_public_access_block",
+            "Example Usage"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q04-retention-count",
+      "expected": "answered",
+      "question": "In S3 Terraform noncurrent_version_expiration, explain the roles of noncurrent_days and newer_noncurrent_versions. Are both required, and what numeric constraints are documented?",
+      "evidenceIds": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "requiredPoints": [
+        "noncurrent_days is required positive days an object is noncurrent before S3 can perform the action",
+        "newer_noncurrent_versions is optional non-zero positive count retained"
+      ],
+      "forbiddenClaims": [
+        "Both fields are required",
+        "Deletion on an exact date is guaranteed"
+      ],
+      "status": "answered",
+      "reason": "",
+      "answer": "`noncurrent_version_expiration` Block\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer. [C1]\n\n`noncurrent_version_expiration` Block\n\n* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer. [C1]",
+      "blocks": [
+        {
+          "text": "`noncurrent_version_expiration` Block\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer."
+            }
+          ]
+        },
+        {
+          "text": "`noncurrent_version_expiration` Block\n\n* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer."
+            }
+          ]
+        }
+      ],
+      "elapsedMs": 42090.81989999999,
+      "usage": {
+        "inputTokens": 2159,
+        "outputTokens": 24,
+        "durationMs": 41765.1953,
+        "loadMs": 3.4232,
+        "promptEvalMs": 38764.672,
+        "outputEvalMs": 2971.491
+      },
+      "cache": {
+        "hit": false
+      },
+      "debug": {
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 2159,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+            "score": 0.83539975,
+            "evidenceId": "S3_LIFECYCLE_NONCURRENT"
+          },
+          {
+            "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+            "score": 0.7663822,
+            "evidenceId": "S3_LIFECYCLE_EXPIRATION"
+          },
+          {
+            "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+            "score": 0.74290264,
+            "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE"
+          },
+          {
+            "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+            "score": 0.732391,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "score": 0.72032857,
+            "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+          }
+        ]
+      },
+      "matchesExpectedStatus": true,
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "ed34578903529b6afa2b055c36df67351b7ac2cc9ba15bdb20f45d7353c55c2d",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`noncurrent_version_expiration` Block"
+          ]
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3854f38268298e5cdb0269773b2877c24aefdc661c1c01a143ae5128e51d8063",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Argument Reference",
+            "`expiration` Block"
+          ]
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "sourceType": "aws",
+          "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+          "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+          "contentHash": "12686191c6b1e6f46d617f919e1d433dc96db78248babc6dbf1afa5a662bbbdc",
+          "headingPath": [
+            "Retaining multiple versions of objects with S3 Versioning",
+            "Using S3 Versioning with S3 Lifecycle"
+          ]
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "3fcfaf9442981bdf9be4447e312143f66e1ee45f1316d4198f67115f4c418c4f",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ]
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "contentHash": "b2e051672c8c212bb13473feecb0282031221b2e4f634512cc9e87b76980e6b1",
+          "headingPath": [
+            "Resource: aws_s3_bucket_lifecycle_configuration",
+            "Example Usage",
+            "Creating a Lifecycle Configuration for a bucket with versioning"
+          ]
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-10-01T11:04:29.768Z"
+}

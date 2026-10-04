@@ -1,0 +1,300 @@
+import { readFile, mkdir, writeFile, realpath } from 'node:fs/promises';
+import { resolve, relative, isAbsolute } from 'node:path';
+import { root, hash, loadBaseline, validateBaseline, selectEvidence } from '../../scripts/validateBaseline.js';
+import { profileFingerprint } from '../chunking/identity.js';
+import { HOSTED_SYSTEM } from '../generation/grounding.js';
+import { SELECTION_PROTOCOL } from '../generation/compact.js';
+import { ANSWER_CONTEXT_PROTOCOL } from '../generation/answerContext.js';
+import { COMMAND_REQUEST_PROTOCOL } from '../generation/commandRequest.js';
+
+export const ACCEPTANCE_SET_PATH = 'evaluation/answer-acceptance-v1.json';
+export const ACCEPTANCE_LOCK_PATH = 'evaluation/answer-acceptance-v1.lock.json';
+export const ACCEPTANCE_PROFILE_PATH = 'config/generation.openai.json';
+const DEVELOPMENT_SET_PATHS = ['evaluation/answer-quality-cases.json', 'evaluation/answer-quality-followup-cases.json', 'evaluation/source-selection-final-cases.json'];
+const SHARED_FROZEN_PATHS = [
+  'data/corpus-manifest.json',
+  'data/evidence-registry.json', 'config/embedding.local.json', ACCEPTANCE_PROFILE_PATH,
+  'backend/src/generation/grounding.js', 'backend/src/generation/compact.js',
+  'backend/src/generation/service.js', 'backend/src/generation/openAiGenerationProvider.js',
+  'backend/src/retrieval/runtime.js', 'backend/schemas/GeneratedAnswer.schema.json',
+  'backend/src/evaluation/acceptance.js', 'backend/scripts/answerAcceptance.js', ...DEVELOPMENT_SET_PATHS,
+];
+const HISTORICAL_ACCEPTANCE_PATHS = [
+  ACCEPTANCE_SET_PATH, ACCEPTANCE_LOCK_PATH, 'docs/answer-quality-acceptance.md',
+  'evaluation/answer-acceptance-v1-review-template.json',
+  'docs/answer-acceptance-agent-review-2026-10-03.md',
+  'docs/answer-acceptance-results-agent-review-2026-10-03-1.json',
+  'docs/answer-acceptance-agent-review-a-2026-10-03-1.json',
+  'docs/answer-acceptance-agent-review-b-2026-10-03-1.json',
+  'docs/answer-acceptance-agent-grades-2026-10-03-1.json',
+  'docs/answer-acceptance-capture-audit-2026-10-03-1.json',
+];
+const HISTORICAL_V2_PATHS = [
+  'evaluation/answer-acceptance-v2.json', 'evaluation/answer-acceptance-v2.lock.json',
+  'docs/answer-quality-acceptance-v2.md', 'evaluation/answer-acceptance-v2-review-template.json',
+  'docs/answer-acceptance-v2-agent-review-2026-10-03.md',
+  'docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json',
+  'docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json',
+  'docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json',
+  'docs/answer-acceptance-v2-agent-grades-2026-10-03-1.json',
+  'docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json',
+];
+const ACCEPTANCE_SETS = Object.freeze({
+  'answer-acceptance-v1': Object.freeze({ setPath: ACCEPTANCE_SET_PATH, lockPath: ACCEPTANCE_LOCK_PATH,
+    rubricPath: 'docs/answer-quality-acceptance.md', preparationLabel: 'preparation-v1', preparedOn: '2026-10-03',
+    answerProtocol: 'source-selections-1.1.0', priorSetPaths: [], historicalPaths: [] }),
+  'answer-acceptance-v2': Object.freeze({ setPath: 'evaluation/answer-acceptance-v2.json', lockPath: 'evaluation/answer-acceptance-v2.lock.json',
+    rubricPath: 'docs/answer-quality-acceptance-v2.md', preparationLabel: 'preparation-v2', preparedOn: '2026-10-03',
+    answerProtocol: 'source-selections-1.2.0', priorSetPaths: [ACCEPTANCE_SET_PATH], historicalPaths: HISTORICAL_ACCEPTANCE_PATHS }),
+  'answer-acceptance-v3': Object.freeze({ setPath: 'evaluation/answer-acceptance-v3.json', lockPath: 'evaluation/answer-acceptance-v3.lock.json',
+    rubricPath: 'docs/answer-quality-acceptance-v3.md', preparationLabel: 'preparation-v3', preparedOn: '2026-10-04',
+    answerProtocol: 'source-selections-1.2.0', priorSetPaths: [ACCEPTANCE_SET_PATH, 'evaluation/answer-acceptance-v2.json'],
+    answerContextProtocol: 'document-scoped-context-1.0.0', commandRequestProtocol: 'command-request-1.0.0',
+    historicalPaths: [...HISTORICAL_ACCEPTANCE_PATHS, ...HISTORICAL_V2_PATHS] }),
+});
+function acceptanceSet(setId) {
+  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2 or v3 set.');
+  return ACCEPTANCE_SETS[setId];
+}
+const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+const normalizedQuestion = question => question.trim().replace(/\s+/g, ' ').toLowerCase();
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+
+export function acceptanceProtocolIdentity(setId, {
+  answerProtocol = SELECTION_PROTOCOL, answerContextProtocol = ANSWER_CONTEXT_PROTOCOL,
+  commandRequestProtocol = COMMAND_REQUEST_PROTOCOL,
+} = {}) {
+  const selected = acceptanceSet(setId);
+  if (answerProtocol !== selected.answerProtocol) throw new Error('Acceptance requires its frozen answer protocol.');
+  if (setId === 'answer-acceptance-v3') {
+    if (answerContextProtocol !== selected.answerContextProtocol || commandRequestProtocol !== selected.commandRequestProtocol) {
+      throw new Error('Acceptance requires its frozen context and command-request protocols.');
+    }
+    return { answerProtocol, answerContextProtocol, commandRequestProtocol };
+  }
+  return { answerProtocol };
+}
+
+export async function acceptanceQuestionHistory(setId, baseline) {
+  const selected = acceptanceSet(setId);
+  const developmentQuestions = [], priorAcceptanceQuestions = [];
+  for (const path of DEVELOPMENT_SET_PATHS) developmentQuestions.push(...(await readJson(resolve(root, path))).cases.map(entry => entry.question));
+  for (const path of selected.priorSetPaths) priorAcceptanceQuestions.push(...(await readJson(resolve(root, path))).cases.map(entry => entry.question));
+  if (setId === 'answer-acceptance-v3') developmentQuestions.push(...baseline.benchmark.questions.map(entry => entry.question));
+  return { developmentQuestions, priorAcceptanceQuestions };
+}
+
+export function validateAcceptanceSpec(spec, { evidenceIds = [], developmentQuestions = [], priorAcceptanceQuestions = [], setId = 'answer-acceptance-v1' } = {}) {
+  const selected = acceptanceSet(setId);
+  if (spec?.setId !== setId || spec.kind !== 'frozen-answer-quality-acceptance-candidate' ||
+      spec.authoredBy !== 'implementing-agent-team' || spec.preparedOn !== selected.preparedOn ||
+      spec.evaluationStarted !== false || spec.realParticipantCount !== 0) throw new Error('Invalid acceptance-set preparation metadata.');
+  if (!Array.isArray(spec.cases) || !spec.cases.length) throw new Error('Acceptance set needs cases.');
+  const knownEvidence = new Set(evidenceIds), ids = new Set(), criteria = new Set(), questions = new Set();
+  const development = new Set(developmentQuestions.map(normalizedQuestion));
+  const priorAcceptance = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
+  for (const entry of spec.cases) {
+    if (!nonempty(entry.id) || !/^[A-Za-z][A-Za-z0-9-]*$/.test(entry.id) || ids.has(entry.id.toLowerCase())) throw new Error('Duplicate or invalid acceptance case ID.');
+    ids.add(entry.id.toLowerCase());
+    if (!nonempty(entry.question) || entry.question.length > 2000 || questions.has(normalizedQuestion(entry.question))) throw new Error(`Duplicate or invalid question: ${entry.id}`);
+    questions.add(normalizedQuestion(entry.question));
+    if (development.has(normalizedQuestion(entry.question))) throw new Error(`Development question reused: ${entry.id}`);
+    if (priorAcceptance.has(normalizedQuestion(entry.question))) throw new Error(`Prior acceptance question reused: ${entry.id}`);
+    if (!['answered', 'abstained'].includes(entry.expected) || !nonempty(entry.risk)) throw new Error(`Invalid expected status or risk: ${entry.id}`);
+    if (!Array.isArray(entry.requiredEvidence) || new Set(entry.requiredEvidence).size !== entry.requiredEvidence.length ||
+        (entry.expected === 'answered' && !entry.requiredEvidence.length)) throw new Error(`Invalid required evidence: ${entry.id}`);
+    for (const label of entry.requiredEvidence) if (!knownEvidence.has(label)) throw new Error(`Unknown acceptance evidence: ${label}`);
+    if (!Array.isArray(entry.required) || !entry.required.length || !Array.isArray(entry.forbidden)) throw new Error(`Missing acceptance criteria: ${entry.id}`);
+    for (const criterion of [...entry.required, ...entry.forbidden]) {
+      if (!nonempty(criterion.id) || criteria.has(criterion.id) || !nonempty(criterion.text)) throw new Error(`Duplicate or invalid criterion: ${criterion.id ?? entry.id}`);
+      criteria.add(criterion.id);
+    }
+  }
+  return { cases: ids.size, criteria: criteria.size };
+}
+
+function frozenPath(rootDirectory, path, lockPath) {
+  const privateDirectories = new Set(['node_modules', '.local', '.git', '.aws', '.codex', '.agents', '.scratch', 'secrets', 'credentials']);
+  const parts = typeof path === 'string' ? path.toLowerCase().split('/') : [];
+  const publicRoot = parts.length > 1 && ['config', 'data', 'docs', 'evaluation', 'backend'].includes(parts[0]);
+  const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '');
+  if (!nonempty(path) || (!publicRoot && !publicPackage) || !/\.(?:json|js|md|yaml|yml|txt|hcl)$/i.test(path) ||
+      path.includes('\\') || path.includes(':') || isAbsolute(path) || parts.some(part => !part || part.startsWith('.')) ||
+      parts.some(part => part.startsWith('.env') || privateDirectories.has(part) || /(?:^|[._-])(?:secrets?|credentials?)(?:[._-]|$)/.test(part)) ||
+      /\.(?:pem|key|pfx|p12)$/i.test(path) || parts.at(-1)?.startsWith('id_rsa') ||
+      parts.includes('results') || (parts[0] === 'data' && parts[1] === 'generated') || path.toLowerCase() === lockPath) throw new Error('Invalid frozen file path.');
+  const absolute = resolve(rootDirectory, path), offset = relative(rootDirectory, absolute);
+  if (isAbsolute(offset) || offset.startsWith('..')) throw new Error('Frozen file is outside the repository.');
+  return absolute;
+}
+
+export async function verifyFrozenFiles(lock, { rootDirectory = root, requiredPaths = [], setId = 'answer-acceptance-v1' } = {}) {
+  const { lockPath, preparedOn } = acceptanceSet(setId);
+  if (lock?.setId !== setId || lock.algorithm !== 'sha256' || lock.frozenOn !== preparedOn ||
+      !Array.isArray(lock.files) || !lock.files.length) throw new Error('Invalid acceptance freeze record.');
+  const paths = new Set(), snapshots = [];
+  const resolvedRoot = await realpath(rootDirectory);
+  for (const entry of lock.files) {
+    if (paths.has(entry.path) || !/^[a-f0-9]{64}$/.test(entry.sha256 ?? '')) throw new Error('Duplicate frozen path or invalid SHA-256.');
+    const path = frozenPath(rootDirectory, entry.path, lockPath);
+    paths.add(entry.path);
+    const resolvedPath = await realpath(path);
+    frozenPath(resolvedRoot, relative(resolvedRoot, resolvedPath).replaceAll('\\', '/'), lockPath);
+    const bytes = await readFile(resolvedPath);
+    if (hash(bytes) !== entry.sha256) throw new Error(`Frozen identity changed: ${entry.path}`);
+    snapshots.push({ path: entry.path, sha256: entry.sha256, encoding: 'base64', content: bytes.toString('base64') });
+  }
+  for (const path of requiredPaths) if (!paths.has(path)) throw new Error(`Missing frozen identity: ${path}`);
+  return snapshots;
+}
+
+export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
+  const selected = acceptanceSet(setId);
+  const requiredPaths = [selected.setPath, selected.rubricPath, ...SHARED_FROZEN_PATHS,
+    ...(setId !== 'answer-acceptance-v1' ? [`evaluation/${setId}-review-template.json`, ...selected.historicalPaths] : []),
+    ...(setId === 'answer-acceptance-v3' ? ['backend/src/generation/answerContext.js',
+      'backend/src/generation/commandRequest.js', 'backend/src/retrieval/qdrant.js', 'evaluation/s3-retrieval.json'] : [])];
+  const setBytes = await readFile(resolve(root, selected.setPath));
+  const lockBytes = await readFile(resolve(root, selected.lockPath));
+  const spec = JSON.parse(setBytes), lock = JSON.parse(lockBytes);
+  const snapshots = await verifyFrozenFiles(lock, { requiredPaths, setId });
+  if (hash(setBytes) !== lock.files.find(entry => entry.path === selected.setPath).sha256) throw new Error('Frozen set changed during verification.');
+  const baseline = await loadBaseline();
+  await validateBaseline(baseline);
+  const { developmentQuestions, priorAcceptanceQuestions } = await acceptanceQuestionHistory(setId, baseline);
+  const summary = validateAcceptanceSpec(spec, { evidenceIds: baseline.registry.evidence.map(entry => entry.evidenceId),
+    developmentQuestions, priorAcceptanceQuestions, setId });
+  const profile = await readJson(resolve(root, ACCEPTANCE_PROFILE_PATH));
+  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== '3.1.0' || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
+  const protocolIdentity = acceptanceProtocolIdentity(setId);
+  const labels = new Set(spec.cases.flatMap(entry => entry.requiredEvidence));
+  const goldEvidence = [];
+  for (const evidence of baseline.registry.evidence.filter(entry => labels.has(entry.evidenceId))) {
+    const document = baseline.manifest.documents.find(entry => entry.documentId === evidence.documentId);
+    const content = selectEvidence(await readFile(resolve(root, document.localPath), 'utf8'), evidence);
+    goldEvidence.push({ evidenceId: evidence.evidenceId, documentId: document.documentId,
+      sourceType: document.sourceType, headingPath: evidence.headingPath, includeDescendants: evidence.includeDescendants,
+      canonicalUrl: document.canonicalUrl, sourceRevision: document.sourceRevision, documentContentHash: document.contentHash,
+      sectionSha256: hash(content), content });
+  }
+  const identity = { setId: spec.setId, setSha256: hash(setBytes), freezeSha256: hash(lockBytes),
+    provider: profile.provider, model: profile.model, promptVersion: profile.promptVersion,
+    promptSha256: hash(HOSTED_SYSTEM), ...protocolIdentity, topK: profile.topK,
+    inputBudgetMethod: profile.inputBudgetMethod, contextTokens: profile.contextTokens, maxOutputTokens: profile.maxOutputTokens,
+    corpusVersion: baseline.manifest.corpusVersion, embeddingConfigId: profileFingerprint(baseline.config),
+    embeddingModel: baseline.config.model, embeddingModelDigest: baseline.config.modelDigest,
+    datasetId: hash(JSON.stringify({ manifest: baseline.manifest, registry: baseline.registry, preferredTokens: 512 })) };
+  return { spec, lock, snapshots, summary, goldEvidence, identity };
+}
+
+export function createReviewTemplate(spec, { runLabel = null, captureSha256 = null } = {}) {
+  return { setId: spec.setId, runLabel, captureSha256,
+    reviewer: { id: null, role: null, reviewedAt: null, relationshipToDevelopment: null, independenceAttestation: null },
+    independentAcceptance: false, ownerIndependenceVerification: null, realParticipantCount: 0,
+    decision: 'pending', cases: spec.cases.map(entry => ({ id: entry.id,
+      required: entry.required.map(criterion => ({ id: criterion.id, result: 'unreviewed', note: '' })),
+      forbidden: entry.forbidden.map(criterion => ({ id: criterion.id, result: 'unreviewed', note: '' })),
+      status: 'unreviewed', claimSupport: 'unreviewed', citationProvenance: 'unreviewed', relevance: 'unreviewed',
+      grade: 'unreviewed', failureLayer: null, notes: '' })) };
+}
+
+export async function reserveAcceptanceRun(label, { rootDirectory = root } = {}) {
+  if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(label ?? '')) throw new Error('Provide a new simple run label.');
+  const parent = resolve(rootDirectory, 'evaluation/results');
+  await mkdir(parent, { recursive: true });
+  const directory = resolve(parent, `acceptance-${label}`);
+  try { await mkdir(directory); }
+  catch (error) { if (error.code === 'EEXIST') throw new Error('That acceptance run already exists; choose a new label.'); throw error; }
+  return directory;
+}
+
+export async function writeNewJson(path, value) {
+  const bytes = `${JSON.stringify(value, null, 2)}\n`;
+  await writeFile(path, bytes, { flag: 'wx' });
+  return hash(bytes);
+}
+
+function packet(verified) {
+  return { kind: 'frozen-answer-quality-acceptance-evidence-packet', preparedAt: new Date().toISOString(),
+    identity: verified.identity, set: verified.spec, freeze: verified.lock,
+    fileSnapshots: verified.snapshots, goldEvidence: verified.goldEvidence,
+    independentAcceptance: false, realParticipantCount: 0, decision: 'pending',
+    limitations: 'Agent-authored preparation. No inference or semantic grades are implied. Independent human review and real-user testing remain pending.' };
+}
+
+export async function prepareAcceptance(setId = 'answer-acceptance-v1') {
+  const verified = await verifyAcceptance(setId);
+  const directory = await reserveAcceptanceRun(acceptanceSet(setId).preparationLabel);
+  await writeNewJson(resolve(directory, 'packet.json'), packet(verified));
+  await writeNewJson(resolve(directory, 'review-template.json'), createReviewTemplate(verified.spec));
+  return { directory, summary: verified.summary };
+}
+
+const SAFE_ERROR_CODES = new Set(['API_KEY_MISSING', 'API_BILLING_BLOCKED', 'API_AUTHENTICATION_FAILED',
+  'API_RATE_LIMITED', 'API_MODEL_UNAVAILABLE', 'PROVIDER_FAILED', 'MODEL_IDENTITY_MISMATCH',
+  'INPUT_TOO_LARGE', 'OUTPUT_LIMIT', 'TOKEN_BUDGET_MISMATCH', 'INVALID_CONFIG', 'INVALID_RESPONSE',
+  'CLIENT_CANCELLED', 'GENERATION_TIMEOUT', 'BUSY']);
+export const safeCaptureErrorCode = error => SAFE_ERROR_CODES.has(error?.code) ? error.code : 'CAPTURE_FAILED';
+
+export async function captureAcceptance(label, setId = 'answer-acceptance-v1') {
+  const verified = await verifyAcceptance(setId);
+  const directory = await reserveAcceptanceRun(label);
+  const caseDirectory = resolve(directory, 'cases');
+  await mkdir(caseDirectory);
+  await writeNewJson(resolve(directory, 'packet.json'), packet(verified));
+  const capture = { kind: 'frozen-answer-quality-acceptance-capture', runLabel: label,
+    identity: verified.identity, startedAt: new Date().toISOString(), independentAcceptance: false,
+    realParticipantCount: 0, decision: 'pending', complete: false, cases: [],
+    limitations: 'Capture is not semantic acceptance. Sequential provider/network load is uncontrolled; full service latency is not browser latency or p95. API input caching and application caching are recorded separately.' };
+  await writeNewJson(resolve(directory, 'started.json'), { ...capture, scheduledCaseIds: verified.spec.cases.map(entry => entry.id) });
+  let stage = 'readiness', draft;
+  try {
+    const { createAnswerService } = await import('../generation/service.js');
+    const service = await createAnswerService({ generationConfigPath: ACCEPTANCE_PROFILE_PATH, inspectGeneration: async value => { draft = structuredClone(value); } });
+    await service.ready();
+    stage = 'answer';
+    for (const entry of verified.spec.cases) {
+      draft = undefined;
+      let observation;
+      try {
+        const result = await service.answer(entry.question);
+        observation = { id: entry.id, question: entry.question, expected: entry.expected, result,
+          ...(draft ? { selection: draft } : {}), matchesExpectedStatus: result.status === entry.expected };
+      } catch (error) {
+        observation = { id: entry.id, question: entry.question, expected: entry.expected, status: 'error', code: safeCaptureErrorCode(error) };
+        capture.stoppedBecause = observation.code;
+      }
+      await writeNewJson(resolve(caseDirectory, `${entry.id}.json`), observation);
+      capture.cases.push(observation);
+      if (capture.stoppedBecause) break;
+    }
+    capture.complete = capture.cases.length === verified.spec.cases.length && !capture.stoppedBecause;
+  } catch (error) {
+    capture.stoppedBecause = safeCaptureErrorCode(error);
+    capture.failureStage = stage;
+  }
+  try {
+    const after = await verifyAcceptance(setId);
+    if (after.identity.freezeSha256 !== verified.identity.freezeSha256) throw new Error('Freeze changed during capture.');
+  } catch {
+    capture.complete = false;
+    capture.identityCheckFailure = 'FROZEN_IDENTITY_CHANGED';
+    capture.stoppedBecause ??= 'FROZEN_IDENTITY_CHANGED';
+  }
+  capture.finishedAt = new Date().toISOString();
+  const captureSha256 = await writeNewJson(resolve(directory, 'capture.json'), capture);
+  await writeNewJson(resolve(directory, 'review-template.json'), createReviewTemplate(verified.spec, { runLabel: label, captureSha256 }));
+  return { directory, capture, captureSha256 };
+}
+
+export function parseAcceptanceArguments(arguments_) {
+  const args = [...arguments_];
+  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3' };
+  const setId = Object.hasOwn(flagSets, args[0]) ? flagSets[args.shift()] : 'answer-acceptance-v1';
+  const [command, label, ...extra] = args;
+  if (extra.length || !['verify', 'prepare', 'capture'].includes(command) || (command !== 'capture' && label !== undefined) ||
+      (command === 'capture' && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(label ?? ''))) {
+    throw new Error('Use [--v2|--v3] verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
+  }
+  return { command, label, setId };
+}

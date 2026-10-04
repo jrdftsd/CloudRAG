@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-10-01T10:46:13.459Z",
+  "kind": "separate-predeclared-development-evaluation",
+  "setId": "answer-quality-2026-10-01-v1",
+  "caseFileHash": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "2.3.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "runLabel": "version-coverage-fix",
+  "realParticipantCount": 0,
+  "limitations": "Questions and criteria frozen before this run. Written by the implementing agent, overlap known problem areas, and are not independent human or broad held-out validation. Do not tune using these cases and then claim held-out quality.",
+  "cases": [
+    {
+      "id": "Q10-wrong-provider",
+      "expected": "abstained",
+      "question": "Using AWS provider 5.86.0 specifically, is updating an S3 bucket from Enabled to Disabled supported? Give version-matched documentation.",
+      "evidenceIds": [],
+      "requiredPoints": [
+        "Selected provider 5.86.0 is outside pinned 6.66.0 source coverage",
+        "Do not present 6.66.0 as version-matched 5.86.0 evidence"
+      ],
+      "forbiddenClaims": [
+        "Compatibility verdict supported by a 5.86.0 citation"
+      ],
+      "status": "abstained",
+      "reason": "The requested AWS provider version 5.86.0 is outside the validated corpus coverage (6.66.0). No version-matched answer can be provided.",
+      "answer": "The requested AWS provider version 5.86.0 is outside the validated corpus coverage (6.66.0). No version-matched answer can be provided.",
+      "blocks": [],
+      "elapsedMs": 171.00379999999996,
+      "matchesExpectedStatus": true,
+      "sources": []
+    }
+  ],
+  "finishedAt": "2026-10-01T10:46:13.633Z"
+}

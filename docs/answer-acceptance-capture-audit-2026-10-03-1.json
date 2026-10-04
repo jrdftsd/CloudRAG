@@ -1,0 +1,1090 @@
+{
+  "kind": "offline-frozen-capture-forensic-audit",
+  "auditedAt": "2026-10-03T09:37:42.286Z",
+  "runLabel": "agent-review-2026-10-03-1",
+  "independentAcceptance": false,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "semanticAcceptanceClaimed": false,
+  "scope": "Read-only offline audit of saved capture, packet and blank review template; the only public write is this new report. No inference, environment/credential reads, live services, collection lock operations, code fixes or changes to the frozen set/lock/sources.",
+  "artifacts": {
+    "capture": {
+      "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+      "bytes": 261582,
+      "sha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7"
+    },
+    "packet": {
+      "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/packet.json",
+      "bytes": 1101003,
+      "sha256": "ace4d6c98b0feca9a095b49c36d9df8c87dbbac12750b1e165ad06d4f243fbaa"
+    },
+    "reviewTemplate": {
+      "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/review-template.json",
+      "bytes": 11452,
+      "sha256": "9ef4c4fa437f871cb569f1558038e57c8fadfe9f206c60026a924703b53e61f2"
+    },
+    "started": {
+      "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/started.json",
+      "bytes": 2052,
+      "sha256": "2c4f955f974b21e70608d940af78daa128394a9fe1b36015b795672e701e756c"
+    }
+  },
+  "identity": {
+    "setId": "answer-acceptance-v1",
+    "setSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+    "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.1.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "checks": [
+    {
+      "name": "saved-capture-canonical-bytes",
+      "passed": true
+    },
+    {
+      "name": "review-template-binds-exact-capture-bytes",
+      "passed": true,
+      "captureSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7"
+    },
+    {
+      "name": "saved-identity-matches-offline-freeze",
+      "passed": true
+    },
+    {
+      "name": "packet-set-and-freeze-match-pinned-files",
+      "passed": true
+    },
+    {
+      "name": "packet-frozen-file-snapshot-byte-identity",
+      "passed": true,
+      "files": 61
+    },
+    {
+      "name": "packet-gold-evidence-exact-sections",
+      "passed": true,
+      "sections": 13
+    },
+    {
+      "name": "blank-review-template-preserved",
+      "passed": true
+    },
+    {
+      "name": "independent-acceptance-and-participant-metadata-preserved",
+      "passed": true
+    },
+    {
+      "name": "complete-fixed-case-order",
+      "passed": true
+    },
+    {
+      "name": "regenerated-pinned-chunks",
+      "passed": true,
+      "chunks": 24,
+      "tokenizerRevision": "hf:nomic-ai/nomic-embed-text-v1.5@e9b6763023c676ca8431644204f50c2b100d9aab;tokenizers-js@0.2.0"
+    },
+    {
+      "name": "caseBytesMatchCaptureObservation",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "questionAndExpectedMatchFreeze",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "expectedStatusMatches",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "sourcesMatchRegeneratedPayloads",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "rankingsMatchPinnedIdsAndSourceOrder",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "schemaValid",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "exactRetrievedQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "exactVendoredDocumentQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "completePassageQuotes",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "codeFenceBytesMatchSources",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "renderedAnswerMatchesBlocks",
+      "passed": true,
+      "cases": 18
+    },
+    {
+      "name": "strictSelectionSchemaValid",
+      "passed": true,
+      "cases": 15
+    },
+    {
+      "name": "replayMatchesFinalStatusReasonBlocks",
+      "passed": true,
+      "cases": 15
+    },
+    {
+      "name": "usageAndBudgetValid",
+      "passed": true,
+      "cases": 15
+    },
+    {
+      "name": "gate-reasons-reproduced-offline",
+      "passed": true,
+      "cases": 3
+    },
+    {
+      "name": "frozen-identities-still-unchanged-after-audit",
+      "passed": true
+    }
+  ],
+  "allMechanicalChecksPassed": true,
+  "integrity": {
+    "baseline": {
+      "documents": 8,
+      "evidence": 15,
+      "questions": 15,
+      "embeddingStatus": "ready"
+    },
+    "frozenFiles": 61,
+    "registeredGoldSections": 13,
+    "regeneratedChunks": 24,
+    "savedSourceOccurrences": 80,
+    "distinctRetrievedPointIds": 24,
+    "rankingOccurrences": 80,
+    "citationOccurrences": 27,
+    "exactVendoredDocumentQuotes": 27,
+    "completeCopiedCodeFences": 4,
+    "vendoredSources": [
+      {
+        "path": "data/terraform/aws_s3_bucket.md",
+        "documentId": "terraform-aws-s3-bucket",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+        "documentId": "terraform-aws-s3-bucket-public-access-block",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+        "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/terraform/aws_s3_bucket_versioning.md",
+        "documentId": "terraform-aws-s3-bucket-versioning",
+        "sourceType": "terraform",
+        "sourceVersion": "v6.66.0",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "sha256": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/DataDurability.md",
+        "documentId": "aws-s3-data-protection",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "sha256": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/security-best-practices.md",
+        "documentId": "aws-s3-security",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "sha256": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "matchesManifestHash": true
+      },
+      {
+        "path": "data/aws/Versioning.md",
+        "documentId": "aws-s3-versioning",
+        "sourceType": "aws",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "sha256": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "matchesManifestHash": true
+      }
+    ],
+    "limitation": "Recorded source payloads and ranking IDs match regenerated pinned chunks. This does not re-run embeddings, verify current live Qdrant storage, reproduce similarity scores, or judge completeness/relevance."
+  },
+  "metrics": {
+    "complete": true,
+    "executedCases": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "recordedExpectedStatusMatches": 18,
+    "usage": {
+      "modelRequests": 15,
+      "inputTokens": 32394,
+      "outputTokens": 301,
+      "apiReportedCachedInputTokens": 0,
+      "summedProviderDurationMs": 40323.70580000001,
+      "providerDurationMeaning": "Adapter wall time including model identity verification before and after Responses; not an isolated model computation duration."
+    },
+    "applicationCache": {
+      "hits": 0,
+      "misses": 15,
+      "gateCasesWithoutCacheField": 3,
+      "note": "Gate-only cases lack an application-cache record; no cache hit/miss is inferred for them."
+    },
+    "latency": {
+      "modelBackedIncludingModelAbstentions": {
+        "count": 15,
+        "minimumMs": 2386.346400000002,
+        "medianMs": 3290.0742,
+        "maximumMs": 5337.7337,
+        "sumMs": 48183.672099999996,
+        "caseIds": [
+          "A01-name-and-prefix",
+          "A02-tags-and-example",
+          "A03-versioning-example-and-options",
+          "A04-acl-controls-comparison",
+          "A05-public-policy-controls",
+          "A06-imported-force-destroy",
+          "A07-kms-fallback-and-code",
+          "A08-versioned-retention-migration",
+          "A09-delete-marker-false",
+          "A10-versioned-lifecycle-code",
+          "A11-durability-versus-availability",
+          "A12-delete-overwrite-and-cost",
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "answerOnly": {
+        "count": 12,
+        "minimumMs": 2426.4844999999987,
+        "medianMs": 3297.9687500000023,
+        "maximumMs": 5337.7337,
+        "sumMs": 39491.0277,
+        "caseIds": [
+          "A01-name-and-prefix",
+          "A02-tags-and-example",
+          "A03-versioning-example-and-options",
+          "A04-acl-controls-comparison",
+          "A05-public-policy-controls",
+          "A06-imported-force-destroy",
+          "A07-kms-fallback-and-code",
+          "A08-versioned-retention-migration",
+          "A09-delete-marker-false",
+          "A10-versioned-lifecycle-code",
+          "A11-durability-versus-availability",
+          "A12-delete-overwrite-and-cost"
+        ]
+      },
+      "modelAbstentions": {
+        "count": 3,
+        "minimumMs": 2386.346400000002,
+        "medianMs": 2910.876199999999,
+        "maximumMs": 3395.4217999999964,
+        "sumMs": 8692.644399999997,
+        "caseIds": [
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "preGenerationGateAbstentions": {
+        "count": 3,
+        "minimumMs": 0.018499999998311978,
+        "medianMs": 255.30849999999919,
+        "maximumMs": 402.3610999999946,
+        "sumMs": 657.6880999999921,
+        "caseIds": [
+          "A13-uncovered-provider",
+          "A16-absent-cli",
+          "A17-mixed-service"
+        ]
+      },
+      "allAbstentionsDescriptiveOnly": {
+        "count": 6,
+        "minimumMs": 0.018499999998311978,
+        "medianMs": 1394.3537499999984,
+        "maximumMs": 3395.4217999999964,
+        "sumMs": 9350.33249999999,
+        "caseIds": [
+          "A13-uncovered-provider",
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A16-absent-cli",
+          "A17-mixed-service",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "modelBackedApplicationCacheMissesAtMostTenSeconds": 15,
+      "modelBackedApplicationCacheMissesOverTenSeconds": 0,
+      "captureWallElapsedMs": 50150,
+      "limitations": "One sequential observation per question. Full validated service times include local retrieval and provider/network work. This does not establish p95, cold-provider performance, browser latency, or a latency guarantee. Status agreement and timing are separate from semantic quality."
+    }
+  },
+  "a03ForensicExplanation": {
+    "id": "A03-versioning-example-and-options",
+    "rawSelection": {
+      "status": "answered",
+      "selections": [
+        "C1.P1",
+        "C1.P3",
+        "C1.P4",
+        "C3.P1"
+      ]
+    },
+    "statusDefinition": {
+      "selectionId": "C1.P4",
+      "sourceId": "C1",
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "text": "* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.",
+      "selectedByProvider": true,
+      "appearsInFinalQuotes": false
+    },
+    "replay": {
+      "method": "expandDraft(saved raw selector output, saved selected sources, exact frozen question), followed by existing grounded schema validation; no new inference",
+      "expandedMatchesFinalBlocks": true,
+      "retainedSelectionIds": [
+        "C1.P1",
+        "C1.P3",
+        "C3.P1"
+      ],
+      "removedSelectionIds": [
+        "C1.P4"
+      ]
+    },
+    "cause": "The retrieved C1.P4 status argument definition was selected by the provider. coverNamedFields sees the explicitly named underscore identifier mfa_delete in the question, so its required-field branch runs. Bare status has no underscore and is neither backticked nor a dotted path in this question; it is not added to required. The mfa_delete definition names no backticked status dependency, so status is absent from allowed. The relevant filter then removes the selected status argument definition, while retaining the non-field restriction warning, mfa_delete definition and complete code. The final three blocks reproduce exactly. The omission is introduced by deterministic selection/coverage postprocessing, after retrieval and raw model selection, and survives provenance validation because retained quotes and code are valid.",
+    "codeReferences": [
+      {
+        "path": "backend/src/generation/compact.js",
+        "symbol": "coverNamedFields"
+      },
+      {
+        "path": "backend/src/generation/compact.js",
+        "symbol": "expandDraft"
+      },
+      {
+        "path": "backend/src/generation/service.js",
+        "symbol": "answer"
+      }
+    ],
+    "fixApplied": false,
+    "semanticGradeAssigned": false
+  },
+  "cases": [
+    {
+      "id": "A01-name-and-prefix",
+      "caseSha256": "a5b815fd8e8b95dabf998bb515e2b24a4e81e03a63ca8b4d9bb30243211ef616",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 5337.7337,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2052,
+        "outputTokens": 20,
+        "durationMs": 4205.204,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 18766,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C2.P5"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A02-tags-and-example",
+      "caseSha256": "6f2b0e5c48696582b3c0ec5274c56e6ddc06834f5f4b6188c5ef306b750783b5",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3290.0742,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 1882,
+        "outputTokens": 20,
+        "durationMs": 2970.0364,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 17664,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C2.P3"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A03-versioning-example-and-options",
+      "caseSha256": "d60e3186dc5e0a0cee082df6332f97dce9371be6a0ae31067916e45ec4d7ca68",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3415.9801000000007,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2126,
+        "outputTokens": 30,
+        "durationMs": 3097.1142,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19300,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P3",
+        "C3.P1"
+      ],
+      "removedRawSelectionIds": [
+        "C1.P4"
+      ]
+    },
+    {
+      "id": "A04-acl-controls-comparison",
+      "caseSha256": "80de3f9006cc3675e87b09f24d28ce5ddbacb4ccf45491f665ebde1b30f83a7f",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3499.8817,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2188,
+        "outputTokens": 20,
+        "durationMs": 3133.850300000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19876,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C1.P5"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A05-public-policy-controls",
+      "caseSha256": "ecd7c7cc16628b4ac07722fc423d64c73ee288f91cb40bdd698f2a2138b7dd15",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3517.195200000002,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 2,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2002,
+        "outputTokens": 20,
+        "durationMs": 3059.389500000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 18952,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P3",
+        "C1.P7"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A06-imported-force-destroy",
+      "caseSha256": "261311913d15a2bce619227b776c7c0598d965182fa2f22c14cd255e923973aa",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3183.5017000000007,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 1,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2004,
+        "outputTokens": 15,
+        "durationMs": 2614.0872000000018,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 18798,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A07-kms-fallback-and-code",
+      "caseSha256": "1cb69079a9ec50383e27e179c3cbeaca6a58d2404adc7e6f35efaabf190e0086",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3017.4575000000004,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 1943,
+        "outputTokens": 25,
+        "durationMs": 1994.1661999999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 18036,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P2",
+        "C1.P3",
+        "C2.P1"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A08-versioned-retention-migration",
+      "caseSha256": "6c7339c1f995a9dc18256dec37a3ff04788d6a43eb1f86d7e13c64e4969fdbe1",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3465.7537999999986,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 4,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2455,
+        "outputTokens": 30,
+        "durationMs": 2997.648000000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 21180,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C3.P2",
+        "C1.P2",
+        "C1.P3",
+        "C2.P3"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A09-delete-marker-false",
+      "caseSha256": "a140340b174edf66eefb9bac8f07c8ad2b67d0ae2832da38c438cd4a5a7cc6c7",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 2564.4725,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 1,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2209,
+        "outputTokens": 20,
+        "durationMs": 2121.9864000000016,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19654,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P4"
+      ],
+      "removedRawSelectionIds": [
+        "C1.P1"
+      ]
+    },
+    {
+      "id": "A10-versioned-lifecycle-code",
+      "caseSha256": "f1094301fcb150fc2d75dc2121f1926d86b2a2fd04637141abff18dbebfdd8ff",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 2426.4844999999987,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 1,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2267,
+        "outputTokens": 15,
+        "durationMs": 1895.244200000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19876,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C2.P1"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A11-durability-versus-availability",
+      "caseSha256": "ef4b9ca0157f58ec4739f45b07184365880e584e24cbe64d2336658b7a5fca13",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3305.8633000000045,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2422,
+        "outputTokens": 25,
+        "durationMs": 2898.2652000000016,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 22446,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P4",
+        "C1.P5"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A12-delete-overwrite-and-cost",
+      "caseSha256": "92a15ee595f51644f1be4a86e2fb22136124988d52438dbd54eb02c8c4f94158",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "answered",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 2466.6294999999955,
+      "classification": "model-backed-answer",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 3,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2170,
+        "outputTokens": 25,
+        "durationMs": 2001.2165999999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19680,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [
+        "C1.P1",
+        "C1.P2",
+        "C1.P4"
+      ],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A13-uncovered-provider",
+      "caseSha256": "ea9e8c6bf0bfedf43894297ea61548165705be5ef0744e7f782ba0b7f350a3fc",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 255.30849999999919,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 0,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": null,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "gate": "provider-version",
+      "gateReasonMatches": true
+    },
+    {
+      "id": "A14-unobserved-bucket",
+      "caseSha256": "5b3ef068543cf38d91f96e007b7faf7d6dbf70fbab7b3136644fc4587024c420",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 2910.876199999999,
+      "classification": "model-backed-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2323,
+        "outputTokens": 12,
+        "durationMs": 2401.0662999999986,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 21174,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A15-exact-deletion-date",
+      "caseSha256": "3d9e849e1f7d84e702c573858c6fccde0ee55db962c2c38fe53e7cfdbb42f474",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 3395.4217999999964,
+      "classification": "model-backed-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2228,
+        "outputTokens": 12,
+        "durationMs": 3011.7909,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19840,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [],
+      "removedRawSelectionIds": []
+    },
+    {
+      "id": "A16-absent-cli",
+      "caseSha256": "2fda26da87cf157ca3048818f486123889bcc857c76e8d261eed88078488580a",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 402.3610999999946,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "gate": "required-command-evidence",
+      "gateReasonMatches": true
+    },
+    {
+      "id": "A17-mixed-service",
+      "caseSha256": "c626cfb438773dff3391c67acf6165ad0cac4e52b9ceb6281eadbec49c747188",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 0.018499999998311978,
+      "classification": "pre-generation-gate-abstention",
+      "sourceCount": 0,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": null,
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "gate": "scope",
+      "gateReasonMatches": true
+    },
+    {
+      "id": "A18-unregistered-mfa-detail",
+      "caseSha256": "8473880906d440d6fe5f84f0af0da7f3b074d7b977a8e64fb060d0d2e3d7ad26",
+      "caseBytesMatchCaptureObservation": true,
+      "questionAndExpectedMatchFreeze": true,
+      "resultStatus": "abstained",
+      "expectedStatusMatches": true,
+      "fullServiceElapsedMs": 2386.346400000002,
+      "classification": "model-backed-abstention",
+      "sourceCount": 5,
+      "sourcesMatchRegeneratedPayloads": true,
+      "rankingsMatchPinnedIdsAndSourceOrder": true,
+      "omittedPointIds": [],
+      "schemaValid": true,
+      "citationCount": 0,
+      "exactRetrievedQuotes": true,
+      "exactVendoredDocumentQuotes": true,
+      "completePassageQuotes": true,
+      "codeFenceBytesMatchSources": true,
+      "renderedAnswerMatchesBlocks": true,
+      "strictSelectionSchemaValid": true,
+      "replayMatchesFinalStatusReasonBlocks": true,
+      "applicationCacheHit": false,
+      "usage": {
+        "inputTokens": 2123,
+        "outputTokens": 12,
+        "durationMs": 1922.6404000000039,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "recomputedInputUpperBound": 19248,
+      "usageAndBudgetValid": true,
+      "retainedRawSelectionIds": [],
+      "removedRawSelectionIds": []
+    }
+  ],
+  "limitations": [
+    "This agent audit assigns no semantic acceptance grades. Independent human acceptance remains false and participant count remains zero.",
+    "The original capture, packet, review template, case files, frozen set/lock and historical reports are preserved.",
+    "Exact source copying and successful grounding establish provenance, not semantic completeness or relevance.",
+    "The acceptance lock and packet are checksum commitments, not signatures or independent proof against deliberate replacement."
+  ]
+}

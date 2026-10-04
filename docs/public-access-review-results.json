@@ -1,0 +1,3712 @@
+{
+  "verifiedAt": "2026-10-01T04:25:41.466Z",
+  "kind": "synthetic-development-check",
+  "realParticipantCount": 0,
+  "method": "documented_rule",
+  "ruleVersion": "1.0.0",
+  "providerVersion": "6.66.0",
+  "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+  "count": 162,
+  "firstResponseMs": 51.4333,
+  "medianResponseMs": 8.788350000000037,
+  "minResponseMs": 4.896799999999985,
+  "maxResponseMs": 51.4333,
+  "unsupportedVersionWithheld": true,
+  "invalidInputRejected": true,
+  "results": [
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_met",
+      "status": "requirement_met",
+      "responseMs": 51.4333,
+      "serverMs": 8.134500000000116,
+      "conflicts": [],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.578399999999988,
+      "serverMs": 4.836100000000442,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.014499999999998,
+      "serverMs": 5.380799999998999,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.318399999999997,
+      "serverMs": 5.6568999999981315,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.8382,
+      "serverMs": 6.869300000002113,
+      "conflicts": [
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.254500000000007,
+      "serverMs": 4.269700000000739,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.379600000000011,
+      "serverMs": 4.139999999999418,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.4039000000000215,
+      "serverMs": 4.334399999999732,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.814900000000023,
+      "serverMs": 4.268299999999726,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.773600000000044,
+      "serverMs": 4.3487999999997555,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.460699999999974,
+      "serverMs": 4.000899999999092,
+      "conflicts": [
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 16.45500000000004,
+      "serverMs": 4.010200000000623,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.702499999999986,
+      "serverMs": 4.413300000000163,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.71270000000004,
+      "serverMs": 4.408200000001671,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.412599999999998,
+      "serverMs": 4.755699999997887,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.055000000000007,
+      "serverMs": 4.098500000000058,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.931899999999985,
+      "serverMs": 4.478800000000774,
+      "conflicts": [
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 13.685299999999984,
+      "serverMs": 4.266100000000733,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.106499999999983,
+      "serverMs": 4.405699999999342,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 16.020699999999977,
+      "serverMs": 4.4693999999981315,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.29570000000001,
+      "serverMs": 3.9588000000003376,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 22.1533,
+      "serverMs": 4.672099999999773,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.4476999999999975,
+      "serverMs": 4.216099999997823,
+      "conflicts": [
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.573099999999954,
+      "serverMs": 3.5996999999988475,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.725000000000023,
+      "serverMs": 3.892199999998411,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 16.75619999999998,
+      "serverMs": 3.896600000000035,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.509100000000046,
+      "serverMs": 4.3562999999994645,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 15.285799999999995,
+      "serverMs": 3.7616999999991094,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.8186000000000035,
+      "serverMs": 4.148400000001857,
+      "conflicts": [
+        "block_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.511599999999987,
+      "serverMs": 3.847200000000157,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 16.00509999999997,
+      "serverMs": 4.058499999999185,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.458099999999945,
+      "serverMs": 3.805000000000291,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.512500000000045,
+      "serverMs": 3.601699999999255,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 16.55269999999996,
+      "serverMs": 4.340400000000955,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.847700000000032,
+      "serverMs": 4.007499999999709,
+      "conflicts": [
+        "block_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.752800000000093,
+      "serverMs": 4.3061000000016065,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 15.168999999999983,
+      "serverMs": 3.9072999999989406,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.620700000000056,
+      "serverMs": 4.002799999998388,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.040599999999927,
+      "serverMs": 4.305000000000291,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.892500000000041,
+      "serverMs": 3.692299999998795,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.204200000000014,
+      "serverMs": 4.337100000000646,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy",
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": []
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.175700000000006,
+      "serverMs": 3.8266999999977998,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.239000000000033,
+      "serverMs": 4.08889999999883,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.8700000000000045,
+      "serverMs": 3.8870999999999185,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 6.130800000000022,
+      "serverMs": 4.742399999999179,
+      "conflicts": [
+        "block_public_acls",
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.01419999999996,
+      "serverMs": 4.177299999999377,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.439399999999978,
+      "serverMs": 3.704699999998411,
+      "conflicts": [
+        "block_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.299800000000005,
+      "serverMs": 4.055000000000291,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.254400000000032,
+      "serverMs": 4.354199999997945,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 13.178199999999947,
+      "serverMs": 3.913300000000163,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.541600000000017,
+      "serverMs": 4.164199999999255,
+      "conflicts": [
+        "block_public_acls",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.815499999999929,
+      "serverMs": 4.1248000000014144,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 7.926099999999906,
+      "serverMs": 3.819600000002538,
+      "conflicts": [
+        "block_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.935200000000009,
+      "serverMs": 3.875499999998283,
+      "conflicts": [
+        "block_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.3600999999999885,
+      "serverMs": 3.7903000000005704,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.975300000000061,
+      "serverMs": 3.801100000000588,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 16.106100000000083,
+      "serverMs": 4.013899999998102,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.013300000000072,
+      "serverMs": 3.571800000001531,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.789700000000039,
+      "serverMs": 4.883399999998801,
+      "conflicts": [
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 13.556800000000067,
+      "serverMs": 4.129700000001321,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 16.476400000000012,
+      "serverMs": 3.9900999999990745,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.186400000000049,
+      "serverMs": 4.137699999999313,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.3875000000000455,
+      "serverMs": 3.6572999999989406,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.8781999999999925,
+      "serverMs": 3.901499999999942,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.2333999999999605,
+      "serverMs": 3.432700000001205,
+      "conflicts": [
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.872899999999959,
+      "serverMs": 3.8398999999990338,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.416899999999941,
+      "serverMs": 3.782100000000355,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.857499999999959,
+      "serverMs": 3.769399999997404,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.949200000000019,
+      "serverMs": 3.441999999999098,
+      "conflicts": [
+        "block_public_policy",
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.985199999999963,
+      "serverMs": 3.8878999999978987,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 10.69119999999998,
+      "serverMs": 3.9648999999990338,
+      "conflicts": [
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.433199999999943,
+      "serverMs": 3.8665000000000873,
+      "conflicts": [
+        "block_public_policy"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.414900000000102,
+      "serverMs": 3.8784000000014203,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 9.954799999999977,
+      "serverMs": 3.738600000000588,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 4.978399999999965,
+      "serverMs": 3.4777000000030966,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.689799999999991,
+      "serverMs": 4.017499999998108,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 11.621399999999994,
+      "serverMs": 4.163799999998446,
+      "conflicts": [
+        "ignore_public_acls",
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 8.014599999999973,
+      "serverMs": 3.727100000000064,
+      "conflicts": [
+        "ignore_public_acls"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.385699999999929,
+      "serverMs": 3.38300000000163,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "requirement_conflict",
+      "status": "requirement_conflict",
+      "responseMs": 5.22709999999995,
+      "serverMs": 4.033799999997427,
+      "conflicts": [
+        "restrict_public_buckets"
+      ],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.4021000000000186,
+      "serverMs": 3.670799999999872,
+      "conflicts": [],
+      "missingInformation": [
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.369399999999928,
+      "serverMs": 3.4227000000028056,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.805700000000002,
+      "serverMs": 4.045299999997951,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.06110000000001,
+      "serverMs": 3.8944999999985157,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.661800000000085,
+      "serverMs": 3.8535999999985506,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.0849000000000615,
+      "serverMs": 3.5627999999996973,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.128099999999904,
+      "serverMs": 3.805000000000291,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.32549999999992,
+      "serverMs": 3.969199999999546,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 15.56860000000006,
+      "serverMs": 3.6912000000011176,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 22.23570000000018,
+      "serverMs": 4.449400000004971,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 16.465599999999995,
+      "serverMs": 3.7681999999986147,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.413600000000088,
+      "serverMs": 3.8436000000001513,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.153700000000072,
+      "serverMs": 3.7277000000030966,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 9.970199999999977,
+      "serverMs": 3.611700000001292,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 12.09109999999987,
+      "serverMs": 3.862300000000687,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 4.960500000000138,
+      "serverMs": 3.6745000000009895,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.55619999999999,
+      "serverMs": 4.1569000000017695,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.563799999999901,
+      "serverMs": 3.652200000004086,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 9.952200000000175,
+      "serverMs": 4.34780000000319,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.632699999999886,
+      "serverMs": 3.7713000000003376,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.72440000000006,
+      "serverMs": 3.6529999999984284,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 15.467200000000048,
+      "serverMs": 3.7851000000009662,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.438699999999926,
+      "serverMs": 3.6339000000007218,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.588799999999992,
+      "serverMs": 4.604400000003807,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 21.782400000000052,
+      "serverMs": 4.657399999996414,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.348899999999958,
+      "serverMs": 3.849999999998545,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.639900000000125,
+      "serverMs": 4.370499999997264,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.917699999999968,
+      "serverMs": 4.346700000001874,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 12.99720000000002,
+      "serverMs": 4.451099999998405,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.256099999999833,
+      "serverMs": 3.743900000001304,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.98050000000012,
+      "serverMs": 3.744299999998475,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.700999999999794,
+      "serverMs": 3.8605999999999767,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.632500000000164,
+      "serverMs": 4.17939999999362,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.251700000000028,
+      "serverMs": 4.505199999999604,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.471499999999878,
+      "serverMs": 4.070699999996577,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 4.896799999999985,
+      "serverMs": 3.6344000000026426,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.221299999999928,
+      "serverMs": 3.738099999995029,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.182299999999941,
+      "serverMs": 3.701999999997497,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 9.15260000000012,
+      "serverMs": 4.516900000002352,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 13.02520000000004,
+      "serverMs": 3.8740000000034343,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.597299999999905,
+      "serverMs": 3.5621999999930267,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.1865999999999985,
+      "serverMs": 3.8073999999978696,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.144999999999982,
+      "serverMs": 3.9519000000000233,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.760899999999992,
+      "serverMs": 4.024100000002363,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 14.074299999999994,
+      "serverMs": 3.7070999999996275,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.570500000000038,
+      "serverMs": 4.42500000000291,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 18.486000000000104,
+      "serverMs": 3.708999999995285,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.052400000000034,
+      "serverMs": 3.853900000001886,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.166999999999916,
+      "serverMs": 4.282199999994191,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.120400000000018,
+      "serverMs": 3.6454999999987194,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 12.037599999999884,
+      "serverMs": 3.691399999996065,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.7430000000001655,
+      "serverMs": 3.424700000003213,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.684199999999919,
+      "serverMs": 4.120999999999185,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.869200000000092,
+      "serverMs": 4.160400000000664,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 13.342200000000048,
+      "serverMs": 4.08469999999943,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.449999999999818,
+      "serverMs": 3.857300000003306,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.210600000000113,
+      "serverMs": 3.8148999999975786,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.004500000000007,
+      "serverMs": 3.9531999999962864,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.615600000000086,
+      "serverMs": 3.9730000000054133,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.526200000000017,
+      "serverMs": 3.6893999999956577,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 14.442200000000184,
+      "serverMs": 3.4992999999958556,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.787000000000035,
+      "serverMs": 3.826600000000326,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 9.093399999999974,
+      "serverMs": 3.763299999998708,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": true,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.706400000000031,
+      "serverMs": 4.2641999999978,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.384999999999991,
+      "serverMs": 3.4965999999985797,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.551400000000058,
+      "serverMs": 3.7335000000020955,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.496199999999817,
+      "serverMs": 3.684500000003027,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.538600000000088,
+      "serverMs": 3.5850999999966007,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.056499999999915,
+      "serverMs": 4.0658000000039465,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.388599999999997,
+      "serverMs": 4.179199999998673,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.861200000000053,
+      "serverMs": 3.7008000000059837,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.689799999999877,
+      "serverMs": 3.743900000001304,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.350100000000111,
+      "serverMs": 3.5958000000027823,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 9.874199999999973,
+      "serverMs": 3.7641999999977998,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.281799999999976,
+      "serverMs": 3.4838999999992666,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.568299999999908,
+      "serverMs": 3.5354000000006636,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 5.6947999999999865,
+      "serverMs": 3.51579999999376,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.856599999999844,
+      "serverMs": 3.5103000000017346,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.36999999999989,
+      "serverMs": 4.323400000001129,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 8.806499999999915,
+      "serverMs": 3.4202000000004773,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": false
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 16.21719999999982,
+      "serverMs": 3.5364000000045053,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default."
+      ]
+    },
+    {
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": null,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "synthetic/storage.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 6.208699999999908,
+      "serverMs": 4.434300000000803,
+      "conflicts": [],
+      "missingInformation": [
+        "Whether your project requires all four bucket public-access block flags enabled.",
+        "The proposed value of block_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of block_public_policy; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of ignore_public_acls; Unknown is not treated as false or as a Terraform default.",
+        "The proposed value of restrict_public_buckets; Unknown is not treated as false or as a Terraform default."
+      ]
+    }
+  ]
+}

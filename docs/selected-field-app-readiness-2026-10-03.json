@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-10-03T10:22:12.612Z",
+  "kind": "local-application-readiness-and-input-contract-check",
+  "answerProtocol": "source-selections-1.2.0",
+  "readiness": {
+    "httpStatus": 200,
+    "ready": true,
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "collection": "cloudrag-local"
+  },
+  "frontendHttpStatus": 200,
+  "httpProfilePathRejectedStatus": 400,
+  "checksPassed": true,
+  "newAnswerGenerationRequests": 0,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "Local readiness and input rejection do not establish semantic acceptance or browser timing; the v2 capture measures answer behavior separately."
+}

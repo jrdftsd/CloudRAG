@@ -1,0 +1,520 @@
+{
+  "verifiedAt": "2026-10-01T03:53:40.485Z",
+  "kind": "synthetic-development-check",
+  "method": "documented_rule",
+  "ruleVersion": "1.0.0",
+  "providerVersion": "6.66.0",
+  "count": 36,
+  "firstResponseMs": 61.07730000000001,
+  "medianResponseMs": 10.616550000000004,
+  "minResponseMs": 5.086599999999976,
+  "maxResponseMs": 61.07730000000001,
+  "unsupportedVersionWithheld": true,
+  "invalidInputRejected": true,
+  "results": [
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 61.07730000000001,
+      "serverMs": 13.330000000001746,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 7.813299999999998,
+      "serverMs": 4.25350000000617,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 8.146000000000015,
+      "serverMs": 4.638899999998102,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 6.760600000000011,
+      "serverMs": 4.240799999999581,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 23.525200000000012,
+      "serverMs": 5.219500000006519,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 6.424299999999988,
+      "serverMs": 4.517699999996694,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 9.742899999999992,
+      "serverMs": 4.475099999996019,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 16.39020000000002,
+      "serverMs": 4.248099999997066,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 10.647999999999996,
+      "serverMs": 3.9306999999971595,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 21.6729,
+      "serverMs": 4.281399999999849,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.842399999999998,
+      "serverMs": 4.169499999996333,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 0,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-0.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.663299999999964,
+      "serverMs": 4.3237999999983,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 15.548500000000047,
+      "serverMs": 4.08640000000014,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 10.494200000000035,
+      "serverMs": 3.685700000001816,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 15.623300000000029,
+      "serverMs": 3.695899999998801,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 6.977000000000032,
+      "serverMs": 4.0054999999993015,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 11.071299999999951,
+      "serverMs": 4.065999999998894,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 15.963599999999985,
+      "serverMs": 4.1546999999991385,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 6.856899999999996,
+      "serverMs": 4.226999999998952,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 10.8356,
+      "serverMs": 4.061099999998987,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 5.385699999999986,
+      "serverMs": 3.9112999999997555,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.53830000000005,
+      "serverMs": 4.056399999994028,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 10.585100000000011,
+      "serverMs": 4.2546000000002095,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 1,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-1.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 21.54830000000004,
+      "serverMs": 4.33009999999922,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 5.794600000000003,
+      "serverMs": 3.585800000000745,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 5.988400000000013,
+      "serverMs": 3.8585000000020955,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 5.086599999999976,
+      "serverMs": 3.589799999994284,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "restriction_detected",
+      "status": "restriction_detected",
+      "responseMs": 6.294600000000003,
+      "serverMs": 3.7049000000042724,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 11.227599999999995,
+      "serverMs": 4.276099999995495,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 9.941399999999987,
+      "serverMs": 3.512700000006589,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 5.511500000000012,
+      "serverMs": 3.5760000000009313,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 16.10039999999998,
+      "serverMs": 3.647799999998824,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Disabled",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "no_restriction_detected",
+      "status": "no_restriction_detected",
+      "responseMs": 6.8315000000000055,
+      "serverMs": 3.8660999999992782,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Disabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 11.34559999999999,
+      "serverMs": 4.152600000001257,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Enabled",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 15.393799999999999,
+      "serverMs": 4.1776000000027125,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "round": 2,
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Suspended",
+        "inputLocation": "synthetic/review-2.tf"
+      },
+      "expected": "needs_information",
+      "status": "needs_information",
+      "responseMs": 7.210699999999974,
+      "serverMs": 4.319700000000012,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    }
+  ]
+}

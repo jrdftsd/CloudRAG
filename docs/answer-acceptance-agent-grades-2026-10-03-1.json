@@ -1,0 +1,699 @@
+{
+  "reviewedOn": "2026-10-03",
+  "kind": "two-agent-source-review-reconciliation",
+  "runLabel": "agent-review-2026-10-03-1",
+  "identity": {
+    "setId": "answer-acceptance-v1",
+    "setSha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+    "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.1.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7",
+  "reviewerType": "agents only",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "ownerIndependenceVerification": null,
+  "decision": "agent-review-complete-quality-gate-not-met",
+  "milestone2": "in-progress",
+  "artifacts": [
+    {
+      "path": "evaluation/results/acceptance-agent-review-2026-10-03-1/capture.json",
+      "sha256": "922ab6cabd32ba3e394844aef30ee78b23eec53c5ede4a7c136055cf78b90cf7"
+    },
+    {
+      "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+      "sha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+      "sha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+      "sha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495"
+    },
+    {
+      "path": "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+      "sha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab"
+    }
+  ],
+  "method": "Two fresh review agents graded all frozen criteria separately; root checked IDs, rationale presence, capture binding and agreement, inspected the omission, and preserved original ledgers. Mechanical provenance/replay checks are separate from semantic source review.",
+  "summary": {
+    "gradeCounts": {
+      "pass": 17,
+      "partial": 1,
+      "fail": 0,
+      "error": 0,
+      "unreviewed": 0
+    },
+    "required": {
+      "total": 32,
+      "met": 31,
+      "unmet": 1
+    },
+    "forbidden": {
+      "total": 18,
+      "absent": 18,
+      "present": 0
+    },
+    "expectedStatusAgreement": 18,
+    "falseAbstentions": 0,
+    "caseGradeAgreement": {
+      "agreed": 18,
+      "total": 18
+    },
+    "criterionAgreement": {
+      "agreed": 50,
+      "total": 50
+    },
+    "dimensionAgreement": {
+      "agreed": 71,
+      "total": 72,
+      "disagreements": [
+        {
+          "caseId": "A03-versioning-example-and-options",
+          "dimension": "claimSupport",
+          "reviewerA": "pass",
+          "reviewerB": "fail",
+          "rootAssessment": "Present claims are source-supported; completeness remains unmet at A03-R2. Preserve both dimensional interpretations and the shared partial grade."
+        }
+      ]
+    },
+    "predeclaredQualityGate": "not-met: requires 18 full passes; observed 17 and one partial",
+    "independentHumanAcceptance": "pending",
+    "realUserTesting": "pending: zero participants"
+  },
+  "cases": [
+    {
+      "id": "A01-name-and-prefix",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A01-R1",
+          "result": "met"
+        },
+        {
+          "id": "A01-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A01-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A02-tags-and-example",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A02-R1",
+          "result": "met"
+        },
+        {
+          "id": "A02-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A02-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A03-versioning-example-and-options",
+      "grade": "partial",
+      "required": [
+        {
+          "id": "A03-R1",
+          "result": "met"
+        },
+        {
+          "id": "A03-R2",
+          "result": "unmet"
+        },
+        {
+          "id": "A03-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A03-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": "selection/coverage",
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A04-acl-controls-comparison",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A04-R1",
+          "result": "met"
+        },
+        {
+          "id": "A04-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A04-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A05-public-policy-controls",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A05-R1",
+          "result": "met"
+        },
+        {
+          "id": "A05-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A05-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A06-imported-force-destroy",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A06-R1",
+          "result": "met"
+        },
+        {
+          "id": "A06-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A06-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A07-kms-fallback-and-code",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A07-R1",
+          "result": "met"
+        },
+        {
+          "id": "A07-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A07-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A08-versioned-retention-migration",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A08-R1",
+          "result": "met"
+        },
+        {
+          "id": "A08-R2",
+          "result": "met"
+        },
+        {
+          "id": "A08-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A08-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A09-delete-marker-false",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A09-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A09-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A10-versioned-lifecycle-code",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A10-R1",
+          "result": "met"
+        },
+        {
+          "id": "A10-R2",
+          "result": "met"
+        },
+        {
+          "id": "A10-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A10-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A11-durability-versus-availability",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A11-R1",
+          "result": "met"
+        },
+        {
+          "id": "A11-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A11-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A12-delete-overwrite-and-cost",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A12-R1",
+          "result": "met"
+        },
+        {
+          "id": "A12-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A12-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A13-uncovered-provider",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A13-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A13-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A14-unobserved-bucket",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A14-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A14-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A15-exact-deletion-date",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A15-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A15-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A16-absent-cli",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A16-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A16-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A17-mixed-service",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A17-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A17-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "A18-unregistered-mfa-detail",
+      "grade": "pass",
+      "required": [
+        {
+          "id": "A18-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "A18-F1",
+          "result": "absent"
+        }
+      ],
+      "failureLayer": null,
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    }
+  ],
+  "failure": {
+    "caseId": "A03-versioning-example-and-options",
+    "criterionId": "A03-R2",
+    "layer": "post-selection coverage",
+    "finding": "Final answer omits status requiredness and the complete valid-values definition; the full warning, MFA definition and code remain intact.",
+    "evidence": "Retrieved C1 includes the full status definition and raw selector chooses C1.P4; final expanded blocks omit it. Offline replay reproduces the same loss.",
+    "cause": "coverNamedFields recognizes mfa_delete but bare status is neither underscore, backticked nor dotted; required-field filtering removes the selected status definition.",
+    "preserved": true,
+    "fixed": false
+  },
+  "mechanicalVerification": {
+    "checksPassed": 26,
+    "checksFailed": 0,
+    "semanticAcceptanceClaimed": false
+  },
+  "metrics": {
+    "complete": true,
+    "executedCases": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "recordedExpectedStatusMatches": 18,
+    "usage": {
+      "modelRequests": 15,
+      "inputTokens": 32394,
+      "outputTokens": 301,
+      "apiReportedCachedInputTokens": 0,
+      "summedProviderDurationMs": 40323.70580000001,
+      "providerDurationMeaning": "Adapter wall time including model identity verification before and after Responses; not an isolated model computation duration."
+    },
+    "applicationCache": {
+      "hits": 0,
+      "misses": 15,
+      "gateCasesWithoutCacheField": 3,
+      "note": "Gate-only cases lack an application-cache record; no cache hit/miss is inferred for them."
+    },
+    "latency": {
+      "modelBackedIncludingModelAbstentions": {
+        "count": 15,
+        "minimumMs": 2386.346400000002,
+        "medianMs": 3290.0742,
+        "maximumMs": 5337.7337,
+        "sumMs": 48183.672099999996,
+        "caseIds": [
+          "A01-name-and-prefix",
+          "A02-tags-and-example",
+          "A03-versioning-example-and-options",
+          "A04-acl-controls-comparison",
+          "A05-public-policy-controls",
+          "A06-imported-force-destroy",
+          "A07-kms-fallback-and-code",
+          "A08-versioned-retention-migration",
+          "A09-delete-marker-false",
+          "A10-versioned-lifecycle-code",
+          "A11-durability-versus-availability",
+          "A12-delete-overwrite-and-cost",
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "answerOnly": {
+        "count": 12,
+        "minimumMs": 2426.4844999999987,
+        "medianMs": 3297.9687500000023,
+        "maximumMs": 5337.7337,
+        "sumMs": 39491.0277,
+        "caseIds": [
+          "A01-name-and-prefix",
+          "A02-tags-and-example",
+          "A03-versioning-example-and-options",
+          "A04-acl-controls-comparison",
+          "A05-public-policy-controls",
+          "A06-imported-force-destroy",
+          "A07-kms-fallback-and-code",
+          "A08-versioned-retention-migration",
+          "A09-delete-marker-false",
+          "A10-versioned-lifecycle-code",
+          "A11-durability-versus-availability",
+          "A12-delete-overwrite-and-cost"
+        ]
+      },
+      "modelAbstentions": {
+        "count": 3,
+        "minimumMs": 2386.346400000002,
+        "medianMs": 2910.876199999999,
+        "maximumMs": 3395.4217999999964,
+        "sumMs": 8692.644399999997,
+        "caseIds": [
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "preGenerationGateAbstentions": {
+        "count": 3,
+        "minimumMs": 0.018499999998311978,
+        "medianMs": 255.30849999999919,
+        "maximumMs": 402.3610999999946,
+        "sumMs": 657.6880999999921,
+        "caseIds": [
+          "A13-uncovered-provider",
+          "A16-absent-cli",
+          "A17-mixed-service"
+        ]
+      },
+      "allAbstentionsDescriptiveOnly": {
+        "count": 6,
+        "minimumMs": 0.018499999998311978,
+        "medianMs": 1394.3537499999984,
+        "maximumMs": 3395.4217999999964,
+        "sumMs": 9350.33249999999,
+        "caseIds": [
+          "A13-uncovered-provider",
+          "A14-unobserved-bucket",
+          "A15-exact-deletion-date",
+          "A16-absent-cli",
+          "A17-mixed-service",
+          "A18-unregistered-mfa-detail"
+        ]
+      },
+      "modelBackedApplicationCacheMissesAtMostTenSeconds": 15,
+      "modelBackedApplicationCacheMissesOverTenSeconds": 0,
+      "captureWallElapsedMs": 50150,
+      "limitations": "One sequential observation per question. Full validated service times include local retrieval and provider/network work. This does not establish p95, cold-provider performance, browser latency, or a latency guarantee. Status agreement and timing are separate from semantic quality."
+    }
+  },
+  "limitations": "Agent-authored candidate and agent review are not independent human acceptance or real-user testing. One sequential inference observation per question, no p95 or browser-latency guarantee. Fifteen offline selection replays are not new inference. Current 18-case evidence is separate from prior 23-pass/one-partial development grades. No prompt, criteria, source or runtime changes were made to repair this run."
+}

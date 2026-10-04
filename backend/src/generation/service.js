@@ -1,0 +1,94 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import Ajv from 'ajv/dist/2020.js';
+import { root, hash } from '../../scripts/validateBaseline.js';
+import { AnswerCache } from './answerCache.js';
+import { context, assertReady, withCollectionLock } from '../retrieval/runtime.js';
+import { loadGenerationCounter } from './tokenizer.js';
+import { OllamaGenerationProvider } from './ollamaGenerationProvider.js';
+import { OpenAiGenerationProvider, hostedInputUpperBound } from './openAiGenerationProvider.js';
+import { scopeReason, providerVersionReason, selectSources, requiredSourceReason, validateGrounding, renderAnswer, SYSTEM, HOSTED_SYSTEM, makeHostedPrompt } from './grounding.js';
+import { compactSchema, expandDraft, SELECTION_PROTOCOL } from './compact.js';
+import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.js';
+import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
+
+export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json' } = {}) {
+  // Trusted CLI callers can evaluate a pinned candidate without changing the
+  // running application's default. HTTP requests cannot select a config path.
+  const config = JSON.parse(await readFile(resolve(root, generationConfigPath), 'utf8'));
+  const schema = JSON.parse(await readFile(resolve(root, 'backend/schemas/GeneratedAnswer.schema.json'), 'utf8'));
+  const validate = new Ajv({ strict: true }).compile(schema);
+  if (!['ollama','openai'].includes(config.provider)) throw new Error('Unsupported generation provider.');
+  const hosted = config.provider === 'openai';
+  const counter = hosted ? { revision:'utf8-upper-bound-v1',countTokens:hostedInputUpperBound } : await loadGenerationCounter();
+  const generator = hosted ? new OpenAiGenerationProvider({config,apiKey:process.env.OPENAI_API_KEY}) : new OllamaGenerationProvider({ config, countTokens: counter.countTokens, tokenizerRevision: counter.revision, baseUrl: process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11434' });
+  const cache = new AnswerCache();
+  const info = Object.freeze({ provider: config.provider, model: config.model });
+  let busy = false;
+  return {
+    info,
+    async ready(signal) {
+      if (busy) return { ready: false, ...info, code: 'BUSY', reason: 'A generation request is running.' };
+      await generator.verify(signal);
+      await withCollectionLock(async () => { const ctx = await context(); await assertReady(ctx); });
+      return { ready: true, ...info, collection: process.env.QDRANT_COLLECTION ?? 'cloudrag-local' };
+    },
+    async answer(question, { signal, emit = async () => {} } = {}) {
+      if (busy) { const error = new Error('An answer request is already running.'); error.code = 'BUSY'; throw error; }
+      busy = true; const started = performance.now();
+      const abstain = async (reason, extra = {}) => {
+        const result = { status: 'abstained', reason, blocks: [], answer: reason, sources: [], ...extra, elapsedMs: performance.now() - started };
+        await emit('done', result); return result;
+      };
+      try {
+        signal?.throwIfAborted();
+        const scoped = scopeReason(question);
+        if (scoped) return await abstain(scoped);
+        await emit('status', { stage: 'retrieving' });
+        // Keep the collection immutable until generation finishes, matching CLI ingestion locking.
+        return await withCollectionLock(async () => {
+          const ctx = await context(); await assertReady(ctx); signal?.throwIfAborted();
+          const versionGap = providerVersionReason(question, ctx.baseline.manifest.documents);
+          if (versionGap) return await abstain(versionGap);
+          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
+          const cached = cache.get(cacheKey);
+          if (cached) {
+            await generator.verify(signal); // A changed/missing model cannot be hidden by a cache hit.
+            const originalDurationMs = cached.usage?.durationMs;
+            delete cached.usage;
+            const result = { ...cached, elapsedMs: performance.now() - started, cache: { hit: true, originalDurationMs } };
+            await emit('sources', { sources: result.sources, debug: result.debug });
+            for (const block of result.blocks) await emit('delta', { text: renderAnswer({ status: 'answered', blocks: [block] }) + '\n\n' });
+            await emit('done', result); return result;
+          }
+          const vector = await ctx.provider.embedQuery(question, { signal });
+          const points = await ctx.store.query(vector, ctx.expected.embeddingConfigId, config.topK, { signal });
+          const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
+          const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
+          for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
+          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
+          await emit('sources', { sources: selected.sources, debug });
+          const missing = requiredSourceReason(question, selected.sources);
+          if (missing || !selected.sources.length) return await abstain(missing ?? 'No usable evidence was retrieved.', { sources: selected.sources, debug });
+          await emit('status', { stage: 'generating' });
+          const wireSchema = compactSchema(selected.sources, question);
+          const generated = await generator.generate(selected.prompt, wireSchema, { signal, onProgress: (p) => emit('status', { stage: 'generating', ...p }) });
+          if (hosted) {
+            debug.estimatedInputTokenUpperBound=debug.inputTokens;
+            debug.inputTokens=generated.usage.inputTokens;
+            debug.inputBudgetMethod='utf8-upper-bound-v1; API usage is authoritative, not local tokenizer parity';
+          }
+          await inspectGeneration(generated.value);
+          const validWire = new Ajv({ strict: true }).compile(wireSchema)(generated.value);
+          const checked = validWire ? validateGrounding(expandDraft(generated.value, selected.sources, question), selected.sources, validate) : { status: 'abstained', reason: 'The response failed the answer contract.', blocks: [] };
+          signal?.throwIfAborted();
+          const result = { ...checked, answer: renderAnswer(checked), sources: selected.sources, debug, usage: generated.usage, cache: { hit: false }, elapsedMs: performance.now() - started };
+          cache.set(cacheKey, result);
+          // Only release answer text after complete citation validation. No unverified draft is displayed.
+          if (checked.status === 'answered') for (const block of checked.blocks) await emit('delta', { text: renderAnswer({ status: 'answered', blocks: [block] }) + '\n\n' });
+          await emit('done', result); return result;
+        });
+      } finally { busy = false; }
+    },
+  };
+}

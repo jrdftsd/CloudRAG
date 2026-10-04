@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-09-30T17:51:37.012Z",
+  "config": {
+    "model": "qwen2.5-coder:7b",
+    "provider": "ollama",
+    "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "maxOutputTokens": 800,
+    "promptVersion": "2.3.0",
+    "contextTokens": 4096,
+    "topK": 5,
+    "timeoutMs": 180000,
+    "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+  },
+  "vocabularyIdsVerified": 151665,
+  "nativeContextTokens": 32768,
+  "probes": [
+    {
+      "question": "S3 bucket: reply with JSON {\"ok\":true}.",
+      "value": {
+        "ok": true
+      },
+      "usage": {
+        "inputTokens": 292,
+        "outputTokens": 6,
+        "durationMs": 1427.752,
+        "loadMs": 3.0943,
+        "promptEvalMs": 707.207,
+        "outputEvalMs": 698.605
+      }
+    },
+    {
+      "question": "S3 café 東京 bucket 😀: reply with JSON {\"ok\":true}.",
+      "value": {
+        "ok": true
+      },
+      "usage": {
+        "inputTokens": 297,
+        "outputTokens": 6,
+        "durationMs": 1358.887,
+        "loadMs": 3.3168,
+        "promptEvalMs": 699.374,
+        "outputEvalMs": 653.45
+      }
+    }
+  ]
+}

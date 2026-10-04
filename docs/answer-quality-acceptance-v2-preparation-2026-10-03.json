@@ -1,0 +1,69 @@
+{
+  "verifiedOn": "2026-10-03",
+  "kind": "offline-answer-acceptance-preparation-verification",
+  "preparedAt": "2026-10-03T10:17:27.221Z",
+  "stage": "before v2 capture; this report describes the saved offline preparation packet",
+  "setId": "answer-acceptance-v2",
+  "setSha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+  "freezeSha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745",
+  "frozenFileCount": 80,
+  "caseCount": 18,
+  "expectedAnswered": 12,
+  "expectedAbstained": 6,
+  "criterionCount": 51,
+  "goldSectionCount": 13,
+  "packet": {
+    "path": "evaluation/results/acceptance-preparation-v2/packet.json",
+    "sha256": "158dec652fd5e773360e8b37496514640f4f8a69f52be814fdeb90750f75799a",
+    "snapshotsVerified": true,
+    "sectionHashesVerified": true
+  },
+  "reviewTemplates": {
+    "trackedPath": "evaluation/answer-acceptance-v2-review-template.json",
+    "localPath": "evaluation/results/acceptance-preparation-v2/review-template.json",
+    "identical": true,
+    "allGrades": "unreviewed",
+    "humanReviewer": null
+  },
+  "checks": {
+    "baselineValidation": "passed: 8 pinned documents,15 stable evidence labels,15 retrieval questions",
+    "tests": {
+      "passed": 116,
+      "failed": 0
+    },
+    "productionBuild": "passed",
+    "acceptanceVerify": "passed:18cases51criteria80files",
+    "acceptancePrepare": "passed:packet+blank ledger only",
+    "sourceReview": "required criteria checked against registered sections before freeze; corrected draft tmp date and grading ambiguity; no inference",
+    "knownPredeclaredRisk": "B10 negated command wording may expose existing lexical policy gate; cross-source ranking risk retained",
+    "executionNote": "Windows realpath/local test-server checks required authorized execution outside sandbox"
+  },
+  "developmentRegression": {
+    "caseId": "A03-versioning-example-and-options",
+    "method": "offline reconstruction from pinned chunk bytes and saved raw selector, not new inference",
+    "oldProtocol": "source-selections-1.1.0",
+    "newProtocol": "source-selections-1.2.0",
+    "historicalBlocks": 3,
+    "replayedBlocks": 4,
+    "statusDefinitionPreserved": true,
+    "originalPartialUnchanged": true
+  },
+  "preparationAnswerObservations": 0,
+  "preparationHostedGenerationRequests": 0,
+  "semanticGradesAtPreparation": 0,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress",
+  "historicalDevelopmentResult": {
+    "fullPass": 23,
+    "partial": 1,
+    "unchanged": true
+  },
+  "historicalV1AgentResult": {
+    "fullPass": 17,
+    "partial": 1,
+    "unchanged": true
+  },
+  "decision": "Preparation verified; later capture and agent review recorded separately. Human acceptance remains pending."
+}

@@ -8,14 +8,17 @@ export class QdrantStore {
     this.url = url.replace(/\/$/, ''); this.collection = collection; this.fetch = fetchImpl; this.timeoutMs = timeoutMs;
     this.path = `/collections/${encodeURIComponent(collection)}`;
   }
-  async request(path, method = 'GET', body) {
+  async request(path, method = 'GET', body, { signal } = {}) {
     let response;
     try {
-      response = await this.fetch(this.url + path, { method, headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(this.timeoutMs) });
+      signal?.throwIfAborted();
+      const timeout = AbortSignal.timeout(this.timeoutMs);
+      response = await this.fetch(this.url + path, { method, headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
       const data = await response.json();
       if (!response.ok) throw new QdrantError(`Qdrant HTTP ${response.status}: ${JSON.stringify(data.status)}`, response.status);
       return data.result ?? data;
     } catch (error) {
+      if (signal?.aborted) throw signal.reason;
       if (error instanceof QdrantError) throw error;
       throw new QdrantError(`Qdrant request failed: ${error.message}`, response?.status);
     }
@@ -52,8 +55,17 @@ export class QdrantStore {
     const operation = await this.request(`${this.path}/points/delete?wait=true`, 'POST', { filter: { must: [{ key: 'documentId', match: { value: documentId } }, { has_id: ids }] } });
     if (operation.status !== 'completed') throw new Error('Qdrant deletion did not complete');
   }
-  async query(vector, embeddingConfigId, limit) {
-    const result = await this.request(`${this.path}/points/query`, 'POST', { query: vector, limit, with_payload: true, with_vector: false, filter: { must: [{ key: 'embeddingConfigId', match: { value: embeddingConfigId } }] } });
+  async query(vector, embeddingConfigId, limit, { signal } = {}) {
+    const result = await this.request(`${this.path}/points/query`, 'POST', { query: vector, limit, with_payload: true, with_vector: false, filter: { must: [{ key: 'embeddingConfigId', match: { value: embeddingConfigId } }] } }, { signal });
+    return result.points;
+  }
+  async queryDocument(vector, embeddingConfigId, documentId, limit, { signal } = {}) {
+    // Trusted answer context supplies a validated corpus identity, never a path.
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(documentId) || !Number.isSafeInteger(limit) || limit < 1 || limit > 3) throw new Error('Invalid bounded document query.');
+    const result = await this.request(`${this.path}/points/query`, 'POST', { query: vector, limit, with_payload: true, with_vector: false, filter: { must: [
+      { key: 'embeddingConfigId', match: { value: embeddingConfigId } },
+      { key: 'documentId', match: { value: documentId } },
+    ] } }, { signal });
     return result.points;
   }
 }

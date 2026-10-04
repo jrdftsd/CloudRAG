@@ -1,0 +1,404 @@
+{
+  "setId": "answer-acceptance-v3",
+  "frozenOn": "2026-10-04",
+  "algorithm": "sha256",
+  "purpose": "Pre-evaluation commitment for unchanged hosted prompt 3.1.0, source-selection 1.2.0, document-scoped context 1.0.0 and command-request 1.0.0. Source review complete before any v3 inference; v1/v2 original failures are preserved development regressions.",
+  "files": [
+    {
+      "path": "backend/schemas/Benchmark.schema.json",
+      "sha256": "7da651d017c02645f6b75a00592372689753e5931d5e3e88f1867aff0950e808"
+    },
+    {
+      "path": "backend/schemas/Chunk.schema.json",
+      "sha256": "4eee9c9677911f762c26c795f0ca0aab0f2e5716536a30c7a58b65a82d6c5f3d"
+    },
+    {
+      "path": "backend/schemas/Document.schema.json",
+      "sha256": "3f449a7306b097e42eb17dd15be07f91d922097a09d9095ada7ae880211f014b"
+    },
+    {
+      "path": "backend/schemas/EmbeddingConfig.schema.json",
+      "sha256": "b08ea6c6d04baa88a789f82030a8f7527cf4370c1636b59a52f61813745ed566"
+    },
+    {
+      "path": "backend/schemas/Evidence.schema.json",
+      "sha256": "6c56167dfa4e1b48c429d81a5c3be8baf55638cb4dfe3a04638cb0419592e382"
+    },
+    {
+      "path": "backend/schemas/GeneratedAnswer.schema.json",
+      "sha256": "330a9af76438637a6d7d851beb6e46a0a24788dd8d88f00b5606fc7025d3a2ba"
+    },
+    {
+      "path": "backend/schemas/PublicAccessReviewReport.schema.json",
+      "sha256": "6d9840d828a6ff237b73a2a1ee6f517d8003c4b213b9489a60c22c8f68e78f70"
+    },
+    {
+      "path": "backend/schemas/PublicAccessReviewRequest.schema.json",
+      "sha256": "149267fe1e75e2ddac43bb569f2d5db0ae98fedbfc95b77672fd0174ebb7d25d"
+    },
+    {
+      "path": "backend/schemas/RetentionReviewReport.schema.json",
+      "sha256": "1ac6176e297ad4da07a2ca9a09bf459b00b74f41094c46511fdbc3e95a84525d"
+    },
+    {
+      "path": "backend/schemas/RetentionReviewRequest.schema.json",
+      "sha256": "591dabff39b5ace7ecae61a0245b70d576c297e91d80fc013db29d71d5462730"
+    },
+    {
+      "path": "backend/schemas/VersioningReviewReport.schema.json",
+      "sha256": "00ae77f280d851c9697f13a133c37cafc7369e956dbcce8d124c4bf0ba4fccef"
+    },
+    {
+      "path": "backend/schemas/VersioningReviewRequest.schema.json",
+      "sha256": "740e08e22bfacd3cd7a32168b4f18a597a06b2e5584d473216196bcac49c7fa4"
+    },
+    {
+      "path": "backend/scripts/answerAcceptance.js",
+      "sha256": "380b85a7e15d952e3cac680626e9f196c8a68d4638ab0ef91a3f7c307e7448ec"
+    },
+    {
+      "path": "backend/scripts/serve.js",
+      "sha256": "ce6dc8dcbd2fc89d4dcd82126f839ddb08424928ce9bc39d52a8fb83fbb35325"
+    },
+    {
+      "path": "backend/scripts/validateBaseline.js",
+      "sha256": "4beff5207b64fb10fc6f78e198665178de17422e6b24e70a29eea46d324b35ed"
+    },
+    {
+      "path": "backend/src/chunking/chunkMarkdown.js",
+      "sha256": "d79421cfb24913fd3a04a3ea7011d426e182edca0584f54f7efa7859cf51e2c7"
+    },
+    {
+      "path": "backend/src/chunking/identity.js",
+      "sha256": "9a731adcf2deacb63015d88b6c4d042c6efc142eb7f7c0acdb222b40f30b16ec"
+    },
+    {
+      "path": "backend/src/chunking/markdown.js",
+      "sha256": "eff80d40e9d2619d1af1d95b8f6c1ae721dbc3547cabff1c4a2244590ffc8938"
+    },
+    {
+      "path": "backend/src/chunking/tokenizer.js",
+      "sha256": "a25d366347003c3a0322c93751132921cf18899d677f090a3a360a3ec0f4190e"
+    },
+    {
+      "path": "backend/src/embeddings/ollamaEmbeddingProvider.js",
+      "sha256": "6eecc212cab93ca062812da5e851f0885347cc802f4ec700b26002f403c13fec"
+    },
+    {
+      "path": "backend/src/evaluation/acceptance.js",
+      "sha256": "1aee8cb4ba6789ba3f4c338880734330aca038795dba1b16dd86de5605877cc0"
+    },
+    {
+      "path": "backend/src/generation/answerCache.js",
+      "sha256": "861030299236fce27d1cee844ab18d496c32f567958bb366c6d10ca8fac6547b"
+    },
+    {
+      "path": "backend/src/generation/answerContext.js",
+      "sha256": "51577c3bc2ce8fc25f58c77fc82472bc48e7a80496c0672a9cb0de987b850d93"
+    },
+    {
+      "path": "backend/src/generation/commandRequest.js",
+      "sha256": "de47f84691aaa1abb615869c9d087a8a7867d3518dbce8b0372174369a6a4c03"
+    },
+    {
+      "path": "backend/src/generation/compact.js",
+      "sha256": "617e23ac1018c23df7491996afa117919bbe17cc081158860ec746fca9ce7784"
+    },
+    {
+      "path": "backend/src/generation/grounding.js",
+      "sha256": "148f87e03a1ba2d09f3a020c4629c7545b9208d3e6eabebd121a4f2e7723c0c5"
+    },
+    {
+      "path": "backend/src/generation/ollamaGenerationProvider.js",
+      "sha256": "b4834c2b435811e7a49c1f5a2f9dc5a7bfb62906cf4ea14e8425e56c5c777723"
+    },
+    {
+      "path": "backend/src/generation/openAiGenerationProvider.js",
+      "sha256": "f7e1f27979cffe49fef3394c7792dbbc37331a947a181ee28b61f1c1f5ad6c4a"
+    },
+    {
+      "path": "backend/src/generation/service.js",
+      "sha256": "24c5d39c9d4596480e02318133048df47caf8c0657cd9bfab348eb27fa1ef9c7"
+    },
+    {
+      "path": "backend/src/generation/tokenizer.js",
+      "sha256": "574870bdb1b679c8dea1771ee917144915e21e7b5a5362a90c3bf327a55ce967"
+    },
+    {
+      "path": "backend/src/retrieval/qdrant.js",
+      "sha256": "fc4a432b6d58720461d2d6dd6c18c0c2101600c157ffcb7a1356643bb368f91e"
+    },
+    {
+      "path": "backend/src/retrieval/runtime.js",
+      "sha256": "6f5aaf60161582ec2a6ec2434e121392586f9fc242d59855912f91e7fd366e2d"
+    },
+    {
+      "path": "backend/src/server/app.js",
+      "sha256": "d447e72e5ff3154d7f88bfd9c67e065f2107da4e08d03f48c7705b4ad43c47ec"
+    },
+    {
+      "path": "backend/src/server/generationProfile.js",
+      "sha256": "59a022ffc0206bf138ff85bce8f8fb54f989bc99fa136155e83d4b76e271720b"
+    },
+    {
+      "path": "backend/tests/acceptance.test.js",
+      "sha256": "fe740d1474b1d4a7e080fde3777df8e42f917a755a345e0d6726e6a3503a36b0"
+    },
+    {
+      "path": "backend/tests/answerContext.test.js",
+      "sha256": "fde7ca25cf779a2d60df3bffeca34711d5763c79b6be102b9d5c62460e6b8e89"
+    },
+    {
+      "path": "backend/tests/commandRequest.test.js",
+      "sha256": "788407f4bcedb50f175140f0ae090aacc12bb37d63a1551420612b46d8aa0cc8"
+    },
+    {
+      "path": "backend/tests/compact.test.js",
+      "sha256": "875b8ec4f67b49913cc7626bf4c7fef3a2bbf419d3e0cc7d8dd3f63023459624"
+    },
+    {
+      "path": "backend/tests/documentQuery.test.js",
+      "sha256": "ac5c1921339360c7ebce3195229c5c04329188ba2de422e8946afe36cb976e94"
+    },
+    {
+      "path": "backend/tests/generation.test.js",
+      "sha256": "c0b7cf68c11c93b69557eb862e01b41497fc388c99b90fb8842daa424e809de7"
+    },
+    {
+      "path": "backend/tests/openAiGeneration.test.js",
+      "sha256": "0014c0a6efa585c20b44fda3146a2cef335ba14a3ee0b084bf1d80840f244083"
+    },
+    {
+      "path": "config/embedding.local.json",
+      "sha256": "0d5beaa0a060689201f6f18d53fd4b0006f6dd5ed570abb98a6b600e8d6c78c5"
+    },
+    {
+      "path": "config/generation.openai.json",
+      "sha256": "8056a232f67aa24b91daf164766cca150b355233e1c9c46946959e8b03ae82ab"
+    },
+    {
+      "path": "config/qdrant.local.yaml",
+      "sha256": "585619d57a9b7ec96b6c326d378774de9b850b42c8c82457806e1e2f7d7d0694"
+    },
+    {
+      "path": "config/tokenizer.json",
+      "sha256": "d40194d9fb84637499e08037418a78061d92678457e863f773a467f38e936db8"
+    },
+    {
+      "path": "data/aws/DataDurability.md",
+      "sha256": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2"
+    },
+    {
+      "path": "data/aws/Versioning.md",
+      "sha256": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418"
+    },
+    {
+      "path": "data/aws/security-best-practices.md",
+      "sha256": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d"
+    },
+    {
+      "path": "data/corpus-manifest.json",
+      "sha256": "df0cdc5fd12af9f84d4487518816048e310a9c2184a39d97e59d2904a4c6c0c7"
+    },
+    {
+      "path": "data/evidence-registry.json",
+      "sha256": "444c73e9aa41e9eb907ab55412e4ce29c121ea1559a2aab394c77e0c9f179556"
+    },
+    {
+      "path": "data/terraform/aws_s3_bucket.md",
+      "sha256": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89"
+    },
+    {
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "sha256": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b"
+    },
+    {
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "sha256": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90"
+    },
+    {
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "sha256": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935"
+    },
+    {
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "sha256": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-grades-2026-10-03-1.json",
+      "sha256": "db20f4635428204059fb1202084b2dc95da0d64acdb5030073f587cb724397a2"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-review-2026-10-03.md",
+      "sha256": "e2bc2b07978149b8aeb4bfebc9d45000fc3ece4f1db5dc77262749553639f6af"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+      "sha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613"
+    },
+    {
+      "path": "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+      "sha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495"
+    },
+    {
+      "path": "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+      "sha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab"
+    },
+    {
+      "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+      "sha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-grades-2026-10-03-1.json",
+      "sha256": "d9414352a9f43acbed8d511f4d5d76cfe8f4e669fd8dde24adde9f9f2e3a5d51"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-review-2026-10-03.md",
+      "sha256": "26bf3f268714d8cb96be7f6e6ab3831e21f99d76c87b24855801f1ad5541ff54"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json",
+      "sha256": "c257e928119c07e44564994bf997d40be250a5e6b9a41d67e163176da03d117d"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json",
+      "sha256": "cc9ce556fb4b557162115779c30bd976f8d613d90b3661d64c181214e4679ddc"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json",
+      "sha256": "5c20d05d9ae82d59850cd0ff32699a15f95e343da432af2c4529dc5129ade4c5"
+    },
+    {
+      "path": "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+      "sha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c"
+    },
+    {
+      "path": "docs/answer-context-app-readiness-2026-10-04.json",
+      "sha256": "c7720a58ac0faa67c066ce1547dab0dc2827e8005e97d28206765377eb98a1ce"
+    },
+    {
+      "path": "docs/answer-context-correction-2026-10-04.md",
+      "sha256": "383a3aafeae7361a7909fe8c9dfd9cfd85388a277c82016f4d148225ec61f506"
+    },
+    {
+      "path": "docs/answer-context-development-regressions-2026-10-04.json",
+      "sha256": "88277aa952a5b8a3358410db8c1de49b78b9ce5da3b71613a564645314f9cfe3"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v2-preparation-2026-10-03.json",
+      "sha256": "1a1928f061869da9f08d20e5ec0851999d28b969dccb86894d2d9c17cadaa39d"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v2.md",
+      "sha256": "6b511c99252ddca20a4908d288b3ec1cd8fe7fe5d074f363b0c371bdcc1c3ced"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v3.md",
+      "sha256": "7967d89002e8e92fa88dd33a766e374b391ed678c873144d0ac2f23ec99f39fc"
+    },
+    {
+      "path": "docs/answer-quality-acceptance.md",
+      "sha256": "6556892b19f80944ccb2d077547b441b5bf3eddc77d06a5f97671b0f64fcd11f"
+    },
+    {
+      "path": "docs/answer-quality-grades.json",
+      "sha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63"
+    },
+    {
+      "path": "docs/answer-quality-results-initial.json",
+      "sha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9"
+    },
+    {
+      "path": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+      "sha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8"
+    },
+    {
+      "path": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+      "sha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f"
+    },
+    {
+      "path": "docs/hosted-inference-grades-2026-10-03.json",
+      "sha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3"
+    },
+    {
+      "path": "docs/local-rag.md",
+      "sha256": "7096f5d27fcd485cca6e8019f653d41d5a73e665455bf31bb0614417698b54ef"
+    },
+    {
+      "path": "docs/openai-access-verification.json",
+      "sha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855"
+    },
+    {
+      "path": "docs/selected-field-coverage-correction-2026-10-03.md",
+      "sha256": "df254755b784ae7c146a5471a5d5fa359a1ead61fcfd51a249e1920831428472"
+    },
+    {
+      "path": "docs/selector-speed-grades.json",
+      "sha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666"
+    },
+    {
+      "path": "docs/source-selection-answers.md",
+      "sha256": "65c3be8bdc07774d1ea509781ce4aa32601506a9e082983ecd2b75e7dd683348"
+    },
+    {
+      "path": "docs/source-selection-grades.json",
+      "sha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v1-review-template.json",
+      "sha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v1.json",
+      "sha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v1.lock.json",
+      "sha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v2-review-template.json",
+      "sha256": "38bcdd16883455f8709e3d9d7731521da1414253967713af127fe40470d8dc0c"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v2.json",
+      "sha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v2.lock.json",
+      "sha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v3-review-template.json",
+      "sha256": "092875a1d1d727d30604873b857849fda07cf978fd367db71cdc51e55c43485f"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v3.json",
+      "sha256": "209ab5094e3f251da3664d830e8a1f205dc8178ddb3a33f1f25a0be580444fe4"
+    },
+    {
+      "path": "evaluation/answer-quality-cases.json",
+      "sha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8"
+    },
+    {
+      "path": "evaluation/answer-quality-followup-cases.json",
+      "sha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8"
+    },
+    {
+      "path": "evaluation/s3-retrieval.json",
+      "sha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812"
+    },
+    {
+      "path": "evaluation/source-selection-final-cases.json",
+      "sha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "dc01a276d36960bbfe1744c4ee9c1afa26c7b007d9792a3e90614b6ae4009cb1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e389a7fe38d322096062633b4dea39b7fbf39b20db836ce17c7bd5bf565f4a72"
+    }
+  ]
+}

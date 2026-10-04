@@ -1,0 +1,409 @@
+{
+  "checkedAt": "2026-10-02T17:49:38.800Z",
+  "kind": "hosted-live-http-development-check",
+  "ready": {
+    "ready": true,
+    "model": "gpt-4.1-mini-2025-04-14",
+    "provider": "openai",
+    "collection": "cloudrag-local"
+  },
+  "first": {
+    "httpStatus": 200,
+    "elapsedMs": 2558.5573999999997,
+    "events": [
+      "status",
+      "sources",
+      "status",
+      "delta",
+      "delta",
+      "delta",
+      "done"
+    ],
+    "result": {
+      "status": "answered",
+      "reason": "",
+      "blocks": [
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`."
+            }
+          ]
+        },
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`"
+            }
+          ]
+        },
+        {
+          "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```"
+            }
+          ]
+        }
+      ],
+      "answer": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`. [C1]\n\n`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse` [C1]\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n``` [C2]",
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.85651517,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Argument Reference",
+            "`apply_server_side_encryption_by_default` Block"
+          ],
+          "chunkIndex": 0,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Argument Reference\n### `apply_server_side_encryption_by_default` Block\n\nThe `apply_server_side_encryption_by_default` configuration block supports the following arguments:\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "contentHash": "2a387ee544e219e26a6125d47ee70e1b023c0e5a90add4fcbb32bec8fd46988d",
+          "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.82870877,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "chunkIndex": 0,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "contentHash": "2d7cec6254096613f09d0163f1238adf77675ffa75474417682b4ae52c5843c1",
+          "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.74709326,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 5,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead.\n\n* `server_side_encryption_configuration` - (Optional, **Deprecated**) Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See [`server_side_encryption_configuration` Block](#server_side_encryption_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_server_side_encryption_configuration`](s3_bucket_server_side_encryption_configuration.html) instead.\n\n* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.",
+          "contentHash": "3f5079e1fbe195a1f5f0ce841ce31a05911fa94ab913376b7891d55dcb66a2ac",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.74156517,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 4,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the [AWS IAM Policy Document Guide](https://learn.hashicorp.com/terraform/aws/iam-policy). Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead.\n\n* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).\n\n* `replication_configuration` - (Optional, **Deprecated**) Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See [`replication_configuration` Block](#replication_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_replication_configuration`](s3_bucket_replication_configuration.html) instead.",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.73289585,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 3,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_logging`](s3_bucket_logging.html.markdown) instead.\n\n* `object_lock_configuration` - (Optional, **Deprecated**) Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See [`object_lock_configuration` Block](#object_lock_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`](s3_bucket_object_lock_configuration.html.markdown) instead.\n\n* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.",
+          "contentHash": "3773ef1e75be7cea06cbab5c0c6d0975a23f549a39e2c3a012a7f717af1513af",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        }
+      ],
+      "debug": {
+        "answerProtocol": "source-selections-1.1.0",
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1907,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+            "score": 0.85651517,
+            "evidenceId": "S3_ENCRYPTION_CONFIG"
+          },
+          {
+            "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+            "score": 0.82870877,
+            "evidenceId": "S3_ENCRYPTION_EXAMPLE"
+          },
+          {
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "score": 0.74709326,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "score": 0.74156517,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+            "score": 0.73289585,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ],
+        "estimatedInputTokenUpperBound": 17658,
+        "inputBudgetMethod": "utf8-upper-bound-v1; API usage is authoritative, not local tokenizer parity"
+      },
+      "usage": {
+        "inputTokens": 1907,
+        "outputTokens": 30,
+        "durationMs": 2251.1132000000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      },
+      "elapsedMs": 2545.5473
+    }
+  },
+  "repeat": {
+    "httpStatus": 200,
+    "elapsedMs": 683.6137999999996,
+    "events": [
+      "status",
+      "sources",
+      "delta",
+      "delta",
+      "delta",
+      "done"
+    ],
+    "result": {
+      "status": "answered",
+      "reason": "",
+      "blocks": [
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`."
+            }
+          ]
+        },
+        {
+          "text": "`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "citations": [
+            {
+              "sourceId": "C1",
+              "quote": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`"
+            }
+          ]
+        },
+        {
+          "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "citations": [
+            {
+              "sourceId": "C2",
+              "quote": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```"
+            }
+          ]
+        }
+      ],
+      "answer": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`. [C1]\n\n`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse` [C1]\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n``` [C2]",
+      "sources": [
+        {
+          "sourceId": "C1",
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "score": 0.85651517,
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Argument Reference",
+            "`apply_server_side_encryption_by_default` Block"
+          ],
+          "chunkIndex": 0,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Argument Reference\n### `apply_server_side_encryption_by_default` Block\n\nThe `apply_server_side_encryption_by_default` configuration block supports the following arguments:\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "contentHash": "2a387ee544e219e26a6125d47ee70e1b023c0e5a90add4fcbb32bec8fd46988d",
+          "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C2",
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "score": 0.82870877,
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "headingPath": [
+            "Resource: aws_s3_bucket_server_side_encryption_configuration",
+            "Example Usage"
+          ],
+          "chunkIndex": 0,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket_server_side_encryption_configuration\n## Example Usage\n\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "contentHash": "2d7cec6254096613f09d0163f1238adf77675ffa75474417682b4ae52c5843c1",
+          "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C3",
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "score": 0.74709326,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 5,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead.\n\n* `server_side_encryption_configuration` - (Optional, **Deprecated**) Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See [`server_side_encryption_configuration` Block](#server_side_encryption_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_server_side_encryption_configuration`](s3_bucket_server_side_encryption_configuration.html) instead.\n\n* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.",
+          "contentHash": "3f5079e1fbe195a1f5f0ce841ce31a05911fa94ab913376b7891d55dcb66a2ac",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C4",
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.74156517,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 4,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the [AWS IAM Policy Document Guide](https://learn.hashicorp.com/terraform/aws/iam-policy). Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead.\n\n* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).\n\n* `replication_configuration` - (Optional, **Deprecated**) Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See [`replication_configuration` Block](#replication_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_replication_configuration`](s3_bucket_replication_configuration.html) instead.",
+          "contentHash": "bcd40b37c3f8002750a24b9d9591a3687285a891512257c1530969cae3fef4d3",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        },
+        {
+          "sourceId": "C5",
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.73289585,
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "documentId": "terraform-aws-s3-bucket",
+          "headingPath": [
+            "Resource: aws_s3_bucket",
+            "Argument Reference"
+          ],
+          "chunkIndex": 3,
+          "sourceType": "terraform",
+          "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+          "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+          "chunkerVersion": "1.0.0",
+          "content": "# Resource: aws_s3_bucket\n## Argument Reference\n\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_logging`](s3_bucket_logging.html.markdown) instead.\n\n* `object_lock_configuration` - (Optional, **Deprecated**) Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See [`object_lock_configuration` Block](#object_lock_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`](s3_bucket_object_lock_configuration.html.markdown) instead.\n\n* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.",
+          "contentHash": "3773ef1e75be7cea06cbab5c0c6d0975a23f549a39e2c3a012a7f717af1513af",
+          "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+          "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6"
+        }
+      ],
+      "debug": {
+        "answerProtocol": "source-selections-1.1.0",
+        "topK": 5,
+        "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+        "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+        "inputTokens": 1907,
+        "omittedPointIds": [],
+        "rankings": [
+          {
+            "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+            "score": 0.85651517,
+            "evidenceId": "S3_ENCRYPTION_CONFIG"
+          },
+          {
+            "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+            "score": 0.82870877,
+            "evidenceId": "S3_ENCRYPTION_EXAMPLE"
+          },
+          {
+            "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+            "score": 0.74709326,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+            "score": 0.74156517,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          },
+          {
+            "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+            "score": 0.73289585,
+            "evidenceId": "S3_BUCKET_ARGUMENTS"
+          }
+        ],
+        "estimatedInputTokenUpperBound": 17658,
+        "inputBudgetMethod": "utf8-upper-bound-v1; API usage is authoritative, not local tokenizer parity"
+      },
+      "cache": {
+        "hit": true,
+        "originalDurationMs": 2251.1132000000002
+      },
+      "elapsedMs": 680.6381000000001
+    }
+  },
+  "cancellation": {
+    "generatingStageObserved": true,
+    "clientAborted": true,
+    "readyRecovered": true,
+    "collectionLockReleased": true,
+    "limitation": "Aborted at the generating stage; cancellation may interrupt model verification before the Responses POST. No claim of revoking completed API work or charges."
+  },
+  "independentAcceptance": false,
+  "limitations": "One local HTTP example and cached repeat. Existing question used for development; network/load uncontrolled. Temporary test listener only; the application default is unchanged."
+}
