@@ -276,3 +276,17 @@ the new evaluated working-copy freeze. Existing npm acceptance aliases still
 select v3. Preserve all original locks/captures/grades; any correction informed
 by the new failures needs known-failure development checks and a different set
 frozen before evaluating the changed candidate.
+
+
+The authorized 2026-10-05 correction now fixes the two preserved synthetic
+failures as development regressions. Bounded coordinated command exclusions
+allow Q12's documentation answer; a new actual-observation policy makes Q14
+abstain before retrieval/generation. Both known questions pass a new live HTTP
+run (4.317s answer and 0.214s abstention); source validation, **170 tests** and
+production build pass. Read the [correction contract and evidence](docs/answer-request-policy-correction-2026-10-05.md).
+The model/prompt, corpus, raw retrieval and review rules remain unchanged. The
+original 28 passes/two failures and all earlier histories retain their bytes.
+Current v3 and synthetic verifiers correctly reject changed runtime identity;
+never refresh their locks. These sets are now development history for this
+candidate. A different set must be frozen before another quality evaluation.
+Human reviewers/participants remain zero; Milestone 2 remains in progress.

@@ -1,10 +1,29 @@
-export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.0.0';
+export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.1.0';
 
 // This is bounded request syntax, not a semantic classifier. An unexcluded
 // command/CLI/shell mention remains a conservative request. Only an immediate
-// exclusion phrase (or its uninterrupted coordinated list) removes that mention.
-const excludedPrefix = /\b(?:not|no|without|instead of|rather than|(?:do not|don't|don’t)\s+(?:want|need|request|ask for|show|give|provide|include)(?:\s+me)?|not\s+(?:asking|looking)\s+for|(?:omit|exclude))\s+(?:(?:an?|any|the)\s+)?$/i;
+// exclusion phrase (or its bounded, uninterrupted coordinated noun list) removes
+// that mention. Unsupported/ambiguous syntax remains a conservative request.
+const excludedLead = String.raw`\b(?:not|no|without|instead of|rather than|(?:do not|don't|don’t)\s+(?:want|need|request|ask for|show|give|provide|include)(?:\s+me)?|not\s+(?:asking|looking)\s+for|(?:omit|exclude))\s+(?:(?:an?|any|the)\s+)?`;
+const excludedPrefix = new RegExp(`${excludedLead}$`, 'i');
 const listContinuation = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+)(?:(?:an?|any|the)\s+)?$/i;
+const coordinatedEnd = /(?:,\s*)?\b(?:and|or)\s+(?:(?:an?|any|the)\s+)?$/i;
+const nounItem = /^[a-z0-9][a-z0-9_'’-]*(?:\s+[a-z0-9][a-z0-9_'’-]*){0,7}$/i;
+const clauseWord = /\b(?:only|just|but|then|however|instead|rather|is|are|was|were|be|being|has|have|had|can|could|will|would|should|must|do|does|did|want|need|request|ask|show|give|provide|include|run|execute|use|write|return|print|display|generate|describe|explain|know|suggest|says?)\b/i;
+
+function coordinatedExclusion(before) {
+  // Extend an exclusion through at most three prior noun items, eight words
+  // each. A predicate/request verb or contrast marker ends this small grammar;
+  // it cannot carry negation into an independent positive command request.
+  for (const lead of before.matchAll(new RegExp(excludedLead, 'gi'))) {
+    const tail = before.slice(lead.index + lead[0].length);
+    const end = tail.match(coordinatedEnd);
+    if (!end) continue;
+    const items = tail.slice(0, end.index).trim().split(/\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)\s*/i);
+    if (items.length <= 3 && items.every((item) => nounItem.test(item) && !clauseWord.test(item))) return true;
+  }
+  return false;
+}
 
 export function requestedCommandFamilies(question) {
   const requested = new Set();
@@ -15,7 +34,7 @@ export function requestedCommandFamilies(question) {
     let previous;
     for (const mention of mentions) {
       const before = clause.slice(0, mention.index);
-      mention.excluded = excludedPrefix.test(before) || Boolean(previous?.excluded && listContinuation.test(clause.slice(previous.index + previous[0].length, mention.index)));
+      mention.excluded = excludedPrefix.test(before) || coordinatedExclusion(before) || Boolean(previous?.excluded && listContinuation.test(clause.slice(previous.index + previous[0].length, mention.index)));
       previous = mention;
     }
     // Excluded command phrases do not supply a family for a separate generic

@@ -141,3 +141,21 @@ the frozen root attributes and locks remain unchanged. This synthetic freeze
 requires repository-local core.autocrlf=false and core.eol=lf before checkout.
 Verify all243 synthetic and99v3 identities in staged blobs and a clean checkout.
 Keep both new failures, zero participants and pending human acceptance explicit.
+
+
+The user authorized fixing Q12/Q14 on 2026-10-05. Read
+docs/answer-request-policy-correction-2026-10-05.md before changing request gates.
+Command-request-1.1.0 permits bounded coordinated non-command noun exclusions;
+independent positive executable requests must still require command evidence.
+Observation-request-1.0.0 withholds recognized actual owned/named S3 state,
+permissions and outcome verdicts. Keep request-local negation, source-only
+conditions/examples and direct/coordinated positive verification distinct.
+Run this gate after ready corpus/provider coverage and before cache/retrieval/
+generation. Empty abstentions use requestPolicy, not incomplete retrieval debug.
+HTTP cannot supply the trusted test runtime, profile/provider or file paths.
+Q12/Q14 pass new development source checks; retain the original 28 passes/two
+failures, both stopped new capture attempts and all locks/captures/ledgers.
+Historical v3/synthetic verifiers must reject this candidate's code drift.
+Never refresh a lock or claim these reruns are acceptance. Freeze a different
+set and bind both changed request protocols before a new candidate evaluation.
+Human reviewers/participants remain zero and Milestone 2 remains in progress.

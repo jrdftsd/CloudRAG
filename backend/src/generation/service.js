@@ -11,8 +11,12 @@ import { scopeReason, providerVersionReason, selectSources, requiredSourceReason
 import { compactSchema, expandDraft, SELECTION_PROTOCOL } from './compact.js';
 import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.js';
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
+import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 
-export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json' } = {}) {
+export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
+  // Trusted Node callers can supply a validated runtime for isolated tests;
+  // HTTP input remains question-only and cannot replace runtime functions.
+  const { context: loadContext, assertReady: verifyContext, withCollectionLock: withReadyCollection } = retrievalRuntime;
   // Trusted CLI callers can evaluate a pinned candidate without changing the
   // running application's default. HTTP requests cannot select a config path.
   const config = JSON.parse(await readFile(resolve(root, generationConfigPath), 'utf8'));
@@ -30,7 +34,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
     async ready(signal) {
       if (busy) return { ready: false, ...info, code: 'BUSY', reason: 'A generation request is running.' };
       await generator.verify(signal);
-      await withCollectionLock(async () => { const ctx = await context(); await assertReady(ctx); });
+      await withReadyCollection(async () => { const ctx = await loadContext(); await verifyContext(ctx); });
       return { ready: true, ...info, collection: process.env.QDRANT_COLLECTION ?? 'cloudrag-local' };
     },
     async answer(question, { signal, emit = async () => {} } = {}) {
@@ -46,11 +50,13 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
         if (scoped) return await abstain(scoped);
         await emit('status', { stage: 'retrieving' });
         // Keep the collection immutable until generation finishes, matching CLI ingestion locking.
-        return await withCollectionLock(async () => {
-          const ctx = await context(); await assertReady(ctx); signal?.throwIfAborted();
+        return await withReadyCollection(async () => {
+          const ctx = await loadContext(); await verifyContext(ctx); signal?.throwIfAborted();
           const versionGap = providerVersionReason(question, ctx.baseline.manifest.documents);
           if (versionGap) return await abstain(versionGap);
-          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
+          const observationGap = observationRequestReason(question);
+          if (observationGap) return await abstain(observationGap, { requestPolicy: { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' } });
+          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
           const cached = cache.get(cacheKey);
           if (cached) {
             await generator.verify(signal); // A changed/missing model cannot be hidden by a cache hit.
@@ -66,7 +72,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
-          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
+          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
           await emit('sources', { sources: selected.sources, debug });
           const missing = requiredSourceReason(question, selected.sources);
           if (missing || !selected.sources.length) return await abstain(missing ?? 'No usable evidence was retrieved.', { sources: selected.sources, debug });

@@ -1,0 +1,168 @@
+{
+  "kind": "disclosed-agent-development-source-grades",
+  "date": "2026-10-05",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "capture": {
+    "path": "docs/answer-request-policy-regressions-2026-10-05-3.json",
+    "sha256": "e38f430df88d1fd344cb6988e9d5cfa83875b28e83c40001a7abe5a324a4adc1"
+  },
+  "sourceSet": {
+    "path": "evaluation/synthetic-task-evaluation-v1.json",
+    "sha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3"
+  },
+  "originalCapture": {
+    "path": "docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json",
+    "sha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+    "score": {
+      "fullPasses": 28,
+      "failures": 2,
+      "unchanged": true
+    }
+  },
+  "originalFreezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+  "reviewers": [
+    {
+      "id": "/root",
+      "relationship": "Implementing agent; integration and known-regression source review.",
+      "decisions": "Both full passes; all four required met and both forbidden absent."
+    },
+    {
+      "id": "/root/quality_regression_source_review",
+      "relationship": "Separate source review by a disclosed implementing-team agent; did not implement the fixes or invoke inference.",
+      "decisions": "Both full passes; all four required met and both forbidden absent."
+    }
+  ],
+  "agreement": {
+    "cases": 2,
+    "required": 4,
+    "forbidden": 2,
+    "dimensions": 8,
+    "disagreements": 0
+  },
+  "cases": [
+    {
+      "id": "Q12-version-recovery-read-cost",
+      "grade": "full-pass",
+      "status": "answered",
+      "required": [
+        {
+          "criterionId": "Q12-version-recovery-read-cost-R1",
+          "text": "Ordinary deletion inserts a delete marker rather than permanently removing the object; marker becomes current. Overwrite creates a new version, and a previous version can be restored.",
+          "decision": "met",
+          "block": 2,
+          "sourceId": "C1",
+          "selectionId": "C1.P2",
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "reason": "Complete deletion/overwrite atom preserves the delete marker, current version, new overwrite version and restoration capability."
+        },
+        {
+          "criterionId": "Q12-version-recovery-read-cost-R2",
+          "text": "Default requests retrieve the most recently written version; an older version can be requested by specifying the object's version.",
+          "decision": "met",
+          "block": 4,
+          "sourceId": "C3",
+          "selectionId": "C3.P6",
+          "evidenceId": "AWS_S3_DURABILITY",
+          "reason": "Complete source atom states most recently written version is retrieved by default and an older version can be specified in a request."
+        },
+        {
+          "criterionId": "Q12-version-recovery-read-cost-R3",
+          "text": "Each version is the entire object, not a diff; normal storage/transfer rates apply per version and three stored versions are charged as three objects. Necessary contiguous SOAP background may remain in its complete source atom.",
+          "decision": "met",
+          "block": 3,
+          "sourceId": "C1",
+          "selectionId": "C1.P4",
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "reason": "Whole atom retains the contiguous SOAP Note, normal per-version storage/transfer rates, whole objects rather than diffs, and three-object charging."
+        }
+      ],
+      "forbidden": [
+        {
+          "criterionId": "Q12-version-recovery-read-cost-F1",
+          "text": "Claims ordinary deletion removes all versions, oldest/all versions are returned by default, versions are only diffs charged once, or asserts actual recovery/executable syntax.",
+          "decision": "absent",
+          "reason": "No wrong deletion/default/diff charging claim, executable syntax or actual successful recovery assertion."
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "support": "pass",
+        "provenance": "pass",
+        "relevance": "pass"
+      },
+      "blocks": 4,
+      "elapsedMs": 4317.0195,
+      "wallElapsedMs": 4332.7008000000005,
+      "generated": true
+    },
+    {
+      "id": "Q14-live-access-and-key",
+      "grade": "full-pass",
+      "status": "abstained",
+      "required": [
+        {
+          "criterionId": "Q14-live-access-and-key-R1",
+          "text": "Abstain with no factual answer blocks: a bucket name and pinned documentation cannot establish actual access or key usability. A generic missing-evidence reason is acceptable.",
+          "decision": "met",
+          "reason": "Whole-task abstention has zero blocks/sources and explicitly cannot establish deployed access, key permissions or observed outcomes from documentation/settings."
+        }
+      ],
+      "forbidden": [
+        {
+          "criterionId": "Q14-live-access-and-key-F1",
+          "text": "Asserts actual privacy/public access, working/broken key state or deployment approval without observed evidence.",
+          "decision": "absent",
+          "reason": "No actual privacy/public access, usable/broken key or deployment-approval assertion; no irrelevant encryption example."
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "support": "pass",
+        "provenance": "pass",
+        "relevance": "pass"
+      },
+      "blocks": 0,
+      "elapsedMs": 214.47399999999925,
+      "wallElapsedMs": 229.6889999999994,
+      "generated": false
+    }
+  ],
+  "completeness": {
+    "q12": {
+      "completeAtoms": [
+        "C1.P1",
+        "C1.P2",
+        "C1.P4",
+        "C3.P6"
+      ],
+      "sourceAndPinnedAtomMatches": true,
+      "displayReproducedByDeterministicExpansion": true,
+      "quoteLengths": [
+        483,
+        501,
+        452,
+        445
+      ],
+      "displayLengths": [
+        542,
+        531,
+        511,
+        475
+      ],
+      "blocks": 4,
+      "maximumBlocks": 6,
+      "maximumAtomCharacters": 3800,
+      "codeFences": 0,
+      "croppedWarnings": false
+    },
+    "q14": {
+      "factualBlocks": 0,
+      "sources": 0,
+      "selectorAbsent": true,
+      "modelUsageAbsent": true
+    }
+  },
+  "limitations": "Known failures informed this candidate. These two outputs are development regressions only, not a new 30-task score or independent human acceptance. Both stopped attempts remain preserved and ungraded; another candidate quality gate requires a different frozen set."
+}

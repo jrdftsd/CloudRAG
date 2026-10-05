@@ -1,0 +1,208 @@
+{
+  "kind": "request-policy-publication-verification",
+  "verifiedOn": "2026-10-05",
+  "upstreamCommit": "0be7c02b891d40012cb14c23d7a770e8cde14a06",
+  "testedTree": "427bd168b2ff06b87304727b048c859b3f1c138b",
+  "disposableSnapshotCommit": "2d2e3179cf2b6f157227728d4fa33055a4d3c954",
+  "stagedPublicFileCountBeforePublicationMetadata": 268,
+  "gitCheckoutConfiguration": {
+    "core.autocrlf": false,
+    "core.eol": "lf"
+  },
+  "defaultWindowsAutocrlfCompatible": false,
+  "literalRootMetadata": [
+    {
+      "path": ".env.example",
+      "bytes": 309,
+      "sha256": "e6b35d825fb0ddc4fbc3602346b3ca4b2e7723913baf5b670e21d4e06ee9392c",
+      "literalStagedAndCleanCheckout": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 162,
+      "sha256": "2450c31cd6882b350ec93244a23853d74af25e2f2ccf9e946423fc306d5674a1",
+      "literalStagedAndCleanCheckout": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 17216,
+      "sha256": "ad0efb3620aca1a54181f11a0f98c29b15b95e9a6407dfcfd17fc1285f9de6a2",
+      "literalStagedAndCleanCheckout": true
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 12033,
+      "sha256": "a00e05a968a82cfefa236fafe4c8a5f06284eb8332035119f040f2ce3ca20078",
+      "literalStagedAndCleanCheckout": true
+    }
+  ],
+  "rootAttributesChanged": false,
+  "historicalLockRefresh": false,
+  "sourceCorrectionBeforeHashes": "Local-start file hashes, not uniformly Git-parent blobs; original Git lock identities remain authoritative for preserved evaluation history.",
+  "stagedAndCleanCheckoutChecks": {
+    "cleanCheckout": true,
+    "matchedLiteralFiles": 268,
+    "privateFilesAbsent": true,
+    "allFourHistoricalLocksUnchanged": true,
+    "addedRuntimeDriftOnly": [
+      {
+        "path": "evaluation/answer-acceptance-v3.lock.json",
+        "files": [
+          "backend/src/generation/commandRequest.js",
+          "backend/src/generation/service.js",
+          "backend/tests/commandRequest.test.js"
+        ]
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1.lock.json",
+        "files": [
+          "backend/src/generation/commandRequest.js",
+          "backend/src/generation/service.js",
+          "backend/tests/commandRequest.test.js"
+        ]
+      }
+    ],
+    "correctionCurrentHashesMatched": 259,
+    "relativeImportsResolved": 29,
+    "artifactBindingsVerifiedBySeparateAgent": 14,
+    "privatePathsStaged": 0
+  },
+  "originalFreezeChecks": [
+    {
+      "path": "evaluation/answer-acceptance-v1.lock.json",
+      "freezeSha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+      "files": 61,
+      "unchangedLock": true,
+      "preservedParentDrift": [
+        "backend/scripts/answerAcceptance.js",
+        "backend/src/evaluation/acceptance.js",
+        "backend/src/generation/compact.js",
+        "backend/src/generation/grounding.js",
+        "backend/src/generation/service.js",
+        "backend/src/retrieval/qdrant.js",
+        "backend/tests/acceptance.test.js",
+        "package.json"
+      ],
+      "currentDrift": [
+        "backend/scripts/answerAcceptance.js",
+        "backend/src/evaluation/acceptance.js",
+        "backend/src/generation/compact.js",
+        "backend/src/generation/grounding.js",
+        "backend/src/generation/service.js",
+        "backend/src/retrieval/qdrant.js",
+        "backend/tests/acceptance.test.js",
+        "package.json"
+      ],
+      "addedRuntimeDrift": []
+    },
+    {
+      "path": "evaluation/answer-acceptance-v2.lock.json",
+      "freezeSha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745",
+      "files": 80,
+      "unchangedLock": true,
+      "preservedParentDrift": [
+        "backend/src/evaluation/acceptance.js",
+        "backend/src/generation/grounding.js",
+        "backend/src/generation/service.js",
+        "backend/src/retrieval/qdrant.js",
+        "backend/tests/acceptance.test.js",
+        "docs/local-rag.md",
+        "docs/source-selection-answers.md",
+        "package.json"
+      ],
+      "currentDrift": [
+        "backend/src/evaluation/acceptance.js",
+        "backend/src/generation/grounding.js",
+        "backend/src/generation/service.js",
+        "backend/src/retrieval/qdrant.js",
+        "backend/tests/acceptance.test.js",
+        "docs/local-rag.md",
+        "docs/source-selection-answers.md",
+        "package.json"
+      ],
+      "addedRuntimeDrift": []
+    },
+    {
+      "path": "evaluation/answer-acceptance-v3.lock.json",
+      "freezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+      "files": 99,
+      "unchangedLock": true,
+      "preservedParentDrift": [],
+      "currentDrift": [
+        "backend/src/generation/commandRequest.js",
+        "backend/src/generation/service.js",
+        "backend/tests/commandRequest.test.js"
+      ],
+      "addedRuntimeDrift": [
+        "backend/src/generation/commandRequest.js",
+        "backend/src/generation/service.js",
+        "backend/tests/commandRequest.test.js"
+      ]
+    },
+    {
+      "path": "evaluation/synthetic-task-evaluation-v1.lock.json",
+      "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+      "files": 243,
+      "unchangedLock": true,
+      "preservedParentDrift": [],
+      "currentDrift": [
+        "backend/src/generation/commandRequest.js",
+        "backend/src/generation/service.js",
+        "backend/tests/commandRequest.test.js"
+      ],
+      "addedRuntimeDrift": [
+        "backend/src/generation/commandRequest.js",
+        "backend/src/generation/service.js",
+        "backend/tests/commandRequest.test.js"
+      ]
+    }
+  ],
+  "checks": {
+    "offlineDependencyInstall": "passed; pinned lockfile, local npm cache, scripts disabled",
+    "sourceValidation": {
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    "fullTests": {
+      "passed": 170,
+      "failed": 0,
+      "skipped": 0
+    },
+    "productionBuild": "passed",
+    "historicalV3OfflineVerify": "expected runtime-drift rejection",
+    "historicalSyntheticOfflineVerify": "expected runtime-drift rejection",
+    "publicationReview": "passed; separate read-only agent checked imports, bindings, historical bytes and credential-shaped literals"
+  },
+  "developmentRegressions": {
+    "fullPasses": 2,
+    "requiredMet": 4,
+    "forbiddenAbsent": 2,
+    "captureSha256": "e38f430df88d1fd344cb6988e9d5cfa83875b28e83c40001a7abe5a324a4adc1",
+    "newInferenceForPublication": false
+  },
+  "originalBroaderScore": {
+    "fullPasses": 28,
+    "partials": 0,
+    "failures": 2,
+    "qualityGateMet": false,
+    "unchanged": true
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress",
+  "excludedLocalArtifacts": [
+    "server .env.local",
+    "ignored raw captures/transport and reviewer packets",
+    "generated index",
+    "local tools/services",
+    "node_modules",
+    "frontend/dist",
+    ".scratch",
+    "separate Obsidian vault"
+  ],
+  "finalStaging": "Publication guide and this verification JSON are the only additions after the tested snapshot. Recheck every tested byte and final checkout; no runtime change or regrade.",
+  "publication": "User-authorized normal fast-forward origin/main push. Final commit and independent remote readback establish completion; no separate merge, Docker, CI or deployment."
+}
