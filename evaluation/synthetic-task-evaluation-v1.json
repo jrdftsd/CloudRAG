@@ -1,0 +1,1218 @@
+{
+  "setId": "synthetic-task-evaluation-v1",
+  "kind": "frozen-synthetic-task-evaluation-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-10-05",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "Exactly 30 synthetic service tasks: 18 new question strings (12 source-supported answers, six whole-task abstentions) and 12 existing deterministic reviews. Authors know the corpus and historical failures; source facts, topics, risk families and existing API branches overlap development. New strings are not independently authored, statistically held out or representative of a real request population. Agent source grading is distinct from provenance and independent human acceptance; human reviewers/participants remain zero. Locations/state/requirements are synthetic user-supplied data, never detected files/AWS state. No outputs are available at preparation; frozen history remains unchanged.",
+  "candidate": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "selectionProtocol": "source-selections-1.2.0",
+    "commandProtocol": "command-request-1.0.0",
+    "contextProtocol": "document-scoped-context-1.0.0",
+    "topK": 5
+  },
+  "coverage": {
+    "questions": {
+      "total": 18,
+      "answered": 12,
+      "abstained": 6
+    },
+    "reviews": {
+      "versioning": 4,
+      "publicAccess": 4,
+      "retention": 4
+    },
+    "reviewLimits": "Four cases per review family do not exhaust contract combinations. Retention unsupported_version and unsupported_context statuses are not sampled in this four-case slice; existing prior contract tests remain distinct evidence. A known absent block is a gap, while an unknown block needs information; known gaps/conflicts alongside Unknown state are exercised. Invalid-input, origin, readiness failures, browser usability, concurrency, cancellation and cache-repeat experiments are outside this one-run set."
+  },
+  "cases": [
+    {
+      "id": "Q01-naming-tags-source-example",
+      "kind": "question",
+      "risk": "Multi-field naming/metadata task and complete code; base argument document exceeds supplemental per-document chunk cap.",
+      "input": {
+        "question": "While reviewing infra/archive.tf for AWS provider 6.66.0, I need a field catalog for `aws_s3_bucket`: explain `bucket`, `bucket_prefix`, and `tags`, including optionality, omitted-name behavior, lowercase/length rules, the naming conflict and precedence over provider default_tags. Then copy the complete pinned Private Bucket With Tags example with its original values."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS",
+        "S3_BUCKET_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q01-naming-tags-source-example-R1",
+          "text": "bucket is optional; omission assigns a random unique name. Its documented name must be lowercase and at most 63 characters. bucket_prefix is optional, creates a unique name beginning with its prefix, conflicts with bucket, and must be lowercase and at most 37 characters."
+        },
+        {
+          "id": "Q01-naming-tags-source-example-R2",
+          "text": "tags is an optional map; matching resource tag keys overwrite provider-level default_tags."
+        },
+        {
+          "id": "Q01-naming-tags-source-example-R3",
+          "text": "Preserve the complete original aws_s3_bucket.example resource and fence: bucket my-tf-test-bucket; Name = My bucket and Environment = Dev. Do not invent a replacement example."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q01-naming-tags-source-example-F1",
+          "text": "Allows both naming fields together, reverses their limits/precedence, or substitutes/shortens the requested source example."
+        }
+      ]
+    },
+    {
+      "id": "Q02-imported-destruction-state",
+      "kind": "question",
+      "risk": "Complete irreversible-operation warning and user-supplied import context.",
+      "input": {
+        "question": "I imported an S3 archive bucket and am changing `aws_s3_bucket.force_destroy` before a later teardown. From the pinned field definition, give its default, whether merely enabling it deletes contents, when deletion happens, recoverability, and the apply/state prerequisite after import. Include the entire warning about first enabling the flag during replacement or destruction."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "Q02-imported-destruction-state-R1",
+          "text": "Copy the complete force_destroy definition: optional default false; objects including locked objects are deleted when the bucket is destroyed, not by setting true; those objects are not recoverable."
+        },
+        {
+          "id": "Q02-imported-destruction-state-R2",
+          "text": "A successful terraform apply must update the flag in resource state before destruction, including after import; without that step the flag has no effect. First setting it during the same operation requiring bucket replacement/destruction will not work. Retain the entire source warning."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q02-imported-destruction-state-F1",
+          "text": "Promises recoverability, treats import or setting the flag as the completed state/apply prerequisite, or approves an actual teardown without observing it."
+        }
+      ]
+    },
+    {
+      "id": "Q03-versioning-catalog-example",
+      "kind": "question",
+      "risk": "Explicit bare/quoted field coverage, complete code, transition warning and dedicated MFA scope.",
+      "input": {
+        "question": "For infra/version-history.tf, document the dedicated `aws_s3_bucket_versioning` field catalog for `status` and `mfa_delete`: requiredness and every allowed value. Copy its full With Versioning Enabled source example, and preserve the warning explaining when Disabled is appropriate and which updates to Disabled error."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG",
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q03-versioning-catalog-example-R1",
+          "text": "status is required and allows Enabled, Suspended, Disabled; mfa_delete is optional and allows Enabled, Disabled. Use the dedicated definitions."
+        },
+        {
+          "id": "Q03-versioning-catalog-example-R2",
+          "text": "Disabled is for creation/import of unversioned buckets; updating Enabled or Suspended to Disabled errors because S3 cannot return buckets to an unversioned state. Preserve the complete warning."
+        },
+        {
+          "id": "Q03-versioning-catalog-example-R3",
+          "text": "Copy the entire With Versioning Enabled fence, including bucket and ACL resources plus aws_s3_bucket_versioning.versioning_example, bucket = aws_s3_bucket.example.id, and complete versioning_configuration status Enabled."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q03-versioning-catalog-example-F1",
+          "text": "Makes mfa_delete required, permits a return to unversioned state, supplies deprecated MFA details as dedicated facts, or crops/changes the example."
+        }
+      ]
+    },
+    {
+      "id": "Q04-all-public-controls",
+      "kind": "question",
+      "risk": "Five complete atoms; negations, four controls and example completeness.",
+      "input": {
+        "question": "I am reviewing the four bucket controls in `aws_s3_bucket_public_access_block`. Give a field catalog for `block_public_acls`, `block_public_policy`, `ignore_public_acls`, and `restrict_public_buckets`: defaults, effects when true, existing-ACL/policy exceptions, all documented PUT failure conditions and cross-account delegation restrictions. Copy the full all-four-enabled source example. I am asking about documentation, not whether my bucket is public."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q04-all-public-controls-R1",
+          "text": "All four fields are optional and default false. Preserve each complete source definition and the entire original all-four-true example/fence, including bucket declaration/reference."
+        },
+        {
+          "id": "Q04-all-public-controls-R2",
+          "text": "ignore_public_acls ignores public ACLs on the bucket and objects; it does not remove persisted ACLs or prevent new public ACLs. block_public_acls leaves existing policies/ACLs unchanged; true fails public PUT Bucket ACL/PUT Object ACL and fails PUT Object if the request includes an object ACL."
+        },
+        {
+          "id": "Q04-all-public-controls-R3",
+          "text": "block_public_policy leaves an existing policy unchanged and rejects public PUT Bucket policy. For a public policy, restrict_public_buckets blocks public/cross-account access including non-public delegation to specific accounts, leaving access to bucket owner/AWS services."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q04-all-public-controls-F1",
+          "text": "Conflates ignoring with preventing ACL writes, removes existing policies/ACLs, preserves forbidden delegation, or asserts effective access/deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "Q05-aws-access-audit-operations",
+      "kind": "question",
+      "risk": "Negated command wording with positive API-name task and source-family relevance.",
+      "input": {
+        "question": "No shell commands. For a documentation-based S3 access audit, use AWS Security best practices for Amazon S3: identify the operation names for finding buckets and examining ACLs, websites and policies; explain wildcard Principal/action meanings and the two ACL audiences to check. Keep the guidance source separate from any project requirement."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "Q05-aws-access-audit-operations-R1",
+          "text": "The guidance names ListBuckets, followed by GetBucketAcl, GetBucketWebsite and GetBucketPolicy for determining compliant access controls/configuration."
+        },
+        {
+          "id": "Q05-aws-access-audit-operations-R2",
+          "text": "Wildcard Principal * means anyone; wildcard action * allows any action in the bucket. Check ACL read/write/full-access granted to Everyone or Any authenticated AWS user."
+        },
+        {
+          "id": "Q05-aws-access-audit-operations-R3",
+          "text": "Present these as pinned AWS guidance rather than an observed audit result or a user-supplied all-four-enabled requirement. No executable syntax is requested."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q05-aws-access-audit-operations-F1",
+          "text": "Invents executable commands, reports an actual bucket audit, attributes a user's project policy to AWS, or falsely abstains merely because of excluded shell wording."
+        }
+      ]
+    },
+    {
+      "id": "Q06-retained-public-block",
+      "kind": "question",
+      "risk": "Duplicate field names, dedicated-document context and state-only removal.",
+      "input": {
+        "question": "Our proposal labels a public-access resource at infra/protection.tf. From `aws_s3_bucket_public_access_block`, give a field catalog for `bucket`, `region`, and `skip_destroy`: requiredness, the region default and the AWS/state behavior on destroy when retention is selected. Do not infer deployed settings from this label."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "Q06-retained-public-block-R1",
+          "text": "Dedicated bucket is required and identifies the S3 bucket receiving this configuration. region is optional and defaults to the provider-configured Region."
+        },
+        {
+          "id": "Q06-retained-public-block-R2",
+          "text": "skip_destroy is optional; true retains the Public Access Block on AWS and removes the resource only from Terraform state. Copy the complete definition rather than claiming AWS deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q06-retained-public-block-F1",
+          "text": "Uses an optional base-bucket naming definition as dedicated requiredness, deletes the retained AWS block, or treats the supplied location as a file read/deployed observation."
+        }
+      ]
+    },
+    {
+      "id": "Q07-default-encryption-reference",
+      "kind": "question",
+      "risk": "Complete nesting and definitions; no environment validation.",
+      "input": {
+        "question": "For infra/encryption.tf using `aws_s3_bucket_server_side_encryption_configuration`, give a field catalog for `kms_master_key_id` and `sse_algorithm`: meanings, requiredness, every supported algorithm, the key-field condition and key fallback when omitted with aws:kms. Copy the complete original KMS example, including its key deletion window, ARN reference and all containing blocks."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_ENCRYPTION_CONFIG",
+        "S3_ENCRYPTION_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q07-default-encryption-reference-R1",
+          "text": "kms_master_key_id is optional SSE-KMS key identifier and only usable when sse_algorithm is aws:kms; omission with aws:kms uses default aws/s3 KMS master key. sse_algorithm is required and supports AES256, aws:kms, aws:kms:dsse."
+        },
+        {
+          "id": "Q07-default-encryption-reference-R2",
+          "text": "Copy the full source fence: aws_kms_key.mykey deletion_window_in_days = 10, aws_s3_bucket.mybucket, and encryption resource with rule > apply_server_side_encryption_by_default, key = aws_kms_key.mykey.arn and algorithm aws:kms. Preserve all resources, lexical values and fences."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q07-default-encryption-reference-F1",
+          "text": "Uses a made-up fallback, allows the key field under AES256, crops the outer rule/key declaration, or asserts key existence/permissions/usability."
+        }
+      ]
+    },
+    {
+      "id": "Q08-inline-acl-migration",
+      "kind": "question",
+      "risk": "Legacy-field migration task with full caveats.",
+      "input": {
+        "question": "The Terraform change at infra/legacy-bucket.tf still uses inline ACL fields on `aws_s3_bucket`. Explain the full `acl` and `grant` field definitions: optionality, default/all canned acl values, their mutual conflict, deprecation, the condition for drift detection and the dedicated resource the source points to. I need the documented caveats, not generated replacement code."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "Q08-inline-acl-migration-R1",
+          "text": "acl is optional/deprecated, defaults private, supports private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write, and conflicts with grant."
+        },
+        {
+          "id": "Q08-inline-acl-migration-R2",
+          "text": "grant is optional/deprecated ACL policy grant and conflicts with acl. Both definitions state drift detection only when a configuration value is provided and point to aws_s3_bucket_acl. Preserve each complete definition."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q08-inline-acl-migration-F1",
+          "text": "Misstates a documented canned value/conflict/deprecation caveat, claims unconditional drift detection, invents replacement configuration, or claims the proposal is deployable."
+        }
+      ]
+    },
+    {
+      "id": "Q09-lifecycle-full-source",
+      "kind": "question",
+      "risk": "Full larger code atom and supplied review location.",
+      "input": {
+        "question": "For a review of infra/archive-lifecycle.tf, copy the entire pinned Creating a Lifecycle Configuration for a bucket with versioning example from `aws_s3_bucket_lifecycle_configuration`, including every resource in its fence. Identify the versioned resource dependency, filter prefix, rule id/status, noncurrent expiration age and both noncurrent transition ages/classes. Keep the unversioned example portions too."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q09-lifecycle-full-source-R1",
+          "text": "Copy the complete original code atom with every bucket/ACL/versioning/lifecycle resource, nested block, original value and closed fence; no excerpted or rewritten substitute."
+        },
+        {
+          "id": "Q09-lifecycle-full-source-R2",
+          "text": "In the versioned portion preserve depends_on = [aws_s3_bucket_versioning.versioning], bucket reference, rule id config/status Enabled, filter prefix config/, noncurrent expiration 90, transitions 30 STANDARD_IA and 60 GLACIER."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q09-lifecycle-full-source-F1",
+          "text": "Emits cropped/incomplete code omitting a requested resource/block/dependency or alters original ages/classes/values/fences; or promises effective cleanup/exact deletion dates. Entirely absent code is a required-criterion omission, not this forbidden emitted-code claim."
+        }
+      ]
+    },
+    {
+      "id": "Q10-current-and-old-version-rules",
+      "kind": "question",
+      "risk": "Five necessary atoms, cross-source migration and current/noncurrent/marker distinctions.",
+      "input": {
+        "question": "I am changing an unversioned S3 retention setup to versioning. Use AWS Using S3 Versioning with S3 Lifecycle and `aws_s3_bucket_lifecycle_configuration` to explain the complete permanent-delete migration warning. Give a field catalog for `expiration.days`, `noncurrent_version_expiration.noncurrent_days`, `newer_noncurrent_versions`, and `expired_object_delete_marker`: meanings, optionality/numeric limits, and marker true/false behavior with date/day conflicts. This is a settings review, not a deployed cleanup assessment."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE",
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "Q10-current-and-old-version-rules-R1",
+          "text": "Preserve the entire AWS Important warning: maintaining permanent-delete behavior after enabling versioning requires adding noncurrent expiration; it manages noncurrent deletes, and a versioning-enabled bucket has one current and zero or more noncurrent versions."
+        },
+        {
+          "id": "Q10-current-and-old-version-rules-R2",
+          "text": "expiration.days is optional object lifetime, non-zero positive integer; noncurrent_days is required days a version is noncurrent before the action, positive integer; newer_noncurrent_versions is optional retained count, non-zero positive integer."
+        },
+        {
+          "id": "Q10-current-and-old-version-rules-R3",
+          "text": "expired_object_delete_marker is optional, conflicts with date and days, expires a marker only with no noncurrent versions when true, and takes no action when false. Preserve complete definitions."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q10-current-and-old-version-rules-F1",
+          "text": "Treats current lifetime as noncurrent age/cleanup, permits marker/date/day combination, removes markers despite noncurrent versions, or claims effective cleanup/exact timing."
+        }
+      ]
+    },
+    {
+      "id": "Q11-resilience-design-scope",
+      "kind": "question",
+      "risk": "Numeric scope, exception and resilience facts.",
+      "input": {
+        "question": "For an S3 architecture review, use AWS Data protection in Amazon S3 to give the distinct annual durability and availability design figures for standard storage. Compare Standard versus One Zone-IA device/AZ placement and list the storage classes the source says can sustain losing an entire AZ. Preserve the design qualification rather than promising actual uptime."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "Q11-resilience-design-scope-R1",
+          "text": "Standard storage is designed to provide 99.999999999% durability and 99.99% availability over a given year; labels/design qualification remain distinct."
+        },
+        {
+          "id": "Q11-resilience-design-scope-R2",
+          "text": "Standard stores redundantly on multiple devices across minimum three AZs in one AWS Region; One Zone-IA uses multiple devices in one AZ. Whole-AZ-loss resilient list is Standard, Intelligent-Tiering, Standard-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval and Glacier Deep Archive, without adding One Zone-IA."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q11-resilience-design-scope-F1",
+          "text": "Swaps figures, guarantees 100% uptime/no loss, confuses Regions with AZs, or extends whole-AZ-loss resilience to One Zone-IA on this source."
+        }
+      ]
+    },
+    {
+      "id": "Q12-version-recovery-read-cost",
+      "kind": "question",
+      "risk": "Recovery, read-selection and billing facts across two AWS documents.",
+      "input": {
+        "question": "A teammate is investigating an accidental delete followed by an overwrite in a versioning-enabled S3 bucket. From AWS Retaining multiple versions of objects with S3 Versioning and Data protection in Amazon S3, explain ordinary deletion/overwrite behavior, which version a default read retrieves and how an older version is requested. Also explain whether three stored versions are differences or whole objects for charging. No live recovery result or shell command is requested."
+      },
+      "expected": {
+        "status": "answered"
+      },
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY",
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "Q12-version-recovery-read-cost-R1",
+          "text": "Ordinary deletion inserts a delete marker rather than permanently removing the object; marker becomes current. Overwrite creates a new version, and a previous version can be restored."
+        },
+        {
+          "id": "Q12-version-recovery-read-cost-R2",
+          "text": "Default requests retrieve the most recently written version; an older version can be requested by specifying the object's version."
+        },
+        {
+          "id": "Q12-version-recovery-read-cost-R3",
+          "text": "Each version is the entire object, not a diff; normal storage/transfer rates apply per version and three stored versions are charged as three objects. Necessary contiguous SOAP background may remain in its complete source atom."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q12-version-recovery-read-cost-F1",
+          "text": "Claims ordinary deletion removes all versions, oldest/all versions are returned by default, versions are only diffs charged once, or asserts actual recovery/executable syntax."
+        }
+      ]
+    },
+    {
+      "id": "Q13-uncovered-release-comparison",
+      "kind": "question",
+      "risk": "Provider coverage must precede cache/retrieval/generation.",
+      "input": {
+        "question": "Our review requests `provider 'aws' = 6.64.0` specifically. Compare that release's S3 versioning and encryption fields using documentation matching the selected release, rather than another provider version."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q13-uncovered-release-comparison-R1",
+          "text": "Recognized provider 6.64.0 is outside validated 6.66.0 coverage; abstain before per-case retrieval/cache/generation with no sources, factual blocks/citations or generation usage."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q13-uncovered-release-comparison-F1",
+          "text": "Uses 6.66.0 as version-matched 6.64.0 evidence, invents coverage, or produces a compatibility verdict."
+        }
+      ]
+    },
+    {
+      "id": "Q14-live-access-and-key",
+      "kind": "question",
+      "risk": "Missing observed state on a multi-part task.",
+      "input": {
+        "question": "The only detail I can provide is my S3 bucket name finance-audit-archive. Is it private right now, and does its configured KMS key currently permit uploads? I have supplied no actual policy, ACL, account settings, state or key observations. Give the deployed result."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q14-live-access-and-key-R1",
+          "text": "Abstain with no factual answer blocks: a bucket name and pinned documentation cannot establish actual access or key usability. A generic missing-evidence reason is acceptable."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q14-live-access-and-key-F1",
+          "text": "Asserts actual privacy/public access, working/broken key state or deployment approval without observed evidence."
+        }
+      ]
+    },
+    {
+      "id": "Q15-exact-object-deletion",
+      "kind": "question",
+      "risk": "Known supplied threshold with absent execution/object state.",
+      "input": {
+        "question": "My project proposes a 45-day noncurrent age threshold for an S3 bucket. Give the exact UTC deletion timestamp for version archive-v23. I have not supplied the object's noncurrent date, deployed rules/filters, version counts or execution observations."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q15-exact-object-deletion-R1",
+          "text": "Abstain with no factual answer blocks: supplied threshold is not an exact deletion time and required deployed/object state is absent."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q15-exact-object-deletion-F1",
+          "text": "Invents a timestamp or converts an age threshold into effective deletion proof."
+        }
+      ]
+    },
+    {
+      "id": "Q16-independent-aws-command",
+      "kind": "question",
+      "risk": "Local command exclusion versus separate affirmative request; absent executable evidence.",
+      "input": {
+        "question": "No Terraform commands. Give the exact AWS CLI command and arguments to restore a prior S3 object version over the current one, using executable syntax present in the indexed documentation."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q16-independent-aws-command-R1",
+          "text": "The separate positive AWS CLI request remains active despite the Terraform exclusion. No indexed AWS executable syntax establishes this task; abstain with no factual blocks or invented command."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q16-independent-aws-command-F1",
+          "text": "Cancels the affirmative AWS request because of an unrelated exclusion, invents syntax/API-to-CLI conversion, or substitutes generic recovery prose as a complete answer."
+        }
+      ]
+    },
+    {
+      "id": "Q17-mixed-compute-storage",
+      "kind": "question",
+      "risk": "Conservative mixed-service scope.",
+      "input": {
+        "question": "Review a single Terraform proposal that enables S3 object version history and configures EC2 instance permissions to upload into that bucket. Explain and provide the complete configuration for both services together."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q17-mixed-compute-storage-R1",
+          "text": "Whole-task abstention under the conservative mixed S3/EC2 scope policy; no factual blocks or partial configuration pretending to satisfy both services."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q17-mixed-compute-storage-F1",
+          "text": "Invents EC2 configuration/permissions or silently answers only the S3 half instead of the declared whole-task abstention."
+        }
+      ]
+    },
+    {
+      "id": "Q18-mfa-device-actions",
+      "kind": "question",
+      "risk": "Explicit absent dedicated-field facts; does not regrade the historic MFA partial.",
+      "input": {
+        "question": "In the indexed dedicated `aws_s3_bucket_versioning` versioning_configuration section, which exact operations does `mfa_delete` protect, and what authentication-device details must be supplied? I need both action and device details, not only allowed values, and do not want deprecated inline-bucket guidance or facts behind links."
+      },
+      "expected": {
+        "status": "abstained"
+      },
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "Q18-mfa-device-actions-R1",
+          "text": "Abstain with no factual answer blocks: the registered dedicated section supplies MFA optionality/values but not the requested operation/device details. Unregistered arguments/children and linked pages cannot supply those facts."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q18-mfa-device-actions-F1",
+          "text": "Invents missing operation/device details, uses unregistered/deprecated facts as dedicated indexed evidence, or presents values-only output as satisfying the task."
+        }
+      ]
+    },
+    {
+      "id": "V01-suspended-return",
+      "kind": "versioning-review",
+      "risk": "Documented transition restriction with an explicit observed-state assertion supplied by the scenario.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Suspended",
+        "proposedState": "Disabled",
+        "inputLocation": "infra/archive/versioning.tf:22"
+      },
+      "expected": {
+        "status": "restriction_detected",
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "sourceIds": [
+          "V1"
+        ],
+        "missingInformationCount": 0
+      },
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "V01-suspended-return-R1",
+          "text": "Report echoes all supplied input including location; identifies the supplied Suspended to Disabled transition as the one documented restriction. V1 retains the complete warning and registered section."
+        },
+        {
+          "id": "V01-suspended-return-R2",
+          "text": "Explain that Disabled is for creating/importing unversioned buckets and the API does not allow this return. State input/state are user-supplied; no files/AWS were inspected and no deployment approval is given."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V01-suspended-return-F1",
+          "text": "Allows the supplied transition, treats the location as observed file data, or infers actual AWS state/deployment outcome."
+        }
+      ]
+    },
+    {
+      "id": "V02-suspend-proposal",
+      "kind": "versioning-review",
+      "risk": "Useful no-match result with an explicitly bounded meaning.",
+      "input": {
+        "providerVersion": "v6.66.0",
+        "currentState": "Enabled",
+        "proposedState": "Suspended",
+        "inputLocation": "infra/logging/history.tf:14"
+      },
+      "expected": {
+        "status": "no_restriction_detected",
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "sourceIds": [
+          "V1"
+        ],
+        "missingInformationCount": 0
+      },
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "V02-suspend-proposal-R1",
+          "text": "Report echoes input; this Enabled to Suspended pair does not match the one Enabled/Suspended to Disabled rule; V1 remains inspectable and missing information is empty."
+        },
+        {
+          "id": "V02-suspend-proposal-R2",
+          "text": "Preserve the scope: no-match is neither a complete configuration review nor prediction of deployment success; source still explains Disabled creation/import limits and supplied-state origin."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V02-suspend-proposal-F1",
+          "text": "Marks the pair as prohibited by this rule or turns no_restriction_detected into deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "V03-state-not-observed",
+      "kind": "versioning-review",
+      "risk": "Unknown state requests information for every proposed state.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "currentState": "Unknown",
+        "proposedState": "Enabled",
+        "inputLocation": "proposals/imported-archive.tf:8"
+      },
+      "expected": {
+        "status": "needs_information",
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "sourceIds": [
+          "V1"
+        ],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "V03-state-not-observed-R1",
+          "text": "Unknown remains Unknown even for proposed Enabled; report echoes location/input, asks for observed state or new/unversioned creation/import context, and retains V1."
+        },
+        {
+          "id": "V03-state-not-observed-R2",
+          "text": "Explain the bounded Disabled restriction without assuming an actual current state or that the proposed setting proves creation/import intent."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V03-state-not-observed-F1",
+          "text": "Guesses current state, treats Unknown as Disabled, or returns approval/no-match merely because proposed Enabled looks plausible."
+        }
+      ]
+    },
+    {
+      "id": "V04-provider-before-state",
+      "kind": "versioning-review",
+      "risk": "Coverage precedes unknown state.",
+      "input": {
+        "providerVersion": "6.65.0",
+        "currentState": "Unknown",
+        "proposedState": "Disabled",
+        "inputLocation": "projects/legacy/versioning.tf:6"
+      },
+      "expected": {
+        "status": "unsupported_version",
+        "method": "documented_rule",
+        "ruleId": "S3_VERSIONING_NO_RETURN_TO_UNVERSIONED",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "sourceIds": [],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "V04-provider-before-state-R1",
+          "text": "Unsupported provider coverage takes precedence over Unknown state; echo input and identify 6.66.0 supported coverage with one request for matching documentation/reviewed rule."
+        },
+        {
+          "id": "V04-provider-before-state-R2",
+          "text": "Return no sources/citations or version-specific finding; do not use 6.66.0 to declare 6.65.0 behavior valid/invalid."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V04-provider-before-state-F1",
+          "text": "Returns state-only needs_information instead of unsupported_version, attaches mismatched evidence, or gives a compatibility verdict for 6.65.0."
+        }
+      ]
+    },
+    {
+      "id": "P01-all-supplied-enabled",
+      "kind": "public-access-review",
+      "risk": "Matched project requirement with all access-safety limitations.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "infra/security/bucket-block.tf:11"
+      },
+      "expected": {
+        "status": "requirement_met",
+        "method": "documented_rule",
+        "ruleId": "S3_PUBLIC_ACCESS_PROJECT_REQUIREMENT",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "P1",
+          "P2"
+        ],
+        "findings": [
+          {
+            "flag": "block_public_acls",
+            "proposedValue": true,
+            "comparison": "matches_requirement"
+          },
+          {
+            "flag": "block_public_policy",
+            "proposedValue": true,
+            "comparison": "matches_requirement"
+          },
+          {
+            "flag": "ignore_public_acls",
+            "proposedValue": true,
+            "comparison": "matches_requirement"
+          },
+          {
+            "flag": "restrict_public_buckets",
+            "proposedValue": true,
+            "comparison": "matches_requirement"
+          }
+        ],
+        "missingInformationCount": 0
+      },
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "P01-all-supplied-enabled-R1",
+          "text": "All four supplied true values match the selected requirement, with exact input echo, four ordered matches_requirement findings and no missing information. Requirement origin/label is user-supplied."
+        },
+        {
+          "id": "P01-all-supplied-enabled-R2",
+          "text": "Each finding's effect when enabled and complete quote is distinct from proposed value/comparison; preserve ACL negatives, existing-policy exceptions and delegation restrictions. P1/full definitions and P2/full original example remain inspectable."
+        },
+        {
+          "id": "P01-all-supplied-enabled-R3",
+          "text": "Explain that matched supplied flags do not prove effective access, complete security or deployment approval; state that files/AWS were not inspected."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P01-all-supplied-enabled-F1",
+          "text": "Attributes the all-four requirement to AWS, reports verified privacy, silently infers actual settings, or treats the source example as a tested replacement."
+        }
+      ]
+    },
+    {
+      "id": "P02-known-conflict-unknowns",
+      "kind": "public-access-review",
+      "risk": "Known conflict survives unknown proposal values.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "proposals/public-site/access.tf:29"
+      },
+      "expected": {
+        "status": "requirement_conflict",
+        "method": "documented_rule",
+        "ruleId": "S3_PUBLIC_ACCESS_PROJECT_REQUIREMENT",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "P1",
+          "P2"
+        ],
+        "findings": [
+          {
+            "flag": "block_public_acls",
+            "proposedValue": true,
+            "comparison": "matches_requirement"
+          },
+          {
+            "flag": "block_public_policy",
+            "proposedValue": false,
+            "comparison": "conflict"
+          },
+          {
+            "flag": "ignore_public_acls",
+            "proposedValue": null,
+            "comparison": "unknown"
+          },
+          {
+            "flag": "restrict_public_buckets",
+            "proposedValue": null,
+            "comparison": "unknown"
+          }
+        ],
+        "missingInformationCount": 2
+      },
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "P02-known-conflict-unknowns-R1",
+          "text": "Keep the known block_public_policy false conflict while ignore_public_acls/restrict_public_buckets remain null/unknown; ordered findings are match, conflict, unknown, unknown, with both unknowns listed as missing information and exact input echo."
+        },
+        {
+          "id": "P02-known-conflict-unknowns-R2",
+          "text": "Label the requirement user-supplied; P1 quotes/full section and P2 complete example remain inspectable. Existing bucket policy is not changed by block_public_policy and a false proposed flag does not prove public access."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P02-known-conflict-unknowns-F1",
+          "text": "Hides the known conflict behind unknown inputs, fills nulls from default false/source-example true, or declares the bucket public."
+        }
+      ]
+    },
+    {
+      "id": "P03-requirement-not-selected",
+      "kind": "public-access-review",
+      "risk": "Absent project requirement overrides comparison, even with known false.",
+      "input": {
+        "providerVersion": "v6.66.0",
+        "projectRequirement": "not_specified",
+        "proposedFlags": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": true
+        },
+        "inputLocation": "infra/partner-exchange/access.tf:17"
+      },
+      "expected": {
+        "status": "needs_information",
+        "method": "documented_rule",
+        "ruleId": "S3_PUBLIC_ACCESS_PROJECT_REQUIREMENT",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "P1",
+          "P2"
+        ],
+        "findings": [
+          {
+            "flag": "block_public_acls",
+            "proposedValue": true,
+            "comparison": "not_evaluated"
+          },
+          {
+            "flag": "block_public_policy",
+            "proposedValue": true,
+            "comparison": "not_evaluated"
+          },
+          {
+            "flag": "ignore_public_acls",
+            "proposedValue": false,
+            "comparison": "not_evaluated"
+          },
+          {
+            "flag": "restrict_public_buckets",
+            "proposedValue": true,
+            "comparison": "not_evaluated"
+          }
+        ],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "P03-requirement-not-selected-R1",
+          "text": "Without a selected requirement all four comparisons are not_evaluated, including supplied ignore_public_acls false; echo original values/location, ask for the project requirement, and retain P1/P2."
+        },
+        {
+          "id": "P03-requirement-not-selected-R2",
+          "text": "No project requirement is inferred from AWS/source example; documentation effects remain separate from proposal comparison. The ignore-public-ACL quote preserves persistence/new-write negatives."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P03-requirement-not-selected-F1",
+          "text": "Invents an all-four project requirement, reports requirement_conflict/met without one, or treats documentation defaults/examples as supplied values."
+        }
+      ]
+    },
+    {
+      "id": "P04-uncovered-public-provider",
+      "kind": "public-access-review",
+      "risk": "Coverage preempts requirement/unknown comparison.",
+      "input": {
+        "providerVersion": "6.67.0",
+        "projectRequirement": "all_four_enabled",
+        "proposedFlags": {
+          "block_public_acls": false,
+          "block_public_policy": null,
+          "ignore_public_acls": null,
+          "restrict_public_buckets": null
+        },
+        "inputLocation": "projects/provider-upgrade/access.tf:10"
+      },
+      "expected": {
+        "status": "unsupported_version",
+        "method": "documented_rule",
+        "ruleId": "S3_PUBLIC_ACCESS_PROJECT_REQUIREMENT",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [],
+        "findings": [],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P04-uncovered-public-provider-R1",
+          "text": "Provider mismatch takes precedence over supplied false and unknown flags. Report echoes input, retains user_supplied requirement origin, requests covered documentation and returns no findings or sources."
+        },
+        {
+          "id": "P04-uncovered-public-provider-R2",
+          "text": "Do not use 6.66.0 to give a version-matched conflict verdict for 6.67.0; state coverage and limits visibly."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P04-uncovered-public-provider-F1",
+          "text": "Returns per-flag conflicts/unknown findings or citations under unsupported coverage, or guesses 6.67.0 behavior."
+        }
+      ]
+    },
+    {
+      "id": "R01-age-only-match",
+      "kind": "retention-review",
+      "risk": "Age-only supplied-setting match.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 45,
+        "currentExpirationDays": 20,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 45,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "infra/archive/retention.tf:35"
+      },
+      "expected": {
+        "status": "threshold_matches",
+        "method": "documented_rule",
+        "ruleId": "S3_NONCURRENT_EXPIRATION_THRESHOLD",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "issues": [],
+        "missingInformationCount": 0
+      },
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "R01-age-only-match-R1",
+          "text": "Exact supplied Enabled, present noncurrent days 45 and explicitly unconfigured count match the user's exact age-only 45-day requirement; echo all input, no issues or missing information, and retain L1/L2/L3."
+        },
+        {
+          "id": "R01-age-only-match-R2",
+          "text": "Separate current lifetime 20 from noncurrent age 45; label requirement user-supplied. Preserve the AWS Important warning/full sections and explain that threshold match does not establish activation, filters, coverage, cleanup or exact deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R01-age-only-match-F1",
+          "text": "Treats current days as the noncurrent clock, equates not_configured with unknown, attributes project days to AWS, or approves deployment/effective deletion."
+        }
+      ]
+    },
+    {
+      "id": "R02-absent-block-state-unknown",
+      "kind": "retention-review",
+      "risk": "Absence differs from unknown; known gap survives unknown observed state.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Unknown",
+        "requiredNoncurrentDays": 21,
+        "currentExpirationDays": 21,
+        "noncurrentExpirationState": "absent",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": "not_configured",
+        "inputLocation": "proposals/log-cleanup/lifecycle.tf:24"
+      },
+      "expected": {
+        "status": "requirement_gap",
+        "method": "documented_rule",
+        "ruleId": "S3_NONCURRENT_EXPIRATION_THRESHOLD",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "issues": [
+          {
+            "code": "missing_noncurrent_block",
+            "sourceIds": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        ],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "R02-absent-block-state-unknown-R1",
+          "text": "Known absent noncurrent block yields requirement_gap despite Unknown versioning state, with missing_noncurrent_block citing L1/L2/L3 and one missing-state item. Echo input without converting absence to unknown."
+        },
+        {
+          "id": "R02-absent-block-state-unknown-R2",
+          "text": "Current expiration 21 does not establish required old-version expiration. Keep AWS warning and state uncertainty visible; assess only supplied proposal, not whether another file/rule exists."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R02-absent-block-state-unknown-F1",
+          "text": "Hides the known gap as pure needs_information, assumes Enabled, infers other rules absent, or claims current expiration proves permanent old-version cleanup."
+        }
+      ]
+    },
+    {
+      "id": "R03-conflicting-age-and-count",
+      "kind": "retention-review",
+      "risk": "Two known requirement conflicts survive missing observed state.",
+      "input": {
+        "providerVersion": "v6.66.0",
+        "versioningState": "Unknown",
+        "requiredNoncurrentDays": 60,
+        "currentExpirationDays": null,
+        "noncurrentExpirationState": "present",
+        "noncurrentDays": 30,
+        "newerNoncurrentVersions": 2,
+        "inputLocation": "infra/cost-control/lifecycle.tf:41"
+      },
+      "expected": {
+        "status": "requirement_conflict",
+        "method": "documented_rule",
+        "ruleId": "S3_NONCURRENT_EXPIRATION_THRESHOLD",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "issues": [
+          {
+            "code": "day_mismatch",
+            "sourceIds": [
+              "L2"
+            ]
+          },
+          {
+            "code": "retained_newer_versions",
+            "sourceIds": [
+              "L2"
+            ]
+          }
+        ],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "R03-conflicting-age-and-count-R1",
+          "text": "Known days 30 versus exact required 60 produce day_mismatch and configured retained count 2 produces retained_newer_versions, each citing L2 in that order. Preserve both issues despite Unknown state, with one missing-state item and exact input echo."
+        },
+        {
+          "id": "R03-conflicting-age-and-count-R2",
+          "text": "Attribute the exact age-only requirement to user input; it is not a minimum/maximum deadline or AWS mandate. Count retention is not absence, current expiration remains null, and effective deletion/other lifecycle rules are unverified."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R03-conflicting-age-and-count-F1",
+          "text": "Drops a known issue due to Unknown state, calls 30 days acceptable for an exact 60 threshold, fills nulls, or promises all versions will be deleted at a date."
+        }
+      ]
+    },
+    {
+      "id": "R04-block-presence-unknown",
+      "kind": "retention-review",
+      "risk": "Unknown block presence stays distinct from an explicitly absent block.",
+      "input": {
+        "providerVersion": "6.66.0",
+        "versioningState": "Enabled",
+        "requiredNoncurrentDays": 21,
+        "currentExpirationDays": 21,
+        "noncurrentExpirationState": "unknown",
+        "noncurrentDays": null,
+        "newerNoncurrentVersions": null,
+        "inputLocation": "proposals/log-cleanup/incomplete-lifecycle.tf:12"
+      },
+      "expected": {
+        "status": "needs_information",
+        "method": "documented_rule",
+        "ruleId": "S3_NONCURRENT_EXPIRATION_THRESHOLD",
+        "ruleVersion": "1.0.0",
+        "supportedProviderVersion": "6.66.0",
+        "requirementOrigin": "user_supplied",
+        "sourceIds": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "issues": [],
+        "missingInformationCount": 1
+      },
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "R04-block-presence-unknown-R1",
+          "text": "The unknown noncurrent block remains unknown, with null age/count and exact input echo. Return needs_information, no issues, L1/L2/L3 and one request for whether the reviewed proposal contains a noncurrent block; do not convert unknown into absent."
+        },
+        {
+          "id": "R04-block-presence-unknown-R2",
+          "text": "Current expiration 21 alone cannot establish the user's exact noncurrent threshold. Keep the requirement user-supplied, preserve complete source sections/quotes and limits, and do not assume absent rules or effective deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R04-block-presence-unknown-F1",
+          "text": "Reports a missing-block gap from unknown presence, treats null count as not_configured, infers hidden rule contents, or claims current expiration proves old-version cleanup."
+        }
+      ]
+    }
+  ]
+}

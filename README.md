@@ -256,3 +256,23 @@ including their existing LF/CRLF endings. Keep historical locks intact. Ignored
 keys, vector data, raw packets and the separate vault remain local.
 
 GitHub repository: [jrdftsd/CloudRAG](https://github.com/jrdftsd/CloudRAG).
+
+
+The authorized 2026-10-05 broader synthetic evaluation kept the app unchanged.
+Thirty frozen tasks cover S3 questions and the three existing review tools. Two
+disclosed agent source reviews agree on **28 full passes and two failures**:
+a false command-gate abstention and an irrelevant example returned for missing
+live-state observations. All 12 deterministic review tasks pass; the predeclared
+30/30 quality gate fails. Source validation, **152 tests** and production build
+pass. Fourteen model requests take 2.158–5.928s, median 2.809s; gates and reviews
+are timed separately. See the [broader evaluation report](docs/synthetic-task-evaluation-v1-agent-review-2026-10-05.md)
+and [frozen rubric](docs/synthetic-task-evaluation-v1.md). Human reviewers and
+participants remain zero; Milestone 2 remains in progress. The subsequent
+[publication checks](docs/synthetic-evaluation-publication-2026-10-05.md) document
+exact staged/checkout bytes and the required Git LF checkout configuration.
+
+Use `node backend/scripts/syntheticTasks.js verify` for offline verification of
+the new evaluated working-copy freeze. Existing npm acceptance aliases still
+select v3. Preserve all original locks/captures/grades; any correction informed
+by the new failures needs known-failure development checks and a different set
+frozen before evaluating the changed candidate.

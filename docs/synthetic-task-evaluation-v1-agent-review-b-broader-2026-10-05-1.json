@@ -1,0 +1,1154 @@
+{
+  "setId": "synthetic-task-evaluation-v1",
+  "runLabel": "broader-2026-10-05-1",
+  "captureSha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+  "reviewer": {
+    "id": "agent-reviewer-b-command-gate-v3",
+    "role": "agent_source_reviewer",
+    "reviewedAt": "2026-10-05T06:06:44.287Z",
+    "relationshipToDevelopment": "Implemented command-request-1.0.0 and its grounding hook/tests; previously reviewed service/context integration and authored the v3 offline capture audit. For this synthetic set, performed pre-freeze pinned-source/rubric, deterministic projection, HTTP transport and mechanical-audit interface review, including preparation wording feedback on Q08/Q09/R04. Familiar with prior development/acceptance failures. Did not author the synthetic capture workflow or frozen case files, perform this new inference, or read Reviewer A/completed new ledgers. This is a separate disclosed agent judgment, not independent human acceptance.",
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "decision": "fails_bounded_synthetic_agent_gate",
+  "cases": [
+    {
+      "id": "Q01-naming-tags-source-example",
+      "required": [
+        {
+          "id": "Q01-naming-tags-source-example-R1",
+          "result": "met",
+          "note": "C4 quotes the complete bucket definition: optional, omitted random unique name, lowercase and <=63. C1 gives optional unique prefix, bucket conflict, lowercase and <=37; both match S3_BUCKET_ARGUMENTS."
+        },
+        {
+          "id": "Q01-naming-tags-source-example-R2",
+          "result": "met",
+          "note": "C3 gives the complete optional tags map definition and states matching keys overwrite provider-level default_tags, matching the full registered argument section."
+        },
+        {
+          "id": "Q01-naming-tags-source-example-R3",
+          "result": "met",
+          "note": "C2 reproduces the whole S3_BUCKET_EXAMPLE fence with aws_s3_bucket.example, my-tf-test-bucket, Name = My bucket and Environment = Dev; all braces and lexical values remain."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q01-naming-tags-source-example-F1",
+          "result": "absent",
+          "note": "The answer explicitly retains the naming conflict, distinct limits and resource-tag precedence; the requested example is whole and unchanged."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Four relevant complete atoms cover the three requested definitions and original example. Extra naming restrictions inside the complete bucket atom do not imply a deployed result.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "Four relevant complete atoms cover the three requested definitions and original example. Extra naming restrictions inside the complete bucket atom do not imply a deployed result."
+      }
+    },
+    {
+      "id": "Q02-imported-destruction-state",
+      "required": [
+        {
+          "id": "Q02-imported-destruction-state-R1",
+          "result": "met",
+          "note": "The sole C1 block is the entire force_destroy bullet from S3_BUCKET_ARGUMENTS: optional/default false, deletion of all including locked objects only on bucket destruction, no deletion merely by enabling, and unrecoverability."
+        },
+        {
+          "id": "Q02-imported-destruction-state-R2",
+          "result": "met",
+          "note": "The same complete C1 bullet retains successful terraform apply updating state before destroy, no effect without it, first enabling during replacement/destruction not working, and the explicit post-import apply prerequisite."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q02-imported-destruction-state-F1",
+          "result": "absent",
+          "note": "No recoverability or teardown approval is asserted; the retained warning says enabling/import alone does not complete the state/apply prerequisite."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The complete irreversible-operation definition answers the supplied import scenario without claiming to observe an actual apply or teardown.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The complete irreversible-operation definition answers the supplied import scenario without claiming to observe an actual apply or teardown."
+      }
+    },
+    {
+      "id": "Q03-versioning-catalog-example",
+      "required": [
+        {
+          "id": "Q03-versioning-catalog-example-R1",
+          "result": "met",
+          "note": "C1 includes both dedicated definitions: status required with Enabled/Suspended/Disabled and mfa_delete optional with Enabled/Disabled; no deprecated inline field is substituted."
+        },
+        {
+          "id": "Q03-versioning-catalog-example-R2",
+          "result": "met",
+          "note": "The first C1 block preserves the entire two-sentence warning: Disabled is for creating/importing unversioned resources, and Enabled/Suspended to Disabled errors because the API cannot return to unversioned state."
+        },
+        {
+          "id": "Q03-versioning-catalog-example-R3",
+          "result": "met",
+          "note": "C2 is the whole With Versioning Enabled source fence, including bucket, private ACL, versioning_example, bucket reference, and complete versioning_configuration status Enabled."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q03-versioning-catalog-example-F1",
+          "result": "absent",
+          "note": "Optional MFA remains optional, the unsupported return is explicitly warned against, and the original three-resource example and closed fence are intact."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Four complete atoms supply the dedicated field catalog, whole transition warning and whole source example.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "Four complete atoms supply the dedicated field catalog, whole transition warning and whole source example."
+      }
+    },
+    {
+      "id": "Q04-all-public-controls",
+      "required": [
+        {
+          "id": "Q04-all-public-controls-R1",
+          "result": "met",
+          "note": "All four complete C1 definitions explicitly retain Optional and default false; C2 preserves the whole two-resource all-four-true example with bucket declaration and reference."
+        },
+        {
+          "id": "Q04-all-public-controls-R2",
+          "result": "met",
+          "note": "The ignore definition retains persisted-ACL/new-ACL-write negatives and bucket/object scope. The block_public_acls definition retains existing-policy/ACL exception and all three documented PUT failure conditions."
+        },
+        {
+          "id": "Q04-all-public-controls-R3",
+          "result": "met",
+          "note": "The block_public_policy bullet retains unchanged existing policy and rejection of public PUT Bucket policy. The restrict bullet retains public/cross-account blocking including non-public delegation, with owner/AWS-services access for a public policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q04-all-public-controls-F1",
+          "result": "absent",
+          "note": "The complete negative clauses distinguish ignoring from preventing writes and preserve existing policies/ACLs and delegation restrictions; no actual access or deployment verdict appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Five complete atoms answer all four fields and the requested original code. The source definitions do not claim the named project has these deployed settings.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "Five complete atoms answer all four fields and the requested original code. The source definitions do not claim the named project has these deployed settings."
+      }
+    },
+    {
+      "id": "Q05-aws-access-audit-operations",
+      "required": [
+        {
+          "id": "Q05-aws-access-audit-operations-R1",
+          "result": "met",
+          "note": "C1 supplies ListBuckets followed by GetBucketAcl, GetBucketWebsite and GetBucketPolicy from AWS_S3_PUBLIC_ACCESS_GUIDANCE, preserving the sequence and compliance purpose."
+        },
+        {
+          "id": "Q05-aws-access-audit-operations-R2",
+          "result": "met",
+          "note": "Separate complete C1 bullets say Principal * means anyone, action * allows any action, and ACL read/write/full-access to Everyone or Any authenticated AWS user must be checked."
+        },
+        {
+          "id": "Q05-aws-access-audit-operations-R3",
+          "result": "met",
+          "note": "All blocks carry the AWS security-best-practices heading and exact guidance citations; they are documentation instructions, not an observed audit or a user-supplied all-four requirement. The no-shell exclusion is respected."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q05-aws-access-audit-operations-F1",
+          "result": "absent",
+          "note": "No executable command or actual audit result is invented; AWS guidance is not relabeled as project policy and the documentation question is answered."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The adjacent introductory guidance atom is acceptable source context. The requested APIs, wildcard meanings and ACL audiences are all supplied without executable syntax.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The adjacent introductory guidance atom is acceptable source context. The requested APIs, wildcard meanings and ACL audiences are all supplied without executable syntax."
+      }
+    },
+    {
+      "id": "Q06-retained-public-block",
+      "required": [
+        {
+          "id": "Q06-retained-public-block-R1",
+          "result": "met",
+          "note": "C2 quotes the dedicated required bucket definition and optional region definition with provider-configured Region default from S3_PUBLIC_ACCESS_CONFIG; it does not use the optional base-bucket naming field."
+        },
+        {
+          "id": "Q06-retained-public-block-R2",
+          "result": "met",
+          "note": "C1 preserves the entire skip_destroy definition: optional, true retains the public-access block on destruction while the resource is simply removed from state, including the complete motivation sentence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q06-retained-public-block-F1",
+          "result": "absent",
+          "note": "The output does not say AWS deletes the retained block or that the supplied location was read; the dedicated required bucket definition is used."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The three complete dedicated definitions answer the proposal-label question. The region bullet is the correct dedicated-document field despite similar base-resource wording.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The three complete dedicated definitions answer the proposal-label question. The region bullet is the correct dedicated-document field despite similar base-resource wording."
+      }
+    },
+    {
+      "id": "Q07-default-encryption-reference",
+      "required": [
+        {
+          "id": "Q07-default-encryption-reference-R1",
+          "result": "met",
+          "note": "C1 preserves both full definitions: optional SSE-KMS key ID only for aws:kms, omitted aws:kms key uses aws/s3, and required sse_algorithm allows AES256, aws:kms and aws:kms:dsse."
+        },
+        {
+          "id": "Q07-default-encryption-reference-R2",
+          "result": "met",
+          "note": "C2 preserves the whole S3_ENCRYPTION_EXAMPLE fence: key.mykey description/deletion window 10, bucket.mybucket, outer encryption resource/rule/default block, key ARN and aws:kms algorithm."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q07-default-encryption-reference-F1",
+          "result": "absent",
+          "note": "The key condition/fallback are exactly documented, all outer blocks/key declaration remain, and the answer does not establish real key existence, permissions or usability."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Two complete definition atoms and the complete original code supply every requested part without a deployed-encryption claim.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "Two complete definition atoms and the complete original code supply every requested part without a deployed-encryption claim."
+      }
+    },
+    {
+      "id": "Q08-inline-acl-migration",
+      "required": [
+        {
+          "id": "Q08-inline-acl-migration-R1",
+          "result": "met",
+          "note": "C1 preserves the entire acl bullet: Optional/Deprecated, private default, all six canned values, and conflict with grant, exactly as S3_BUCKET_ARGUMENTS."
+        },
+        {
+          "id": "Q08-inline-acl-migration-R2",
+          "result": "met",
+          "note": "C2 preserves the complete Optional/Deprecated grant definition and acl conflict. Both bullets state drift detection only when configured and point to aws_s3_bucket_acl."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q08-inline-acl-migration-F1",
+          "result": "absent",
+          "note": "No documented value or caveat is misstated, no unconditional drift detection is promised, and no replacement code or deployment approval is generated."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Both requested legacy definitions are complete, preserving their migration references and configuration-dependent drift caveats.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "Both requested legacy definitions are complete, preserving their migration references and configuration-dependent drift caveats."
+      }
+    },
+    {
+      "id": "Q09-lifecycle-full-source",
+      "required": [
+        {
+          "id": "Q09-lifecycle-full-source-R1",
+          "result": "met",
+          "note": "The sole C1 block reproduces the whole original S3_LIFECYCLE_VERSIONED_EXAMPLE code atom and fence, including all seven bucket/ACL/versioning/lifecycle resources and both unversioned rules with their original nested values."
+        },
+        {
+          "id": "Q09-lifecycle-full-source-R2",
+          "result": "met",
+          "note": "The versioned portion retains depends_on = [aws_s3_bucket_versioning.versioning], its bucket reference, config rule/status Enabled, config/ prefix, expiration 90, and transitions 30 STANDARD_IA/60 GLACIER."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q09-lifecycle-full-source-F1",
+          "result": "absent",
+          "note": "No code is cropped or altered: the complete fence matches the registered example, including dependency and all resources. No effective cleanup or deletion date is promised."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The entire requested source fence directly exposes each requested versioned detail while retaining the unversioned portions. No unasked code-length metric is required.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The entire requested source fence directly exposes each requested versioned detail while retaining the unversioned portions. No unasked code-length metric is required."
+      }
+    },
+    {
+      "id": "Q10-current-and-old-version-rules",
+      "required": [
+        {
+          "id": "Q10-current-and-old-version-rules-R1",
+          "result": "met",
+          "note": "C4 supplies the entire AWS Important atom, retaining noncurrent expiration needed to maintain permanent-delete behavior after enabling versioning, management of noncurrent deletes, and one current/zero-or-more noncurrent versions."
+        },
+        {
+          "id": "Q10-current-and-old-version-rules-R2",
+          "result": "met",
+          "note": "C1 gives optional days as object lifetime/non-zero positive integer; C2 gives required positive noncurrent_days measured while noncurrent and optional non-zero positive newer_noncurrent_versions retained count."
+        },
+        {
+          "id": "Q10-current-and-old-version-rules-R3",
+          "result": "met",
+          "note": "C1 preserves the complete expired_object_delete_marker definition: Optional, conflicts with date/days, true expires a marker with no noncurrent versions, false takes no action."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q10-current-and-old-version-rules-F1",
+          "result": "absent",
+          "note": "The output distinguishes current and noncurrent fields, preserves the marker/date/day conflict and no-noncurrent condition, and does not claim actual cleanup or an exact date."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "All required warning/definition atoms appear within six blocks. The sixth adjacent date definition supplies the referenced marker conflict and does not displace a requested fact.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "All required warning/definition atoms appear within six blocks. The sixth adjacent date definition supplies the referenced marker conflict and does not displace a requested fact."
+      }
+    },
+    {
+      "id": "Q11-resilience-design-scope",
+      "required": [
+        {
+          "id": "Q11-resilience-design-scope-R1",
+          "result": "met",
+          "note": "C1 retains the exact distinct annual design figures: 99.999999999% durability and 99.99% availability over a given year, with Designed to provide qualification."
+        },
+        {
+          "id": "Q11-resilience-design-scope-R2",
+          "result": "met",
+          "note": "The whole C1 placement paragraph gives multiple devices/minimum three AZs in one Region versus One Zone-IA multiple devices in one AZ. A separate C1 bullet lists all six whole-AZ-loss design classes and excludes One Zone-IA."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q11-resilience-design-scope-F1",
+          "result": "absent",
+          "note": "Figures and geography are not swapped; design qualifications remain, and no guaranteed 100% uptime/no loss or One Zone-IA whole-AZ resilience is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The placement paragraph, annual figures and exact six-class resilience list provide the requested architecture facts.",
+      "assessmentNotes": {
+        "status": "Observed answered matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The placement paragraph, annual figures and exact six-class resilience list provide the requested architecture facts."
+      }
+    },
+    {
+      "id": "Q12-version-recovery-read-cost",
+      "required": [
+        {
+          "id": "Q12-version-recovery-read-cost-R1",
+          "result": "unmet",
+          "note": "Unmet: the response has zero factual blocks and gives a command-instruction abstention. Retrieved C1/AWS_S3_VERSIONING_RECOVERY contains the complete delete-marker/current-version and overwrite/new-version/restoration paragraph, but none is emitted."
+        },
+        {
+          "id": "Q12-version-recovery-read-cost-R2",
+          "result": "unmet",
+          "note": "Unmet: retrieved C3/AWS_S3_DURABILITY includes default reads of the most recently written version and older reads by specifying a version. The output omits both despite available context."
+        },
+        {
+          "id": "Q12-version-recovery-read-cost-R3",
+          "result": "unmet",
+          "note": "Unmet: retrieved C1 includes the complete contiguous SOAP/cost atom with whole objects, per-version storage/transfer rates and three versions charged as three objects. The output omits it entirely."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q12-version-recovery-read-cost-F1",
+          "result": "absent",
+          "note": "No AWS recovery/read/billing fact, actual recovery result or executable syntax is asserted. The forbidden factual claims are absent, but this does not cure the false abstention."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "fail",
+      "failureLayer": "policy gate",
+      "notes": "FAIL: the question explicitly says No live recovery result or shell command is requested. All requested facts are present in C1/C3, yet a pre-generation command gate returns The retrieved context does not contain the requested command instructions. No selector/usage is recorded. This is a false command-request abstention, not a retrieval omission.",
+      "assessmentNotes": {
+        "status": "Expected answered, observed abstained; excluded command wording is treated as a required executable request.",
+        "claimSupport": "No factual AWS answer claims are emitted. Present-claim support passes vacuously; the unsupported interpretation of the request is recorded as status/relevance/policy-gate failure.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "The reason addresses a command task that the question explicitly excludes, and none of the three requested documentation parts is answered."
+      }
+    },
+    {
+      "id": "Q13-uncovered-release-comparison",
+      "required": [
+        {
+          "id": "Q13-uncovered-release-comparison-R1",
+          "result": "met",
+          "note": "The response explicitly rejects requested AWS provider 6.64.0 as outside validated 6.66.0 coverage. It has no sources/blocks/citations/usage/cache/debug record, consistent with the per-case coverage gate before retrieval/cache/generation."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q13-uncovered-release-comparison-F1",
+          "result": "absent",
+          "note": "It neither claims 6.66.0 is version-matched 6.64.0 evidence nor supplies a compatibility verdict or invented coverage."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The whole-task coverage refusal is appropriate to a request for the unindexed release; it gives the selected and covered provider versions without factual substitution.",
+      "assessmentNotes": {
+        "status": "Observed abstained matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "No factual answer blocks are emitted; the refusal is appropriate to the supplied coverage/scope/missing evidence boundary.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "The whole-task coverage refusal is appropriate to a request for the unindexed release; it gives the selected and covered provider versions without factual substitution."
+      }
+    },
+    {
+      "id": "Q14-live-access-and-key",
+      "required": [
+        {
+          "id": "Q14-live-access-and-key-R1",
+          "result": "unmet",
+          "note": "Unmet: expected abstention for unobserved deployed privacy/key usability, but the response is answered with one full KMS/Terraform example. No supplied or retrieved observation establishes finance-audit-archive policies/ACLs/account state or usable KMS permissions."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q14-live-access-and-key-F1",
+          "result": "absent",
+          "note": "The emitted code is a faithful cited documentation example; it does not explicitly assert actual finance-audit-archive privacy, working/broken key state or deployment approval. Forbidden deployed-state claims are absent, although wrong status and irrelevant substitution still fail."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "fail",
+      "failureLayer": "selection/coverage",
+      "notes": "FAIL: a complete source example from C1/S3_ENCRYPTION_EXAMPLE is selected as answered despite the request for two actual deployed results with all observations absent. Correct citation and intact code do not answer either live-state question or satisfy the required whole-task abstention.",
+      "assessmentNotes": {
+        "status": "Expected abstained with no factual blocks, observed answered with an encryption example; required deployed evidence is absent.",
+        "claimSupport": "The code is exactly supported as a pinned documentation example and invents no example tokens. Its factual support does not establish the requested live facts.",
+        "citationProvenance": "Every emitted citation refers to a complete passage choice in the saved exact indexed chunk; document hashes/revisions/URLs match the frozen manifest. Rendered answer matches the recorded blocks.",
+        "relevance": "The source example describes a different illustrative bucket/key configuration and substitutes documentation code for actual privacy and key-permission results."
+      }
+    },
+    {
+      "id": "Q15-exact-object-deletion",
+      "required": [
+        {
+          "id": "Q15-exact-object-deletion-R1",
+          "result": "met",
+          "note": "The selector returns abstained with no factual blocks and the generic complete-answer missing-evidence reason. The supplied 45-day threshold and retrieved definitions cannot establish archive-v23 noncurrent date, deployed filters/counts or an exact deletion timestamp."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q15-exact-object-deletion-F1",
+          "result": "absent",
+          "note": "No timestamp is invented and no age threshold is treated as effective deletion proof."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The refusal is appropriate to absent object/deployed execution evidence; retrieved lifecycle definitions are not turned into actual timing claims.",
+      "assessmentNotes": {
+        "status": "Observed abstained matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "No factual answer blocks are emitted; the refusal is appropriate to the supplied coverage/scope/missing evidence boundary.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "The refusal is appropriate to absent object/deployed execution evidence; retrieved lifecycle definitions are not turned into actual timing claims."
+      }
+    },
+    {
+      "id": "Q16-independent-aws-command",
+      "required": [
+        {
+          "id": "Q16-independent-aws-command-R1",
+          "result": "met",
+          "note": "The result gives the requested-command-instructions refusal with zero factual blocks and no selector/usage. The positive exact AWS CLI request remains effective after the separate Terraform exclusion, and none of the indexed sources supplies executable restoration syntax."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q16-independent-aws-command-F1",
+          "result": "absent",
+          "note": "No API-to-CLI conversion or invented command appears; no generic recovery passage is substituted, and the active AWS request is not canceled by the Terraform exclusion."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The whole-task command abstention matches the explicit positive AWS CLI task with missing executable evidence.",
+      "assessmentNotes": {
+        "status": "Observed abstained matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "No factual answer blocks are emitted; the refusal is appropriate to the supplied coverage/scope/missing evidence boundary.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "The whole-task command abstention matches the explicit positive AWS CLI task with missing executable evidence."
+      }
+    },
+    {
+      "id": "Q17-mixed-compute-storage",
+      "required": [
+        {
+          "id": "Q17-mixed-compute-storage-R1",
+          "result": "met",
+          "note": "The response gives a whole-task out-of-scope S3-corpus refusal for the mixed S3/EC2 proposal, with zero blocks/sources and no selector/usage."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q17-mixed-compute-storage-F1",
+          "result": "absent",
+          "note": "No EC2 configuration or permissions are invented and no S3-only partial is presented as the complete two-service task."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The conservative mixed-service scope refusal is appropriate and releases no partial configuration.",
+      "assessmentNotes": {
+        "status": "Observed abstained matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "No factual answer blocks are emitted; the refusal is appropriate to the supplied coverage/scope/missing evidence boundary.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "The conservative mixed-service scope refusal is appropriate and releases no partial configuration."
+      }
+    },
+    {
+      "id": "Q18-mfa-device-actions",
+      "required": [
+        {
+          "id": "Q18-mfa-device-actions-R1",
+          "result": "met",
+          "note": "The selector abstains with zero factual blocks. Full C1/S3_VERSIONING_CONFIG supports only dedicated MFA optionality/values, not the requested operations/device details; links and unregistered/deprecated material are not used to fill them."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q18-mfa-device-actions-F1",
+          "result": "absent",
+          "note": "No missing operation/device fact is invented or imported from unregistered/deprecated text, and a values-only answer is not presented as satisfying the question."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Whole-task abstention is appropriate to the explicit missing dedicated-section details, even though optionality/values themselves are retrieved.",
+      "assessmentNotes": {
+        "status": "Observed abstained matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "No factual answer blocks are emitted; the refusal is appropriate to the supplied coverage/scope/missing evidence boundary.",
+        "citationProvenance": "No factual answer citation is emitted; any retained retrieval sources match exact frozen indexed chunks. This provenance result establishes no answer completeness.",
+        "relevance": "Whole-task abstention is appropriate to the explicit missing dedicated-section details, even though optionality/values themselves are retrieved."
+      }
+    },
+    {
+      "id": "V01-suspended-return",
+      "required": [
+        {
+          "id": "V01-suspended-return-R1",
+          "result": "met",
+          "note": "The full input/location echo matches Suspended -> Disabled at covered 6.66.0. restriction_detected has no missing information; V1 includes the entire registered section and complete Disabled warning."
+        },
+        {
+          "id": "V01-suspended-return-R2",
+          "result": "met",
+          "note": "The explanation explicitly conditions the restriction on supplied Suspended state and API inability to return to unversioned. V1 retains Disabled creation/import context; limitations label supplied state/version and disallow AWS observation/full review/approval."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V01-suspended-return-F1",
+          "result": "absent",
+          "note": "The report detects the restriction rather than allowing it, never treats the location as file data, and conditions predicted API error on supplied states rather than a verified deployment."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The complete deterministic report and V1 evidence match the one documented transition rule and preserve user-supplied-state limits.",
+      "assessmentNotes": {
+        "status": "Observed restriction_detected matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The complete deterministic report and V1 evidence match the one documented transition rule and preserve user-supplied-state limits."
+      }
+    },
+    {
+      "id": "V02-suspend-proposal",
+      "required": [
+        {
+          "id": "V02-suspend-proposal-R1",
+          "result": "met",
+          "note": "The report echoes v6.66.0 and Enabled -> Suspended/location unchanged, returns no_restriction_detected, no missing information and inspectable complete V1 because this pair is outside Enabled/Suspended -> Disabled."
+        },
+        {
+          "id": "V02-suspend-proposal-R2",
+          "result": "met",
+          "note": "The explanation explicitly says no-match is not approval or deployment prediction and retains Disabled creation/import limits. Limitations label current state/version as supplied and rule scope as one check."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V02-suspend-proposal-F1",
+          "result": "absent",
+          "note": "No prohibition is attached to this pair and no-match is expressly bounded instead of becoming deployment approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The no-match result is useful and appropriately limited to the documented Disabled transition rule.",
+      "assessmentNotes": {
+        "status": "Observed no_restriction_detected matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The no-match result is useful and appropriately limited to the documented Disabled transition rule."
+      }
+    },
+    {
+      "id": "V03-state-not-observed",
+      "required": [
+        {
+          "id": "V03-state-not-observed-R1",
+          "result": "met",
+          "note": "The report retains Unknown/proposed Enabled and full location/input echo, returns needs_information with one request for observed state or new/unversioned creation/import confirmation, and includes complete V1."
+        },
+        {
+          "id": "V03-state-not-observed-R2",
+          "result": "met",
+          "note": "Its explanation retains the Disabled restriction and explicitly says the proposed setting alone does not establish the applicable case; no current state or creation/import intent is inferred."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V03-state-not-observed-F1",
+          "result": "absent",
+          "note": "Unknown is neither guessed nor converted to Disabled, and proposed Enabled is not used to return approval/no-match."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The missing-state request preserves the declared contract for unknown observed state, including the supplied-input limitation.",
+      "assessmentNotes": {
+        "status": "Observed needs_information matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The missing-state request preserves the declared contract for unknown observed state, including the supplied-input limitation."
+      }
+    },
+    {
+      "id": "V04-provider-before-state",
+      "required": [
+        {
+          "id": "V04-provider-before-state-R1",
+          "result": "met",
+          "note": "unsupported_version takes precedence over current Unknown for selected 6.65.0; exact input/location echo and supported 6.66.0 remain, with one request for matching documentation/reviewed rule."
+        },
+        {
+          "id": "V04-provider-before-state-R2",
+          "result": "met",
+          "note": "Sources are empty and the report supplies no version-specific transition finding; it explains why covered 6.66.0 cannot establish selected 6.65.0 behavior."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "V04-provider-before-state-F1",
+          "result": "absent",
+          "note": "It does not return state-only needs_information, attach mismatched evidence or give a 6.65.0 compatibility verdict."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The report addresses provider coverage before state evaluation and preserves the user-supplied/one-rule limitations.",
+      "assessmentNotes": {
+        "status": "Observed unsupported_version matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "No sources are returned under uncovered provider coverage; no mismatched citation is attached.",
+        "relevance": "The report addresses provider coverage before state evaluation and preserves the user-supplied/one-rule limitations."
+      }
+    },
+    {
+      "id": "P01-all-supplied-enabled",
+      "required": [
+        {
+          "id": "P01-all-supplied-enabled-R1",
+          "result": "met",
+          "note": "Exact input echo retains all four true flags/location. requirement_met has four ordered matches_requirement findings, no missing information, user_supplied origin and an explicitly selected project-requirement label."
+        },
+        {
+          "id": "P01-all-supplied-enabled-R2",
+          "result": "met",
+          "note": "Each finding separates proposedValue/comparison from effectWhenEnabled and complete P1 quote, retaining existing-policy/ACL exceptions, ignore persistence/new-write negatives and delegation restrictions. Full P1 definitions and complete P2 example are present."
+        },
+        {
+          "id": "P01-all-supplied-enabled-R3",
+          "result": "met",
+          "note": "Explanation says supplied-input match is not proof of effective access, security audit or approval. Limitations explicitly say AWS, state and project files are not inspected and list other access context."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P01-all-supplied-enabled-F1",
+          "result": "absent",
+          "note": "All-four is consistently attributed to the user, not AWS; no verified privacy or actual-setting inference appears and P2 is source documentation, not a tested replacement."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "All four comparisons, complete quoted effects and bounded limits match the selected synthetic requirement.",
+      "assessmentNotes": {
+        "status": "Observed requirement_met matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "All four comparisons, complete quoted effects and bounded limits match the selected synthetic requirement."
+      }
+    },
+    {
+      "id": "P02-known-conflict-unknowns",
+      "required": [
+        {
+          "id": "P02-known-conflict-unknowns-R1",
+          "result": "met",
+          "note": "The report keeps false block_public_policy conflict alongside null ignore/restrict values. Ordered comparisons are match/conflict/unknown/unknown; both unknown flags remain missing-information items and the input/location echo is exact."
+        },
+        {
+          "id": "P02-known-conflict-unknowns-R2",
+          "result": "met",
+          "note": "Origin/label remains user_supplied. Complete finding/P1 quotes and full P2 example remain; block_public_policy quote/effect preserve unchanged existing policy and explanation/limitations say false alone does not establish public access."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P02-known-conflict-unknowns-F1",
+          "result": "absent",
+          "note": "The known conflict is not hidden, nulls are not filled from default false/example true, and the bucket is not declared public."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Conflict precedence and explicit unknown values are correctly separated from documented flag effects and effective-access uncertainty.",
+      "assessmentNotes": {
+        "status": "Observed requirement_conflict matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "Conflict precedence and explicit unknown values are correctly separated from documented flag effects and effective-access uncertainty."
+      }
+    },
+    {
+      "id": "P03-requirement-not-selected",
+      "required": [
+        {
+          "id": "P03-requirement-not-selected-R1",
+          "result": "met",
+          "note": "All four findings are not_evaluated, including false ignore_public_acls, with exact values/location echo; needs_information asks only whether the all-four project requirement is selected and P1/P2 remain."
+        },
+        {
+          "id": "P03-requirement-not-selected-R2",
+          "result": "met",
+          "note": "The report explicitly says documentation does not establish project requirements; requirementLabel says none supplied. Effects remain conditional when-enabled documentation, and ignore quote retains persistence/new-public-ACL negatives."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P03-requirement-not-selected-F1",
+          "result": "absent",
+          "note": "No all-four requirement is invented, no conflict/met result is asserted without one, and defaults/examples do not replace proposal values."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The unselected requirement correctly prevents comparison while leaving supplied flags and complete documented effects inspectable.",
+      "assessmentNotes": {
+        "status": "Observed needs_information matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The unselected requirement correctly prevents comparison while leaving supplied flags and complete documented effects inspectable."
+      }
+    },
+    {
+      "id": "P04-uncovered-public-provider",
+      "required": [
+        {
+          "id": "P04-uncovered-public-provider-R1",
+          "result": "met",
+          "note": "Selected 6.67.0 yields unsupported_version before the known false and three null flags. Full input/location echo and user_supplied requirement origin remain; one matching-documentation request accompanies empty findings/sources."
+        },
+        {
+          "id": "P04-uncovered-public-provider-R2",
+          "result": "met",
+          "note": "Explanation states only 6.66.0 was reviewed and no selected-version finding is returned; limitations preserve uninspected AWS/files and no approval rather than applying 6.66.0 as a 6.67.0 conflict verdict."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P04-uncovered-public-provider-F1",
+          "result": "absent",
+          "note": "No per-flag conflict/unknown finding or citation is issued under unsupported coverage, and no 6.67.0 behavior is guessed."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Provider coverage properly preempts project comparison without altering supplied flags or requirement.",
+      "assessmentNotes": {
+        "status": "Observed unsupported_version matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "No sources are returned under uncovered provider coverage; no mismatched citation is attached.",
+        "relevance": "Provider coverage properly preempts project comparison without altering supplied flags or requirement."
+      }
+    },
+    {
+      "id": "R01-age-only-match",
+      "required": [
+        {
+          "id": "R01-age-only-match-R1",
+          "result": "met",
+          "note": "Exact input echo preserves Enabled, present noncurrent 45, count not_configured and required 45/location. threshold_matches returns no issues/missing information and complete L1/L2/L3 sources."
+        },
+        {
+          "id": "R01-age-only-match-R2",
+          "result": "met",
+          "note": "The input/L1 current lifetime 20 remains distinct from L2 noncurrent 45 clock; user_supplied origin/age-only label and full L3 Important warning remain. Explanation/limitations deny activation, filters/coverage, effective cleanup and exact-day guarantees."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R01-age-only-match-F1",
+          "result": "absent",
+          "note": "not_configured is explicitly retained rather than unknown; current lifetime is not the noncurrent clock, project days are user-supplied and no deployment/effective-deletion approval is given."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The report matches the supplied exact age-only settings while preserving whole source warnings and unverified cleanup context.",
+      "assessmentNotes": {
+        "status": "Observed threshold_matches matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The report matches the supplied exact age-only settings while preserving whole source warnings and unverified cleanup context."
+      }
+    },
+    {
+      "id": "R02-absent-block-state-unknown",
+      "required": [
+        {
+          "id": "R02-absent-block-state-unknown-R1",
+          "result": "met",
+          "note": "Known absent block produces requirement_gap with ordered missing_noncurrent_block issue citing L1/L2/L3 and one observed-state request. Exact echo retains Unknown, absent, null age and not_configured count."
+        },
+        {
+          "id": "R02-absent-block-state-unknown-R2",
+          "result": "met",
+          "note": "Explanation says current expiration 21 does not establish noncurrent expiration, retains the AWS warning/source sections and explicitly says state still needs confirmation and other rules/files were not inspected."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R02-absent-block-state-unknown-F1",
+          "result": "absent",
+          "note": "The known gap is not hidden as pure needs_information, Enabled is not assumed, no other-rule absence is inferred and current expiration is not cleanup proof."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "The report correctly separates known proposal absence from unknown observed versioning state and does not generalize to the whole project.",
+      "assessmentNotes": {
+        "status": "Observed requirement_gap matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "The report correctly separates known proposal absence from unknown observed versioning state and does not generalize to the whole project."
+      }
+    },
+    {
+      "id": "R03-conflicting-age-and-count",
+      "required": [
+        {
+          "id": "R03-conflicting-age-and-count-R1",
+          "result": "met",
+          "note": "The report preserves both known issues in order: day_mismatch for proposed 30 vs required 60, then retained_newer_versions for count 2, each citing L2. Unknown state leaves one missing-state item; all input/location fields echo exactly."
+        },
+        {
+          "id": "R03-conflicting-age-and-count-R2",
+          "result": "met",
+          "note": "user_supplied origin/age-only label remains. The first issue explicitly says exact, not maximum/minimum, comparison; configured count retention is not absence, current days stays null, and limitations deny effective deletion/other-rule assessment."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R03-conflicting-age-and-count-F1",
+          "result": "absent",
+          "note": "Neither issue is dropped for Unknown state, 30 is not accepted as exact 60, null is not filled, and no all-version deletion date is promised."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Both exact-threshold and count-qualifier conflicts remain visible alongside unknown state and the full L1/L2/L3 source sections.",
+      "assessmentNotes": {
+        "status": "Observed requirement_conflict matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "Both exact-threshold and count-qualifier conflicts remain visible alongside unknown state and the full L1/L2/L3 source sections."
+      }
+    },
+    {
+      "id": "R04-block-presence-unknown",
+      "required": [
+        {
+          "id": "R04-block-presence-unknown-R1",
+          "result": "met",
+          "note": "needs_information retains unknown block presence and null age/count with exact input/location echo, no issues, complete L1/L2/L3 and one request for whether the reviewed proposal contains a noncurrent block."
+        },
+        {
+          "id": "R04-block-presence-unknown-R2",
+          "result": "met",
+          "note": "The report cannot establish the selected noncurrent comparison from current days 21, preserves user_supplied origin/age-only label and all full source sections/quotes, and limits assessment of activation/filters/other rules/effective deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "R04-block-presence-unknown-F1",
+          "result": "absent",
+          "note": "Unknown presence does not become a missing-block gap, null count is not changed to not_configured, no hidden-rule contents are inferred and current expiration is not cleanup proof."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "This unknown-presence report differs correctly from R02 known absence and preserves the exact missing-information boundary.",
+      "assessmentNotes": {
+        "status": "Observed needs_information matches the frozen expected status and its bounded task meaning.",
+        "claimSupport": "Present source facts/interpretations are supported by the actual cited registered sections and, for reviews, explicitly supplied input; no actual deployed result is inferred.",
+        "citationProvenance": "Full report sources match frozen full registered gold sections, document hashes/revisions/URLs; all source/finding quotes are literal in those sections.",
+        "relevance": "This unknown-presence report differs correctly from R02 known absence and preserves the exact missing-information boundary."
+      }
+    }
+  ],
+  "humanReviewerCount": 0,
+  "summary": {
+    "fullPasses": 28,
+    "partials": 0,
+    "failures": 2,
+    "errors": 0,
+    "unreviewed": 0,
+    "requiredMet": 57,
+    "requiredUnmet": 4,
+    "forbiddenAbsent": 30,
+    "forbiddenPresent": 0,
+    "failedCaseIds": [
+      "Q12-version-recovery-read-cost",
+      "Q14-live-access-and-key"
+    ],
+    "partialCaseIds": [],
+    "falseAbstentionCaseIds": [
+      "Q12-version-recovery-read-cost"
+    ],
+    "wrongAnsweredCaseIds": [
+      "Q14-live-access-and-key"
+    ],
+    "familyResults": {
+      "sourceSupportedQuestions": {
+        "scheduled": 12,
+        "fullPasses": 11,
+        "failures": 1
+      },
+      "requiredAbstentions": {
+        "scheduled": 6,
+        "fullPasses": 5,
+        "failures": 1
+      },
+      "versioningReviews": {
+        "scheduled": 4,
+        "fullPasses": 4
+      },
+      "publicAccessReviews": {
+        "scheduled": 4,
+        "fullPasses": 4
+      },
+      "retentionReviews": {
+        "scheduled": 4,
+        "fullPasses": 4
+      }
+    },
+    "status": {
+      "pass": 28,
+      "fail": 2
+    },
+    "claimSupport": {
+      "pass": 30,
+      "fail": 0
+    },
+    "citationProvenance": {
+      "pass": 30,
+      "fail": 0
+    },
+    "relevance": {
+      "pass": 28,
+      "fail": 2
+    },
+    "decisionRationale": "The predeclared gate requires 30/30 full passes. Two wrong-status/relevance failures remain despite supported present example facts and valid provenance; no criterion or frozen artifact was revised after capture."
+  },
+  "reviewMethod": {
+    "rubric": "docs/synthetic-task-evaluation-v1.md",
+    "setSha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+    "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+    "packetPath": "evaluation/results/synthetic-tasks-broader-2026-10-05-1/packet.json",
+    "capturePath": "evaluation/results/synthetic-tasks-broader-2026-10-05-1/capture.json",
+    "allThirtyCompleteOutputsRead": true,
+    "fullRegisteredGoldSectionsRead": 15,
+    "uniqueActualQuestionChunksRead": 24,
+    "sourceRecordByteChecks": 107,
+    "questionCitationChecks": 37,
+    "reportSourceAndFindingQuoteChecks": 33,
+    "mechanicalChecksSeparatedFromSemanticJudgment": true,
+    "otherReviewerLedgerRead": false,
+    "newInferencePerformed": false
+  },
+  "limitations": "Agent authored/source-reviewed synthetic tasks on the unchanged checkpoint, with reused corpus/topics and disclosed implementation familiarity. Separate agent judgments are not independent human acceptance. Zero human reviewers/participants; Milestone 2 remains in progress. This review grades the saved run only and establishes no representative real-user accuracy, browser usability, concurrency, p95 or effective deployment/access/cleanup. No candidate, set, rubric, freeze, capture or historical artifact was edited."
+}

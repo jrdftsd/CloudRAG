@@ -1,0 +1,136 @@
+{
+  "kind": "synthetic-task-evaluation-preparation",
+  "preparedOn": "2026-10-05",
+  "recordedAt": "2026-10-05T05:56:02.692Z",
+  "evaluationStarted": false,
+  "identity": {
+    "setId": "synthetic-task-evaluation-v1",
+    "setSha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+    "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+    "checkpointCommit": "95b96acf68ecd57f79fece9bf1fe3233f0c2dcf8",
+    "previousAcceptanceSetId": "answer-acceptance-v3",
+    "previousAcceptanceFreezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da"
+  },
+  "freezeCreatedAt": "2026-10-05T05:54:37.440Z",
+  "composition": {
+    "cases": 30,
+    "questionTasks": 18,
+    "expectedAnsweredQuestions": 12,
+    "expectedAbstainedQuestions": 6,
+    "versioningReviews": 4,
+    "publicAccessReviews": 4,
+    "retentionReviews": 4
+  },
+  "criteria": {
+    "required": 61,
+    "forbidden": 30
+  },
+  "frozenFiles": 243,
+  "unchangedCheckpointProofs": 124,
+  "frontendTextConversions": [
+    {
+      "path": "frontend/src/review.css",
+      "gitSha256": "0e505808f993586c3d09d3bbdb1f393f3946d33b5df00aeb8f9232c136f27a11",
+      "workingSha256": "72375f4b416985e559fddca4d567b0286a4c29d68d65ad61120dd677aba08c0a",
+      "conversion": "crlf-to-lf-only"
+    }
+  ],
+  "originalPublicFilesPreserved": 240,
+  "preparedGoldSections": 15,
+  "expectedIndexedChunks": 24,
+  "checks": {
+    "pinnedSourceValidation": "passed",
+    "fullTests": {
+      "passed": 152,
+      "failed": 0
+    },
+    "newWorkflowTests": 17,
+    "productionBuild": "passed with identical runtime sources",
+    "originalV3Freeze": "passed",
+    "sourceRubricReview": "passed",
+    "questionStringNovelty": "passed",
+    "reviewRequestSchemas": "passed",
+    "blankLedgerBindings": "passed",
+    "auditMethodOfflineQualification": {
+      "artifact": "preserved v3 capture",
+      "observations": 18,
+      "contextReplays": 16,
+      "selectorReplays": 14,
+      "citations": 38,
+      "inference": false
+    }
+  },
+  "initialPreparationFailure": {
+    "kind": "synthetic-evaluation-preparation-failure",
+    "recordedAt": "2026-10-05T05:53:10.124Z",
+    "preparedOn": "2026-10-05",
+    "command": "node backend/scripts/syntheticTasks.js freeze",
+    "safeCode": "INVALID_PUBLIC_FROZEN_PATH",
+    "reason": "Checkpoint inventory includes three empty public scaffold .gitkeep placeholders.",
+    "paths": [
+      {
+        "path": "backend/src/chunking/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "backend/src/embeddings/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "backend/src/retrieval/.gitkeep",
+        "bytes": 0
+      }
+    ],
+    "lockCreated": false,
+    "inferenceStarted": false,
+    "candidateChanged": false,
+    "historicalLocksChanged": false
+  },
+  "initialFailureCorrection": "Allow only the three exact empty public checkpoint .gitkeep placeholders; unexpected nonempty or other hidden/private/junction paths remain rejected. No lock existed and no inference ran on the failed attempt.",
+  "authoringAndReview": [
+    {
+      "agent": "acceptance_case_review",
+      "role": "question/input/rubric author; historical source review",
+      "independentHuman": false
+    },
+    {
+      "agent": "acceptance_v3_workflow",
+      "role": "workflow/test implementer; prior acceptance workflow author",
+      "independentHuman": false
+    },
+    {
+      "agent": "command_gate_v3",
+      "role": "pre-freeze source/transport/audit reviewer; prior command-gate implementer",
+      "independentHuman": false
+    },
+    {
+      "agent": "root",
+      "role": "coordinator/audit implementer and independent artifact check; integrated prior candidate changes",
+      "independentHuman": false
+    }
+  ],
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in_progress",
+  "scope": "One fresh sequential HTTP capture of all30 in frozenorder. No automaticretry, subset, fallback, goldinjection or candidate/model/prompt/corpus tuning. Quality and service/HTTP timing are separate by outcome/family; mixed30cases cannot establish generated-answer p95 or real-user value.",
+  "preservedV3FreezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+  "limitations": "Agent-authored synthetic tasks reuse pinned facts/risk families and known development context. Preflight capture/status/provenance validity is not semantic acceptance. No human sessions, browser usability, Docker, CI or deployment."
+}

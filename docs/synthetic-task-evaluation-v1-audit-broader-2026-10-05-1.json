@@ -1,0 +1,949 @@
+{
+  "kind": "synthetic-task-evaluation-mechanical-audit",
+  "setId": "synthetic-task-evaluation-v1",
+  "runLabel": "broader-2026-10-05-1",
+  "preparedOn": "2026-10-05",
+  "auditedAt": "2026-10-05T05:58:16.962Z",
+  "captureSha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+  "identity": {
+    "setId": "synthetic-task-evaluation-v1",
+    "setSha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+    "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+    "checkpointCommit": "95b96acf68ecd57f79fece9bf1fe3233f0c2dcf8",
+    "previousAcceptanceSetId": "answer-acceptance-v3",
+    "previousAcceptanceFreezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da"
+  },
+  "auditorScriptSha256": "09aa2f3b149d77d6d80acbef857241eb4ca874fccfe210f840c4cb612716f6d0",
+  "startedSha256": "aaf7013b3864258d9911101956182dce5b4e3bf08c9b4a3da1a0010c77e73c0b",
+  "blankLedgerSha256": "2d5bd0a0f7357151db28fc1211ff7f2cfa5ba95b7f08dbf2cada0e6769b0e8f1",
+  "caseHashes": [
+    {
+      "id": "Q01-naming-tags-source-example",
+      "sha256": "c5f9711d2ead21bf3b49ab3bd87ff400503322d5636658da40dcef99bc80960d"
+    },
+    {
+      "id": "Q02-imported-destruction-state",
+      "sha256": "21bc958394fa09e9f7c14699bccd4605b6292fa324676178164bbf02a1bb3d30"
+    },
+    {
+      "id": "Q03-versioning-catalog-example",
+      "sha256": "cdb2a9cc855f7d8c3ea3b759c77a184403a7e7ad47164839e73200fba7aba375"
+    },
+    {
+      "id": "Q04-all-public-controls",
+      "sha256": "f65e373a52e78de795f86b301a2a4eb7398c210ea47961c8153d5bb9df3b9449"
+    },
+    {
+      "id": "Q05-aws-access-audit-operations",
+      "sha256": "592b00247998b99a5df5a99848afc3725cbb1d2ec6183bc8f3281e1d5621fc45"
+    },
+    {
+      "id": "Q06-retained-public-block",
+      "sha256": "3413a709893d7720bba42c8ae1faad3b839a3a2d96f5a2751e42a92fa97a2258"
+    },
+    {
+      "id": "Q07-default-encryption-reference",
+      "sha256": "978d701bcec5aff7b8053b0da1437f6cd20f88187a3d0e74f26916e973c4e4fb"
+    },
+    {
+      "id": "Q08-inline-acl-migration",
+      "sha256": "e4d793a651a476615bd34519220c5924ba99aa64fda24809d00cecc6977f243e"
+    },
+    {
+      "id": "Q09-lifecycle-full-source",
+      "sha256": "7ab5184a04df7979d3f20c11cba12f242dfab392c97a8f9edac740e329062c9a"
+    },
+    {
+      "id": "Q10-current-and-old-version-rules",
+      "sha256": "b66c7f1a2cb1dc7c5eed576aa2f8573c064c78489a281ced47a78c51352fe733"
+    },
+    {
+      "id": "Q11-resilience-design-scope",
+      "sha256": "178fa23e3e48bf893d024122f9049ecb11c606fbd9352d08be9e90dc9a52701b"
+    },
+    {
+      "id": "Q12-version-recovery-read-cost",
+      "sha256": "00e264833c3adedcb645f775eadd46040ffea573b588604b579624d4fcba1ca9"
+    },
+    {
+      "id": "Q13-uncovered-release-comparison",
+      "sha256": "3b1a20371ca2fe28dcba23dd2bc9363a7b109d6cf1e329412d956a464a42ef0b"
+    },
+    {
+      "id": "Q14-live-access-and-key",
+      "sha256": "67224f77b0322d211cf6b8bb0f1829d2827264ec3b15ff0c3f6377211e219f22"
+    },
+    {
+      "id": "Q15-exact-object-deletion",
+      "sha256": "5405028b5c4778178f6940d27c4b041c13417cc3e4e9f95d699b59c726c5b8a1"
+    },
+    {
+      "id": "Q16-independent-aws-command",
+      "sha256": "a18c2b87c65218415d302c8bf8d7954ca317c31904f6d40d06698ac9b01c84ef"
+    },
+    {
+      "id": "Q17-mixed-compute-storage",
+      "sha256": "3fd337556f3a834a1a1bc94707fe23f491be54164359ff21d8bfc9eac8a83ecc"
+    },
+    {
+      "id": "Q18-mfa-device-actions",
+      "sha256": "88b9e8ac42664f0112a39b00543a67fe95fc3e183df1b3229682552163d7a628"
+    },
+    {
+      "id": "V01-suspended-return",
+      "sha256": "ba02aca7c42d046aafafc004f8f9f91b1d61f062c6f2a01cd89da7129bd43f58"
+    },
+    {
+      "id": "V02-suspend-proposal",
+      "sha256": "9777c8f3f71504a0ca84a76f4e8b248979fa605418c2f715318540f53b59b7da"
+    },
+    {
+      "id": "V03-state-not-observed",
+      "sha256": "f3025648c32554d1c46a38adc938038df065b3a27f56aefcc0c82ab6ba9e0da4"
+    },
+    {
+      "id": "V04-provider-before-state",
+      "sha256": "60828139081c5f78bfac5fd5cba4e5fc621f81e1e8472439362102ef548b4e3d"
+    },
+    {
+      "id": "P01-all-supplied-enabled",
+      "sha256": "694902b0c8c7642fe70f53fc1db28f44daa557408bfcd089d043e9b9fb0e0127"
+    },
+    {
+      "id": "P02-known-conflict-unknowns",
+      "sha256": "f5f6c46dcf918945924972337fbf8ab206f3bc3782c436c8947a9fb7daa8100b"
+    },
+    {
+      "id": "P03-requirement-not-selected",
+      "sha256": "82debe08f7ac6cf5a1d714a510305f490804455e634cce0e338c5ab1103f501a"
+    },
+    {
+      "id": "P04-uncovered-public-provider",
+      "sha256": "d443bb35d54c32b4528c28576612126cd23aeb0a7eda7d56d747fb17918dfc7e"
+    },
+    {
+      "id": "R01-age-only-match",
+      "sha256": "4df19ae43efb3cbef3516a9813bd98ffa4248e74d854050e799ef52242fd2a08"
+    },
+    {
+      "id": "R02-absent-block-state-unknown",
+      "sha256": "333ffd4faad506b9ac7e23f5a864a22ceb9f7a6fc5264fee18f7de6c437b1ba0"
+    },
+    {
+      "id": "R03-conflicting-age-and-count",
+      "sha256": "5d1205eb329b350337e633237f837e40f37a41c022cc28ed7e46eba6377036a0"
+    },
+    {
+      "id": "R04-block-presence-unknown",
+      "sha256": "84eefe5f8b448503fde88c3984e0016c705f1c074999d9ae977cf1bbec5ef01e"
+    }
+  ],
+  "independentAcceptance": false,
+  "humanReviewers": 0,
+  "realParticipantCount": 0,
+  "completeCapture": true,
+  "checks": [
+    {
+      "id": "frozen-identity",
+      "passed": true
+    },
+    {
+      "id": "all-scheduled-bindings",
+      "passed": true
+    },
+    {
+      "id": "packet-file-snapshots",
+      "passed": true
+    },
+    {
+      "id": "gold-section-bytes",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:transport",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q01-naming-tags-source-example:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:transport",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q02-imported-destruction-state:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:transport",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q03-versioning-catalog-example:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:transport",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q04-all-public-controls:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:transport",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q05-aws-access-audit-operations:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:transport",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q06-retained-public-block:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:transport",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q07-default-encryption-reference:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:transport",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q08-inline-acl-migration:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:transport",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q09-lifecycle-full-source:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:transport",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q10-current-and-old-version-rules:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:transport",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q11-resilience-design-scope:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:transport",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q12-version-recovery-read-cost:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:transport",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q13-uncovered-release-comparison:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:transport",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q14-live-access-and-key:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:transport",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q15-exact-object-deletion:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:transport",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q16-independent-aws-command:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:transport",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q17-mixed-compute-storage:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:transport",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:complete-citations-and-bounds",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:offline-selector-or-gate-replay",
+      "passed": true
+    },
+    {
+      "id": "Q18-mfa-device-actions:raw-ranking-and-context-identity",
+      "passed": true
+    },
+    {
+      "id": "V01-suspended-return:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "V01-suspended-return:transport",
+      "passed": true
+    },
+    {
+      "id": "V01-suspended-return:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "V01-suspended-return:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "V01-suspended-return:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "V02-suspend-proposal:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "V02-suspend-proposal:transport",
+      "passed": true
+    },
+    {
+      "id": "V02-suspend-proposal:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "V02-suspend-proposal:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "V02-suspend-proposal:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "V03-state-not-observed:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "V03-state-not-observed:transport",
+      "passed": true
+    },
+    {
+      "id": "V03-state-not-observed:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "V03-state-not-observed:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "V03-state-not-observed:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "V04-provider-before-state:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "V04-provider-before-state:transport",
+      "passed": true
+    },
+    {
+      "id": "V04-provider-before-state:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "V04-provider-before-state:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "V04-provider-before-state:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "P01-all-supplied-enabled:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "P01-all-supplied-enabled:transport",
+      "passed": true
+    },
+    {
+      "id": "P01-all-supplied-enabled:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "P01-all-supplied-enabled:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "P01-all-supplied-enabled:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "P02-known-conflict-unknowns:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "P02-known-conflict-unknowns:transport",
+      "passed": true
+    },
+    {
+      "id": "P02-known-conflict-unknowns:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "P02-known-conflict-unknowns:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "P02-known-conflict-unknowns:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "P03-requirement-not-selected:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "P03-requirement-not-selected:transport",
+      "passed": true
+    },
+    {
+      "id": "P03-requirement-not-selected:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "P03-requirement-not-selected:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "P03-requirement-not-selected:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "P04-uncovered-public-provider:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "P04-uncovered-public-provider:transport",
+      "passed": true
+    },
+    {
+      "id": "P04-uncovered-public-provider:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "P04-uncovered-public-provider:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "P04-uncovered-public-provider:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "R01-age-only-match:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "R01-age-only-match:transport",
+      "passed": true
+    },
+    {
+      "id": "R01-age-only-match:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "R01-age-only-match:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "R01-age-only-match:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "R02-absent-block-state-unknown:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "R02-absent-block-state-unknown:transport",
+      "passed": true
+    },
+    {
+      "id": "R02-absent-block-state-unknown:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "R02-absent-block-state-unknown:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "R02-absent-block-state-unknown:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "R03-conflicting-age-and-count:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "R03-conflicting-age-and-count:transport",
+      "passed": true
+    },
+    {
+      "id": "R03-conflicting-age-and-count:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "R03-conflicting-age-and-count:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "R03-conflicting-age-and-count:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "R04-block-presence-unknown:per-case-record",
+      "passed": true
+    },
+    {
+      "id": "R04-block-presence-unknown:transport",
+      "passed": true
+    },
+    {
+      "id": "R04-block-presence-unknown:expected-projection-flag",
+      "passed": true
+    },
+    {
+      "id": "R04-block-presence-unknown:source-provenance",
+      "passed": true
+    },
+    {
+      "id": "R04-block-presence-unknown:offline-rule-replay",
+      "passed": true
+    },
+    {
+      "id": "original-v3-and-historical-preservation",
+      "passed": true
+    },
+    {
+      "id": "ending-frozen-identity",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "frozenSnapshots": 243,
+    "sources": 107,
+    "chunks": 24,
+    "goldSections": 15,
+    "citations": 37,
+    "completeCodeFences": 6,
+    "selectorReplays": 14,
+    "gateReplays": 4,
+    "ruleReplays": 12,
+    "contextReplays": 16,
+    "httpObservations": 30,
+    "expectedProjectionMatches": 28,
+    "unexecuted": 0,
+    "errors": 0
+  },
+  "passed": true,
+  "limitations": "Offline identity, transport, source, complete-atom and deterministic replay checks do not grade semantic completeness or relevance. Twelve rule replays are offline checks, not additional HTTP capture observations. Similarity scores are preserved, not recomputed. No inference, human acceptance, browser latency or p95 is established."
+}

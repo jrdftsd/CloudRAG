@@ -1,0 +1,148 @@
+{
+  "kind": "synthetic-evaluation-publication-verification",
+  "verifiedOn": "2026-10-05",
+  "upstreamCommit": "95b96acf68ecd57f79fece9bf1fe3233f0c2dcf8",
+  "testedTree": "c0b4ffcff8912c6a5a4a7a6049fe8dd3df366b96",
+  "disposableSnapshotCommit": "eb0268ca513b436523dd39745bae161f80cbe91d",
+  "stagedPublicFileCountBeforeVerificationRecord": 258,
+  "gitCheckoutConfiguration": {
+    "core.autocrlf": false,
+    "core.eol": "lf"
+  },
+  "defaultWindowsAutocrlfCompatible": false,
+  "frozenIdentityChecks": [
+    {
+      "setId": "synthetic-task-evaluation-v1",
+      "files": 243,
+      "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+      "stagedBlobsMatch": true,
+      "cleanCheckoutMatch": true
+    },
+    {
+      "setId": "answer-acceptance-v3",
+      "files": 99,
+      "freezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+      "stagedBlobsMatch": true,
+      "cleanCheckoutMatch": true
+    }
+  ],
+  "literalStorage": {
+    "rootAttributes": {
+      "path": ".gitattributes",
+      "bytes": 351,
+      "sha256": "f572e6c72a614c40079546793070718d14b66be9bd29cabcba73e0cb90dbd337",
+      "changed": false
+    },
+    "frontendCss": {
+      "path": "frontend/src/review.css",
+      "evaluatedBytes": 3110,
+      "previousGitBytes": 3108,
+      "workingFileChanged": false,
+      "storedSha256": "72375f4b416985e559fddca4d567b0286a4c29d68d65ad61120dd677aba08c0a"
+    },
+    "addedPolicy": "frontend/.gitattributes",
+    "existingRootAttributesOrLocksModified": false,
+    "initialStagedCheck": "Detected Git retaining the older normalized CSS blob; directly stored the already-frozen literal bytes before commit. No working file or lock changed.",
+    "whitespaceCheck": "Default whitespace checks plus cr-at-eol recognize preserved CRLF endings; no frozen file was normalized."
+  },
+  "checks": {
+    "offlineDependencyInstall": "passed; pinned lockfile, local npm cache, scripts disabled",
+    "sourceValidation": {
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    "fullTests": {
+      "passed": 152,
+      "failed": 0,
+      "skipped": 0
+    },
+    "productionBuild": "passed",
+    "preservedV3OfflineVerify": "passed",
+    "syntheticOfflineVerify": "passed",
+    "gradeBoundPublicArtifacts": 10,
+    "relativeImportsResolved": 31,
+    "credentialLiteralPublicationReview": "passed",
+    "privatePathsInIndex": 0,
+    "cleanCheckoutStatus": "clean"
+  },
+  "originalWorkingFilesPreserved": 238,
+  "intentionallyUpdatedExistingFiles": [
+    "README.md",
+    "AGENTS.md",
+    "docs/synthetic-task-evaluation-v1-agent-review-2026-10-05.md"
+  ],
+  "originalGradeBoundArtifactsUnchanged": true,
+  "sourceReviewResult": {
+    "fullPasses": 28,
+    "partials": 0,
+    "failures": 2,
+    "qualityGateMet": false,
+    "requiredMet": 57,
+    "requiredTotal": 61,
+    "forbiddenAbsent": 30
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in_progress",
+  "preservedArtifacts": [
+    {
+      "path": "docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json",
+      "sha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1-agent-review-a-broader-2026-10-05-1.json",
+      "sha256": "bbae2bf320e45febcf9e7e42a0031b31535c9d87b5fcf9b00ed63fe83dd9a6ed"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1-agent-review-b-broader-2026-10-05-1.json",
+      "sha256": "34f78fe823aa4249c7d1fb61ad2c7afd28d7c5c71af6c8fdbe33dbd61f40f32f"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1-audit-broader-2026-10-05-1.json",
+      "sha256": "40870fae6c2492474b33975955c882ac135ebea018078e83638a74bc7b1c25bc"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1-timing-broader-2026-10-05-1.json",
+      "sha256": "c49264cc3600812c52a08f0cb8cc8307699bc94d03729420d61e1973062cff27"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1-preparation-2026-10-05.json",
+      "sha256": "8ec13f206f83260675d10013f4c40769dce6ed8be74e17d6bd1c9ecae59c0454"
+    },
+    {
+      "path": "evaluation/synthetic-task-evaluation-v1.json",
+      "sha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3"
+    },
+    {
+      "path": "evaluation/synthetic-task-evaluation-v1.lock.json",
+      "sha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7"
+    },
+    {
+      "path": "evaluation/synthetic-task-evaluation-v1-review-template.json",
+      "sha256": "f444c2a82fbc127d1b7e22ccfad0f67b1ad822c7247fb41947952be1c6b31c79"
+    },
+    {
+      "path": "docs/synthetic-task-evaluation-v1.md",
+      "sha256": "b4cfb654b38ec1173a0168d49846157ec373b0d07a7b6a92295174812eef2291"
+    }
+  ],
+  "newInference": false,
+  "newSemanticGrading": false,
+  "modelPromptCorpusIndexChanged": false,
+  "historicalLockRefresh": false,
+  "excludedLocalArtifacts": [
+    "server .env.local",
+    "raw captures and reviewer packets",
+    "generated vector indexes",
+    "local tools/services",
+    "node_modules",
+    "frontend/dist",
+    ".scratch",
+    "separate Obsidian vault"
+  ],
+  "finalStaging": "This verification record is an additional public metadata file after the tested snapshot. Recheck final staged and checkout frozen identities; runtime and original evaluation artifacts stay identical.",
+  "publication": "Normal fast-forward main checkpoint authorized; commit/remote readback occur after this preparation record. No separate branch merge, Docker, CI or deployment."
+}

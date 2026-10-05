@@ -116,3 +116,28 @@ lifecycle-validity verdict. File parsing and additional review rules remain futu
 - Keep conversation history display-only; cancel the provider when the client disconnects.
 - Run npm run build and relevant grounding/streaming tests after app changes.
 - Run npm run validate and npm test after schema or review contract changes.
+
+
+The user subsequently authorized the unchanged-app broader synthetic evaluation
+on 2026-10-05. Read docs/synthetic-task-evaluation-v1.md and
+docs/synthetic-task-evaluation-v1-agent-review-2026-10-05.md before follow-up.
+Thirty frozen tasks and two disclosed agent source ledgers give 28 full passes
+and two failures: Q12 falsely gates an excluded shell command; Q14 selects an
+encryption example for unavailable actual deployed-state observations. All 12
+deterministic review tasks pass. Preserve the set/rubric/lock, capture, original
+ledgers, grades, audit and timing; never retry or refresh to improve that score.
+If these outputs inform a correction, retain this set as development regressions
+and freeze a different set before evaluating the changed candidate. Human
+reviewers/participants remain zero and Milestone 2 remains in progress. Existing
+acceptance aliases still select v3. This new lock binds literal local frontend
+bytes too; future publication requires staged-blob and clean-checkout checks
+without normalizing frozen files or altering this lock to conceal storage drift.
+
+
+The user authorized publication of this evaluation checkpoint on 2026-10-05.
+Read docs/synthetic-evaluation-publication-2026-10-05.md before publication or
+checkout changes. Added frontend/.gitattributes preserves literal frontend bytes;
+the frozen root attributes and locks remain unchanged. This synthetic freeze
+requires repository-local core.autocrlf=false and core.eol=lf before checkout.
+Verify all243 synthetic and99v3 identities in staged blobs and a clean checkout.
+Keep both new failures, zero participants and pending human acceptance explicit.

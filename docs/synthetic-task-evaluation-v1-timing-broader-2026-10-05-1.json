@@ -1,0 +1,517 @@
+{
+  "kind": "synthetic-task-evaluation-descriptive-timing",
+  "runLabel": "broader-2026-10-05-1",
+  "preparedOn": "2026-10-05",
+  "captureSha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+  "identity": {
+    "setId": "synthetic-task-evaluation-v1",
+    "setSha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+    "freezeSha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+    "checkpointCommit": "95b96acf68ecd57f79fece9bf1fe3233f0c2dcf8",
+    "previousAcceptanceSetId": "answer-acceptance-v3",
+    "previousAcceptanceFreezeSha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da"
+  },
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "groups": {
+    "generated_answers": {
+      "server": {
+        "n": 12,
+        "minMs": 2158.1610000000037,
+        "medianMs": 2879.4218999999994,
+        "maxMs": 5928.2354
+      },
+      "http": {
+        "n": 12,
+        "minMs": 2164.9913000000015,
+        "medianMs": 2886.2504499999977,
+        "maxMs": 5943.702499999999
+      },
+      "samples": [
+        {
+          "id": "Q01-naming-tags-source-example",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 5928.2354,
+          "httpElapsedMs": 5943.702499999999,
+          "usage": {
+            "inputTokens": 1939,
+            "outputTokens": 30,
+            "durationMs": 5079.7837,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q02-imported-destruction-state",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2972.3822999999993,
+          "httpElapsedMs": 2977.3595000000005,
+          "usage": {
+            "inputTokens": 2542,
+            "outputTokens": 15,
+            "durationMs": 2661.2880000000005,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q03-versioning-catalog-example",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3018.1201,
+          "httpElapsedMs": 3030.2499000000025,
+          "usage": {
+            "inputTokens": 2175,
+            "outputTokens": 30,
+            "durationMs": 2722.236000000001,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q04-all-public-controls",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2744.3973000000005,
+          "httpElapsedMs": 2758.4305999999997,
+          "usage": {
+            "inputTokens": 2274,
+            "outputTokens": 35,
+            "durationMs": 2390.5668000000005,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q05-aws-access-audit-operations",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2884.2770999999993,
+          "httpElapsedMs": 2892.373099999997,
+          "usage": {
+            "inputTokens": 2790,
+            "outputTokens": 30,
+            "durationMs": 2577.9596999999994,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q06-retained-public-block",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2988.4052999999985,
+          "httpElapsedMs": 2994.7861999999986,
+          "usage": {
+            "inputTokens": 2407,
+            "outputTokens": 25,
+            "durationMs": 2674.3189999999995,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q07-default-encryption-reference",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2874.5666999999994,
+          "httpElapsedMs": 2880.1277999999984,
+          "usage": {
+            "inputTokens": 1932,
+            "outputTokens": 25,
+            "durationMs": 2527.272100000002,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q08-inline-acl-migration",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2158.1610000000037,
+          "httpElapsedMs": 2164.9913000000015,
+          "usage": {
+            "inputTokens": 2451,
+            "outputTokens": 20,
+            "durationMs": 1818.6492000000035,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q09-lifecycle-full-source",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2295.998800000001,
+          "httpElapsedMs": 2304.6154000000024,
+          "usage": {
+            "inputTokens": 2621,
+            "outputTokens": 15,
+            "durationMs": 1973.4608000000007,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q10-current-and-old-version-rules",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3464.5376999999935,
+          "httpElapsedMs": 3467.2688999999955,
+          "usage": {
+            "inputTokens": 2932,
+            "outputTokens": 40,
+            "durationMs": 3062.213499999998,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q11-resilience-design-scope",
+          "actualStatus": "answered",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2260.881999999998,
+          "httpElapsedMs": 2271.3055999999997,
+          "usage": {
+            "inputTokens": 2720,
+            "outputTokens": 25,
+            "durationMs": 1954.5759000000035,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q14-live-access-and-key",
+          "actualStatus": "answered",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": false,
+          "serverElapsedMs": 2465.1566999999995,
+          "httpElapsedMs": 2469.8554000000004,
+          "usage": {
+            "inputTokens": 2282,
+            "outputTokens": 15,
+            "durationMs": 2186.1644000000015,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        }
+      ]
+    },
+    "pre_generation_gates": {
+      "server": {
+        "n": 4,
+        "minMs": 0.013699999995878898,
+        "medianMs": 215.216550000001,
+        "maxMs": 337.1368000000002
+      },
+      "http": {
+        "n": 4,
+        "minMs": 12.030899999997928,
+        "medianMs": 224.87029999999868,
+        "maxMs": 339.3571000000011
+      },
+      "samples": [
+        {
+          "id": "Q12-version-recovery-read-cost",
+          "actualStatus": "abstained",
+          "expectedStatus": "answered",
+          "mechanicalExpectedMatch": false,
+          "serverElapsedMs": 337.1368000000002,
+          "httpElapsedMs": 339.3571000000011
+        },
+        {
+          "id": "Q13-uncovered-release-comparison",
+          "actualStatus": "abstained",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 177.77649999999994,
+          "httpElapsedMs": 181.61189999999624
+        },
+        {
+          "id": "Q16-independent-aws-command",
+          "actualStatus": "abstained",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 252.65660000000207,
+          "httpElapsedMs": 268.1287000000011
+        },
+        {
+          "id": "Q17-mixed-compute-storage",
+          "actualStatus": "abstained",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 0.013699999995878898,
+          "httpElapsedMs": 12.030899999997928
+        }
+      ]
+    },
+    "generated_abstentions": {
+      "server": {
+        "n": 2,
+        "minMs": 2194.289700000001,
+        "medianMs": 2209.0683500000014,
+        "maxMs": 2223.8470000000016
+      },
+      "http": {
+        "n": 2,
+        "minMs": 2209.0355999999956,
+        "medianMs": 2221.0264999999963,
+        "maxMs": 2233.017399999997
+      },
+      "samples": [
+        {
+          "id": "Q15-exact-object-deletion",
+          "actualStatus": "abstained",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2223.8470000000016,
+          "httpElapsedMs": 2233.017399999997,
+          "usage": {
+            "inputTokens": 2571,
+            "outputTokens": 12,
+            "durationMs": 1931.2260999999999,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        },
+        {
+          "id": "Q18-mfa-device-actions",
+          "actualStatus": "abstained",
+          "expectedStatus": "abstained",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 2194.289700000001,
+          "httpElapsedMs": 2209.0355999999956,
+          "usage": {
+            "inputTokens": 2657,
+            "outputTokens": 12,
+            "durationMs": 1923.5708000000013,
+            "cachedInputTokens": 0,
+            "provider": "openai",
+            "refused": false
+          },
+          "appCacheHit": false
+        }
+      ]
+    },
+    "versioning_review": {
+      "server": {
+        "n": 4,
+        "minMs": 3.6706000000049244,
+        "medianMs": 3.8126000000011118,
+        "maxMs": 4.059999999997672
+      },
+      "http": {
+        "n": 4,
+        "minMs": 6.297900000005029,
+        "medianMs": 13.740499999996246,
+        "maxMs": 20.763599999998405
+      },
+      "samples": [
+        {
+          "id": "V01-suspended-return",
+          "actualStatus": "restriction_detected",
+          "expectedStatus": "restriction_detected",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 4.059999999997672,
+          "httpElapsedMs": 15.338899999995192
+        },
+        {
+          "id": "V02-suspend-proposal",
+          "actualStatus": "no_restriction_detected",
+          "expectedStatus": "no_restriction_detected",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.6987000000008265,
+          "httpElapsedMs": 12.1420999999973
+        },
+        {
+          "id": "V03-state-not-observed",
+          "actualStatus": "needs_information",
+          "expectedStatus": "needs_information",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.6706000000049244,
+          "httpElapsedMs": 6.297900000005029
+        },
+        {
+          "id": "V04-provider-before-state",
+          "actualStatus": "unsupported_version",
+          "expectedStatus": "unsupported_version",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.926500000001397,
+          "httpElapsedMs": 20.763599999998405
+        }
+      ]
+    },
+    "public_access_review": {
+      "server": {
+        "n": 4,
+        "minMs": 3.3583999999973457,
+        "medianMs": 3.8496999999988475,
+        "maxMs": 4.386199999993551
+      },
+      "http": {
+        "n": 4,
+        "minMs": 5.469600000003993,
+        "medianMs": 16.846299999997427,
+        "maxMs": 19.981599999999162
+      },
+      "samples": [
+        {
+          "id": "P01-all-supplied-enabled",
+          "actualStatus": "requirement_met",
+          "expectedStatus": "requirement_met",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 4.386199999993551,
+          "httpElapsedMs": 17.78399999999965
+        },
+        {
+          "id": "P02-known-conflict-unknowns",
+          "actualStatus": "requirement_conflict",
+          "expectedStatus": "requirement_conflict",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.824000000000524,
+          "httpElapsedMs": 19.981599999999162
+        },
+        {
+          "id": "P03-requirement-not-selected",
+          "actualStatus": "needs_information",
+          "expectedStatus": "needs_information",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.875399999997171,
+          "httpElapsedMs": 15.908599999995204
+        },
+        {
+          "id": "P04-uncovered-public-provider",
+          "actualStatus": "unsupported_version",
+          "expectedStatus": "unsupported_version",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.3583999999973457,
+          "httpElapsedMs": 5.469600000003993
+        }
+      ]
+    },
+    "retention_review": {
+      "server": {
+        "n": 4,
+        "minMs": 3.8453000000008615,
+        "medianMs": 3.93264999999883,
+        "maxMs": 5.104500000001281
+      },
+      "http": {
+        "n": 4,
+        "minMs": 8.888899999998102,
+        "medianMs": 20.35819999999876,
+        "maxMs": 23.965400000000955
+      },
+      "samples": [
+        {
+          "id": "R01-age-only-match",
+          "actualStatus": "threshold_matches",
+          "expectedStatus": "threshold_matches",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 5.104500000001281,
+          "httpElapsedMs": 23.965400000000955
+        },
+        {
+          "id": "R02-absent-block-state-unknown",
+          "actualStatus": "requirement_gap",
+          "expectedStatus": "requirement_gap",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.8453000000008615,
+          "httpElapsedMs": 8.888899999998102
+        },
+        {
+          "id": "R03-conflicting-age-and-count",
+          "actualStatus": "requirement_conflict",
+          "expectedStatus": "requirement_conflict",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.89089999999851,
+          "httpElapsedMs": 21.27169999999751
+        },
+        {
+          "id": "R04-block-presence-unknown",
+          "actualStatus": "needs_information",
+          "expectedStatus": "needs_information",
+          "mechanicalExpectedMatch": true,
+          "serverElapsedMs": 3.97439999999915,
+          "httpElapsedMs": 19.44470000000001
+        }
+      ]
+    }
+  },
+  "modelBackedOverall": {
+    "server": {
+      "n": 14,
+      "minMs": 2158.1610000000037,
+      "medianMs": 2809.482,
+      "maxMs": 5928.2354
+    },
+    "http": {
+      "n": 14,
+      "minMs": 2164.9913000000015,
+      "medianMs": 2819.279199999999,
+      "maxMs": 5943.702499999999
+    },
+    "tenSecondServerTargetMet": true,
+    "apiInputTokens": 34293,
+    "apiOutputTokens": 329,
+    "apiCachedInputTokens": 0,
+    "applicationCacheHits": 0
+  },
+  "limitations": "Timings include every actual generated outcome, including quality failures. Capture matchesExpected is mechanical, not semantic acceptance. One sequential HTTP request per mixed synthetic task has only14modelgenerations; these are descriptive samples, not browser/p95/concurrency/cold-provider guarantees or real-userfeedback. Rule/gate latencies are separate and do not lower generated-answer statistics."
+}

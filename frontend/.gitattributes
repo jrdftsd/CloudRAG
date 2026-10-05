@@ -1,0 +1,3 @@
+# Store evaluated frontend bytes literally, including mixed LF/CRLF.
+# The frozen root attributes and historical locks must remain unchanged.
+* -text
