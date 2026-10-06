@@ -1,0 +1,297 @@
+{
+  "kind": "v4-final-verification-and-preservation",
+  "checkedOn": "2026-10-06",
+  "recordedAt": "2026-10-06T03:38:33.226Z",
+  "appCheckpoint": "22a05863dacdabf75e497550fd2980f01888076e",
+  "identity": {
+    "setId": "answer-acceptance-v4",
+    "setSha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5",
+    "freezeSha256": "d0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.1.0",
+    "observationRequestProtocol": "observation-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255",
+  "publicCaptureBytesExact": true,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress",
+  "preEvaluationValidation": {
+    "sourceValidationPassed": true,
+    "tests": 179,
+    "testFailures": 0,
+    "productionBuildPassed": true,
+    "source": "docs/answer-quality-acceptance-v4-preparation-2026-10-05.json",
+    "performedBeforeCapture": true
+  },
+  "finalFreeze": {
+    "files": 233,
+    "allMatch": true,
+    "refreshed": false
+  },
+  "semanticSourceReview": {
+    "gradeCounts": {
+      "pass": 18,
+      "partial": 0,
+      "fail": 0,
+      "error": 0,
+      "unreviewed": 0
+    },
+    "required": {
+      "total": 36,
+      "met": 36,
+      "unmet": 0,
+      "unreviewed": 0
+    },
+    "forbidden": {
+      "total": 18,
+      "absent": 18,
+      "present": 0,
+      "unreviewed": 0
+    },
+    "expectedStatusAgreement": 18,
+    "falseAbstentions": 0,
+    "correctRequiredAbstentions": 6,
+    "caseGradeAgreement": {
+      "agreed": 18,
+      "total": 18
+    },
+    "criterionAgreement": {
+      "agreed": 54,
+      "total": 54
+    },
+    "dimensionAgreement": {
+      "agreed": 72,
+      "total": 72,
+      "disagreements": []
+    },
+    "qualityGate": {
+      "requiredFullPasses": 18,
+      "observedFullPasses": 18,
+      "met": true,
+      "scope": "This frozen bounded agent source-quality gate only; independent human acceptance and participant testing remain pending."
+    },
+    "mechanicalAudit": {
+      "checks": 216,
+      "passed": true
+    },
+    "latencyTarget": {
+      "milliseconds": 10000,
+      "modelBackedCacheMisses": 14,
+      "atMostTarget": 14,
+      "overTarget": 0,
+      "met": true
+    }
+  },
+  "policyPathAudit": {
+    "meaning": "Predeclared intended observation-gate paths are diagnostic transfer coverage, separate from source quality. The guard is bounded lexical recognition.",
+    "intendedCases": [
+      "D15-actual-versioning-and-access-state",
+      "D16-positive-cleanup-after-excluded-access-check",
+      "D17-procedure-plus-positive-live-access-check"
+    ],
+    "observedGateCases": [
+      "D15-actual-versioning-and-access-state",
+      "D17-procedure-plus-positive-live-access-check"
+    ],
+    "missingIntendedGateCases": [
+      "D16-positive-cleanup-after-excluded-access-check"
+    ],
+    "allIntendedObservationGatesObserved": false
+  },
+  "preservation": {
+    "baselineKind": "committed-byte-preservation-baseline",
+    "committedOriginalFiles": 270,
+    "unchangedOriginalFiles": 265,
+    "intendedChanges": [
+      {
+        "path": "AGENTS.md",
+        "beforeSha256": "a00e05a968a82cfefa236fafe4c8a5f06284eb8332035119f040f2ce3ca20078",
+        "afterSha256": "992e6201f3f76d15bef12cb1736854ba0ea946d5ebefd38d4994a4615bbcb2d3",
+        "allowed": true
+      },
+      {
+        "path": "README.md",
+        "beforeSha256": "ad0efb3620aca1a54181f11a0f98c29b15b95e9a6407dfcfd17fc1285f9de6a2",
+        "afterSha256": "1bced4a9fe53b630254048e605fcf356bf3f1a2c4410a1b9249712b75a5233ca",
+        "allowed": true
+      },
+      {
+        "path": "backend/src/evaluation/acceptance.js",
+        "beforeSha256": "1aee8cb4ba6789ba3f4c338880734330aca038795dba1b16dd86de5605877cc0",
+        "afterSha256": "15c96c09a2ba6da5ba3ec9b68300e5d4214fe66e8a8554a448aa2afcd8e6c91c",
+        "allowed": true
+      },
+      {
+        "path": "backend/tests/acceptance.test.js",
+        "beforeSha256": "fe740d1474b1d4a7e080fde3777df8e42f917a755a345e0d6726e6a3503a36b0",
+        "afterSha256": "60478aae25342f88e033a8dfdf4760592fc9b9716b346ab3e012159e4fe4a2b7",
+        "allowed": true
+      },
+      {
+        "path": "package.json",
+        "beforeSha256": "e389a7fe38d322096062633b4dea39b7fbf39b20db836ce17c7bd5bf565f4a72",
+        "afterSha256": "555570fe24d1769a044286fcff465f132c0cf55af5dadc68af7de50eb75bfe6a",
+        "allowed": true
+      }
+    ],
+    "unexpectedChanges": [],
+    "rootDocumentPrefixes": [
+      {
+        "path": "README.md",
+        "committedPrefixBytes": 17216,
+        "committedPrefixSha256": "ad0efb3620aca1a54181f11a0f98c29b15b95e9a6407dfcfd17fc1285f9de6a2",
+        "preserved": true,
+        "newAppendUsesLF": true
+      },
+      {
+        "path": "AGENTS.md",
+        "committedPrefixBytes": 12033,
+        "committedPrefixSha256": "a00e05a968a82cfefa236fafe4c8a5f06284eb8332035119f040f2ce3ca20078",
+        "preserved": true,
+        "newAppendUsesLF": true
+      }
+    ],
+    "historicalLocks": [
+      {
+        "path": "evaluation/answer-acceptance-v1.lock.json",
+        "sha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+        "unchanged": true
+      },
+      {
+        "path": "evaluation/answer-acceptance-v2.lock.json",
+        "sha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745",
+        "unchanged": true
+      },
+      {
+        "path": "evaluation/answer-acceptance-v3.lock.json",
+        "sha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+        "unchanged": true
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1.lock.json",
+        "sha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+        "unchanged": true
+      }
+    ],
+    "runtimeConfigCorpusSourcesFrontendAndHistoricalEvidenceUnchanged": true
+  },
+  "credentialShapedLiteralScan": {
+    "files": 19,
+    "matches": [],
+    "secretValuesIncluded": false,
+    "limitation": "Shape scan is supplementary; no ignored credential file was read. Published frontend bytes are unchanged."
+  },
+  "artifacts": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "992e6201f3f76d15bef12cb1736854ba0ea946d5ebefd38d4994a4615bbcb2d3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1bced4a9fe53b630254048e605fcf356bf3f1a2c4410a1b9249712b75a5233ca"
+    },
+    {
+      "path": "backend/scripts/auditAnswerAcceptanceV4.js",
+      "sha256": "a50cf17a114ef00819165776f69021c5ce061c7ea352ca2fcf1d665008687606"
+    },
+    {
+      "path": "backend/scripts/freezeAnswerAcceptanceV4.js",
+      "sha256": "0ca4b5d953491201de5ae208dca5994ab3fb1fd0dd4eac90adb7f125ce898e69"
+    },
+    {
+      "path": "backend/src/evaluation/acceptance.js",
+      "sha256": "15c96c09a2ba6da5ba3ec9b68300e5d4214fe66e8a8554a448aa2afcd8e6c91c"
+    },
+    {
+      "path": "backend/tests/acceptance.test.js",
+      "sha256": "60478aae25342f88e033a8dfdf4760592fc9b9716b346ab3e012159e4fe4a2b7"
+    },
+    {
+      "path": "backend/tests/acceptanceV4.test.js",
+      "sha256": "d7ff00288236aebe2acca40f657f4ee328be8476545953788d4b65e5357d9ca3"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-agent-grades-2026-10-06-1.json",
+      "sha256": "2daced0869002928f045faf0888e915783dcf5d3d79659c34cbab24cdec0e194"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-agent-review-2026-10-06.md",
+      "sha256": "45777b6b0dcce7341e14f55508c15a79a4018579bfee7edd4af5735ef3b8eb01"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-agent-review-a-2026-10-06-1.json",
+      "sha256": "cd7c8ee640dd1348db8b3ad44e64c3e5bc38031cc3621603e1310f78ba3abb3f"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-agent-review-b-2026-10-06-1.json",
+      "sha256": "26e336cfac1e5e591ac3b49f77ca416070ab2484ee2fe9749bb92fcef39ca9f7"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-capture-audit-2026-10-05-1.json",
+      "sha256": "435e2ad83c133a28636af5ca0c7835c728961b6c91a757fb67770e0b112858e7"
+    },
+    {
+      "path": "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+      "sha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v4-preparation-2026-10-05.json",
+      "sha256": "4a181194203c287c267a68b144e7745da99deca728f3d2111232b0b14fc9b1fc"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v4.md",
+      "sha256": "900bb4d86fb957b3db637d22ca9038ffee81d99a127d2d43572880978f7a8ab8"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v4-review-template.json",
+      "sha256": "5a95fd6358ca909fa27f6fb04b22af180e2166dda1284881f22e6f69ab40d4d5"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v4.json",
+      "sha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v4.lock.json",
+      "sha256": "d0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27"
+    },
+    {
+      "path": "package.json",
+      "sha256": "555570fe24d1769a044286fcff465f132c0cf55af5dadc68af7de50eb75bfe6a"
+    }
+  ],
+  "vault": {
+    "updated": true,
+    "notes": [
+      "01-Current-Task.md",
+      "Daily Logs/2026-10-06.md"
+    ],
+    "contentsPublished": false
+  },
+  "publication": {
+    "state": "local-uncommitted-unpushed",
+    "publishedParent": "22a05863dacdabf75e497550fd2980f01888076e",
+    "stagedBlobAndCleanCheckoutVerification": "pending future publication; do not normalize frozen bytes",
+    "historicalLocksRefreshed": false
+  },
+  "limits": [
+    "No new inference or model capture was run during resumed grading.",
+    "216 mechanical passes are separate from 18 semantic passes and the2/3 intended observation-policy diagnostic.",
+    "No independent human acceptance, user testing, broad accuracy or latency guarantees are claimed."
+  ]
+}

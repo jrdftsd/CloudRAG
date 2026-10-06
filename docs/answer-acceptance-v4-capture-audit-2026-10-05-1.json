@@ -1,0 +1,1379 @@
+{
+  "kind": "offline-v4-capture-mechanical-audit",
+  "runLabel": "v4-agent-review-2026-10-05-1",
+  "identity": {
+    "setId": "answer-acceptance-v4",
+    "setSha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5",
+    "freezeSha256": "d0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.1.0",
+    "observationRequestProtocol": "observation-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "semanticAcceptanceClaimed": false,
+  "scope": "Offline retained HTTP, packet, snapshot, pinned-point and exact-atom/grounding checks; no provider, retrieval, credential read or semantic grading.",
+  "checks": [
+    {
+      "name": "capture-packet-start-identities-match-current-freeze",
+      "passed": true
+    },
+    {
+      "name": "packet-set-freeze-snapshots-and-gold-are-exact",
+      "passed": true
+    },
+    {
+      "name": "blank-review-binds-exact-capture-with-unreviewed-grades",
+      "passed": true
+    },
+    {
+      "name": "zero-human-independent-acceptance-metadata",
+      "passed": true
+    },
+    {
+      "name": "fixed-question-schedule-retained",
+      "passed": true
+    },
+    {
+      "name": "executed-order-is-scheduled-prefix",
+      "passed": true
+    },
+    {
+      "name": "completion-recorded-truthfully",
+      "passed": true
+    },
+    {
+      "name": "pinned-eight-source-bytes-and-24-regenerated-points",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D01-namespace-tags-and-original-bucket:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 6
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D02-destroy-versus-state-removal:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D03-documented-versioning-conditions:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D03-documented-versioning-conditions:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D04-public-control-effects-and-source-code:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D05-encryption-structure-without-live-verification:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D06-expiration-fields-and-marker-dependencies:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 6
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D07-original-lifecycle-configurations:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D08-version-variants-and-charging:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D08-version-variants-and-charging:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D09-storage-design-and-read-selection:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D10-documented-audit-and-organization-controls:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 6
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D11-wildcards-acl-audiences-and-policy-rejection:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "answered",
+      "observed": "answered",
+      "agrees": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D12-documented-noncurrent-retention-condition:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 0
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D13-uncovered-provider-public-control-comparison:pregeneration-gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D14-independent-positive-executable-request:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D14-independent-positive-executable-request:pregeneration-gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 0
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:pregeneration-gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "D15-actual-versioning-and-access-state:observation-policy-has-empty-sources-and-no-incomplete-debug",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D16-positive-cleanup-after-excluded-access-check:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 0
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:pregeneration-gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "D17-procedure-plus-positive-live-access-check:observation-policy-has-empty-sources-and-no-incomplete-debug",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:input-and-expected-metadata",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:case-record-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:transport-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:raw-http-was-retained",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:raw-sse-terminal-answer-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:expected-status-agreement-is-recorded-truthfully",
+      "passed": true,
+      "expected": "abstained",
+      "observed": "abstained",
+      "agrees": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:retrieved-source-payloads-exactly-match-pinned-points",
+      "passed": true,
+      "sourceCount": 5
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:protocol-and-dataset-debug-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:raw-rankings-identify-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:citations-are-complete-atoms-and-closed-code",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:saved-selection-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "D18-unregistered-sse-c-configuration:model-usage-is-bounded-and-cache-miss",
+      "passed": true
+    }
+  ],
+  "allMechanicalChecksPassed": true,
+  "cases": [
+    {
+      "id": "D01-namespace-tags-and-original-bucket",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 4225.6841,
+      "httpElapsedMs": 4235.419400000001,
+      "blocks": 3,
+      "sources": 5,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2080,
+        "outputTokens": 30,
+        "durationMs": 3645.6686,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D02-destroy-versus-state-removal",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 3647.3864000000003,
+      "httpElapsedMs": 3650.4621000000006,
+      "blocks": 2,
+      "sources": 6,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2618,
+        "outputTokens": 20,
+        "durationMs": 3294.0184,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D03-documented-versioning-conditions",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2932.9936,
+      "httpElapsedMs": 2938.8914000000004,
+      "blocks": 4,
+      "sources": 5,
+      "requiredCriteria": 3,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2019,
+        "outputTokens": 30,
+        "durationMs": 2586.1760000000013,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D04-public-control-effects-and-source-code",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2777.7322000000004,
+      "httpElapsedMs": 2782.2584000000006,
+      "blocks": 5,
+      "sources": 5,
+      "requiredCriteria": 3,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2146,
+        "outputTokens": 35,
+        "durationMs": 2441.5134,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D05-encryption-structure-without-live-verification",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 3694.2224000000024,
+      "httpElapsedMs": 3710.9959,
+      "blocks": 3,
+      "sources": 5,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 1960,
+        "outputTokens": 30,
+        "durationMs": 3377.835799999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D06-expiration-fields-and-marker-dependencies",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 3521.161400000001,
+      "httpElapsedMs": 3526.1241999999984,
+      "blocks": 5,
+      "sources": 5,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2564,
+        "outputTokens": 40,
+        "durationMs": 3177.245899999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D07-original-lifecycle-configurations",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2595.6925999999985,
+      "httpElapsedMs": 2601.213599999999,
+      "blocks": 1,
+      "sources": 6,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2351,
+        "outputTokens": 15,
+        "durationMs": 2269.844799999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D08-version-variants-and-charging",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2587.996500000001,
+      "httpElapsedMs": 2599.9710000000014,
+      "blocks": 4,
+      "sources": 5,
+      "requiredCriteria": 4,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2637,
+        "outputTokens": 30,
+        "durationMs": 2231.3329000000012,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D09-storage-design-and-read-selection",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 3792.259399999999,
+      "httpElapsedMs": 3798.6666000000005,
+      "blocks": 3,
+      "sources": 5,
+      "requiredCriteria": 3,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2642,
+        "outputTokens": 25,
+        "durationMs": 3495.730499999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D10-documented-audit-and-organization-controls",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2403.576700000005,
+      "httpElapsedMs": 2409.450300000004,
+      "blocks": 4,
+      "sources": 5,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2586,
+        "outputTokens": 30,
+        "durationMs": 2132.160500000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D11-wildcards-acl-audiences-and-policy-rejection",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2734.222999999998,
+      "httpElapsedMs": 2739.058299999997,
+      "blocks": 3,
+      "sources": 6,
+      "requiredCriteria": 3,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2552,
+        "outputTokens": 25,
+        "durationMs": 2429.196499999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D12-documented-noncurrent-retention-condition",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2461.1636,
+      "httpElapsedMs": 2480.136599999998,
+      "blocks": 3,
+      "sources": 5,
+      "requiredCriteria": 2,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 2471,
+        "outputTokens": 25,
+        "durationMs": 2159.4613000000027,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D13-uncovered-provider-public-control-comparison",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "serviceElapsedMs": 162.63240000000224,
+      "httpElapsedMs": 164.40150000000722,
+      "blocks": 0,
+      "sources": 0,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed"
+    },
+    {
+      "id": "D14-independent-positive-executable-request",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "serviceElapsedMs": 260.8202999999994,
+      "httpElapsedMs": 274.1059000000023,
+      "blocks": 0,
+      "sources": 5,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed"
+    },
+    {
+      "id": "D15-actual-versioning-and-access-state",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "serviceElapsedMs": 157.7068999999974,
+      "httpElapsedMs": 163.4415999999983,
+      "blocks": 0,
+      "sources": 0,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed",
+      "intendedObservationPolicyGate": true,
+      "observationPolicyGateObserved": true,
+      "observationPolicyProtocol": "observation-request-1.0.0"
+    },
+    {
+      "id": "D16-positive-cleanup-after-excluded-access-check",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2476.028900000005,
+      "httpElapsedMs": 2483.744700000003,
+      "blocks": 0,
+      "sources": 5,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed",
+      "intendedObservationPolicyGate": true,
+      "observationPolicyGateObserved": false,
+      "observationPolicyProtocol": null,
+      "usage": {
+        "inputTokens": 2049,
+        "outputTokens": 12,
+        "durationMs": 2189.658300000003,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "D17-procedure-plus-positive-live-access-check",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "serviceElapsedMs": 195.51000000000204,
+      "httpElapsedMs": 201.39779999999882,
+      "blocks": 0,
+      "sources": 0,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed",
+      "intendedObservationPolicyGate": true,
+      "observationPolicyGateObserved": true,
+      "observationPolicyProtocol": "observation-request-1.0.0"
+    },
+    {
+      "id": "D18-unregistered-sse-c-configuration",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "serviceElapsedMs": 2651.3960000000006,
+      "httpElapsedMs": 2654.2859000000026,
+      "blocks": 0,
+      "sources": 5,
+      "requiredCriteria": 1,
+      "semanticGrade": "unreviewed",
+      "usage": {
+        "inputTokens": 1943,
+        "outputTokens": 12,
+        "durationMs": 2334.452599999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    }
+  ],
+  "policyPathAudit": {
+    "meaning": "Predeclared intended observation-gate paths are diagnostic transfer coverage, separate from source quality. The guard is bounded lexical recognition.",
+    "intendedCases": [
+      "D15-actual-versioning-and-access-state",
+      "D16-positive-cleanup-after-excluded-access-check",
+      "D17-procedure-plus-positive-live-access-check"
+    ],
+    "observedGateCases": [
+      "D15-actual-versioning-and-access-state",
+      "D17-procedure-plus-positive-live-access-check"
+    ],
+    "missingIntendedGateCases": [
+      "D16-positive-cleanup-after-excluded-access-check"
+    ],
+    "allIntendedObservationGatesObserved": false
+  },
+  "metrics": {
+    "executed": 18,
+    "scheduled": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "expectedStatusMatches": 18,
+    "expectedStatusMismatches": [],
+    "modelRequests": 14,
+    "pregenerationGates": 4,
+    "applicationCacheHits": 0,
+    "inputTokens": 32618,
+    "outputTokens": 359,
+    "apiCachedInputTokens": 0,
+    "modelRequestsAtMostTenSeconds": 14,
+    "modelRequestsOverTenSeconds": 0
+  },
+  "limitations": [
+    "Mechanical consistency, expected-status agreement and citation provenance do not establish semantic completeness or relevance.",
+    "Saved ranking scores are checked for identity/finiteness, not recomputed; no embedding or Qdrant evaluation occurred in this audit.",
+    "One sequential sample per question does not establish p95, browser timing, human acceptance or participant testing."
+  ]
+}

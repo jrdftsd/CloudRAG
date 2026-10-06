@@ -159,3 +159,20 @@ Historical v3/synthetic verifiers must reject this candidate's code drift.
 Never refresh a lock or claim these reruns are acceptance. Freeze a different
 set and bind both changed request protocols before a new candidate evaluation.
 Human reviewers/participants remain zero and Milestone 2 remains in progress.
+
+
+The authorized separate v4 freeze/capture ran on 2026-10-05; source grading resumed
+from the unchanged saved capture and completed on 2026-10-06. Read
+docs/answer-quality-acceptance-v4.md and
+docs/answer-acceptance-v4-agent-review-2026-10-06.md before follow-up.
+Two disclosed agent source reviews agree on 18 full passes, 36 required met and
+18 forbidden absent; 216 mechanical checks pass. The separate intended early
+observation gate is 2/3: D16 reaches retrieval/model selection then correctly
+abstains. Keep semantic quality distinct from this bounded lexical-routing gap.
+Npm acceptance aliases now select allowlisted v4; plain CLI retains v1.
+Preserve the 233-file v4 lock/set/rubric/blank ledger, original capture/transport,
+both source ledgers, grades, audit and all earlier histories. Never refresh locks,
+tune the same set or claim agent/provenance/status checks are human acceptance.
+If D16 informs a future change, retain v4 as development regressions and freeze
+another set before evaluating that candidate. Human reviewers/participants remain
+zero; Milestone 2 stays in progress. Docker, CI and deployment remain later work.

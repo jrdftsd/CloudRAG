@@ -1,0 +1,122 @@
+{
+  "kind": "v4-pre-evaluation-freeze-preparation",
+  "recordedAt": "2026-10-05T15:44:01.468Z",
+  "appCheckpoint": "22a05863dacdabf75e497550fd2980f01888076e",
+  "identity": {
+    "setId": "answer-acceptance-v4",
+    "setSha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5",
+    "freezeSha256": "d0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.1.0",
+    "observationRequestProtocol": "observation-request-1.0.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "frozenFiles": 233,
+  "cases": 18,
+  "answerableCases": 12,
+  "abstentionCases": 6,
+  "requiredCriteria": 36,
+  "forbiddenCriteria": 18,
+  "goldSections": 15,
+  "rubricSha256": "900bb4d86fb957b3db637d22ca9038ffee81d99a127d2d43572880978f7a8ab8",
+  "blankLedgerSha256": "5a95fd6358ca909fa27f6fb04b22af180e2166dda1284881f22e6f69ab40d4d5",
+  "offlineChecks": [
+    {
+      "command": "npm run validate",
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    {
+      "command": "npm test",
+      "passed": true,
+      "tests": 179,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "transformedModules": 20
+    },
+    {
+      "command": "git diff --check",
+      "passed": true
+    },
+    {
+      "command": "npm run acceptance:verify",
+      "passed": true
+    },
+    {
+      "command": "npm run acceptance:prepare",
+      "passed": true,
+      "directory": "evaluation/results/acceptance-preparation-v4"
+    }
+  ],
+  "prefreezeReview": {
+    "authorship": "Question author, workflow implementer and source critic are distinct members of the implementing agent team. Root integrates and runs the workflow. No independent human authorship is claimed.",
+    "sourceReview": "All required facts are explicitly requested, all eight manifest source hashes match, all 15 stable evidence labels are covered, all required atoms fit six-block/3800-character limits.",
+    "historicalQuestionReuse": {
+      "requiredHistoryDistinctQuestions": 111,
+      "extendedOfflineHistoryDistinctQuestions": 122,
+      "overlappingV4Questions": 0,
+      "internalV4Duplicates": 0
+    },
+    "correction": "Before freeze, source review separated D15-R1/D16-R1/D17-R1 semantic whole-task abstention from internal policy diagnostics. Only those three required criterion texts and the rubric changed; question strings, expected statuses, other criteria, counts and threshold stayed fixed. No candidate guard probes or v4 readiness/retrieval/generation/capture preceded this correction."
+  },
+  "preservation": {
+    "committedOriginalFiles": 270,
+    "baselineKind": "committed-byte-preservation-baseline",
+    "intentionalOriginalChanges": [
+      {
+        "path": "backend/src/evaluation/acceptance.js",
+        "beforeSha256": "1aee8cb4ba6789ba3f4c338880734330aca038795dba1b16dd86de5605877cc0",
+        "afterSha256": "15c96c09a2ba6da5ba3ec9b68300e5d4214fe66e8a8554a448aa2afcd8e6c91c",
+        "allowed": true
+      },
+      {
+        "path": "backend/tests/acceptance.test.js",
+        "beforeSha256": "fe740d1474b1d4a7e080fde3777df8e42f917a755a345e0d6726e6a3503a36b0",
+        "afterSha256": "60478aae25342f88e033a8dfdf4760592fc9b9716b346ab3e012159e4fe4a2b7",
+        "allowed": true
+      },
+      {
+        "path": "package.json",
+        "beforeSha256": "e389a7fe38d322096062633b4dea39b7fbf39b20db836ce17c7bd5bf565f4a72",
+        "afterSha256": "555570fe24d1769a044286fcff465f132c0cf55af5dadc68af7de50eb75bfe6a",
+        "allowed": true
+      }
+    ],
+    "unexpectedOriginalChanges": [],
+    "publishedRuntimeAndCorpusUnchanged": true,
+    "historicalLocksRefreshed": false,
+    "originalCapturesGradesAndFailuresPreserved": true,
+    "historicalVerifiers": "Old freezes must reject changed runtime/workflow identities; do not refresh old locks."
+  },
+  "inferenceRun": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "milestone2": "in-progress",
+  "nextAuthorizedAction": "One ordered fresh-service full v4 capture, no automatic retry/subset, then two separately authored disclosed agent source ledgers, offline mechanical audit and reconciliation.",
+  "limits": [
+    "Fresh wording over pinned facts is not statistically held-out or independent testing.",
+    "Offline preparation, schemas and provenance checks are not semantic acceptance.",
+    "Server-only credential remains ignored and is never included in this report or frontend."
+  ]
+}

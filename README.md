@@ -290,3 +290,22 @@ Current v3 and synthetic verifiers correctly reject changed runtime identity;
 never refresh their locks. These sets are now development history for this
 candidate. A different set must be frozen before another quality evaluation.
 Human reviewers/participants remain zero; Milestone 2 remains in progress.
+
+
+The separately frozen v4 capture ran once on 2026-10-05; source grading completed
+on 2026-10-06 from those unchanged saved answers. Two disclosed agent reviews
+agree on **18 full passes**, **36 required met** and **18 forbidden absent**.
+The bounded source-quality gate and **216 mechanical checks** pass; validation,
+**179 tests** and production build passed before capture. All 14 model-backed
+cache misses took 2.404–4.226s (median 2.756s). The separate early observation-gate
+diagnostic is **2/3**: D16 correctly abstains after retrieval/model selection
+rather than taking the intended early policy path. See the
+[v4 review and routing gap](docs/answer-acceptance-v4-agent-review-2026-10-06.md).
+Human reviewers/participants remain zero; Milestone 2 remains in progress.
+
+Current npm acceptance aliases select allowlisted v4; the plain CLI retains v1.
+The v4 set/rubric/blank ledger and 233-file lock remain unchanged after evaluation.
+Preserve all earlier histories and failures; old verifiers intentionally expose
+code drift. Any correction informed by D16 makes v4 development regressions and
+requires a different frozen set before evaluating that changed candidate. These
+v4 results are local and unpushed; the published app remains checkpoint 22a0586.
