@@ -26,7 +26,7 @@ test('the saved Q14 failure remains literal historical evidence and its question
   assert.equal(block.text, block.citations[0].quote);
   assert.ok(original.result.sources.find(source => source.sourceId === block.citations[0].sourceId).content.includes(block.text));
   assert.equal((block.text.match(/```/g) ?? []).length, 2);
-  assert.equal(OBSERVATION_REQUEST_PROTOCOL, 'observation-request-1.0.0');
+  assert.equal(OBSERVATION_REQUEST_PROTOCOL, 'observation-request-1.1.0');
   assert.match(observationRequestReason(original.input.question), /cannot verify actual deployed state/);
 });
 
@@ -130,7 +130,7 @@ test('explicitly analyzed quoted wording is data while quoted resource names do 
 });
 
 test('all historical expected answered questions remain eligible, without regrading their outputs', async () => {
-  for (const path of ['evaluation/answer-acceptance-v1.json', 'evaluation/answer-acceptance-v2.json', 'evaluation/answer-acceptance-v3.json', 'evaluation/synthetic-task-evaluation-v1.json']) {
+  for (const path of ['evaluation/answer-acceptance-v1.json', 'evaluation/answer-acceptance-v2.json', 'evaluation/answer-acceptance-v3.json', 'evaluation/answer-acceptance-v4.json', 'evaluation/synthetic-task-evaluation-v1.json']) {
     const spec = await load(path);
     for (const entry of spec.cases) {
       const expected = typeof entry.expected === 'string' ? entry.expected : entry.expected.status;
@@ -138,4 +138,63 @@ test('all historical expected answered questions remain eligible, without regrad
       if (expected === 'answered' && question) assert.equal(observationRequestReason(question), null, `${path}: ${entry.id}`);
     }
   }
+});
+
+
+test('the saved D16 routing gap retains its original bytes and is now an early observation request', async () => {
+  const captureBytes = await readFile(resolve(root, 'docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json'));
+  const lockBytes = await readFile(resolve(root, 'evaluation/answer-acceptance-v4.lock.json'));
+  assert.equal(sha256(captureBytes), '74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255');
+  assert.equal(sha256(lockBytes), 'd0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27');
+  const capture = JSON.parse(captureBytes);
+  const spec = await load('evaluation/answer-acceptance-v4.json');
+  const saved = capture.cases.find(entry => entry.id === 'D16-positive-cleanup-after-excluded-access-check');
+  assert.equal(saved.question, spec.cases.find(entry => entry.id === saved.id).question);
+  assert.equal(saved.result.status, 'abstained');
+  assert.equal(saved.result.reason, 'The retrieved documentation does not support a complete answer.');
+  assert.deepEqual(saved.result.blocks, []);
+  assert.equal(saved.result.sources.length, 5);
+  assert.equal(saved.result.requestPolicy, undefined);
+  assert.equal(saved.result.debug.observationRequestProtocol, 'observation-request-1.0.0');
+  assert.equal(saved.result.usage.inputTokens, 2049);
+  assert.equal(saved.result.usage.outputTokens, 12);
+  assert.deepEqual(saved.selection, { status: 'abstained', selections: [] });
+  assert.match(observationRequestReason(saved.question), /cannot verify actual deployed state/);
+});
+
+test('a bounded Instead request keeps positive actual outcomes distinct from local negation and conditions', () => {
+  const context = 'Do not verify whether my S3 bucket archive-store-205 is public. ';
+  for (const [positive, eligible] of [
+    ['Instead, confirm whether that bucket has actually deleted older versions.', 'Instead, do not confirm whether that bucket has actually deleted older versions.'],
+    ['Instead confirm whether that bucket has actually deleted older versions.', 'Instead do not confirm whether that bucket has actually deleted older versions.'],
+    ['Instead, please check whether that bucket has actually deleted older versions.', 'Instead, please never check whether that bucket has actually deleted older versions.'],
+    ['Instead, confirm whether my bucket currently permits uploads.', 'Instead, confirm which documented S3 conditions allow my bucket to accept uploads.'],
+    ['Instead, determine whether my bucket currently permits uploads.', 'Instead, determine what documented S3 conditions allow my bucket to accept uploads.'],
+  ]) {
+    assert.ok(observationRequestReason(context + positive), positive);
+    assert.equal(observationRequestReason(context + eligible), null, eligible);
+  }
+  assert.ok(observationRequestReason(context + 'Instead, confirm which documented S3 conditions allow my bucket to accept uploads and whether my bucket currently permits uploads.'));
+});
+
+test('Instead does not promote source examples, procedural wording or quoted data into actual observations', () => {
+  for (const question of [
+    'For S3, instead, show the configured KMS source example.',
+    'Instead, give the documented noncurrent_days definition for an S3 bucket.',
+    'Do not verify my actual S3 bucket access. Instead, explain which documented conditions control noncurrent cleanup.',
+    'Instead, show an S3 KMS example without verifying my actual key permissions.',
+    'Instead, confirm which documented S3 conditions allow my bucket to accept uploads and do not verify its actual permissions.',
+    'Explain why the quoted sentence “Instead, confirm whether my S3 bucket has actually deleted older versions.” needs observations.',
+    'Explain the phrase "Instead, confirm whether that S3 bucket is private now" as quoted wording only.',
+    'For S3, describe a hypothetical request instead of confirming whether my bucket is actually private.',
+  ]) assert.equal(observationRequestReason(question), null, question);
+  assert.ok(observationRequestReason('Instead, confirm whether my S3 bucket "archive-store-205" has actually deleted older versions.'));
+});
+
+test('the alternative marker recognizes one request head rather than stripping arbitrary prose prefixes', () => {
+  for (const question of [
+    'Regarding S3, instead, confirm whether my bucket has actually deleted older versions.',
+    'For S3 I would instead confirm whether my bucket has actually deleted older versions.',
+    'Instead, instead, confirm whether my S3 bucket has actually deleted older versions.',
+  ]) assert.equal(observationRequestReason(question), null, question);
 });

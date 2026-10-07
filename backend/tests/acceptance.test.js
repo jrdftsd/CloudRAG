@@ -97,7 +97,7 @@ test('v3 records all frozen protocols while historical protocol identities keep 
   assert.throws(() => acceptanceProtocolIdentity('private-file', protocols), /Unknown acceptance set/);
 });
 
-test('CLI selects only trusted first-position v2/v3/v4 flags and keeps v1 as default', () => {
+test('CLI selects only trusted first-position v2/v3/v4/v5 flags and keeps v1 as default', () => {
   assert.deepEqual(parseAcceptanceArguments(['verify']), { command: 'verify', label: undefined, setId: 'answer-acceptance-v1' });
   assert.deepEqual(parseAcceptanceArguments(['--v2', 'prepare']), { command: 'prepare', label: undefined, setId: 'answer-acceptance-v2' });
   assert.deepEqual(parseAcceptanceArguments(['--v2', 'capture', 'candidate-2']), { command: 'capture', label: 'candidate-2', setId: 'answer-acceptance-v2' });
@@ -107,10 +107,13 @@ test('CLI selects only trusted first-position v2/v3/v4 flags and keeps v1 as def
   assert.deepEqual(parseAcceptanceArguments(['--v4', 'verify']), { command: 'verify', label: undefined, setId: 'answer-acceptance-v4' });
   assert.deepEqual(parseAcceptanceArguments(['--v4', 'prepare']), { command: 'prepare', label: undefined, setId: 'answer-acceptance-v4' });
   assert.deepEqual(parseAcceptanceArguments(['--v4', 'capture', 'candidate-4']), { command: 'capture', label: 'candidate-4', setId: 'answer-acceptance-v4' });
-  for (const args of [['--v5', 'verify'], ['verify', '--v2'], ['verify', '--v3'], ['verify', '--v4'], ['--v2', '--v2', 'verify'],
+  assert.deepEqual(parseAcceptanceArguments(['--v5', 'verify']), { command: 'verify', label: undefined, setId: 'answer-acceptance-v5' });
+  assert.deepEqual(parseAcceptanceArguments(['--v5', 'prepare']), { command: 'prepare', label: undefined, setId: 'answer-acceptance-v5' });
+  assert.deepEqual(parseAcceptanceArguments(['--v5', 'capture', 'candidate-5']), { command: 'capture', label: 'candidate-5', setId: 'answer-acceptance-v5' });
+  for (const args of [['--v6', 'verify'], ['verify', '--v5'], ['verify', '--v2'], ['verify', '--v3'], ['verify', '--v4'], ['--v2', '--v2', 'verify'],
     ['--v3', '--v2', 'verify'], ['--v2', '--v3', 'verify'], ['--provider', 'openai', 'verify'],
     ['--v2', 'verify', 'config/private.json'], ['capture'], ['--v2', 'capture', '../escape'], ['capture', '--v2'], ['prepare', '']]) {
-    assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\]/);
+    assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\]/);
   }
 });
 

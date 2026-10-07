@@ -309,3 +309,36 @@ Preserve all earlier histories and failures; old verifiers intentionally expose
 code drift. Any correction informed by D16 makes v4 development regressions and
 requires a different frozen set before evaluating that changed candidate. These
 v4 results are local and unpushed; the published app remains checkpoint 22a0586.
+
+
+## Verified v5 follow-up — 2026-10-06
+
+The authorized observation-request 1.1.0 correction makes the known D16 cleanup
+request take the early policy gate. Its live known-case check takes 0.277s with
+no model selection, sources or factual blocks; the first stopped service-readiness
+attempt is preserved. This is development evidence. Read the
+[correction contract](docs/cleanup-observation-correction-2026-10-06.md).
+The model/prompt, corpus, raw retrieval, review rules and frontend are unchanged.
+Validation, **194 tests** and production build pass.
+
+The separate 255-file frozen v5 set ran once on 2026-10-06. Two disclosed agents
+agree on **16 full passes and two retrieval/context partials**: missing base-bucket
+example (E01) and tags/default_tags precedence definition (E02). **34/36 required**
+criteria are met and **18/18 forbidden** absent; the fixed 18/18 quality gate is
+unmet. All 234 mechanical checks pass. Separate intended early observation routes
+and paired eligible documentation routes each pass **3/3**. Thirteen model-backed
+cache misses take 2.476–6.051s, all within the ten-second target. Read the
+[v5 review](docs/answer-acceptance-v5-agent-review-2026-10-06.md) and
+[frozen rubric](docs/answer-quality-acceptance-v5.md).
+
+Current npm acceptance aliases select allowlisted v5; plain CLI retains v1.
+Preserve all prior results, including v4's original 18 semantic passes and 2/3
+early-routing diagnostic. If the new completeness gaps inform a correction,
+retain v5 as development regressions and freeze another set before evaluation.
+Human reviewers/participants remain zero; Milestone 2 remains in progress.
+Docker, CI and deployment remain later work.
+
+V4 was subsequently published as 48c98bb; older local/unpushed labels above are
+retained historical snapshots. This new v5 follow-up is local, uncommitted and
+unpushed. Future publication requires literal staged-blob/clean-checkout checks
+for all 255 v5 identities; never normalize frozen files or refresh old locks.

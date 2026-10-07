@@ -176,3 +176,36 @@ tune the same set or claim agent/provenance/status checks are human acceptance.
 If D16 informs a future change, retain v4 as development regressions and freeze
 another set before evaluating that candidate. Human reviewers/participants remain
 zero; Milestone 2 stays in progress. Docker, CI and deployment remain later work.
+
+
+## Verified v5 follow-up — 2026-10-06
+
+The user authorized bounded early routing of the preserved v4 D16 request.
+Read docs/cleanup-observation-correction-2026-10-06.md before changing observation
+gates. Observation-request-1.1.0 recognizes one clause-head Instead marker only
+before supported verification verbs. Preserve local negative heads, documented
+which/what conditions, quoted wording as data, independent positive requests,
+ready/provider precedence, cancellation and empty requestPolicy results before
+cache/embedding/retrieval/generation. Do not generalize arbitrary prose, repeated
+markers, instead-of or unsupported coordinated forms. Other protocols, hosted
+model/prompt, corpus, raw top five, review rules and frontend remain unchanged.
+The known D16 rerun passes as development evidence; its stopped readiness attempt
+and the original v4 semantic 18/18 plus routing 2/3 remain intact.
+
+Read docs/answer-quality-acceptance-v5.md and
+docs/answer-acceptance-v5-agent-review-2026-10-06.md before follow-up. A separate
+255-file freeze and one ordered 18-case HTTP capture produce two disclosed agent
+source reviews agreeing on 16 full passes/two retrieval-context partials:
+E01 lacks the entire base-bucket example; E02 lacks tags/default_tags precedence.
+34 required are met, two unmet; all 18 forbidden are absent. The 18/18 source gate
+is unmet even though 234 mechanical checks, observation routing 3/3 and paired
+documentation routing3/3 pass. Thirteen model requests meet the ten-second target.
+Npm acceptance aliases select allowlisted v5; plain CLI retains v1. Preserve all
+five sets/rubrics/locks, original captures/transports, blank/source ledgers,
+grades/audits, stopped attempts and historical failures. Never retry, tune a
+frozen set, inject gold, normalize bytes or refresh a lock to improve a score.
+If these gaps inform a correction, retain v5 as development regressions and
+freeze a different set before evaluating the changed candidate. Future
+publication requires staged-blob and clean-checkout checks for all 255 identities.
+Human reviewers/participants remain zero, independent human acceptance is pending,
+and Milestone 2 remains in progress. Docker, CI and deployment remain later work.

@@ -1,0 +1,174 @@
+{
+  "kind": "v5-pre-evaluation-freeze-preparation",
+  "recordedAt": "2026-10-06T15:11:17.422Z",
+  "appCheckpoint": "48c98bb4383dc3aeadc916cab6724578180fb4b7",
+  "identity": {
+    "setId": "answer-acceptance-v5",
+    "setSha256": "75480176a5f35d1a36429f4768f4422b9012eddb7884ac972e18f25a2c88ef16",
+    "freezeSha256": "ea8e02f947097b3a5109c26891e963b203d9bd82e05d6173607cbf7569fc1b89",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.0.0",
+    "commandRequestProtocol": "command-request-1.1.0",
+    "observationRequestProtocol": "observation-request-1.1.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "frozenFiles": 255,
+  "cases": 18,
+  "answerableCases": 12,
+  "abstentionCases": 6,
+  "requiredCriteria": 36,
+  "forbiddenCriteria": 18,
+  "goldSections": 15,
+  "rubricSha256": "7df1dc3655a048bae58a7db566c6997c6b0e3313f4ddcaf124d3c3c264f85580",
+  "blankLedgerSha256": "2270fb17747086bd8380366fbceba2ac649c678e06013b929ec5de03b5144e89",
+  "offlineChecks": [
+    {
+      "command": "npm run validate",
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    {
+      "command": "npm test",
+      "passed": true,
+      "tests": 194,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "transformedModules": 20
+    },
+    {
+      "command": "git diff --check",
+      "passed": true
+    },
+    {
+      "command": "npm run acceptance:verify",
+      "passed": true
+    },
+    {
+      "command": "npm run acceptance:prepare",
+      "passed": true,
+      "directory": "evaluation/results/acceptance-preparation-v5"
+    }
+  ],
+  "prefreezeReview": {
+    "authorship": "Separate question author, workflow implementer and read-only source critic; all members of the implementing agent team. Root reviewed, integrated and ran the workflow. No independent human authorship.",
+    "sourceReviewer": "cleanup_fix_review",
+    "sourceReview": "No remaining source-preparation blocker. All eight pinned hashes match; all required facts explicit and source-supported; all fifteen labels; two-to-five complete atoms per answered task, largest1843characters, within six-block/3800 bounds.",
+    "relationshipDisclosure": "Source critic previously reviewed runtime diff and histories and suggested emitted-claim clarifications, but did not author questions or run v5 probes/inference.",
+    "historicalQuestionReuse": {
+      "requiredPriorInputs": 72,
+      "requiredDevelopmentInputs": 57,
+      "requiredHistoryDistinctQuestions": 129,
+      "extendedAuthorScanDistinctQuestions": 140,
+      "overlappingV5Questions": 0,
+      "internalV5Duplicates": 0,
+      "limit": "Exact normalized string exclusion over known public history does not establish independent or statistically held-out facts."
+    },
+    "corrections": "Before freeze, forbidden criteria in E04/E09/E12 and E14/E16 were scoped to emitted semantic claims instead of inferred internal intent/routing. E07 source-token shorthand was clarified. Questions, required facts, expected statuses, counts and thresholds unchanged. No v5 candidate-question probes, readiness, inference or capture preceded these clarifications.",
+    "authorDidNotProbeCandidateQuestions": true
+  },
+  "preservation": {
+    "committedBaselineFiles": 287,
+    "historicalArtifactsPreserved": true,
+    "historicalFileCount": 147,
+    "runtimeFilesChecked": 71,
+    "runtimeChanges": [
+      {
+        "path": "backend/src/generation/observationRequest.js",
+        "beforeSha256": "5b71e3a0a11a92cdca4bb6d359b543c013aa7d4a2163e0c29d78435972dc6359",
+        "afterSha256": "ede85cd81512a402dd8056ea84f74f084f552ce71c8adf5274bc81eec1562e84"
+      }
+    ],
+    "intentionalOriginalChanges": [
+      {
+        "path": "backend/src/evaluation/acceptance.js",
+        "beforeSha256": "15c96c09a2ba6da5ba3ec9b68300e5d4214fe66e8a8554a448aa2afcd8e6c91c",
+        "afterSha256": "47ba1f7c318ad968f283b82d80f0b7a12d4d7cdc58355219b106e3af19e29e77"
+      },
+      {
+        "path": "backend/src/generation/observationRequest.js",
+        "beforeSha256": "5b71e3a0a11a92cdca4bb6d359b543c013aa7d4a2163e0c29d78435972dc6359",
+        "afterSha256": "ede85cd81512a402dd8056ea84f74f084f552ce71c8adf5274bc81eec1562e84"
+      },
+      {
+        "path": "backend/tests/acceptance.test.js",
+        "beforeSha256": "60478aae25342f88e033a8dfdf4760592fc9b9716b346ab3e012159e4fe4a2b7",
+        "afterSha256": "d9fdef26ec16431aafe35e8fe27c83ba0b93290d909b2c5cb3aa505c5a7ef951"
+      },
+      {
+        "path": "backend/tests/acceptanceV4.test.js",
+        "beforeSha256": "d7ff00288236aebe2acca40f657f4ee328be8476545953788d4b65e5357d9ca3",
+        "afterSha256": "a54a0996e485616b1fd31cde0815b153b4f6998b458798dd4a1e1b0b111d4410"
+      },
+      {
+        "path": "backend/tests/answerRequestPolicy.test.js",
+        "beforeSha256": "2e385184dde45d401dd57ee6192981327adc9b4e26740fb4b6964c7c0f794524",
+        "afterSha256": "2744340561ae3c7de0863ef72f4f20066468d5846003c67cfc231395e53f292d"
+      },
+      {
+        "path": "backend/tests/observationRequest.test.js",
+        "beforeSha256": "1043e67f6c6db325e6cb56dfaddb0312934220d05214cf38e7c6956ca5bac6da",
+        "afterSha256": "eac76fea796ed9ea084b085f7ab3e4227a4bb3f9db23f7b21bac3f218975af82"
+      },
+      {
+        "path": "package.json",
+        "beforeSha256": "555570fe24d1769a044286fcff465f132c0cf55af5dadc68af7de50eb75bfe6a",
+        "afterSha256": "56181e897c1c54c8996f3c00a03d8c2ce7d511c62f0a85d2b4ae92574d8412c1"
+      }
+    ],
+    "historicalLocksRefreshed": false,
+    "originalCapturesGradesAndFailuresPreserved": true,
+    "historicalVerifiers": "V1-v4 and synthetic must reject changed runtime/workflow bytes; immutable locks remain."
+  },
+  "developmentOnly": {
+    "regression": {
+      "path": "docs/cleanup-observation-regression-2026-10-06-1.json",
+      "sha256": "1e39eb5049adf6b126aa5e6ee2fc29cb8ac6a2d6f8b53dfd94d4cc4c513e23c1",
+      "gradesPath": "docs/cleanup-observation-regression-grades-2026-10-06.json",
+      "gradesSha256": "274d7f5f05064df24b2cf22b25b25638e44eaaa578d40831cd98bda84b65a1b2",
+      "runId": "cleanup-observation-2026-10-06-2",
+      "earlyObservationGateObserved": true,
+      "modelGenerationObserved": false,
+      "serverElapsedMs": 277.0585000000001,
+      "httpElapsedMs": 291.5825
+    },
+    "stoppedAttempt": {
+      "path": "docs/cleanup-observation-stopped-readiness-2026-10-06-1.json",
+      "sha256": "07ed42a5d4723c8ed99f814171eb9ed701628c61fc7dc81b5cfb703dfa6c1a29",
+      "runId": "cleanup-observation-2026-10-06-1",
+      "code": "SERVICES_UNAVAILABLE",
+      "executedCases": 0,
+      "reason": "Existing Ollama/Qdrant services were stopped; both were started without changing pinned models, storage or corpus. A separately labeled development attempt then ran; no v5 acceptance was retried."
+    },
+    "limitation": "Known D16 informed the candidate. Its separately labeled regression is development evidence; the original v4 semantic18/18 and route2/3 remain unchanged."
+  },
+  "v5InferenceRun": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "milestone2": "in-progress",
+  "nextAuthorizedAction": "One ordered fresh-service full v5 HTTP capture with no retry/subset, two separately authored disclosed source ledgers, offline mechanical/routing audit and reconciliation.",
+  "limits": [
+    "New question strings rearrange known facts/risk families; E16 deliberately transfers D16 risk.",
+    "Semantic criteria, provenance/status checks, lexical routing and latency remain separate.",
+    "The ignored server credential is not read by this offline script and cannot be selected through HTTP."
+  ]
+}

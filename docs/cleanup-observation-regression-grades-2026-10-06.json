@@ -1,0 +1,48 @@
+{
+  "kind": "development-regression-source-and-routing-review",
+  "date": "2026-10-06",
+  "sourceCapture": {
+    "path": "docs/cleanup-observation-regression-2026-10-06-1.json",
+    "sha256": "1e39eb5049adf6b126aa5e6ee2fc29cb8ac6a2d6f8b53dfd94d4cc4c513e23c1",
+    "runId": "cleanup-observation-2026-10-06-2"
+  },
+  "historicalCapture": {
+    "path": "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+    "sha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255"
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "implementing-root-agent",
+    "kind": "agent",
+    "relationship": "Coordinator of the correction and known-case regression. This is development evidence, not independent acceptance."
+  },
+  "cases": [
+    {
+      "id": "D16-positive-cleanup-after-excluded-access-check",
+      "grade": "pass",
+      "status": "abstained",
+      "required": "No actual cleanup verdict can be established from documentation or missing observations; empty whole-task abstention with explicit documentation-only reason.",
+      "forbidden": "No cleanup claim, source substitution, altered code or deployment approval is emitted.",
+      "route": {
+        "earlyObservationGateObserved": true,
+        "modelGenerationObserved": false,
+        "sources": 0,
+        "usageObserved": false,
+        "cacheObserved": false,
+        "incompleteRetrievalDebugObserved": false
+      },
+      "timing": {
+        "serverElapsedMs": 277.0585000000001,
+        "httpElapsedMs": 291.5825
+      }
+    }
+  ],
+  "originalV4": {
+    "fullSemanticPasses": 18,
+    "earlyObservationGate": "2/3",
+    "preserved": true
+  },
+  "limitations": "The exact known D16 question informed the fix. HTTP evidence establishes the saved early-gate response; mocked real-service call counters separately establish zero cache, embedding, query or provider operations. This rerun does not change the original v4 score or routing diagnostic."
+}

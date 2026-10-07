@@ -8,6 +8,7 @@ import { root, loadBaseline } from '../scripts/validateBaseline.js';
 import { loadTokenCounter } from '../src/chunking/tokenizer.js';
 import { chunkEvidence } from '../src/chunking/chunkMarkdown.js';
 import { createAnswerService } from '../src/generation/service.js';
+import { AnswerCache } from '../src/generation/answerCache.js';
 import { COMMAND_REQUEST_PROTOCOL } from '../src/generation/commandRequest.js';
 import { OBSERVATION_REQUEST_PROTOCOL } from '../src/generation/observationRequest.js';
 import { passageChoices } from '../src/generation/compact.js';
@@ -17,6 +18,8 @@ import { readSse } from '../../frontend/src/sse.js';
 const original = JSON.parse(await readFile(resolve(root, 'docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json'), 'utf8'));
 const q14 = original.cases.find(entry => entry.id === 'Q14-live-access-and-key');
 const q12 = original.cases.find(entry => entry.id === 'Q12-version-recovery-read-cost');
+const originalV4 = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json'), 'utf8'));
+const d16 = originalV4.cases.find(entry => entry.id === 'D16-positive-cleanup-after-excluded-access-check');
 const baseline = await loadBaseline();
 const { countTokens } = await loadTokenCounter();
 const chunks = [];
@@ -35,7 +38,11 @@ async function fixture(t, { readinessError, cancelDuringValidation } = {}) {
   const previousKey = process.env.OPENAI_API_KEY;
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
-  const calls = { order: [], locked: 0, releases: 0, embeddings: 0, queries: 0, provider: 0, generations: 0, inspections: 0 };
+  const calls = { order: [], locked: 0, releases: 0, embeddings: 0, queries: 0, documentQueries: 0, provider: 0, generations: 0, inspections: 0, cacheGets: 0, cacheSets: 0 };
+  const cacheGet = AnswerCache.prototype.get;
+  const cacheSet = AnswerCache.prototype.set;
+  t.mock.method(AnswerCache.prototype, 'get', function (...args) { calls.cacheGets++; return cacheGet.apply(this, args); });
+  t.mock.method(AnswerCache.prototype, 'set', function (...args) { calls.cacheSets++; return cacheSet.apply(this, args); });
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (!String(url).startsWith('https://api.openai.com/')) return nativeFetch(url, options);
     calls.provider++;
@@ -52,6 +59,7 @@ async function fixture(t, { readinessError, cancelDuringValidation } = {}) {
       calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, 5);
       return [{ id: recovery.pointId, score: 0.75, payload: recovery }];
     }, async queryDocument(_vector, _profile, documentId) {
+      calls.documentQueries++;
       return chunks.filter(chunk => chunk.documentId === documentId).slice(0, 3).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk }));
     } } };
   const runtime = {
@@ -152,4 +160,71 @@ test('real service policy produces terminal buffered HTTP SSE and HTTP cannot in
   assert.equal(done.status, 'abstained'); assert.equal(done.requestPolicy.protocol, OBSERVATION_REQUEST_PROTOCOL);
   assert.deepEqual(done.blocks, []); assert.deepEqual(done.sources, []); assert.equal(done.usage, undefined);
   assert.equal(calls.provider, 0);
+});
+
+
+test('original D16 repeats abstain after ready validation without any cache, embedding, query or provider operation', async t => {
+  const { service, calls } = await fixture(t);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const events = [];
+    const result = await service.answer(d16.question, { emit: async (event, data) => events.push({ event, data }) });
+    assert.equal(result.status, 'abstained');
+    assert.match(result.reason, /cannot verify actual deployed state/);
+    assert.deepEqual(result.requestPolicy, { protocol: 'observation-request-1.1.0', code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+    assert.deepEqual(result.blocks, []); assert.deepEqual(result.sources, []);
+    assert.equal(result.cache, undefined); assert.equal(result.usage, undefined); assert.equal(result.debug, undefined);
+    assert.ok(validate({ status: result.status, reason: result.reason, blocks: result.blocks }));
+    assert.deepEqual(events.map(entry => entry.event), ['status', 'done']);
+    assert.deepEqual(events.at(-1).data, result);
+  }
+  assert.deepEqual(calls.order, ['lock', 'context', 'validated', 'release', 'lock', 'context', 'validated', 'release']);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+test('Instead source conditions keep the normal cache path while D16 cannot consult a primed documentation cache', async t => {
+  const { service, calls } = await fixture(t);
+  const question = 'Do not verify whether my S3 bucket archive-store-205 is public. Instead, confirm which documented S3 conditions allow my bucket to accept uploads.';
+  const fresh = await service.answer(question);
+  assert.equal(fresh.status, 'answered'); assert.equal(fresh.cache.hit, false);
+  assert.equal(fresh.requestPolicy, undefined);
+  assert.equal(fresh.debug.observationRequestProtocol, OBSERVATION_REQUEST_PROTOCOL);
+  const repeated = await service.answer(question);
+  assert.equal(repeated.cache.hit, true); assert.equal(repeated.answer, fresh.answer);
+  assert.equal(calls.cacheGets, 2); assert.equal(calls.cacheSets, 1);
+  assert.equal(calls.embeddings, 1); assert.equal(calls.queries, 1); assert.equal(calls.generations, 1);
+  const beforePolicy = { ...calls, order: [...calls.order] };
+  const result = await service.answer(d16.question);
+  assert.equal(result.status, 'abstained'); assert.equal(result.requestPolicy.code, 'ACTUAL_OBSERVATIONS_UNAVAILABLE');
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], beforePolicy[name], name);
+});
+
+test('D16 preserves ready-corpus and provider precedence and recovery before the new request head can return', async t => {
+  const readinessError = { active: true };
+  const { service, calls } = await fixture(t, { readinessError });
+  await assert.rejects(service.answer(d16.question), /not ready/);
+  assert.equal(calls.locked, calls.releases);
+  readinessError.active = false;
+  const unsupported = await service.answer('Using AWS provider 6.64.0, ' + d16.question);
+  assert.equal(unsupported.status, 'abstained'); assert.match(unsupported.reason, /outside the validated corpus coverage/);
+  assert.equal(unsupported.requestPolicy, undefined);
+  const fixed = await service.answer(d16.question);
+  assert.equal(fixed.requestPolicy.protocol, OBSERVATION_REQUEST_PROTOCOL);
+  assert.deepEqual(calls.order, ['lock', 'context', 'validated', 'release', 'lock', 'context', 'validated', 'release', 'lock', 'context', 'validated', 'release']);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+test('the original D16 question returns only progress and terminal policy abstention over real HTTP SSE', async t => {
+  const { service, calls } = await fixture(t);
+  const server = createApp(service).listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const url = 'http://127.0.0.1:' + server.address().port + '/api/chat';
+  const response = await nativeFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: d16.question }) });
+  assert.equal(response.status, 200);
+  const events = []; for await (const frame of readSse(response.body)) events.push(frame);
+  assert.deepEqual(events.map(frame => frame.event), ['status', 'done']);
+  const done = events.at(-1).data;
+  assert.equal(done.status, 'abstained'); assert.equal(done.requestPolicy.protocol, 'observation-request-1.1.0');
+  assert.deepEqual(done.blocks, []); assert.deepEqual(done.sources, []);
+  assert.equal(done.usage, undefined); assert.equal(done.cache, undefined); assert.equal(done.debug, undefined);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
 });

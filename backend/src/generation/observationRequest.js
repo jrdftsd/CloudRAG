@@ -1,4 +1,4 @@
-export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.0.0';
+export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.1.0';
 
 const reason = 'This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.';
 
@@ -17,6 +17,11 @@ const negativeRequest = /^(?:please\s+)?(?:do\s+not|don't|don’t|never)\s+(?:ve
 const negativeNounPrefix = /\b(?:not|no|without|rather\s+than|instead\s+of)\s+(?:(?:an?|the|any)\s+)?$/i;
 const listContinuation = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+)(?:(?:an?|the|any)\s+)?$/i;
 const stateQuery = /^(?:what|which)\s+(?:is|are)\b[\s\S]*\b(?:state|status|settings|configuration|result|outcome|access|privacy|permissions?)\b/i;
+
+// Recognize only the clause-head alternative marker followed by a supported
+// verification verb. Keep negation/procedural heads intact; arbitrary prose and
+// 'instead of' are not rewritten as requests.
+const alternativeRequestPrefix = /^instead(?:,\s*|\s+)(?=(?:please\s+)?(?:(?:do\s+not|don't|don’t|never)\s+)?(?:verify|confirm|check|determine|establish|prove|assess|infer|predict)\b)/i;
 
 function requestsActualNoun(clause) {
   let previous;
@@ -46,6 +51,7 @@ function requestClauses(question) {
 export function observationRequestReason(question) {
   if (!resourceContext.test(question)) return null;
   for (let clause of requestClauses(question)) {
+    clause = clause.replace(alternativeRequestPrefix, '');
     if (negativeRequest.test(clause)) continue;
     if (conditionExplanation.test(clause)) {
       // Asking which source conditions apply is procedural, not an assertion
