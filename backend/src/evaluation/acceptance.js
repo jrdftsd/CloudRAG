@@ -3,11 +3,14 @@ import { resolve, relative, isAbsolute } from 'node:path';
 import { root, hash, loadBaseline, validateBaseline, loadValidators, selectEvidence } from '../../scripts/validateBaseline.js';
 import { isDeepStrictEqual } from 'node:util';
 import { profileFingerprint } from '../chunking/identity.js';
-import { HOSTED_SYSTEM } from '../generation/grounding.js';
+import { SYSTEM, HOSTED_SYSTEM } from '../generation/grounding.js';
 import { SELECTION_PROTOCOL } from '../generation/compact.js';
 import { ANSWER_CONTEXT_PROTOCOL } from '../generation/answerContext.js';
 import { COMMAND_REQUEST_PROTOCOL } from '../generation/commandRequest.js';
 import { OBSERVATION_REQUEST_PROTOCOL } from '../generation/observationRequest.js';
+
+import { V7_BASE_COMMIT, V7_PREPARED_ON, V7_PROTOCOLS, V7_PREPARATION_PATHS, V7_PREFLIGHT_PATH,
+  v7RequiredPaths, v7DevelopmentQuestionHistory, validateV7Composition, validateV7Preflight, verifyV7CandidateFiles, verifyV7AgentAPreparation, reserveV7Capture } from './acceptanceV7.js';
 
 export const ACCEPTANCE_SET_PATH = 'evaluation/answer-acceptance-v1.json';
 export const ACCEPTANCE_LOCK_PATH = 'evaluation/answer-acceptance-v1.lock.json';
@@ -160,8 +163,11 @@ const V6_FROZEN_PATHS = [...V5_FROZEN_PATHS,
   'docs/requested-document-context-regression-2026-10-08-1.json',
   'docs/requested-document-context-regression-grades-2026-10-08.json',
 ];
-const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6']);
+const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6', 'answer-acceptance-v7']);
 const ACCEPTANCE_SETS = Object.freeze({
+  'answer-acceptance-v7': Object.freeze({ setPath: 'evaluation/answer-acceptance-v7.json', lockPath: 'evaluation/answer-acceptance-v7.lock.json',
+    rubricPath: 'docs/answer-quality-acceptance-v7.md', preparationLabel: 'preparation-v7', preparedOn: V7_PREPARED_ON,
+    ...V7_PROTOCOLS, priorSetPaths: Array.from({ length: 6 }, (_, index) => `evaluation/answer-acceptance-v${index + 1}.json`), historicalPaths: [] }),
   'answer-acceptance-v1': Object.freeze({ setPath: ACCEPTANCE_SET_PATH, lockPath: ACCEPTANCE_LOCK_PATH,
     rubricPath: 'docs/answer-quality-acceptance.md', preparationLabel: 'preparation-v1', preparedOn: '2026-10-03',
     answerProtocol: 'source-selections-1.1.0', priorSetPaths: [], historicalPaths: [] }),
@@ -193,7 +199,7 @@ const ACCEPTANCE_SETS = Object.freeze({
     historicalPaths: [...HISTORICAL_ACCEPTANCE_PATHS, ...HISTORICAL_V2_PATHS, ...HISTORICAL_V3_PATHS, ...HISTORICAL_SYNTHETIC_PATHS, ...HISTORICAL_V4_PATHS, ...HISTORICAL_V5_PATHS] }),
 });
 function acceptanceSet(setId) {
-  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5 or v6 set.');
+  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5, v6 or v7 set.');
   return ACCEPTANCE_SETS[setId];
 }
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -227,6 +233,10 @@ export async function acceptanceQuestionHistory(setId, baseline) {
   if (selected.answerContextProtocol) developmentQuestions.push(...baseline.benchmark.questions.map(entry => entry.question));
   if (HTTP_CAPTURE_SETS.has(setId)) developmentQuestions.push(...(await readJson(resolve(root, SYNTHETIC_SET_PATH))).cases
     .filter(entry => entry.kind === 'question').map(entry => entry.input.question));
+  if (setId === 'answer-acceptance-v7') {
+    const normalizedPrior = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
+    developmentQuestions.push(...(await v7DevelopmentQuestionHistory()).filter(question => !normalizedPrior.has(normalizedQuestion(question))));
+  }
   return { developmentQuestions, priorAcceptanceQuestions };
 }
 
@@ -257,18 +267,20 @@ export function validateAcceptanceSpec(spec, { evidenceIds = [], developmentQues
       criteria.add(criterion.id);
     }
   }
+  if (setId === 'answer-acceptance-v7') validateV7Composition(spec);
   return { cases: ids.size, criteria: criteria.size };
 }
 
 function frozenPath(rootDirectory, path, lockPath) {
   const privateDirectories = new Set(['node_modules', '.local', '.git', '.aws', '.codex', '.agents', '.scratch', 'secrets', 'credentials']);
   const parts = typeof path === 'string' ? path.toLowerCase().split('/') : [];
-  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json'].includes(lockPath);
+  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json', 'evaluation/answer-acceptance-v7.lock.json'].includes(lockPath);
   const attributes = v4 && ['.gitattributes', 'frontend/.gitattributes'].includes(path);
   const publicRoot = parts.length > 1 && ['config', 'data', 'docs', 'evaluation', 'backend',
     ...(v4 ? ['frontend'] : [])].includes(parts[0]);
   const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '');
   const extension = /\.(?:json|js|md|yaml|yml|txt|hcl)$/i.test(path ?? '') ||
+    (lockPath === 'evaluation/answer-acceptance-v7.lock.json' && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
     (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? ''));
   if (!nonempty(path) || (!publicRoot && !publicPackage && !attributes) || (!extension && !attributes) ||
       path.includes('\\') || path.includes(':') || isAbsolute(path) || parts.some(part => !part || (part.startsWith('.') && !(attributes && part === '.gitattributes'))) ||
@@ -301,8 +313,9 @@ export async function verifyFrozenFiles(lock, { rootDirectory = root, requiredPa
   return snapshots;
 }
 
-export async function acceptanceRequiredPaths(setId = 'answer-acceptance-v1', { baseline } = {}) {
+export async function acceptanceRequiredPaths(setId = 'answer-acceptance-v1', { baseline, candidateCommit } = {}) {
   const selected = acceptanceSet(setId);
+  if (setId === 'answer-acceptance-v7') return v7RequiredPaths({ candidateCommit });
   const requiredPaths = [selected.setPath, selected.rubricPath, ...SHARED_FROZEN_PATHS,
     ...(setId !== 'answer-acceptance-v1' ? [`evaluation/${setId}-review-template.json`, ...selected.historicalPaths] : []),
     ...(setId === 'answer-acceptance-v3' ? ['backend/src/generation/answerContext.js',
@@ -325,10 +338,10 @@ export async function acceptanceRequiredPaths(setId = 'answer-acceptance-v1', { 
 
 export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   const selected = acceptanceSet(setId);
-  const requiredPaths = await acceptanceRequiredPaths(setId);
   const setBytes = await readFile(resolve(root, selected.setPath));
   const lockBytes = await readFile(resolve(root, selected.lockPath));
   const spec = JSON.parse(setBytes), lock = JSON.parse(lockBytes);
+  const requiredPaths = await acceptanceRequiredPaths(setId, { candidateCommit: lock.candidateCommit });
   const snapshots = await verifyFrozenFiles(lock, { requiredPaths, setId });
   if (hash(setBytes) !== lock.files.find(entry => entry.path === selected.setPath).sha256) throw new Error('Frozen set changed during verification.');
   const baseline = await loadBaseline();
@@ -337,8 +350,29 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   const summary = validateAcceptanceSpec(spec, { evidenceIds: baseline.registry.evidence.map(entry => entry.evidenceId),
     developmentQuestions, priorAcceptanceQuestions, setId });
   const profile = await readJson(resolve(root, ACCEPTANCE_PROFILE_PATH));
-  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== '3.1.0' || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
+  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== (setId === 'answer-acceptance-v7' ? '3.3.0' : '3.1.0') || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
   const protocolIdentity = acceptanceProtocolIdentity(setId);
+  let v7Identity = {};
+  if (setId === 'answer-acceptance-v7') {
+    const candidate = await verifyV7CandidateFiles(lock.candidateCommit);
+    if (lock.candidateBaseCommit !== V7_BASE_COMMIT || !isDeepStrictEqual(candidate.files, lock.files)
+        || lock.candidateTree !== candidate.candidateTree || lock.candidateBaseTree !== candidate.candidateBaseTree) {
+      throw new Error('V7 frozen candidate commit/inventory binding changed.');
+    }
+    const preparationFiles = await Promise.all(V7_PREPARATION_PATHS.map(async path => ({ path, sha256: hash(await readFile(resolve(root, path))) })));
+    const preflight = await readJson(resolve(root, V7_PREFLIGHT_PATH));
+    validateV7Preflight(preflight, spec, preparationFiles);
+    if (lock.agentAPreparationCommit !== preflight.agentAPreparationCommit || lock.sourcePreflightSha256 !== hash(await readFile(resolve(root, V7_PREFLIGHT_PATH)))
+        || !isDeepStrictEqual(lock.protocols, protocolIdentity)) throw new Error('V7 source-preflight/protocol binding changed.');
+    verifyV7AgentAPreparation(preflight.agentAPreparationCommit, lock.candidateCommit);
+    const localProfile = await readJson(resolve(root, 'config/generation.local.json'));
+    if (localProfile.promptVersion !== '3.1.0') throw new Error('V7 requires the corrected local prompt identity.');
+    v7Identity = { candidateBaseCommit: candidate.candidateBaseCommit, candidateBaseTree: candidate.candidateBaseTree,
+      candidateCommit: candidate.candidateCommit, candidateTree: candidate.candidateTree,
+      profileSha256: hash(await readFile(resolve(root, ACCEPTANCE_PROFILE_PATH))),
+      localPromptVersion: localProfile.promptVersion, localPromptSha256: hash(SYSTEM),
+      localGenerationModel: localProfile.model, localGenerationModelDigest: localProfile.modelDigest };
+  }
   const labels = new Set(spec.cases.flatMap(entry => entry.requiredEvidence));
   const goldEvidence = [];
   for (const evidence of baseline.registry.evidence.filter(entry => labels.has(entry.evidenceId))) {
@@ -351,7 +385,7 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   }
   const identity = { setId: spec.setId, setSha256: hash(setBytes), freezeSha256: hash(lockBytes),
     provider: profile.provider, model: profile.model, promptVersion: profile.promptVersion,
-    promptSha256: hash(HOSTED_SYSTEM), ...protocolIdentity, topK: profile.topK,
+    promptSha256: hash(HOSTED_SYSTEM), ...protocolIdentity, ...v7Identity, topK: profile.topK,
     inputBudgetMethod: profile.inputBudgetMethod, contextTokens: profile.contextTokens, maxOutputTokens: profile.maxOutputTokens,
     corpusVersion: baseline.manifest.corpusVersion, embeddingConfigId: profileFingerprint(baseline.config),
     embeddingModel: baseline.config.model, embeddingModelDigest: baseline.config.modelDigest,
@@ -502,6 +536,7 @@ export async function captureAcceptanceSequence(spec, { transport, validators, r
 
 async function captureAcceptanceHttp(label, setId) {
   const verified = await verifyAcceptance(setId);
+  if (setId === 'answer-acceptance-v7') await reserveV7Capture(verified.identity, label);
   const directory = await reserveAcceptanceRun(label), caseDirectory = resolve(directory, 'cases');
   await mkdir(caseDirectory);
   await writeNewJson(resolve(directory, 'packet.json'), packet(verified));
@@ -601,12 +636,12 @@ export async function captureAcceptance(label, setId = 'answer-acceptance-v1') {
 
 export function parseAcceptanceArguments(arguments_) {
   const args = [...arguments_];
-  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6' };
+  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6', '--v7': 'answer-acceptance-v7' };
   const setId = Object.hasOwn(flagSets, args[0]) ? flagSets[args.shift()] : 'answer-acceptance-v1';
   const [command, label, ...extra] = args;
   if (extra.length || !['verify', 'prepare', 'capture'].includes(command) || (command !== 'capture' && label !== undefined) ||
       (command === 'capture' && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(label ?? ''))) {
-    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
+    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] or --v7 before verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
   }
   return { command, label, setId };
 }
