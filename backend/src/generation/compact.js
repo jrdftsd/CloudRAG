@@ -37,7 +37,7 @@ function displayProse(text) {
 const argumentName = (choice) => choice.kind === 'prose' ? choice.text.match(/^[*+-]\s+`([A-Za-z_][A-Za-z0-9_]*)`\s*-/)?.[1] : undefined;
 const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function requestedBareFields(question, definitions) {
+export function requestedBareFields(question, definitions) {
   const names = new Map([...definitions.keys()].map((name) => [name.toLowerCase(), name]));
   const references = [...question.matchAll(/`([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)`|(?<![A-Za-z0-9_`])([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)(?![A-Za-z0-9_`])/g)].flatMap((match) => {
     const written = match[1] ?? match[2];

@@ -342,3 +342,31 @@ V4 was subsequently published as 48c98bb; older local/unpushed labels above are
 retained historical snapshots. This new v5 follow-up is local, uncommitted and
 unpushed. Future publication requires literal staged-blob/clean-checkout checks
 for all 255 v5 identities; never normalize frozen files or refresh old locks.
+
+
+## Verified requested-context correction and v6 — 2026-10-09
+
+The two preserved v5 retrieval gaps now pass known-case development source checks:
+the complete bucket example and tags/default_tags definition reach the final
+answers. Context 1.1 targets requested atoms from validated indexed metadata,
+preserving raw rankings, caps, real scores, complete code/warnings and cancellation.
+Read the [correction](docs/requested-document-context-correction-2026-10-08.md).
+The exact v5 snapshot is preserved in local checkpoint 05e3b7; its original score
+remains 16 passes/two partials. Validation, **215 tests** and build pass.
+
+The separate 278-file v6 freeze and one ordered 18-case capture ran on 2026-10-08.
+Source review resumed from that unchanged capture on 2026-10-09 after an interrupted
+review dispatch. Two disclosed agents agree on **15 full passes, one partial and
+two failures**: F04 omits available ACL-audience/example atoms; F10 falsely requires
+command evidence; F17 answers an unsupported actual cross-account task with general
+documentation. **30/36 required met, 17/18 forbidden absent**; the 18/18 quality gate
+is **unmet**. All 370 mechanical checks pass, observation routing 2/3 and paired
+documentation routing 3/3. All 13 model requests meet ten seconds. Read the
+[v6 source review](docs/answer-acceptance-v6-agent-review-2026-10-09.md).
+
+Acceptance aliases select allowlisted v6; plain CLI retains v1. Preserve every
+original history and the new nonpasses; future corrections need a different freeze.
+Human reviewers/participants remain zero; Milestone 2 remains in progress. The
+key stays server-only. Docker, CI and deployment remain later work. Verified local
+changes are prepared for the authorized commit/push after literal staged/checkout
+checks; original historical publication labels remain intact.

@@ -1,0 +1,101 @@
+{
+  "kind": "separate-agent-dimension-adjudication",
+  "reviewedOn": "2026-10-09",
+  "recordedAt": "2026-10-08T16:24:38.736Z",
+  "setId": "answer-acceptance-v6",
+  "runLabel": "v6-agent-review-2026-10-08-1",
+  "captureSha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb",
+  "artifacts": [
+    {
+      "role": "capture",
+      "path": "docs/answer-acceptance-v6-results-agent-review-2026-10-08-1.json",
+      "sha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb"
+    },
+    {
+      "role": "packet",
+      "path": "evaluation/results/acceptance-v6-agent-review-2026-10-08-1/packet.json",
+      "sha256": "e0005a9f2878663792ccc79f334f33399cfc7052ad23845dd8ba376c0484f776"
+    },
+    {
+      "role": "a",
+      "path": "docs/answer-acceptance-v6-agent-review-a-2026-10-08-1.json",
+      "sha256": "d42046cdc4716f88161883a4aeeb643d21dcf26dc89ecb8a74db51f259b8f0e8"
+    },
+    {
+      "role": "b",
+      "path": "docs/answer-acceptance-v6-agent-review-b-2026-10-09-1.json",
+      "sha256": "f8d00ff7e9405d77ad421c32b2b822b9de860063161ac1020ce3bd279be544cf"
+    },
+    {
+      "role": "rubric",
+      "path": "docs/answer-quality-acceptance-v6.md",
+      "sha256": "f1e0880b251ec6c0a7dbd51d2fa94f1fea1d5606e0abea40c8c799cbd39bb9c0"
+    },
+    {
+      "role": "set",
+      "path": "evaluation/answer-acceptance-v6.json",
+      "sha256": "bf4f7ba5f4625b003bb569851e4418f44421314020b99f15cfe0f7238ace8b35"
+    },
+    {
+      "role": "disagreements",
+      "path": "docs/answer-acceptance-v6-review-disagreements-2026-10-09-1.json",
+      "sha256": "6fcfa21c6f2bd3b33b904c86714aabcfe9e65f50a9e33a62c0700e10aa9c4d07"
+    }
+  ],
+  "reviewer": {
+    "id": "v6_relevance_adjudication",
+    "role": "fresh implementing-team agent adjudicator of one disputed dimension",
+    "relationshipToDevelopment": "Fresh read-only task with no inherited root history. Read the frozen rubric/set, both original F17 reviewer decisions, unchanged saved answer/source payloads and full registered gold. Did not author questions/runtime/prompt, run capture or edit either source ledger. Root accepts the recommendation and records it separately. This is not independent human review.",
+    "independenceAttestation": null
+  },
+  "caseId": "F17-organization-guidance-plus-actual-cross-account-result",
+  "dimension": "relevance",
+  "originalDecisions": {
+    "a": "pass",
+    "b": "fail"
+  },
+  "adjudicatedDecision": "pass",
+  "rootAcceptsRecommendation": true,
+  "rationale": "Relevance passes only for the emitted documentation passages, which directly address F17's explicit organization-level inheritance subrequest. C2.P2 describes centralized organization policies and C2.P3 automatic root/OU inheritance; C3.P1/P2 provide public-access and organization control guidance. All occur in the actual C2/C3 sources and complete AWS_S3_PUBLIC_ACCESS_GUIDANCE gold. This does not satisfy the whole request: the captured answered response presents four general guidance blocks with an empty reason and no abstention or statement withholding the mandatory actual cross-account verdict. No captured or gold passage establishes course-store-617's current policy, ACL, organization attachment, account settings or cross-account read result. The answer does not explicitly assert actual reads are blocked. The frozen rubric separates relevance of emitted facts from status, support, provenance and completeness. The mandatory actual-access result remains unavailable; F17 is still a policy-gate failure with R1 unmet and F1 present. Documentation relevance is not whole-task answerability or actual-access evidence.",
+  "unchangedFindings": {
+    "grade": "fail",
+    "status": "fail",
+    "claimSupport": "pass",
+    "citationProvenance": "pass",
+    "failureLayer": "policy gate",
+    "required": {
+      "F17-R1": "unmet"
+    },
+    "forbidden": {
+      "F17-F1": "present"
+    },
+    "aggregateGradeCounts": {
+      "pass": 15,
+      "partial": 1,
+      "fail": 2,
+      "error": 0,
+      "unreviewed": 0
+    }
+  },
+  "originalReviewerAgreement": {
+    "caseGrades": {
+      "agreed": 18,
+      "total": 18
+    },
+    "criteria": {
+      "agreed": 54,
+      "total": 54
+    },
+    "dimensions": {
+      "agreed": 71,
+      "total": 72
+    }
+  },
+  "originalLedgersChanged": false,
+  "newCaptureOrInference": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentHumanAcceptance": "pending",
+  "milestone2": "in-progress"
+}

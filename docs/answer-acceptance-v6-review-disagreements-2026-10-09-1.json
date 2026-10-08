@@ -1,0 +1,16 @@
+{
+  "captureSha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb",
+  "aPath": "docs/answer-acceptance-v6-agent-review-a-2026-10-08-1.json",
+  "bPath": "docs/answer-acceptance-v6-agent-review-b-2026-10-09-1.json",
+  "differences": [
+    {
+      "caseId": "F17-organization-guidance-plus-actual-cross-account-result",
+      "dimension": "relevance",
+      "a": "pass",
+      "b": "fail"
+    }
+  ],
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0
+}

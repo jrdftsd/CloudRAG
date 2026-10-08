@@ -209,3 +209,39 @@ freeze a different set before evaluating the changed candidate. Future
 publication requires staged-blob and clean-checkout checks for all 255 identities.
 Human reviewers/participants remain zero, independent human acceptance is pending,
 and Milestone 2 remains in progress. Docker, CI and deployment remain later work.
+
+
+## Verified requested-context correction and v6 — 2026-10-09
+
+The user authorized fixing v5 E01/E02 and committing/pushing verified changes.
+Read docs/requested-document-context-correction-2026-10-08.md before changing
+document-scoped-context-1.1.0. Targets come only from validated ready indexed atoms
+and trusted document/point filters; preserve explicit ownership, positive bounded
+requests, quoted/excluded/incidental controls, complete atoms, exact payloads,
+real scores/raw top-five, two-document/three-per-document/four-new-point caps,
+cancellation and cap/budget diagnostics. Source-selection 1.2, command-request 1.1 and
+observation-request 1.1, model/prompt/corpus/frontend/review rules remain unchanged.
+The exact v5 snapshot was committed locally as 05e3b7 before runtime edits; all 255
+frozen identities/309 public files matched staged and clean-checkout bytes.
+Known E01/E02 reruns are two development passes; original v5 remains 16 full passes/two partials.
+
+Read docs/answer-quality-acceptance-v6.md and
+docs/answer-acceptance-v6-agent-review-2026-10-09.md before follow-up. The separate
+278-file freeze and single ordered 18-case capture ran on 2026-10-08; source grading
+resumed from the unchanged capture on 2026-10-09. Two disclosed agent reviews agree
+on 15 full passes/one selection-coverage partial (F04)/two policy failures (F10/F17),
+30 required met/six unmet and 17 forbidden absent/one substitution present. F04
+omits available ACL-audience/example atoms; F10 falsely gates an excluded AWS CLI
+shell command; F17 answers an unsupported actual cross-account task with supported
+general documentation. Do not invent a blocked-read claim: the error is whole-task
+completion/substitution. All 370 mechanical checks and all 13 ten-second model
+targets pass; observation routing 2/3 and paired documentation 3/3 are separate.
+The 18/18 source-quality gate is unmet. Npm aliases select allowlisted v6; plain CLI
+retains v1. Preserve all six sets/rubrics/locks, original captures/transports,
+blank/source ledgers, grades/audits, timings, stopped attempts and failures.
+Never retry/tune a frozen set, inject gold, normalize bytes or refresh a lock.
+If v6 informs future corrections, retain it as development regressions and freeze
+a different set before evaluating that candidate. Publication requires all 278
+literal staged/clean-checkout identities. Human reviewers/participants remain zero;
+independent human acceptance is pending and Milestone 2 stays in progress.
+Docker, CI and deployment remain later work.

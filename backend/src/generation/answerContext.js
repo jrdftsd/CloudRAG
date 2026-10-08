@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
+import { requestedContextAtoms } from './answerContextTargets.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.0.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.1.0';
 const CAPS = Object.freeze({ documents: 2, pointsPerDocument: 3, newPoints: 4 });
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -48,6 +49,7 @@ function validatePoint(point, catalog) {
 /** Answer-only routing. Raw search results and benchmark ranking stay intact. */
 export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, signal }) {
   signal?.throwIfAborted();
+  if (!Array.isArray(rawPoints) || rawPoints.length > 5) throw new Error('Answer context raw query exceeded its point limit.');
   const catalog = new Map(ctx.chunks.map((chunk) => [chunk.pointId, chunk]));
   const raw = new Map();
   for (const point of rawPoints) { validatePoint(point, catalog); if (!raw.has(point.id)) raw.set(point.id, point); }
@@ -55,22 +57,59 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
   const selected = requested.filter((request) => request.selected);
   const additions = new Map();
   const queries = [];
+  const targetedQueries = [];
   const omitted = [];
   const priority = [];
+  const requestedAtoms = requestedContextAtoms(question, ctx.chunks, requested);
+  const usedByDocument = new Map();
+  const omit = (pointId, documentId, reason) => {
+    if (!omitted.some((entry) => entry.pointId === pointId && entry.reason === reason)) omitted.push({ pointId, documentId, reason });
+  };
+  // Reserve both caps for requested atoms in all selected documents before any
+  // similarity-only addition can consume the remaining global point budget.
+  for (const request of requested) {
+    const ids = [...new Set(requestedAtoms.filter((atom) => atom.documentId === request.documentId).flatMap((atom) => atom.pointIds))];
+    if (!request.selected) { for (const id of ids) if (!raw.has(id)) omit(id, request.documentId, 'document-cap'); continue; }
+    const pointIds = [];
+    for (const id of ids) {
+      if (raw.has(id)) { priority.push(id); continue; }
+      if (pointIds.length >= CAPS.pointsPerDocument) omit(id, request.documentId, 'document-point-cap');
+      else if (additions.size + pointIds.length >= CAPS.newPoints) omit(id, request.documentId, 'supplement-point-cap');
+      else pointIds.push(id);
+    }
+    usedByDocument.set(request.documentId, pointIds.length);
+    if (!pointIds.length) continue;
+    signal?.throwIfAborted();
+    const fetched = await ctx.store.queryDocument(vector, ctx.expected.embeddingConfigId, request.documentId, pointIds.length, { signal, pointIds });
+    signal?.throwIfAborted();
+    if (!Array.isArray(fetched) || fetched.length !== pointIds.length) throw new Error('Answer context targeted query is missing requested points.');
+    const found = new Map();
+    for (const point of fetched) {
+      validatePoint(point, catalog);
+      if (point.payload.documentId !== request.documentId || !pointIds.includes(point.id)) throw new Error('Answer context targeted query returned an unexpected point.');
+      if (found.has(point.id)) throw new Error('Answer context targeted query returned duplicate points.');
+      found.set(point.id, point);
+    }
+    if (pointIds.some((id) => !found.has(id))) throw new Error('Answer context targeted query is missing requested points.');
+    targetedQueries.push({ documentId: request.documentId, pointIds, rankings: fetched.map((point) => ({ pointId: point.id, score: point.score, evidenceId: point.payload.evidenceId })) });
+    for (const id of pointIds) { additions.set(id, found.get(id)); priority.push(id); }
+  }
   for (const request of selected) {
+    const limit = CAPS.pointsPerDocument - (usedByDocument.get(request.documentId) ?? 0);
+    if (!limit) { for (const point of raw.values()) if (point.payload.documentId === request.documentId) priority.push(point.id); continue; }
     signal?.throwIfAborted();
-    const fetched = await ctx.store.queryDocument(vector, ctx.expected.embeddingConfigId, request.documentId, CAPS.pointsPerDocument, { signal });
+    const fetched = await ctx.store.queryDocument(vector, ctx.expected.embeddingConfigId, request.documentId, limit, { signal });
     signal?.throwIfAborted();
-    if (!Array.isArray(fetched) || fetched.length > CAPS.pointsPerDocument) throw new Error('Answer context query exceeded its point limit.');
+    if (!Array.isArray(fetched) || fetched.length > limit) throw new Error('Answer context query exceeded its point limit.');
     for (const point of fetched) {
       validatePoint(point, catalog);
       if (point.payload.documentId !== request.documentId) throw new Error('Answer context query returned a different document.');
     }
-    queries.push({ documentId: request.documentId, alias: request.alias, reason: request.reason, rankings: fetched.map((point) => ({ pointId: point.id, score: point.score, evidenceId: point.payload.evidenceId })) });
+    queries.push({ documentId: request.documentId, alias: request.alias, reason: request.reason, limit, rankings: fetched.map((point) => ({ pointId: point.id, score: point.score, evidenceId: point.payload.evidenceId })) });
     for (const point of fetched) {
       if (raw.has(point.id) || additions.has(point.id)) priority.push(point.id);
       else if (additions.size < CAPS.newPoints) { additions.set(point.id, point); priority.push(point.id); }
-      else omitted.push({ pointId: point.id, documentId: request.documentId, reason: 'supplement-point-cap' });
+      else omit(point.id, request.documentId, 'supplement-point-cap');
     }
     // An explicit document stays ahead of unrelated raw candidates even if an
     // original point from it did not appear in the bounded supplemental query.
@@ -85,13 +124,16 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
       protocol: ANSWER_CONTEXT_PROTOCOL,
       caps: { ...CAPS },
       requestedDocuments: requested,
+      requestedAtoms: requestedAtoms.map((atom) => ({ ...atom, selectedPointIds: atom.pointIds.filter((id) => raw.has(id) || additions.has(id)), omittedPointIds: atom.pointIds.filter((id) => !raw.has(id) && !additions.has(id)) })),
+      targetedQueries,
       queries,
       addedPointIds: [...additions.keys()],
       omittedSupplementPointIds: omitted.map((point) => point.pointId),
       omittedSupplements: omitted,
       sourceOrigins: points.map((point) => {
         const request = selected.find((entry) => entry.documentId === point.payload.documentId);
-        return { pointId: point.id, origin: raw.has(point.id) ? 'raw' : 'supplement', documentId: point.payload.documentId, reason: request?.reason ?? 'raw-top-k', ...(request ? { alias: request.alias } : {}) };
+        const atoms = requestedAtoms.filter((atom) => atom.pointIds.includes(point.id));
+        return { pointId: point.id, origin: raw.has(point.id) ? 'raw' : 'supplement', documentId: point.payload.documentId, reason: atoms.length ? 'requested-indexed-atom' : request?.reason ?? 'raw-top-k', ...(request ? { alias: request.alias } : {}), ...(atoms.length ? { targetKinds: [...new Set(atoms.map((atom) => atom.kind))], targetNames: atoms.map((atom) => atom.name) } : {}) };
       }),
     },
   };

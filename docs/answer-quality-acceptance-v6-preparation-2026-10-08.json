@@ -1,0 +1,198 @@
+{
+  "kind": "v6-pre-evaluation-freeze-preparation",
+  "recordedAt": "2026-10-07T16:48:46.747Z",
+  "preparedOn": "2026-10-08",
+  "appCheckpoint": "05e3b764b0760d8a1e642aa56a2cd088c2f8074d",
+  "identity": {
+    "setId": "answer-acceptance-v6",
+    "setSha256": "bf4f7ba5f4625b003bb569851e4418f44421314020b99f15cfe0f7238ace8b35",
+    "freezeSha256": "023a899585e25c751da342e3300717fa572e3b8e740ab3769c34f8a8f82f62ce",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.1.0",
+    "promptSha256": "832aa0469909e50b0fde3a3fc4d2fbc6c4ce0ea158ac878b21180b6e087dab72",
+    "answerProtocol": "source-selections-1.2.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.1.0",
+    "observationRequestProtocol": "observation-request-1.1.0",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "frozenFiles": 278,
+  "cases": 18,
+  "answerableCases": 12,
+  "abstentionCases": 6,
+  "requiredCriteria": 36,
+  "forbiddenCriteria": 18,
+  "goldSections": 15,
+  "rubricSha256": "f1e0880b251ec6c0a7dbd51d2fa94f1fea1d5606e0abea40c8c799cbd39bb9c0",
+  "blankLedgerSha256": "b72b53664c9ec7c7fdbe2977b770dc619d60f0674babcca4c16c4f45191686e9",
+  "offlineChecks": [
+    {
+      "command": "npm run validate",
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    {
+      "command": "npm test",
+      "passed": true,
+      "tests": 215,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    },
+    {
+      "command": "git diff --check",
+      "passed": true
+    },
+    {
+      "command": "node backend/scripts/freezeAnswerAcceptanceV6.js",
+      "passed": true,
+      "frozenFiles": 278
+    },
+    {
+      "command": "npm run acceptance:prepare",
+      "passed": true,
+      "directory": "evaluation/results/acceptance-preparation-v6"
+    }
+  ],
+  "prefreezeReview": {
+    "authorship": "Separate implementing-team question author, runtime owner, workflow implementer, read-only source preflight and static reviewer. Root integrated and ran checks. No independent human authorship.",
+    "sourceReviewer": "acceptance_v6_source_preflight",
+    "sourceReview": "No source-grounded blockers; all18 questions/36 required/18 forbidden are defensible against complete registered gold, all15labels and eight source hashes match. Answerable complete-atom counts3,3,4,6,3,3,1,3,4,4,3,5; maxima310,997,361,353,482,253,1843,600,982,501,301,462.",
+    "relationshipDisclosure": "Source reviewer read v5 history but authored no questions/runtime/prompt and performed no candidate probes. Static reviewer inspected final runtime/workflow and general offline fixtures but authored no implementation. All are members of the implementing team; human independence is unset.",
+    "historicalQuestionReuse": {
+      "requiredPriorInputs": 90,
+      "requiredDevelopmentInputs": 57,
+      "requiredHistoryDistinctQuestions": 147,
+      "extendedAuthorScanDistinctQuestions": 147,
+      "overlappingV6Questions": 0,
+      "internalV6Duplicates": 0,
+      "limit": "Normalized string exclusion does not establish independent facts, statistically held-out data or unknown risks."
+    },
+    "corrections": "No candidate-question or criterion revision after the authored draft. General offline implementation review corrected incidental attribution, quoted document ownership and coordinated field ownership before freeze. Generic context targeting intentionally requires bounded complete/original/registered/source wording and never selects an unmatched titled substitute. No v6 runtime/guard/readiness/retrieval/model/capture probe preceded freeze.",
+    "authorDidNotProbeCandidateQuestions": true
+  },
+  "preservation": {
+    "committedBaselineFiles": 309,
+    "historicalArtifactsPreserved": true,
+    "historicalFileCount": 166,
+    "runtimeFilesChecked": 71,
+    "runtimeChanges": [
+      {
+        "path": "backend/src/generation/answerContext.js",
+        "beforeSha256": "51577c3bc2ce8fc25f58c77fc82472bc48e7a80496c0672a9cb0de987b850d93",
+        "afterSha256": "514ec00b1908f7f3a718494c337f78c30ff673caf9bbdd4df8d2fc29d263a271"
+      },
+      {
+        "path": "backend/src/generation/compact.js",
+        "beforeSha256": "617e23ac1018c23df7491996afa117919bbe17cc081158860ec746fca9ce7784",
+        "afterSha256": "4a11c4e8c82eeaee3a57ad810023501953ff4a93fd14ca8d0e8d8c7c6bdeed48"
+      },
+      {
+        "path": "backend/src/retrieval/qdrant.js",
+        "beforeSha256": "fc4a432b6d58720461d2d6dd6c18c0c2101600c157ffcb7a1356643bb368f91e",
+        "afterSha256": "7198339fac2ffe406ebba11d0d3360678561e60ca7a61f9557eebcaead9950a3"
+      }
+    ],
+    "runtimeAdditions": [
+      {
+        "path": "backend/src/generation/answerContextTargets.js",
+        "sha256": "385ac68b86bf37492ad6024ce4339a72426161f970b4b0285de8519c8cd23ba4"
+      }
+    ],
+    "intentionalOriginalChanges": [
+      {
+        "path": "backend/src/evaluation/acceptance.js",
+        "beforeSha256": "47ba1f7c318ad968f283b82d80f0b7a12d4d7cdc58355219b106e3af19e29e77",
+        "afterSha256": "949b9a2c1240f7f9238ebadb0260c74c1d1023b8c0d8b2345cd0d286e5efc4e0"
+      },
+      {
+        "path": "backend/src/generation/answerContext.js",
+        "beforeSha256": "51577c3bc2ce8fc25f58c77fc82472bc48e7a80496c0672a9cb0de987b850d93",
+        "afterSha256": "514ec00b1908f7f3a718494c337f78c30ff673caf9bbdd4df8d2fc29d263a271"
+      },
+      {
+        "path": "backend/src/generation/compact.js",
+        "beforeSha256": "617e23ac1018c23df7491996afa117919bbe17cc081158860ec746fca9ce7784",
+        "afterSha256": "4a11c4e8c82eeaee3a57ad810023501953ff4a93fd14ca8d0e8d8c7c6bdeed48"
+      },
+      {
+        "path": "backend/src/retrieval/qdrant.js",
+        "beforeSha256": "fc4a432b6d58720461d2d6dd6c18c0c2101600c157ffcb7a1356643bb368f91e",
+        "afterSha256": "7198339fac2ffe406ebba11d0d3360678561e60ca7a61f9557eebcaead9950a3"
+      },
+      {
+        "path": "backend/tests/acceptance.test.js",
+        "beforeSha256": "d9fdef26ec16431aafe35e8fe27c83ba0b93290d909b2c5cb3aa505c5a7ef951",
+        "afterSha256": "b0e5b61631dcbf7de034979a2905943bcba925efcefa3d2a5f03ab598b981d4b"
+      },
+      {
+        "path": "backend/tests/acceptanceV4.test.js",
+        "beforeSha256": "a54a0996e485616b1fd31cde0815b153b4f6998b458798dd4a1e1b0b111d4410",
+        "afterSha256": "6933c326a101347e8812e63f8e6ed012d5565b5e627f343a0b02bade4aa4b6d9"
+      },
+      {
+        "path": "backend/tests/acceptanceV5.test.js",
+        "beforeSha256": "4a832384f3f42dc9c5c11659c4c0c063a6b546df56deec9de751c8cdff74d157",
+        "afterSha256": "7135ae71c20ef4a6727736c0462332eca423e86dedffc51d2d468a2d5c126df3"
+      },
+      {
+        "path": "backend/tests/answerContext.test.js",
+        "beforeSha256": "fde7ca25cf779a2d60df3bffeca34711d5763c79b6be102b9d5c62460e6b8e89",
+        "afterSha256": "78e22c24dab1dcfcb66a13436c9478b953d4a9522a324b23c39705c6a0cb22f1"
+      },
+      {
+        "path": "backend/tests/documentQuery.test.js",
+        "beforeSha256": "ac5c1921339360c7ebce3195229c5c04329188ba2de422e8946afe36cb976e94",
+        "afterSha256": "8e86a3daf180e2f771952ced55d1cca665a07018088b02169ef5fcf07ad1cb26"
+      },
+      {
+        "path": "package.json",
+        "beforeSha256": "56181e897c1c54c8996f3c00a03d8c2ce7d511c62f0a85d2b4ae92574d8412c1",
+        "afterSha256": "7fee67e1d9f5f18abf86d1c9a513975b1f14257581e7730b96e4feb11263f5cd"
+      }
+    ],
+    "historicalLocksRefreshed": false,
+    "originalCapturesGradesAndFailuresPreserved": true,
+    "historicalVerifiers": "V1-v5 and synthetic retain original literal locks and reject changed runtime/workflow bytes."
+  },
+  "developmentOnly": {
+    "regression": {
+      "path": "docs/requested-document-context-regression-2026-10-08-1.json",
+      "sha256": "821f4d742eef4162c9dd6102264cd52124f89939fc2bb9ad803cd5fd2c9aabaf",
+      "gradesPath": "docs/requested-document-context-regression-grades-2026-10-08.json",
+      "gradesSha256": "ff3d69ad390ba8febab66e8174688ee21a5b39899af72b4f363cf828a10a0cb1",
+      "runId": "requested-document-context-2026-10-08-1",
+      "fullPasses": 2,
+      "independentAcceptance": false,
+      "modelRequests": 2,
+      "candidateStableDuringCapture": true
+    },
+    "limitation": "Known E01/E02 informed this correction; their two source-verified development passes cannot improve original v5 16pass/two-partial result. Its exact snapshot is separately committed locally."
+  },
+  "v6InferenceRun": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending",
+  "milestone2": "in-progress",
+  "nextAuthorizedAction": "One ordered fresh-service full v6 HTTP capture, no retry/subset; two disclosed source ledgers, mechanical/routing/context audit and reconciliation.",
+  "limits": [
+    "New strings transfer known source facts and risk families; informed implementing-team preparation is not independent human acceptance.",
+    "Semantic completeness, status/provenance, bounded routing/context and timing remain separate.",
+    "The ignored API key stays server-only; offline preparation does not read it. Docker, CI and deployment remain later work."
+  ]
+}

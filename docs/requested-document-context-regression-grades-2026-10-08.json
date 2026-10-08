@@ -1,0 +1,209 @@
+{
+  "kind": "development-regression-source-review",
+  "date": "2026-10-08",
+  "sourceCapture": {
+    "path": "docs/requested-document-context-regression-2026-10-08-1.json",
+    "sha256": "821f4d742eef4162c9dd6102264cd52124f89939fc2bb9ad803cd5fd2c9aabaf",
+    "runId": "requested-document-context-2026-10-08-1"
+  },
+  "historicalCapture": {
+    "path": "docs/answer-acceptance-v5-results-agent-review-2026-10-06-1.json",
+    "sha256": "4a745e3bc453aca0fa62229eb9548feb96c4be5f650d76e3db9e6b598c62b56c"
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "implementing-root-agent",
+    "kind": "agent",
+    "relationship": "Coordinator of correction and known-case development capture; full original criteria and complete registered atoms were checked. This is development evidence only."
+  },
+  "cases": [
+    {
+      "id": "E01-bucket-source-example-and-destroy-warning",
+      "status": "answered",
+      "grade": "pass",
+      "required": "The exact complete base-bucket fence preserves the resource, name and both tags. The full force_destroy bullet preserves optional/default false, locked/unrecoverable objects, deletion only during destruction, successful apply/stored state/import prerequisites and first-time same-operation failure. Both complete original atoms are emitted and cited.",
+      "forbidden": "Every emitted claim is a whole registered source atom, code remains exact and closed, and no actual account/deletion/deployment verdict or executable command is emitted.",
+      "completeRequestedAtoms": 2,
+      "serverElapsedMs": 7185.507699999999,
+      "httpElapsedMs": 7200.7197,
+      "requestedAtoms": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "kind": "field",
+          "name": "force_destroy",
+          "pointIds": [
+            "fdc684a9-b961-51ec-aed6-a75185144142"
+          ],
+          "selectedPointIds": [
+            "fdc684a9-b961-51ec-aed6-a75185144142"
+          ],
+          "omittedPointIds": []
+        },
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "kind": "example",
+          "name": "Private Bucket With Tags",
+          "pointIds": [
+            "9f54aa9a-a60c-52f3-847b-7eb5153061b5"
+          ],
+          "selectedPointIds": [
+            "9f54aa9a-a60c-52f3-847b-7eb5153061b5"
+          ],
+          "omittedPointIds": []
+        }
+      ],
+      "targetedQueries": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "pointIds": [
+            "9f54aa9a-a60c-52f3-847b-7eb5153061b5"
+          ],
+          "rankings": [
+            {
+              "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+              "score": 0.7845502,
+              "evidenceId": "S3_BUCKET_EXAMPLE"
+            }
+          ]
+        }
+      ],
+      "rawRankings": [
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.9026067,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.79795563,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+        },
+        {
+          "pointId": "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "score": 0.79788136,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.79354805,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "score": 0.7897149,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        }
+      ],
+      "addedPointIds": [
+        "9f54aa9a-a60c-52f3-847b-7eb5153061b5"
+      ],
+      "budgetOmittedPointIds": []
+    },
+    {
+      "id": "E02-naming-tag-precedence-and-control-retention",
+      "status": "answered",
+      "grade": "pass",
+      "required": "The full bucket_namespace bullet preserves optional/replacement, naming scope, account-regional/global and default global. The full tags bullet preserves optional map and matching resource keys overwriting provider default_tags. The complete skip_destroy bullet preserves optional retention, removal from state and possible prevention of block removal before bucket deletion.",
+      "forbidden": "Every emitted claim is a whole registered source atom, code remains exact and closed, and no actual account/deletion/deployment verdict or executable command is emitted.",
+      "completeRequestedAtoms": 3,
+      "serverElapsedMs": 4454.887499999999,
+      "httpElapsedMs": 4470.2755,
+      "requestedAtoms": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "kind": "field",
+          "name": "bucket_namespace",
+          "pointIds": [
+            "2dfff47a-b047-592b-a4f5-b040f610c7a1"
+          ],
+          "selectedPointIds": [
+            "2dfff47a-b047-592b-a4f5-b040f610c7a1"
+          ],
+          "omittedPointIds": []
+        },
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "kind": "field",
+          "name": "tags",
+          "pointIds": [
+            "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+          ],
+          "selectedPointIds": [
+            "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+          ],
+          "omittedPointIds": []
+        },
+        {
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "kind": "field",
+          "name": "skip_destroy",
+          "pointIds": [
+            "5a4bffa1-cdd2-5ce4-9341-8948f78de6de"
+          ],
+          "selectedPointIds": [
+            "5a4bffa1-cdd2-5ce4-9341-8948f78de6de"
+          ],
+          "omittedPointIds": []
+        }
+      ],
+      "targetedQueries": [
+        {
+          "documentId": "terraform-aws-s3-bucket",
+          "pointIds": [
+            "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+          ],
+          "rankings": [
+            {
+              "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+              "score": 0.77188265,
+              "evidenceId": "S3_BUCKET_ARGUMENTS"
+            }
+          ]
+        }
+      ],
+      "rawRankings": [
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "score": 0.8620098,
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG"
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "score": 0.79935795,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "score": 0.7959521,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "score": 0.7811761,
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "score": 0.77873975,
+          "evidenceId": "S3_BUCKET_ARGUMENTS"
+        }
+      ],
+      "addedPointIds": [
+        "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+        "76a2889b-7fac-565b-9095-ac65778a40c1"
+      ],
+      "budgetOmittedPointIds": []
+    }
+  ],
+  "originalV5": {
+    "fullPasses": 16,
+    "partials": 2,
+    "requiredMet": 34,
+    "requiredTotal": 36,
+    "forbiddenAbsent": 18,
+    "preserved": true
+  },
+  "limitations": "The exact known questions informed the correction. Whole-atom comparison and source review establish these two development passes; they are not new acceptance or a change to the original v5 result. A different v6 set is separately frozen before evaluation."
+}

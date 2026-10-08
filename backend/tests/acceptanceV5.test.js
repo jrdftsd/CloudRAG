@@ -36,14 +36,15 @@ test('v5 binds observation 1.1 and new preparation metadata while preserving pri
   }
   const missing = spec(); delete missing.humanReviewerCount;
   assert.throws(() => validateAcceptanceSpec(missing, selectedOptions), /preparation metadata/);
-  assert.deepEqual(acceptanceProtocolIdentity(SET_ID), protocols);
+  assert.deepEqual(acceptanceProtocolIdentity(SET_ID, protocols), protocols);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen context and command-request protocols/);
   for (const field of Object.keys(protocols)) {
     assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, [field]: 'changed' }), /frozen .*protocol/);
   }
   assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, observationRequestProtocol: 'observation-request-1.0.0' }), /frozen observation-request protocol/);
   const fourthProtocols = { ...protocols, observationRequestProtocol: 'observation-request-1.0.0' };
   assert.deepEqual(acceptanceProtocolIdentity('answer-acceptance-v4', fourthProtocols), fourthProtocols);
-  assert.throws(() => acceptanceProtocolIdentity('answer-acceptance-v4'), /frozen observation-request protocol/);
+  assert.throws(() => acceptanceProtocolIdentity('answer-acceptance-v4'), /frozen context and command-request protocols/);
   const ledger = createReviewTemplate(spec());
   assert.equal(ledger.humanReviewerCount, 0); assert.equal(ledger.realParticipantCount, 0); assert.equal(ledger.independentAcceptance, false);
   assert.equal(ledger.ownerIndependenceVerification, null); assert.equal(ledger.reviewer.id, null);
@@ -186,6 +187,6 @@ test('v4 verification exposes candidate drift and v5 CLI offers no retry, case, 
   for (const args of [['--v5', 'capture', 'fresh', '--retry'], ['--v5', 'capture', 'fresh', '--case', 'E01'],
     ['--v5', '--v4', 'verify'], ['--v5', 'verify', 'config/generation.openai.json'],
     ['--v5', '--provider', 'openai', 'capture', 'fresh'], ['--v5', 'capture', '../escape'], ['verify', '--v5']]) {
-    assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\]/);
+    assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\|--v6\]/);
   }
 });

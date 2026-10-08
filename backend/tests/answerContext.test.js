@@ -24,7 +24,7 @@ function fixture(chunks, rawIds, fetchedIds) {
     chunks, baseline: { manifest: { documents } }, expected: { embeddingConfigId: 'ready-profile' },
     store: { queryDocument: async (vector, profile, documentId, limit, options) => {
       calls.push({ vector, profile, documentId, limit, options });
-      return (fetchedIds[documentId] ?? []).map((id) => points.get(id));
+      return (options.pointIds ?? fetchedIds[documentId] ?? []).slice(0, limit).map((id) => points.get(id));
     } },
   };
   const vector = [0.5, 0.5];
@@ -45,10 +45,12 @@ test('answer context retrieves missing named-resource fields, prioritizes their 
   assert.deepEqual(input.rawPoints, originalRaw);
   assert.deepEqual(result.diagnostics.addedPointIds, ['bucket-required']);
   assert.deepEqual(result.diagnostics.sourceOrigins.map((source) => source.origin), ['raw', 'supplement', 'raw']);
-  assert.equal(input.calls.length, 1);
+  assert.equal(input.calls.length, 2);
   assert.equal(input.calls[0].vector, input.vector);
   assert.equal(input.calls[0].profile, 'ready-profile');
-  assert.equal(input.calls[0].limit, 3);
+  assert.equal(input.calls[0].limit, 1);
+  assert.deepEqual(input.calls[0].options.pointIds, ['bucket-required']);
+  assert.equal(input.calls[1].limit, 2);
   const sources = result.points.map((point, index) => ({ sourceId: `C${index + 1}`, ...point.payload }));
   const skip = passageChoices(sources).find((choice) => choice.text.startsWith('* `skip_destroy`'));
   const expanded = expandDraft({ status: 'answered', selections: [skip.selectionId] }, sources, 'For Terraform aws_s3_bucket_public_access_block, explain bucket and skip_destroy arguments.');
@@ -154,4 +156,82 @@ test('aborted retrieval cannot query or release supplemented context, and signal
     assert.equal(options.signal, running.signal); running.abort(); return input.rawPoints;
   };
   await assert.rejects(retrieveAnswerContext({ ...input, question: 'Explain aws_s3_bucket_public_access_block.', signal: running.signal }), (error) => error.name === 'AbortError');
+});
+
+test('exact heading and distant field targets reach context before similarity-only points without changing raw rankings', async () => {
+  const originalFence = '```terraform\nresource "aws_s3_bucket" "sample" {\n  tags = { Name = "Original" }\n}\n```';
+  const example = { ...chunk('example', 0, originalFence), evidenceId: 'EXAMPLE', headingPath: [documents[0].heading, 'Example Usage', 'Whole Original Setup'] };
+  const input = fixture([
+    chunk('raw', 0, '* `first_name` - First naming definition.'),
+    chunk('distant', 0, '* `tags` - Complete map definition with matching-key precedence.', 5),
+    example,
+    chunk('semantic', 0, '* `other_name` - Unrequested definition.', 2),
+  ], ['raw'], { [documents[0].documentId]: ['raw', 'semantic'] });
+  const rawBefore = structuredClone(input.rawPoints);
+  const question = 'For aws_s3_bucket, compare first_name and tags arguments. Reproduce the entire Whole Original Setup example.';
+  const result = await retrieveAnswerContext({ ...input, question });
+  assert.deepEqual(input.rawPoints, rawBefore);
+  assert.equal(result.points.find((point) => point.id === 'raw'), input.rawPoints[0]);
+  assert.deepEqual(result.diagnostics.targetedQueries[0].pointIds, ['distant', 'example']);
+  assert.equal(result.points.find((point) => point.id === 'example').payload.content, originalFence);
+  assert.ok(result.points.findIndex((point) => point.id === 'example') < result.points.findIndex((point) => point.id === 'semantic') || !result.points.some((point) => point.id === 'semantic'));
+  assert.equal(input.calls[1].limit, 1);
+  assert.ok(result.diagnostics.requestedAtoms.every((atom) => !atom.omittedPointIds.length));
+  const sources = result.points.map((point, index) => ({ sourceId: `C${index + 1}`, ...point.payload }));
+  const codeChoice = passageChoices(sources).find((choice) => choice.kind === 'code');
+  const answer = expandDraft({ status: 'answered', selections: [codeChoice.selectionId] }, sources, question);
+  assert.equal(answer.blocks.find((block) => block.text.startsWith('```')).text, originalFence);
+  assert.equal(answer.blocks.length, 3);
+});
+
+test('target reservations preserve two-document three-point and four-addition caps with at most nine candidates', async () => {
+  const raw = Array.from({ length: 5 }, (_, index) => chunk(`raw-${index}`, 3, 'A complete raw AWS paragraph.', index));
+  const targetChunks = [0, 1, 2].flatMap((documentIndex) => [0, 1].map((index) => chunk(`target-${documentIndex}-${index}`, documentIndex, `* \`field_${documentIndex}_${index}\` - Complete requested field.`, index)));
+  const input = fixture([...raw, ...targetChunks], raw.map((point) => point.pointId), {});
+  const question = 'For aws_s3_bucket, compare field_0_0 and field_0_1. For aws_s3_bucket_public_access_block, compare field_1_0 and field_1_1. For aws_s3_bucket_versioning, compare field_2_0 and field_2_1.';
+  const result = await retrieveAnswerContext({ ...input, question });
+  assert.equal(result.points.length, 9);
+  assert.equal(result.diagnostics.addedPointIds.length, 4);
+  assert.equal(result.diagnostics.targetedQueries.length, 2);
+  for (const request of result.diagnostics.requestedDocuments.filter((request) => request.selected)) assert.equal(input.calls.filter((call) => call.documentId === request.documentId).reduce((count, call) => count + call.limit, 0), 3);
+  assert.ok(result.diagnostics.omittedSupplements.filter((entry) => entry.reason === 'document-cap').length === 2);
+  assert.deepEqual(result.diagnostics.sourceOrigins.slice(0, 4).map((entry) => entry.reason), Array(4).fill('requested-indexed-atom'));
+});
+
+test('a fourth requested point from one document is disclosed and never fetched around the per-document cap', async () => {
+  const input = fixture([chunk('raw', 3), ...Array.from({ length: 4 }, (_, index) => chunk(`field-${index}`, 0, `* \`field_${index}\` - Complete definition.`, index))], ['raw'], {});
+  const result = await retrieveAnswerContext({ ...input, question: 'For aws_s3_bucket, explain field_0, field_1, field_2 and field_3 arguments.' });
+  assert.equal(input.calls.length, 1);
+  assert.equal(input.calls[0].limit, 3);
+  assert.deepEqual(result.diagnostics.omittedSupplements, [{ pointId: 'field-3', documentId: documents[0].documentId, reason: 'document-point-cap' }]);
+  assert.deepEqual(result.diagnostics.requestedAtoms.at(-1).omittedPointIds, ['field-3']);
+});
+
+test('targeted queries fail visibly on missing extraneous duplicate or changed ready points', async () => {
+  const make = () => fixture([chunk('raw', 3), chunk('one', 0, '* `first_name` - Complete first field.'), chunk('two', 0, '* `second_name` - Complete second field.', 1), chunk('extra', 0, '* `extra_name` - Complete unrequested field.', 2)], ['raw'], {});
+  const question = 'For aws_s3_bucket, compare first_name and second_name arguments.';
+  for (const change of [
+    (points) => points.slice(0, 1),
+    (points, input) => [points[0], input.points.get('extra')],
+    (points) => [points[0], points[0]],
+    (points) => [{ ...points[0], payload: { ...points[0].payload, content: 'Drifted bytes.' } }, points[1]],
+    (points) => [{ ...points[0], score: Number.NaN }, points[1]],
+  ]) {
+    const input = make();
+    input.ctx.store.queryDocument = async (_vector, _profile, _document, _limit, options) => change(options.pointIds.map((id) => input.points.get(id)), input);
+    await assert.rejects(retrieveAnswerContext({ ...input, question }), /missing requested|unexpected point|duplicate points|validated ready corpus|invalid retrieval score/);
+  }
+});
+
+test('caller cancellation during a targeted query releases neither supplements nor context', async () => {
+  const input = fixture([chunk('raw', 3), chunk('target', 0, '* `field_name` - Complete requested field.')], ['raw'], {});
+  const controller = new AbortController(), reason = new DOMException('Stopped target lookup', 'AbortError');
+  let calls = 0;
+  input.ctx.store.queryDocument = async (_vector, _profile, _document, _limit, options) => {
+    calls++; assert.equal(options.signal, controller.signal); assert.deepEqual(options.pointIds, ['target']); controller.abort(reason); return [input.points.get('target')];
+  };
+  await assert.rejects(retrieveAnswerContext({ ...input, question: 'For aws_s3_bucket, define field_name.', signal: controller.signal }), (error) => error === reason);
+  assert.equal(calls, 1);
+  const tooMany = fixture(Array.from({ length: 6 }, (_, index) => chunk(`raw-${index}`, 3)), Array.from({ length: 6 }, (_, index) => `raw-${index}`), {});
+  await assert.rejects(retrieveAnswerContext({ ...tooMany, question: 'For aws_s3_bucket, define field_name.' }), /raw query exceeded/);
 });

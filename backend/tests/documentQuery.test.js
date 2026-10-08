@@ -32,3 +32,17 @@ test('caller cancellation propagates through raw and supplemental queries withou
   await assert.rejects(store.queryDocument([1], 'embedding', 'document', 3, { signal: controller.signal }), { name: 'AbortError' });
   assert.equal(called, false);
 });
+
+test('trusted point targeting keeps real-vector document/profile filters and a bounded exact ID set', async () => {
+  const calls = [], ids = ['11111111-1111-5111-8111-111111111111', '22222222-2222-5222-8222-222222222222'];
+  const store = new QdrantStore({ fetchImpl: async (_url, options) => { calls.push(JSON.parse(options.body)); return Response.json({ result: { points: [] } }); } });
+  const vector = [0.2, 0.8];
+  await store.queryDocument(vector, 'embedding', 'named-document', 2, { pointIds: ids });
+  assert.deepEqual(calls[0], { query: vector, limit: 2, with_payload: true, with_vector: false, filter: { must: [{ key: 'embeddingConfigId', match: { value: 'embedding' } }, { key: 'documentId', match: { value: 'named-document' } }, { has_id: ids }] } });
+  for (const pointIds of [[], ['../../private'], [ids[0], ids[0]], ['11111111-1111-4111-8111-111111111111'], 'point']) await assert.rejects(store.queryDocument(vector, 'embedding', 'named-document', Array.isArray(pointIds) ? Math.max(1, pointIds.length) : 1, { pointIds }), /bounded document point targets/);
+  await assert.rejects(store.queryDocument(vector, 'embedding', 'named-document', 1, { pointIds: ids }), /bounded document point targets/);
+  assert.equal(calls.length, 1);
+  const controller = new AbortController(), reason = new DOMException('Stopped exact query', 'AbortError');
+  store.fetch = async (_url, options) => { controller.abort(reason); options.signal.throwIfAborted(); };
+  await assert.rejects(store.queryDocument(vector, 'embedding', 'named-document', 2, { pointIds: ids, signal: controller.signal }), (error) => error === reason);
+});

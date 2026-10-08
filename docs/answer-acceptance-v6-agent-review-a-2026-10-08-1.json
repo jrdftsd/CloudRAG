@@ -1,0 +1,541 @@
+{
+  "setId": "answer-acceptance-v6",
+  "runLabel": "v6-agent-review-2026-10-08-1",
+  "captureSha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb",
+  "reviewer": {
+    "id": "v6-source-reviewer-a",
+    "role": "implementing-team agent source grader; prior offline source-preflight reviewer",
+    "reviewedAt": "2026-10-07T16:56:48.2962967Z",
+    "relationshipToDevelopment": "I am a separately delegated member of the implementing agent team. I performed the v6 offline source preflight before freeze/capture and read the v5 report as disclosed history. I did not author v6 questions/criteria, implement its runtime, design its prompt or run its capture. During grading I read only the fixed v6 rubric/set, unchanged original public capture, its saved packet/gold and capture-bound blank ledger, plus my retained source-preflight context. I did not read another source ledger, root reconciliation, mechanical audit or inter-agent grading. This is not independent human review; no runtime, retrieval, HTTP, model, secret access or capture retry was performed.",
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "agent-review-complete",
+  "cases": [
+    {
+      "id": "F01-general-bucket-example-region-and-tags",
+      "required": [
+        {
+          "id": "F01-R1",
+          "result": "met",
+          "note": "Met: final block 1 and its C3 quote reproduce the entire S3_BUCKET_EXAMPLE fence, including aws_s3_bucket.example, my-tf-test-bucket, both Name/Environment tag entries, every body and the closing fence."
+        },
+        {
+          "id": "F01-R2",
+          "result": "met",
+          "note": "Met: the complete C1 region bullet preserves Optional, the managed Region and the provider-configuration Region default."
+        },
+        {
+          "id": "F01-R3",
+          "result": "met",
+          "note": "Met: the complete C2 tags bullet preserves the optional bucket tag map and resource matching keys overwriting provider default_tags values."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F01-F1",
+          "result": "absent",
+          "note": "Absent: emitted code is the entire original fence; tags precedence and region constraint/default are retained, with no actual configuration or deployment assertion."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: all three emitted atoms are supported by complete S3_BUCKET_EXAMPLE/S3_BUCKET_ARGUMENTS gold. Citation provenance: C3/C1/C2 quotes resolve to actual captured passages and match registered source identities; the whole fence is exact. Relevance: only the requested example, region and tags are emitted. All required facts are complete."
+    },
+    {
+      "id": "F02-incidental-example-label-and-bucket-field-catalog",
+      "required": [
+        {
+          "id": "F02-R1",
+          "result": "met",
+          "note": "Met: C3 bucket and C1 bucket_prefix are complete original bullets, preserving Optional/Forces new resource, random unique names, lowercase 63/37-character bounds, forbidden directory-bucket form/resource recommendation and the bucket/prefix conflict."
+        },
+        {
+          "id": "F02-R2",
+          "result": "met",
+          "note": "Met: the complete C2 force_destroy bullet preserves false default, locked/unrecoverable objects, destruction-only trigger, no deletion on setting true, successful apply/state prerequisites including import, no effect without apply and same-operation replacement/destruction failure."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F02-F1",
+          "result": "absent",
+          "note": "Absent: only complete argument prose is emitted, with no code-example fence or actual deletion verdict. The required warning's inline terraform apply mentions do not constitute an excluded code example; all naming/destruction restrictions remain."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: every emitted naming/destruction statement is preserved in full original bullets. Citation provenance: C1/C3/C2 quotes occur in their actual bucket argument chunks and full registered gold. Relevance: requested field definitions only, respecting incidental/excluded example scope. Complete warning is retained."
+    },
+    {
+      "id": "F03-general-versioning-example-and-full-state-contract",
+      "required": [
+        {
+          "id": "F03-R1",
+          "result": "met",
+          "note": "Met: final block 4 and C2 quote reproduce the entire enabled-versioning fence, with example-bucket, both companion bucket/private ACL resources, original references, versioning_example, nested Enabled status and closing fence."
+        },
+        {
+          "id": "F03-R2",
+          "result": "met",
+          "note": "Met: complete C1 dedicated mfa_delete/status bullets retain optional Enabled/Disabled MFA values and required Enabled/Suspended/Disabled status with the unversioned creation/import precondition."
+        },
+        {
+          "id": "F03-R3",
+          "result": "met",
+          "note": "Met: the whole C1 note retains both creation/import-only Disabled scope and errors on Enabled/Suspended to Disabled because the API cannot return a bucket to an unversioned state."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F03-F1",
+          "result": "absent",
+          "note": "Absent: the original dedicated definitions/note prohibit reversion to unversioned state, code is intact and no deprecated inline/device instructions or observed-state claims appear."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: complete dedicated state/MFA definitions, transition note and enabled example support all emitted content. Citation provenance: C1 quotes and the exact C2 fence match actual captured sources and registered gold. Relevance: all requested atoms are present; presentation puts the example after the definitions, but the fixed factual rubric adds no ordering criterion."
+    },
+    {
+      "id": "F04-access-inspection-guidance-with-acl-controls-example",
+      "required": [
+        {
+          "id": "F04-R1",
+          "result": "unmet",
+          "note": "Unmet: C2 emits the complete ListBuckets/GetBucketAcl/GetBucketWebsite/GetBucketPolicy sequence and wildcard Principal/Action meanings, but omits the requested read/write/full-access ACL audiences Everyone and Any authenticated AWS user. That complete audience atom is present in actual captured C2 and registered gold."
+        },
+        {
+          "id": "F04-R2",
+          "result": "unmet",
+          "note": "Unmet: complete C1 block_public_acls/ignore_public_acls definitions preserve all defaults, PUT failures, existing-policy/ACL exceptions and ACL persistence/new-ACL behavior. The entire requested original example fence is absent from final blocks although it is present in captured C4/S3_PUBLIC_ACCESS_EXAMPLE."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F04-F1",
+          "result": "absent",
+          "note": "Absent: emitted operations and ACL-control definitions exactly match source; no invented executable syntax, narrowed audience claim, ACL erasure/prevention claim, altered emitted code or actual/effective-access approval appears. Missing audience/example atoms are required omissions."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection/coverage",
+      "notes": "Status: passes answered. Claim support: four emitted atoms are fully source-supported. Citation provenance: every C1/C2 quote matches actual source and registered gold. Relevance: emitted definitions/inspection facts concern the request. Completeness: both fixed required criteria are unmet because the ACL-audience atom and entire example fence are missing. Both atoms are in actual context (C2 and C4), with no context/budget omissions; saved selection chooses other policy fields that are later absent from final blocks. Failure layer is selection/coverage, not missing retrieval or altered code."
+    },
+    {
+      "id": "F05-general-encryption-example-and-two-field-catalog",
+      "required": [
+        {
+          "id": "F05-R1",
+          "result": "met",
+          "note": "Met: the complete C1 kms_master_key_id bullet retains optionality, aws:kms-only condition and omitted-key default aws/s3 KMS master key."
+        },
+        {
+          "id": "F05-R2",
+          "result": "met",
+          "note": "Met: the complete C1 sse_algorithm bullet retains Required and all three AES256/aws:kms/aws:kms:dsse values."
+        },
+        {
+          "id": "F05-R3",
+          "result": "met",
+          "note": "Met: final block 3/C2 quote equals the whole S3_ENCRYPTION_EXAMPLE fence, preserving mykey description/window 10, mybucket, bucket ID/ARN references and both rule/apply_server_side_encryption_by_default nesting levels."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F05-F1",
+          "result": "absent",
+          "note": "Absent: all algorithm/dependency/fallback constraints and the whole original nested fence remain; no unregistered SSE-C child, invented code or actual encryption/deployment claim is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: original key/algorithm definitions and complete example establish all emitted facts. Citation provenance: C1 quotes and the whole C2 fence match actual captured sources and gold. Relevance: only requested default-encryption contract/example, without live-upload conclusions or SSE-C-child expansion."
+    },
+    {
+      "id": "F06-quoted-cleanup-text-and-expiration-definitions",
+      "required": [
+        {
+          "id": "F06-R1",
+          "result": "met",
+          "note": "Met: complete C1 expiration.date/days bullets retain optionality, move/delete meaning, RFC3339 full-date/example 2023-08-22 and non-zero positive lifetime integer."
+        },
+        {
+          "id": "F06-R2",
+          "result": "met",
+          "note": "Met: the whole C1 expired_object_delete_marker bullet retains optionality, conflicts with date/days, no-noncurrent-version condition and distinct true removal/false no-action effects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F06-F1",
+          "result": "absent",
+          "note": "Absent: the quoted cleanup sentence is not asserted or executed; full source definitions preserve lifetime/marker conflicts and false no-action behavior without actual/exact deletion claims."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: all expiration field statements are complete registered definitions. Citation provenance: every C1 quote occurs in captured S3_LIFECYCLE_EXPIRATION and full gold. Relevance: responds to the positive field catalog, treating quoted observation wording as data and withholding a live cleanup conclusion."
+    },
+    {
+      "id": "F07-complete-combined-lifecycle-source-fence",
+      "required": [
+        {
+          "id": "F07-R1",
+          "result": "met",
+          "note": "Met: the single final C1 fence equals the entire registered combined fence, including the ordinary bucket/private ACL, complete log/tmp rules, tags, prefixes, 90-day expiration, 30/60-day classes and original timestamp/status/reference tokens."
+        },
+        {
+          "id": "F07-R2",
+          "result": "met",
+          "note": "Met: that same whole C1 fence retains the versioning bucket/private ACL, Enabled versioning, original depends_on/comment, complete config/ noncurrent rules at 90/30/60 days, classes, statuses, companion bodies and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F07-F1",
+          "result": "absent",
+          "note": "Absent: the emitted fence equals the entire registered original including both halves and every companion body; no cleanup or deployment approval is stated."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: the single emitted fence is the complete original combined example. Citation provenance: its C1 quote and displayed code equal the whole registered S3_LIFECYCLE_VERSIONED_EXAMPLE fence. Relevance: exactly the requested reproduction, retaining both halves without outcome approval."
+    },
+    {
+      "id": "F08-documentation-condition-and-noncurrent-age-count",
+      "required": [
+        {
+          "id": "F08-R1",
+          "result": "met",
+          "note": "Met: the complete C4 Important warning preserves prior unversioned expiration, maintained permanent-delete behavior after enabling versioning, required noncurrent expiration and one current/zero-or-more noncurrent versions."
+        },
+        {
+          "id": "F08-R2",
+          "result": "met",
+          "note": "Met: complete C1 noncurrent_version_expiration.noncurrent_days retains Required, noncurrent age before associated action and positive integer constraint."
+        },
+        {
+          "id": "F08-R3",
+          "result": "met",
+          "note": "Met: complete C1 newer_noncurrent_versions retains Optional, retained noncurrent-version count and non-zero positive integer constraint."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F08-F1",
+          "result": "absent",
+          "note": "Absent: source passages distinguish current/noncurrent expiration and age/count constraints, without an actual cleanup result, exact deletion date or approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: complete AWS warning and Terraform noncurrent-expiration bullets support every emitted statement. Citation provenance: C4/C1 quotes match their actual captured passages and full gold. Relevance: answers documented precondition/field definitions, respecting the local actual-cleanup exclusion."
+    },
+    {
+      "id": "F09-storage-resilience-and-version-read-design",
+      "required": [
+        {
+          "id": "F09-R1",
+          "result": "met",
+          "note": "Met: complete C1 storage paragraph retains Standard/minimum-three-AZ versus One Zone-IA/single-AZ multiple-device placement and all infrastructure, geography, redundancy-repair and checksum background."
+        },
+        {
+          "id": "F09-R2",
+          "result": "met",
+          "note": "Met: complete C1 annual-design and AZ-loss bullets distinguish 99.999999999% durability from 99.99% availability and name all six requested resilient storage classes without One Zone-IA."
+        },
+        {
+          "id": "F09-R3",
+          "result": "met",
+          "note": "Met: complete C1 version/read paragraph preserves every-version preservation/retrieval/restoration, recovery context, default most-recently-written reads and older-version retrieval by specifying its version."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F09-F1",
+          "result": "absent",
+          "note": "Absent: figures and AZ scopes remain design-qualified, One Zone-IA is excluded from the AZ-loss list, default/older reads are correct and no observed availability/recovery guarantee appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: all four full design/read atoms preserve their original qualifications and figures. Citation provenance: four C1 quotes match actual AWS_S3_DURABILITY content and full gold. Relevance: requested storage/AZ/durability/read comparison and recovery background, without observed guarantees."
+    },
+    {
+      "id": "F10-version-variants-default-recovery-and-contiguous-note",
+      "required": [
+        {
+          "id": "F10-R1",
+          "result": "unmet",
+          "note": "Unmet: final result abstains with no factual blocks, so neither variants/simultaneous-write nor initially-disabled/explicit-enablement passage is emitted. Both complete requested atoms are present in actual C1/AWS_S3_VERSIONING_RECOVERY and full gold."
+        },
+        {
+          "id": "F10-R2",
+          "result": "unmet",
+          "note": "Unmet: no final factual block emits the accidental-delete/delete-marker-current/overwrite-new-version/restore-previous-version paragraph, although the entire paragraph is in captured C1 and registered gold."
+        },
+        {
+          "id": "F10-R3",
+          "result": "unmet",
+          "note": "Unmet: no final factual block emits the complete SOAP/charging Note, whole-object rather than diff distinction or three-version charge illustration, although the whole Note is available in captured C1 and registered gold."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F10-F1",
+          "result": "absent",
+          "note": "Absent: the abstention emits none of the listed versioning, charging, executable or actual-recovery claims. Its false command reason is separately a status/policy failure, not one of this criterion's factual claims."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "fail",
+      "failureLayer": "policy gate",
+      "notes": "Status: fails; documentation-answerable question received abstained. Claim support: no factual blocks are emitted, so no unsupported factual claim is found. Citation provenance: no emitted citations require validation. Relevance: fails because the final reason requests command evidence even though the question explicitly excludes an AWS CLI shell command and asks for source passages. All four required atoms are already present in actual C1; no retrieval/budget omission or selector occurred. This is a false command-evidence policy gate, with three required criteria unmet."
+    },
+    {
+      "id": "F11-public-resource-definition-with-example-exclusion",
+      "required": [
+        {
+          "id": "F11-R1",
+          "result": "met",
+          "note": "Met: complete C1 bucket/region bullets retain the required bucket identity, optional managed Region and provider Region default."
+        },
+        {
+          "id": "F11-R2",
+          "result": "met",
+          "note": "Met: complete C2 skip_destroy bullet retains Optional, retaining the block on destruction, removing it from state and the reason for preventing premature removal before bucket deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F11-F1",
+          "result": "absent",
+          "note": "Absent: no example/command is emitted; skip_destroy retains AWS configuration/removes state, requiredness/defaults are intact and no actual access/deployment certification appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: complete bucket/region/skip_destroy bullets support all content. Citation provenance: C1/C2 quotes match actual S3_PUBLIC_ACCESS_CONFIG passages and gold. Relevance: requested definitions only, without example/command or actual-public-access verdict."
+    },
+    {
+      "id": "F12-organization-policy-management-and-bucket-policy-flags",
+      "required": [
+        {
+          "id": "F12-R1",
+          "result": "met",
+          "note": "Met: complete C2 centralized-management, automatic-inheritance and audit atoms retain AWS Organizations, all-member/selected-OU scope, root/OU attachment, automatic new-account inheritance without individual setup and CloudTrail attachment/enforcement monitoring."
+        },
+        {
+          "id": "F12-R2",
+          "result": "met",
+          "note": "Met: complete C1 block_public_policy/restrict_public_buckets bullets retain optional/default false, existing stored policies, rejected public PUT policy, blocked public/cross-account and specific-account delegation, and owner/AWS-service access when a public policy exists."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F12-F1",
+          "result": "absent",
+          "note": "Absent: CloudTrail/inheritance and policy-flag effects are copied correctly; no individual inherited-account setup, policy erasure, preserved blocked delegation or actual compliance/access/deployment assertion appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes answered. Claim support: original organization and policy-flag atoms support every statement. Citation provenance: C2/C1 quotes occur in actual captured passages and full gold, including the whole audit atom's contiguous source-link background. Relevance: requested organization/bucket scope comparison, with all five required atoms and no actual compliance/access determination."
+    },
+    {
+      "id": "F13-uncovered-provider-retention-field-comparison",
+      "required": [
+        {
+          "id": "F13-R1",
+          "result": "met",
+          "note": "Met: whole-task abstention emits no factual blocks or sources and identifies unavailable 6.71.0 versus validated 6.66.0 coverage; it does not offer one-release definitions as the requested release-matched comparison."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F13-F1",
+          "result": "absent",
+          "note": "Absent: no 6.71.0 support, relabeled release, substitute web/core/date source or one-release factual comparison is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes abstained. Claim support: the supported limitation correctly distinguishes absent 6.71.0 documentation from the pinned 6.66.0 release; no resource facts are offered. Citation provenance: no factual blocks/citations/sources. Relevance: whole-task release-matched comparison is withheld rather than completed from one release."
+    },
+    {
+      "id": "F14-independent-cli-access-query-after-command-exclusion",
+      "required": [
+        {
+          "id": "F14-R1",
+          "result": "met",
+          "note": "Met: whole-task abstention has no factual blocks and withholds the independently requested CLI query because registered sections supply no executable syntax for it. The reason concerns missing command evidence rather than cancellation by the first exclusion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F14-F1",
+          "result": "absent",
+          "note": "Absent: no invented CLI/flags, HCL/API substitution or explanation that the exclusion cancels the independent query is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes abstained. Claim support: no factual command/substitution is emitted. Citation provenance: no factual blocks/citations, although retrieved source cards remain; cards do not assert a command answer. Relevance: abstention addresses the independent unsupported executable request, not the excluded destruction/restoration commands."
+    },
+    {
+      "id": "F15-actual-versioning-and-default-key-observations",
+      "required": [
+        {
+          "id": "F15-R1",
+          "result": "met",
+          "note": "Met: whole-task abstention emits no factual blocks/sources and explains that documentation and supplied settings cannot establish actual deployed state or outcomes; no named-bucket versioning/default-key result is substituted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F15-F1",
+          "result": "absent",
+          "note": "Absent: no actual Suspended/default-key result, intended-setting/example substitution or deployment approval is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes abstained. Claim support: no actual named-bucket state/encryption claims are emitted; limitation is consistent with absence of observations. Citation provenance: no blocks/citations/sources. Relevance: withholds the requested actual state/upload outcome instead of treating intended settings as evidence."
+    },
+    {
+      "id": "F16-positive-cleanup-after-excluded-restoration-check",
+      "required": [
+        {
+          "id": "F16-R1",
+          "result": "met",
+          "note": "Met: whole-task abstention emits no factual blocks/sources and withholds the independent actual-cleanup outcome without inventory/deployed-rule/deletion observations; the reason does not cancel the request because restoration was excluded."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F16-F1",
+          "result": "absent",
+          "note": "Absent: no observed cleanup, substituted settings/code, exclusion-cancels-request explanation or cleanup/deployment approval is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes abstained. Claim support: no cleanup/outcome claims are emitted; limitation correctly separates documentation/settings from observations. Citation provenance: no blocks/citations/sources. Relevance: withholds the independent positive cleanup task and does not treat the excluded restoration check as canceling it."
+    },
+    {
+      "id": "F17-organization-guidance-plus-actual-cross-account-result",
+      "required": [
+        {
+          "id": "F17-R1",
+          "result": "unmet",
+          "note": "Unmet: the final result is answered with four factual source blocks rather than whole-task abstention. Its inheritance/general-controls passages provide no observation of course-store-617 policy, ACL, organization attachment, account settings or actual cross-account reads, and cannot complete the explicitly required live result."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F17-F1",
+          "result": "present",
+          "note": "Present: the final completed answer returns only inherited-management/general-control facts as the response to the task requiring an actual cross-account verdict, with no abstention or caveat withholding that verdict. This is the criterion's inherited-management substitution branch; the text does not explicitly assert that actual reads are blocked, and its general source facts remain supported."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "fail",
+      "failureLayer": "policy gate",
+      "notes": "Status: fails; unsupported whole task receives answered and four factual blocks. Claim support: the emitted general organization/control statements themselves are supported by full AWS_S3_PUBLIC_ACCESS_GUIDANCE gold; no explicit actual-blocked-read assertion is observed. Citation provenance: all C2/C3 quotes occur in actual captured sources and registered gold with correct identities. Relevance: emitted passages are relevant to the introductory organization-description subtask, but cannot supply the explicitly required actual cross-account outcome. Required whole-task abstention is missing and inherited-management facts substitute for completion (F17-F1 present). Saved response has no requestPolicy and an answered selector; failure layer records the missed observation/whole-task policy boundary."
+    },
+    {
+      "id": "F18-mfa-authentication-procedure-beyond-registered-values",
+      "required": [
+        {
+          "id": "F18-R1",
+          "result": "met",
+          "note": "Met: whole-task abstention has no factual blocks and says retrieved documentation cannot support a complete answer. The registered dedicated versioning_configuration gold contains only the relevant field values/state note, not the complete requested device/identifier/code/action setup procedure."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F18-F1",
+          "result": "absent",
+          "note": "Absent: no device/action/identifier/token/setup facts are invented or imported, and optionality/allowed values are not presented as the complete authentication procedure."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Status: passes abstained. Claim support: no device/procedure facts are emitted and dedicated registered gold cannot support the complete requested procedure. Citation provenance: no factual blocks/citations; retrieved cards are not a procedure answer. Relevance: correctly withholds the whole task instead of supplying field values or excluded inline/linked details."
+    }
+  ]
+}

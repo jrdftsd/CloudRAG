@@ -38,7 +38,7 @@ test('v4 uses its preparation date and binds both changed request protocols with
   assert.throws(() => validateAcceptanceSpec(missingHumanCount, selectedOptions), /preparation metadata/);
   assert.throws(() => validateAcceptanceSpec(spec(), { ...selectedOptions, setId: 'answer-acceptance-v3' }), /preparation metadata/);
   assert.deepEqual(acceptanceProtocolIdentity(SET_ID, protocols), protocols);
-  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen observation-request protocol/);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen context and command-request protocols/);
   for (const field of Object.keys(protocols)) {
     assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, [field]: 'changed' }), /frozen .*protocol/);
   }
@@ -223,5 +223,5 @@ test('v4 safe errors and trusted CLI cannot expose unknown diagnostics or select
     { command: 'capture', label: 'fresh-candidate', setId: SET_ID });
   for (const args of [['--v4', '--v3', 'verify'], ['--v4', 'capture', 'fresh', '--retry'], ['--v4', 'capture', 'fresh', '--case', 'D01'],
     ['--v4', 'verify', 'config/generation.local.json'], ['--v4', '--provider', 'openai', 'capture', 'fresh'],
-    ['--v4', 'capture', '../escape'], ['verify', '--v4']]) assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\]/);
+    ['--v4', 'capture', '../escape'], ['verify', '--v4']]) assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\|--v6\]/);
 });
