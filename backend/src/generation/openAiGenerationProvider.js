@@ -10,7 +10,7 @@ export function hostedSelectionSchema(schema) {
   const result=structuredClone(schema);
   // OpenAI's supported subset excludes allOf/if/then and uniqueItems. The
   // original stricter schema is still checked server-side before expansion.
-  delete result.allOf; delete result.properties.selections.uniqueItems;
+  delete result.allOf; if (result.properties.selections) delete result.properties.selections.uniqueItems;
   return result;
 }
 

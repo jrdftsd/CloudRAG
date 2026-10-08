@@ -34,7 +34,7 @@ const validate = new Ajv({ strict: true }).compile(JSON.parse(await readFile(res
 const model = 'gpt-4.1-mini-2025-04-14';
 const nativeFetch = globalThis.fetch;
 
-async function fixture(t, { readinessError, cancelDuringValidation } = {}) {
+async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, selectorValue } = {}) {
   const previousKey = process.env.OPENAI_API_KEY;
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
@@ -51,13 +51,13 @@ async function fixture(t, { readinessError, cancelDuringValidation } = {}) {
     assert.ok(String(url).endsWith('/responses'));
     calls.generations++;
     return Response.json({ model, status: 'completed', usage: { input_tokens: 500, output_tokens: 20 },
-      output: [{ content: [{ type: 'output_text', text: JSON.stringify({ status: 'answered', selections: ['C1.P1'] }) }] }] });
+      output: [{ content: [{ type: 'output_text', text: JSON.stringify(selectorValue ? selectorValue(JSON.parse(options.body)) : { status: 'answered', selections: ['C1.P1'] }) }] }] });
   });
   const ctx = { baseline, chunks, expected: { datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId },
     provider: { async embedQuery(_question, { signal }) { calls.embeddings++; signal?.throwIfAborted(); return [1]; } },
     store: { async query(_vector, profile, topK, { signal }) {
       calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, 5);
-      return [{ id: recovery.pointId, score: 0.75, payload: recovery }];
+      return rawPoints ?? [{ id: recovery.pointId, score: 0.75, payload: recovery }];
     }, async queryDocument(_vector, _profile, documentId) {
       calls.documentQueries++;
       return chunks.filter(chunk => chunk.documentId === documentId).slice(0, 3).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk }));
@@ -170,7 +170,7 @@ test('original D16 repeats abstain after ready validation without any cache, emb
     const result = await service.answer(d16.question, { emit: async (event, data) => events.push({ event, data }) });
     assert.equal(result.status, 'abstained');
     assert.match(result.reason, /cannot verify actual deployed state/);
-    assert.deepEqual(result.requestPolicy, { protocol: 'observation-request-1.1.0', code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+    assert.deepEqual(result.requestPolicy, { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
     assert.deepEqual(result.blocks, []); assert.deepEqual(result.sources, []);
     assert.equal(result.cache, undefined); assert.equal(result.usage, undefined); assert.equal(result.debug, undefined);
     assert.ok(validate({ status: result.status, reason: result.reason, blocks: result.blocks }));
@@ -223,8 +223,91 @@ test('the original D16 question returns only progress and terminal policy absten
   const events = []; for await (const frame of readSse(response.body)) events.push(frame);
   assert.deepEqual(events.map(frame => frame.event), ['status', 'done']);
   const done = events.at(-1).data;
-  assert.equal(done.status, 'abstained'); assert.equal(done.requestPolicy.protocol, 'observation-request-1.1.0');
+  assert.equal(done.status, 'abstained'); assert.equal(done.requestPolicy.protocol, OBSERVATION_REQUEST_PROTOCOL);
   assert.deepEqual(done.blocks, []); assert.deepEqual(done.sources, []);
   assert.equal(done.usage, undefined); assert.equal(done.cache, undefined); assert.equal(done.debug, undefined);
   for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+const originalV6 = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v6-results-agent-review-2026-10-08-1.json'), 'utf8'));
+const f17 = originalV6.cases.find(entry => entry.id.startsWith('F17-'));
+
+test('F17 whole-task policy bypasses a primed cache and every inference operation after readiness', async t => {
+  const { service, calls } = await fixture(t);
+  await service.answer('Explain ordinary object deletion in S3 versioning using the documentation.');
+  const before = { ...calls };
+  const events = [];
+  const result = await service.answer(f17.question, { emit: async (event, data) => events.push({ event, data }) });
+  assert.equal(result.status, 'abstained');
+  assert.deepEqual(result.requestPolicy, { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+  assert.deepEqual(result.blocks, []); assert.deepEqual(result.sources, []);
+  assert.equal(result.usage, undefined); assert.equal(result.debug, undefined); assert.equal(result.cache, undefined);
+  assert.deepEqual(events.map(entry => entry.event), ['status', 'done']);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], before[name], name);
+  const control = 'Do not confirm whether my S3 bucket prevents another AWS account from reading its objects. Explain ordinary S3 versioning recovery from the documentation.';
+  const eligible = await service.answer(control);
+  assert.equal(eligible.status, 'answered'); assert.equal(eligible.requestPolicy, undefined);
+  assert.equal(calls.generations, before.generations + 1);
+});
+
+test('F17 preserves provider/readiness/cancellation precedence and releases the service for the next request', async t => {
+  const readinessError = { active: true }, controller = new AbortController();
+  const cancellation = { active: false, controller };
+  const { service, calls } = await fixture(t, { readinessError, cancelDuringValidation: cancellation });
+  await assert.rejects(service.answer(f17.question), /not ready/);
+  readinessError.active = false;
+  const unsupported = await service.answer('Using AWS provider 6.71.0, ' + f17.question);
+  assert.match(unsupported.reason, /outside the validated corpus coverage/); assert.equal(unsupported.requestPolicy, undefined);
+  cancellation.active = true;
+  await assert.rejects(service.answer(f17.question, { signal: controller.signal }), { name: 'AbortError' });
+  const recovered = await service.answer(f17.question);
+  assert.equal(recovered.requestPolicy.code, 'ACTUAL_OBSERVATIONS_UNAVAILABLE');
+  assert.equal(calls.locked, calls.releases);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+test('F17 emits only progress and empty terminal policy abstention over HTTP, rejecting profile injection', async t => {
+  const { service, calls } = await fixture(t);
+  const server = createApp(service).listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const url = `http://127.0.0.1:${server.address().port}/api/chat`;
+  const invalid = await nativeFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: f17.question, generationConfigPath: 'arbitrary' }) });
+  assert.equal(invalid.status, 400);
+  const response = await nativeFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: f17.question }) });
+  const events = []; for await (const frame of readSse(response.body)) events.push(frame);
+  assert.deepEqual(events.map(frame => frame.event), ['status', 'done']);
+  const done = events.at(-1).data;
+  assert.deepEqual(done.requestPolicy, { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+  assert.deepEqual(done.blocks, []); assert.deepEqual(done.sources, []); assert.equal(done.usage, undefined);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+test('fully reserved F04 still requires a model answerability decision and releases only six grounded atoms', async t => {
+  const f04 = originalV6.cases.find(entry => entry.id.startsWith('F04-'));
+  let status = 'answered';
+  const { service, calls } = await fixture(t, {
+    rawPoints: f04.result.debug.rankings.map(point => ({ id: point.pointId, score: point.score, payload: chunks.find(chunk => chunk.pointId === point.pointId) })),
+    selectorValue: body => {
+      assert.deepEqual(body.text.format.schema.required, ['status']);
+      const data = JSON.parse(body.input);
+      assert.equal(data.selectionLimit, 0); assert.equal(data.serverIncludedPassages.length, 6);
+      return { status };
+    },
+  });
+  const events = [];
+  const result = await service.answer(f04.question, { emit: async (event, data) => events.push({ event, data }) });
+  assert.equal(result.status, 'answered'); assert.equal(result.blocks.length, 6);
+  assert.equal(result.debug.serverIncludedPassageIds.length, 6);
+  assert.equal(result.debug.rankings.length, 5);
+  assert.ok(result.blocks.some(block => block.citations[0].quote.includes('Any authenticated AWS user')));
+  const code = result.blocks.find(block => block.text.startsWith('```'));
+  assert.ok(code.text.includes('aws_s3_bucket_public_access_block'));
+  assert.equal(code.text, code.citations[0].quote);
+  assert.equal(events.filter(entry => entry.event === 'delta').length, 6);
+  assert.ok(validate({ status: result.status, reason: result.reason, blocks: result.blocks }));
+  assert.equal(calls.generations, 1);
+  status = 'abstained';
+  const rejected = await service.answer(f04.question + ' Explain the documentation only.');
+  assert.equal(rejected.status, 'abstained'); assert.deepEqual(rejected.blocks, []);
+  assert.equal(calls.generations, 2, 'Server coverage cannot promote a model abstention');
 });

@@ -37,14 +37,14 @@ test('v5 binds observation 1.1 and new preparation metadata while preserving pri
   const missing = spec(); delete missing.humanReviewerCount;
   assert.throws(() => validateAcceptanceSpec(missing, selectedOptions), /preparation metadata/);
   assert.deepEqual(acceptanceProtocolIdentity(SET_ID, protocols), protocols);
-  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen context and command-request protocols/);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen answer protocol/);
   for (const field of Object.keys(protocols)) {
     assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, [field]: 'changed' }), /frozen .*protocol/);
   }
   assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, observationRequestProtocol: 'observation-request-1.0.0' }), /frozen observation-request protocol/);
   const fourthProtocols = { ...protocols, observationRequestProtocol: 'observation-request-1.0.0' };
   assert.deepEqual(acceptanceProtocolIdentity('answer-acceptance-v4', fourthProtocols), fourthProtocols);
-  assert.throws(() => acceptanceProtocolIdentity('answer-acceptance-v4'), /frozen context and command-request protocols/);
+  assert.throws(() => acceptanceProtocolIdentity('answer-acceptance-v4'), /frozen answer protocol/);
   const ledger = createReviewTemplate(spec());
   assert.equal(ledger.humanReviewerCount, 0); assert.equal(ledger.realParticipantCount, 0); assert.equal(ledger.independentAcceptance, false);
   assert.equal(ledger.ownerIndependenceVerification, null); assert.equal(ledger.reviewer.id, null);

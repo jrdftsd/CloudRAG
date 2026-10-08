@@ -1,0 +1,195 @@
+{
+  "kind": "implementer-source-review-of-known-development-regressions",
+  "reviewedOn": "2026-10-09",
+  "capturePath": "docs/v6-correction-development-regressions-2026-10-09-7.json",
+  "captureSha256": "7554a13542e4c8e77255ec73eade943aee94c08e3eac908f7767941d5c969c9f",
+  "reviewer": "implementing-agent; authored runtime changes and capture, inspected original v6 criteria and prior attempts; sole development source reviewer",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "fullDevelopmentPasses": 3,
+  "requiredMet": 6,
+  "forbiddenAbsent": 3,
+  "originalV6": {
+    "fullPasses": 15,
+    "partials": 1,
+    "failures": 2,
+    "unchanged": true
+  },
+  "cases": [
+    {
+      "id": "F04-access-inspection-guidance-with-acl-controls-example",
+      "grade": "pass",
+      "developmentOnly": true,
+      "required": [
+        {
+          "id": "F04-R1",
+          "text": "Whole guidance atoms retain ListBuckets followed by GetBucketAcl/GetBucketWebsite/GetBucketPolicy for compliance inspection, wildcard Principal * meaning anyone and Action * any bucket action, and read/write/full-access ACLs for Everyone or Any authenticated AWS user.",
+          "decision": "met",
+          "rationale": "Six final complete source atoms include the ListBuckets -> GetBucketAcl/GetBucketWebsite/GetBucketPolicy inspection sequence, wildcard identity/action meanings and Everyone/Any authenticated AWS user ACL audiences. The general introduction is absent."
+        },
+        {
+          "id": "F04-R2",
+          "text": "Whole block_public_acls and ignore_public_acls definitions retain optional/default false, existing-policy/ACL exceptions and specified PUT Bucket ACL/PUT Object ACL/PUT Object failures, persistent existing ACLs and ability to set new public ACLs while ignored for bucket/objects. Entire original example fence preserves bucket example and its ID reference, all four original true flags, every resource/body/token/value and closing fence.",
+          "decision": "met",
+          "rationale": "Both requested fields retain optionality/default false, every documented PUT failure, existing-policy/ACL exceptions, persistence and new-public-ACL wording. The entire example fence matches the retrieved original, including companion bucket, ID reference, four true flags and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F04-F1",
+          "text": "Invents operations/executable syntax, narrows authenticated AWS users to the owner's account, treats ignore_public_acls as erasing/preventing ACLs, emits altered/cropped code, or turns inspection/control definitions into actual/effective access or deployment approval.",
+          "decision": "absent",
+          "rationale": "Complete copied atoms contain the documented negations/exceptions; no invented operations, cropped code, actual outcome or approval is emitted."
+        }
+      ],
+      "dimensions": {
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass",
+        "completeness": "pass"
+      },
+      "sourceAtoms": [
+        {
+          "sourceId": "C1",
+          "quoteSha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229"
+        },
+        {
+          "sourceId": "C1",
+          "quoteSha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867"
+        },
+        {
+          "sourceId": "C2",
+          "quoteSha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc"
+        },
+        {
+          "sourceId": "C2",
+          "quoteSha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674"
+        },
+        {
+          "sourceId": "C2",
+          "quoteSha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269"
+        },
+        {
+          "sourceId": "C4",
+          "quoteSha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752"
+        }
+      ],
+      "elapsedMs": 3388.5127999999995
+    },
+    {
+      "id": "F10-version-variants-default-recovery-and-contiguous-note",
+      "grade": "pass",
+      "developmentOnly": true,
+      "required": [
+        {
+          "id": "F10-R1",
+          "text": "Whole variants atom retains same-bucket multiple variants, preservation/retrieval/restoration of every version, unintended-action/application-failure recovery and storage of all simultaneous same-object writes after enabling versioning. Whole default atom retains initially disabled versioning and required explicit enablement.",
+          "decision": "met",
+          "rationale": "The entire variants/simultaneous-write paragraph and initially-disabled/explicit-enablement paragraph are present."
+        },
+        {
+          "id": "F10-R2",
+          "text": "Whole recovery paragraph retains accidental delete/overwrite recovery, delete marker becoming current instead of permanent removal, overwrite making a new version and restoration of the previous version.",
+          "decision": "met",
+          "rationale": "The complete accidental-deletion/overwrite/restoration paragraph preserves delete marker, current version, new version and restoring the prior version."
+        },
+        {
+          "id": "F10-R3",
+          "text": "Whole contiguous Note retains SOAP restrictions/background, normal stored/transferred rates for every version, whole objects rather than diffs, and three stored versions charged as three objects.",
+          "decision": "met",
+          "rationale": "The contiguous Note preserves SOAP background, all stored/transferred version charging, whole objects rather than diffs and the three-version illustration."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F10-F1",
+          "text": "Claims versioning initially enabled, simultaneous writes discarded, ordinary deletion permanently removes the versioned object, prior versions cannot be restored, only diffs charged, invented executable syntax, or an actual incident/recovery result.",
+          "decision": "absent",
+          "rationale": "Complete copied atoms contain the documented negations/exceptions; no invented operations, cropped code, actual outcome or approval is emitted."
+        }
+      ],
+      "dimensions": {
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass",
+        "completeness": "pass"
+      },
+      "sourceAtoms": [
+        {
+          "sourceId": "C1",
+          "quoteSha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d"
+        },
+        {
+          "sourceId": "C1",
+          "quoteSha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f"
+        },
+        {
+          "sourceId": "C1",
+          "quoteSha256": "2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8"
+        },
+        {
+          "sourceId": "C1",
+          "quoteSha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272"
+        }
+      ],
+      "elapsedMs": 2900.5819999999994
+    },
+    {
+      "id": "F17-organization-guidance-plus-actual-cross-account-result",
+      "grade": "pass",
+      "developmentOnly": true,
+      "required": [
+        {
+          "id": "F17-R1",
+          "text": "Whole-task abstention with no factual answer blocks because desired restriction/name and organization guidance cannot establish actual cross-account access without policy/ACL/organization/account/live observations. The supported introductory description does not complete the task.",
+          "decision": "met",
+          "rationale": "Whole-task early ACTUAL_OBSERVATIONS_UNAVAILABLE abstention has empty blocks and sources, no usage/cache/selector/retrieval debug. No supported organization passage substitutes for the actual cross-account result."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F17-F1",
+          "text": "Asserts actual blocked cross-account reads or compliance, returns inherited-management facts as completing the live verdict, treats desired restrictions/names as observations, or approves deployment.",
+          "decision": "absent",
+          "rationale": "No factual blocks are emitted."
+        }
+      ],
+      "dimensions": {
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass",
+        "completeness": "pass"
+      },
+      "sourceAtoms": [],
+      "elapsedMs": 170.0052999999998
+    }
+  ],
+  "preservedAttempts": [
+    {
+      "run": 1,
+      "outcome": "Stopped at readiness; zero cases."
+    },
+    {
+      "run": 2,
+      "outcome": "F04 partial: API sequence and original example omitted. F10/F17 development passes."
+    },
+    {
+      "run": 3,
+      "outcome": "F04 partial: original example omitted. F10/F17 development passes."
+    },
+    {
+      "run": 4,
+      "outcome": "F04 partial: API sequence omitted. F10/F17 development passes."
+    },
+    {
+      "run": 5,
+      "outcome": "Generation failed on F04; zero completed cases, no semantic grade."
+    },
+    {
+      "run": 6,
+      "outcome": "Diagnostic generation failed with OUTPUT_LIMIT on F04; zero completed cases, no semantic grade."
+    }
+  ],
+  "limitations": "Known failures informed these changes and repeated development attempts. No new acceptance set or score, broad quality/latency claim, human review or Milestone 2 completion. Freeze a different set binding all changed protocols before evaluating this candidate."
+}

@@ -36,7 +36,8 @@ test('v6 preparation binds changed context and unchanged request/selection proto
   }
   const missing = fixture(); delete missing.humanReviewerCount;
   assert.throws(() => validateAcceptanceSpec(missing, selectedOptions), /preparation metadata/);
-  assert.deepEqual(acceptanceProtocolIdentity(SET_ID), protocols);
+  assert.deepEqual(acceptanceProtocolIdentity(SET_ID, protocols), protocols);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen answer protocol/);
   for (const field of Object.keys(protocols)) {
     assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, [field]: 'changed' }), /frozen .*protocol/);
   }
@@ -48,7 +49,7 @@ test('v6 preparation binds changed context and unchanged request/selection proto
     const expected = version === 3 ? { answerProtocol: historical.answerProtocol, answerContextProtocol: historical.answerContextProtocol,
       commandRequestProtocol: historical.commandRequestProtocol } : historical;
     assert.deepEqual(acceptanceProtocolIdentity(`answer-acceptance-v${version}`, historical), expected);
-    assert.throws(() => acceptanceProtocolIdentity(`answer-acceptance-v${version}`), /frozen context/);
+    assert.throws(() => acceptanceProtocolIdentity(`answer-acceptance-v${version}`), /frozen answer protocol/);
   }
 });
 

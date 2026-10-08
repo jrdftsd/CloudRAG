@@ -1,6 +1,8 @@
+import { requestedProseCoverage } from './proseCoverage.js';
+import { requestedExampleCoverage } from './exampleCoverage.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.2.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.3.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -13,16 +15,22 @@ export function passageChoices(sources) {
   }));
 }
 
-export function compactSchema(sources) {
-  const ids = passageChoices(sources).map((choice) => choice.selectionId);
+export function compactSchema(sources, question = '') {
+  const plan = selectionPlan(sources, question);
+  const ids = [...plan.selectable, ...plan.required].map((choice) => choice.selectionId);
+  const limit = Math.max(0, 6 - plan.required.length);
+  // When all slots are reserved, ask only for answerability. A zero-length
+  // constrained selection array caused hosted output-limit failures. The server
+  // still releases only validated complete atoms after an answered status.
+  if (!limit) return { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: ['answered', 'abstained'] } } };
   return {
     type: 'object', additionalProperties: false, required: ['status', 'selections'],
     properties: {
       status: { type: 'string', enum: ['answered', 'abstained'] },
-      selections: { type: 'array', maxItems: 6, uniqueItems: true, items: { type: 'string', ...(ids.length ? { enum: ids } : { const: '__no_available_passage__' }) } },
+      selections: { type: 'array', maxItems: limit, uniqueItems: true, items: { type: 'string', ...(ids.length ? { enum: ids } : { const: '__no_available_passage__' }) } },
     },
     allOf: [
-      { if: { properties: { status: { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
+      { if: { properties: { status: { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: plan.required.length ? 0 : 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
       { if: { properties: { status: { const: 'abstained' } } }, then: { properties: { selections: { type: 'array', maxItems: 0 } } } },
     ],
   };
@@ -82,25 +90,49 @@ function coverNamedFields(selected, available, sources, question) {
   const allowed = new Set(required.map(argumentName));
   for (const choice of required) for (const name of definitions.keys()) if (choice.text.includes('`'+name+'`')) allowed.add(name);
   const relevant = selected.filter((choice) => {
-    const name = argumentName(choice);
+    const name = sourceMap.get(choice.sourceId)?.sourceType === 'terraform' ? argumentName(choice) : undefined;
     return name ? allowed.has(name) : !/^(?:This resource|The `[^`]+` configuration block) supports the following arguments:/.test(choice.text);
   });
   const ids = new Set(relevant.map((choice)=>choice.selectionId));
   return [...relevant,...required.filter((choice)=>!ids.has(choice.selectionId))];
 }
 
+// Apply the existing retrieved-only field contract before selection too. Keep
+// passage IDs stable and every non-field prose/code atom available; irrelevant
+// sibling definitions must not consume the model's six selection slots.
+export function selectionChoices(sources, question = '') {
+  const available = passageChoices(sources);
+  return coverNamedFields(available, available, sources, question);
+}
+
+export function selectionPlan(sources, question = '') {
+  const offered = selectionChoices(sources, question);
+  const examples = requestedExampleCoverage(question, sources, offered);
+  const prose = requestedProseCoverage(question, sources, offered);
+  const fields = coverNamedFields([], passageChoices(sources), sources, question);
+  const required = [...new Map([...fields, ...prose.required, ...examples.required].map(choice => [choice.selectionId, choice])).values()];
+  const unresolved = [...examples.unresolved, ...prose.unresolved];
+  const ids = new Set(required.map(choice => choice.selectionId));
+  return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId)) };
+}
+
 export function expandDraft(draft, sources, question = '') {
   const available = passageChoices(sources);
   const choices = new Map(available.map((choice) => [choice.selectionId, choice]));
   const sourceMap = new Map(sources.map((source) => [source.sourceId, source]));
-  if (!Array.isArray(draft.selections)) throw new Error('Missing source selections');
-  const selected = draft.selections.map((id) => {
+  const plan = selectionPlan(sources, question);
+  const selections = draft.selections ?? (plan.required.length >= 6 ? [] : undefined);
+  if (!Array.isArray(selections)) throw new Error('Missing source selections');
+  const selected = selections.map((id) => {
     const choice = choices.get(id);
     if (!choice) throw new Error('Unknown source selection');
     return choice;
   });
   if (draft.status === 'abstained') return { status:'abstained',reason:'Missing evidence',blocks:[] };
-  const covered = coverNamedFields(selected,available,sources,question);
+  if (plan.unresolved.length) return { status:'abstained', reason:'A requested complete source passage is unavailable or ambiguous.', blocks:[] };
+  const fields = coverNamedFields(selected,available,sources,question);
+  const ids = new Set(fields.map(choice => choice.selectionId));
+  const covered = [...fields, ...plan.required.filter(choice => !ids.has(choice.selectionId))];
   if (covered.length > 6) return { status:'abstained',reason:'The requested complete passages exceed the answer block limit.',blocks:[] };
   return { status: draft.status, reason: '', blocks: covered.map((choice) => {
     const source = sourceMap.get(choice.sourceId);

@@ -370,3 +370,24 @@ Human reviewers/participants remain zero; Milestone 2 remains in progress. The
 key stays server-only. Docker, CI and deployment remain later work. Verified local
 changes are prepared for the authorized commit/push after literal staged/checkout
 checks; original historical publication labels remain intact.
+
+
+## Verified v6 development correction — 2026-10-09
+
+The authorized F04/F10/F17 follow-up now passes three known-case development
+source checks: all six inspection/control/example atoms, all four complete
+versioning paragraphs, and empty early actual cross-account abstention.
+Selection 1.3 reserves bounded positive complete retrieved atoms, command 1.2
+keeps compound CLI-shell exclusions local, and observation 1.2 recognizes
+access prevention/reading requests. Source validation, **227 tests** and build
+pass. Read the [correction contract and preserved attempts](docs/v6-selection-and-request-correction-2026-10-09.md)
+and [development source grades](docs/v6-correction-development-grades-2026-10-09.json).
+
+Original v6 remains **15 full passes, one partial and two failures**; its lock,
+questions, capture, ledgers and disagreement/adjudication retain their bytes.
+Acceptance aliases still select historical v6 and correctly reject current
+candidate drift. A different set must be frozen before new acceptance evaluation;
+none ran in this task. Human reviewers/participants remain zero and Milestone 2
+remains in progress. Hosted prompt 3.3/local prompt 3.1 retain their pinned models;
+local Qwen inference was not rerun. Corpus, raw rankings, bounds, frontend, review
+rules and server-only credentials remain. Docker, CI and deployment are later work.

@@ -245,3 +245,26 @@ a different set before evaluating that candidate. Publication requires all 278
 literal staged/clean-checkout identities. Human reviewers/participants remain zero;
 independent human acceptance is pending and Milestone 2 stays in progress.
 Docker, CI and deployment remain later work.
+
+
+## Verified v6 development correction — 2026-10-09
+
+The user authorized fixing F04/F10/F17 from main 72d94d5, verification and
+commit/push after staged-blob and clean-checkout checks. Read docs/v6-selection-and-request-correction-2026-10-09.md
+before changing source-selection 1.3.0, command-request 1.2.0 or observation-
+request 1.2.0. Reserve only bounded positive, retrieved-only complete atoms;
+keep field grammar, unique ownership, missing/ambiguous abstention, model
+answerability/abstention, strict status-only wire when all six slots are reserved,
+complete code/warnings and six-block bounds. Do not manufacture a prose/example
+substitute. Hosted/local prompts are 3.3.0/3.1.0; model identities and context 1.1
+are unchanged. Local Qwen inference was not rerun. Preserve independent positive
+commands, local/quoted/documentation-only controls, whole-task actual-observation
+abstention, ready/provider precedence, cancellation and empty requestPolicy.
+The final three known cases pass implementer development source review (6 required
+met, 3 forbidden absent); retain readiness, partial and output-limit attempts.
+Original v6 remains 15 full passes/one partial/two failures with all evidence
+unchanged. Historical verifiers must reject this candidate; never refresh locks.
+Aliases still select historical v6. Freeze a different set binding all changed
+protocols/prompts before a new acceptance evaluation. No new evaluation ran here.
+Human reviewers/participants remain zero; Milestone 2 stays in progress.
+Docker, CI and deployment remain later work.

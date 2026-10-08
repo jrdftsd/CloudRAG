@@ -38,7 +38,7 @@ test('v4 uses its preparation date and binds both changed request protocols with
   assert.throws(() => validateAcceptanceSpec(missingHumanCount, selectedOptions), /preparation metadata/);
   assert.throws(() => validateAcceptanceSpec(spec(), { ...selectedOptions, setId: 'answer-acceptance-v3' }), /preparation metadata/);
   assert.deepEqual(acceptanceProtocolIdentity(SET_ID, protocols), protocols);
-  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen context and command-request protocols/);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen answer protocol/);
   for (const field of Object.keys(protocols)) {
     assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...protocols, [field]: 'changed' }), /frozen .*protocol/);
   }

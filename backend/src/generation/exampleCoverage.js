@@ -1,0 +1,30 @@
+const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const maskQuoted = text => text.replace(/"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<![A-Za-z0-9])'[^'\n]*'/g, quote => ' '.repeat(quote.length));
+
+// A positive complete-example request must own an explicitly named, retrieved
+// Terraform resource. Resolve only a local alias or "this/that resource" to the
+// nearest preceding alias. Ambiguous/missing examples never choose a substitute.
+export function requestedExampleCoverage(question, sources, choices) {
+  const text = maskQuoted(question);
+  const resources = [...new Set(sources.filter(source => source.sourceType === 'terraform').map(source => source.headingPath?.[0]?.match(/^Resource:\s*([A-Za-z_]\w*)\s*$/)?.[1]).filter(Boolean))];
+  const mentions = resources.flatMap(alias => [...text.matchAll(new RegExp('(?<![A-Za-z0-9_])' + escapePattern(alias) + '(?![A-Za-z0-9_])', 'gi'))].map(match => ({ alias, position: match.index }))).sort((left, right) => left.position - right.position);
+  const required = [], unresolved = [];
+  for (const match of text.matchAll(/(?:^|[;.!?\n]|\b(?:also|then|and))\s*(?:please\s+)?(?:show|copy|reproduce|give|provide|include|return)\s+([^;.!?\n]+)/gi)) {
+    const request = match[1];
+    if (!/^(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*(?:example|code|fence)\b/i.test(request)
+      || !/\b(?:entire|complete|original|registered|source)\b/i.test(request)
+      || /\b(?:not|no|without|except|rather than|instead of)\b/i.test(request)) continue;
+    const owners = mentions.filter(mention => mention.position >= match.index && mention.position < match.index + match[0].length).map(mention => mention.alias);
+    if (!owners.length && /\bfor\s+(?:this|that)\s+(?:terraform\s+)?resource\b/i.test(request)) {
+      const previous = mentions.filter(mention => mention.position < match.index).at(-1);
+      if (previous) owners.push(previous.alias);
+    }
+    for (const alias of new Set(owners)) {
+      const ids = new Set(sources.filter(source => source.sourceType === 'terraform' && source.headingPath?.[0] === `Resource: ${alias}` && /example/i.test(source.headingPath.at(-1))).map(source => source.sourceId));
+      const examples = [...new Map(choices.filter(choice => ids.has(choice.sourceId) && choice.kind === 'code').map(choice => [choice.text, choice])).values()];
+      if (examples.length === 1) required.push(examples[0]);
+      else unresolved.push({ resource: alias, reason: examples.length ? 'ambiguous-complete-example' : 'missing-complete-example' });
+    }
+  }
+  return { required: [...new Map(required.map(choice => [choice.selectionId, choice])).values()], unresolved };
+}

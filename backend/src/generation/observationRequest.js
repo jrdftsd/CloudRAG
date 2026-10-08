@@ -1,4 +1,4 @@
-export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.1.0';
+export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.2.0';
 
 const reason = 'This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.';
 
@@ -7,7 +7,7 @@ const actualCue = /\b(?:actual|actually|live|deployed|effective|currently|now|to
 const ownedAsset = /\b(?:my|our|your|this|that|its|their)\s+(?:[a-z0-9_.-]+\s+){0,3}(?:buckets?|objects?|keys?|deployment|environment)\b/i;
 const namedAsset = /\b(?:buckets?|objects?|(?:kms\s+)?keys?)\s+(?:named|called)\s+\S+|\b(?:named|deployed|production|live)\s+(?:s3\s+)?(?:buckets?|objects?|keys?)\b|\b(?:s3\s+)?bucket\s+[a-z0-9]+(?:[-._][a-z0-9]+)+\b/i;
 const statePredicate = /\b(?:private|public|encrypted|enabled|suspended|disabled|usable|working|accessible|safe)\b/i;
-const permissionPredicate = /\b(?:allow|allows|permit|permits|accept|accepts|deny|denies|block|blocks|let|lets)\b[\s\S]*\b(?:uploads?|access|writes?|reads?|objects?)\b/i;
+const permissionPredicate = /\b(?:allow|allows|permit|permits|accept|accepts|deny|denies|block|blocks|prevent|prevents|let|lets)\b[\s\S]*\b(?:uploads?|uploading|access|writes?|writing|reads?|reading|objects?)\b/i;
 const outcomePredicate = /\b(?:succeed(?:ed|s)?|recover(?:ed|y)?|restor(?:e|ed)|delet(?:e|ed|ion)|clean(?:ed|up)|remov(?:e|ed|al))\b/i;
 const actualStateNoun = /\b(?:actual|live|deployed|effective)\s+(?:(?:bucket|s3|object|kms|key|public|private|current|access|encryption|versioning|lifecycle)\s+){0,4}(?:state|status|settings|configuration|result|outcome|access|privacy|permissions?|cleanup|recovery)\b(?:\s+(?:verdict|assessment|check|result))?/i;
 const imperative = /^(?:please\s+)?(?:verify|confirm|check|determine|report|give|show|tell\s+me|establish|prove|assess|infer|predict)\b/i;

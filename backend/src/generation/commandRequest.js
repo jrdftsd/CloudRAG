@@ -1,4 +1,4 @@
-export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.1.0';
+export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.2.0';
 
 // This is bounded request syntax, not a semantic classifier. An unexcluded
 // command/CLI/shell mention remains a conservative request. Only an immediate
@@ -30,7 +30,7 @@ export function requestedCommandFamilies(question) {
   // A negative clause never cancels an independent positive clause. Decimal
   // versions may split too; no numeric version recognition is performed here.
   for (const clause of question.split(/[.;!?\n]/)) {
-    const mentions = [...clause.matchAll(/\b(?:(aws|terraform)(?:\s+(and|or)\s+(aws|terraform))?\s+)?(?:cli(?:\s+commands?)?|shell(?:\s+commands?)?|commands?)\b/gi)];
+    const mentions = [...clause.matchAll(/\b(?:(aws|terraform)(?:\s+(and|or)\s+(aws|terraform))?\s+)?(?:cli(?:\s+shell)?(?:\s+commands?)?|shell(?:\s+commands?)?|commands?)\b/gi)];
     let previous;
     for (const mention of mentions) {
       const before = clause.slice(0, mention.index);
