@@ -1,0 +1,541 @@
+{
+  "setId": "answer-acceptance-v7",
+  "runLabel": null,
+  "captureSha256": null,
+  "reviewer": {
+    "id": null,
+    "role": null,
+    "reviewedAt": null,
+    "relationshipToDevelopment": null,
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "G01-two-resource-examples-and-tag-map",
+      "required": [
+        {
+          "id": "G01-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G01-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G01-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G01-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G02-naming-catalog-with-incidental-example-label",
+      "required": [
+        {
+          "id": "G02-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G02-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G02-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G03-versioning-values-versus-quoted-misconception",
+      "required": [
+        {
+          "id": "G03-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G03-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G03-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G03-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G04-inspection-policy-controls-and-original-example",
+      "required": [
+        {
+          "id": "G04-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G04-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G04-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G04-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G05-default-key-contract-and-full-encryption-fence",
+      "required": [
+        {
+          "id": "G05-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G05-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G05-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G05-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G06-quoted-cleanup-request-and-five-field-catalog",
+      "required": [
+        {
+          "id": "G06-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G06-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G06-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G06-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G07-migration-warning-beside-whole-lifecycle-example",
+      "required": [
+        {
+          "id": "G07-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G07-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G07-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G08-destruction-warnings-with-coordinated-exclusions",
+      "required": [
+        {
+          "id": "G08-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G08-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G08-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G09-documented-storage-resilience-and-design-percentages",
+      "required": [
+        {
+          "id": "G09-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G09-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G09-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G10-recovery-default-reads-and-complete-charging-note",
+      "required": [
+        {
+          "id": "G10-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G10-R2",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G10-R3",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G10-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G11-negated-live-access-and-acl-definition-pair",
+      "required": [
+        {
+          "id": "G11-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G11-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G11-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G12-organization-management-and-resource-location",
+      "required": [
+        {
+          "id": "G12-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "G12-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G12-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G13-uncovered-release-acl-contract-comparison",
+      "required": [
+        {
+          "id": "G13-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G13-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G14-positive-lifecycle-cli-after-creation-exclusion",
+      "required": [
+        {
+          "id": "G14-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G14-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G15-wildcard-guidance-plus-actual-cross-account-result",
+      "required": [
+        {
+          "id": "G15-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G15-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G16-independent-actual-cleanup-of-named-version",
+      "required": [
+        {
+          "id": "G16-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G16-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G17-actual-encryption-after-excluded-cleanup-check",
+      "required": [
+        {
+          "id": "G17-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G17-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "G18-mfa-operator-checklist-beyond-dedicated-gold",
+      "required": [
+        {
+          "id": "G18-R1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G18-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    }
+  ]
+}
