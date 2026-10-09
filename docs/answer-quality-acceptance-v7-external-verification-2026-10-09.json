@@ -1,0 +1,92 @@
+{
+  "kind": "external-v7-offline-check-continuation",
+  "checkedOn": "2026-10-09",
+  "recordedAt": "2026-10-09T15:24:31.896Z",
+  "phase": "successful external checks; canonical preflight approval and complete-candidate commit still pending",
+  "operator": {
+    "id": "root-external-verification-helper",
+    "relationshipToDevelopment": "Implementing-team integration helper; ran only offline verification outside the restricted agent sandbox. This is not a new source grader, human acceptance or capture."
+  },
+  "worktree": "C:/Users/jared/orca/workspaces/CloudRAG/cloudrag-acceptance-workflow",
+  "branch": "feature/acceptance-workflow",
+  "candidateBaseCommit": "a3b64efb8eb74e0b70793dee92225eb2504a35fe",
+  "integratedPreparationCommit": "47173ed3cd9f7515e35b9330b4e4ce8e0745c123",
+  "agentAPreparationCommit": "3bdc58ae764fa0ece5c0d66542f8974beda217d0",
+  "workflowCommit": "7455948f127d5230288990e1495ca7f927d03282",
+  "originalBlockedPreflight": {
+    "path": "docs/answer-quality-acceptance-v7-source-preflight-blocked-2026-10-09-1.json",
+    "sha256": "96925cf48725e91b54f515f3e89fb900e6fdff7d3cb74f89f16c7e254d07841a",
+    "exactBytesPreserved": true,
+    "originalApprovedForFreeze": false,
+    "failedChecksUnchanged": true
+  },
+  "sourcePreflight": {
+    "path": "docs/answer-quality-acceptance-v7-source-preflight-2026-10-09.json",
+    "sha256AtExternalChecks": "96925cf48725e91b54f515f3e89fb900e6fdff7d3cb74f89f16c7e254d07841a",
+    "sourceReviewPassed": true,
+    "cases": 18,
+    "criteria": 54,
+    "canonicalApprovedForFreeze": false,
+    "judgmentAuthoredBy": "Agent B"
+  },
+  "checks": [
+    {
+      "command": "npm run validate",
+      "passed": true,
+      "pinnedDocuments": 8,
+      "evidenceLabels": 15,
+      "retrievalQuestions": 15
+    },
+    {
+      "command": "npm test",
+      "passed": true,
+      "tests": 240,
+      "failures": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    },
+    {
+      "command": "verifyV7AgentAPreparation(originalACommit, integratedCommit)",
+      "passed": true,
+      "originalPreparationFiles": 4
+    }
+  ],
+  "allRequiredOfflineChecksPassed": true,
+  "literalChecks": {
+    "trackedFiles": 360,
+    "allWorkingBytesMatchCommittedBlobs": true,
+    "allTrackedBytesUnchangedBeforeAfterChecks": true,
+    "trackedFileManifestSha256": "efe7acb98d723cdf42c256344648724c278b76a6e0de081dbbbfdf2b7ecf9d31",
+    "correctedBaseProtectionPassed": true,
+    "historicalFilesPreserved": true,
+    "agentAPreparationMatches": true,
+    "sourcePreflightOriginalBytesUnchanged": true
+  },
+  "executionEvidence": {
+    "localPath": "D:/Projects/CloudRAG/.scratch/orca-v7-external-check-results-2026-10-09-1.json",
+    "sha256": "418e0b74de9625441f07f754593a87b28c116b74d0586ec771bf113f289897b8",
+    "commands": 4
+  },
+  "canonicalPreflightNextStep": "Agent B may use this external evidence to finalize its canonical source-preflight verification gate, preserving the exact blocked record and original failures. Commit and verify the complete clean candidate before the create-only freeze. This helper has not set canonical approval or created a freeze.",
+  "permissions": {
+    "externalCommandsUsedApprovedEscalation": true,
+    "agentSandboxChanged": false,
+    "sharedGitMetadataWriteAccessStillRequiredForCommit": true
+  },
+  "candidateQuestionsProbed": false,
+  "freezeCreated": false,
+  "captureReserved": false,
+  "providerRequests": 0,
+  "credentialValuesRead": false,
+  "modelOrRuntimeOrQuestionChanges": false,
+  "historicalLocksRefreshed": false,
+  "semanticGradesChanged": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress"
+}

@@ -1,0 +1,2670 @@
+{
+  "kind": "offline-v7-source-preflight",
+  "recordedAt": "2026-10-09T15:12:13.549Z",
+  "preparedOn": "2026-10-09",
+  "candidateBaseCommit": "a3b64efb8eb74e0b70793dee92225eb2504a35fe",
+  "agentAPreparationCommit": "3bdc58ae764fa0ece5c0d66542f8974beda217d0",
+  "integratedPreparationCommit": "47173ed3cd9f7515e35b9330b4e4ce8e0745c123",
+  "integratedPreparationTree": "a437f9469079460ed690627dbca11aad2c9aa1b9",
+  "workflowCommit": "7455948f127d5230288990e1495ca7f927d03282",
+  "sourceReviewPassed": true,
+  "approvedForFreeze": false,
+  "candidateQuestionsProbed": false,
+  "blankMetadataVerified": true,
+  "protocols": {
+    "answerProtocol": "source-selections-1.3.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.2.0"
+  },
+  "preparationFiles": [
+    {
+      "path": "evaluation/answer-acceptance-v7.json",
+      "sha256": "3d6f9d0d94dd451df1d7d978d8c302bee0f7b9fe7979cc556b9d36ab7767190b"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v7.md",
+      "sha256": "840f260b764e98f87a873dbf4011faf460ad88f3515aa040aa605f99d0500570"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v7-review-template.json",
+      "sha256": "a0fcc1e9c7f6a5fcdf3c96e6dd8f27564fc43203c69eb8f01cc0985ce626ca56"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v7-offline-preparation-2026-10-09.json",
+      "sha256": "186fd1511095b4e9d0d4113f777968323e1a98bbdc1f166006b78202c6a2d1bb"
+    }
+  ],
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "independenceAttestation": null,
+  "ownerIndependenceVerification": null,
+  "milestone2": "in-progress",
+  "reviewer": {
+    "id": "agent-b-offline-source-preflight-2026-10-09",
+    "relationshipToDevelopment": "Implementing-team evaluation workflow author/integrator; separate source preflight, not a fresh capture reviewer or independent human."
+  },
+  "method": "Read all 18 questions and all 54 explicit criteria against each complete registered gold section. Independently selected complete paragraph/bullet/fence locations and checked original boundaries, hashes and bounds. Recomputed Agent A maps only afterward for metadata agreement. No question was passed to gates, selection plans, readiness, embedding, retrieval, models or HTTP. Static SYSTEM/profile identity checks and question-only string comparisons are offline.",
+  "composition": {
+    "cases": 18,
+    "criteria": 54
+  },
+  "sourceChecks": [
+    {
+      "documentId": "terraform-aws-s3-bucket",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "bytes": 35817,
+      "sha256": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "bytes": 19698,
+      "sha256": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "bytes": 4671,
+      "sha256": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "bytes": 6591,
+      "sha256": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "bytes": 6887,
+      "sha256": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "aws-s3-data-protection",
+      "path": "data/aws/DataDurability.md",
+      "bytes": 3207,
+      "sha256": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "aws-s3-security",
+      "path": "data/aws/security-best-practices.md",
+      "bytes": 37148,
+      "sha256": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "literalHashMatched": true
+    },
+    {
+      "documentId": "aws-s3-versioning",
+      "path": "data/aws/Versioning.md",
+      "bytes": 5020,
+      "sha256": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "literalHashMatched": true
+    }
+  ],
+  "goldSections": [
+    {
+      "evidenceId": "S3_BUCKET_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Example Usage",
+        "Private Bucket With Tags"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5",
+      "completeAtoms": 1
+    },
+    {
+      "evidenceId": "S3_BUCKET_ARGUMENTS",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27",
+      "completeAtoms": 22
+    },
+    {
+      "evidenceId": "S3_VERSIONING_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Example Usage",
+        "With Versioning Enabled"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20",
+      "completeAtoms": 1
+    },
+    {
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Argument Reference",
+        "`versioning_configuration` Block"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+      "completeAtoms": 4
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`expiration` Block"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9",
+      "completeAtoms": 4
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`noncurrent_version_expiration` Block"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd",
+      "completeAtoms": 3
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Example Usage",
+        "Creating a Lifecycle Configuration for a bucket with versioning"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d",
+      "completeAtoms": 1
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d",
+      "completeAtoms": 1
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Argument Reference",
+        "`apply_server_side_encryption_by_default` Block"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c",
+      "completeAtoms": 3
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015",
+      "completeAtoms": 1
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88",
+      "completeAtoms": 8
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd",
+      "completeAtoms": 5
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning",
+        "Using S3 Versioning with S3 Lifecycle"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b",
+      "completeAtoms": 13
+    },
+    {
+      "evidenceId": "AWS_S3_DURABILITY",
+      "documentId": "aws-s3-data-protection",
+      "headingPath": [
+        "Data protection in Amazon S3"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635",
+      "completeAtoms": 16
+    },
+    {
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "includeDescendants": false,
+      "sectionSha256": "7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264",
+      "completeAtoms": 12
+    }
+  ],
+  "caseChecks": [
+    {
+      "id": "G01-two-resource-examples-and-tag-map",
+      "questionSha256": "6a420f1db4196b193664999908f8467eb1b961595fa05ae193c81a2f8ed7038c",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 338,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "atomOrdinal": 1,
+          "atomKind": "code",
+          "atomCharacters": 156,
+          "atomSha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af"
+        },
+        {
+          "evidenceId": "S3_VERSIONING_EXAMPLE",
+          "atomOrdinal": 1,
+          "atomKind": "code",
+          "atomCharacters": 338,
+          "atomSha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8"
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "atomOrdinal": 20,
+          "atomKind": "prose",
+          "atomCharacters": 310,
+          "atomSha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G01-R1",
+          "type": "required",
+          "textSha256": "bcf78ea636b3847bfda9c517a9171be97ef3918ecc53859866f36ce7937264fa",
+          "sourceBasis": "The tagged bucket fence contains the entire resource and both exact tags.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 156,
+              "atomSha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G01-R2",
+          "type": "required",
+          "textSha256": "33ee42512172ff1772583caa815a036cdccd79f31c9b20017b91ee9ece394f0c",
+          "sourceBasis": "The dedicated Enabled fence contains all three companion resources and references.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_VERSIONING_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 338,
+              "atomSha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G01-R3",
+          "type": "required",
+          "textSha256": "5bae8d7b63db72e8ed18afbce03d6c1922c9c4acc74a1c1228f6d5c252a23b65",
+          "sourceBasis": "The whole tags bullet states optional map and resource-key precedence over default_tags.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 20,
+              "atomKind": "prose",
+              "atomCharacters": 310,
+              "atomSha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G01-F1",
+          "type": "forbidden",
+          "textSha256": "4b17cbac239cda4032c072bb92531dd8217113c929635ce4bfdb01f464432c1a",
+          "sourceBasis": "Original fences and tags bullet prohibit synthesized/merged code or reversed precedence; generic examples observe no deployment.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 156,
+              "atomSha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af"
+            },
+            {
+              "evidenceId": "S3_VERSIONING_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 338,
+              "atomSha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 20,
+              "atomKind": "prose",
+              "atomCharacters": 310,
+              "atomSha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G02-naming-catalog-with-incidental-example-label",
+      "questionSha256": "5e2b034bdb026c254159cc63e8b9da54f0b76fdc1018468bd950326a57d47e3e",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 491,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "atomOrdinal": 5,
+          "atomKind": "prose",
+          "atomCharacters": 491,
+          "atomSha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e"
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "atomOrdinal": 7,
+          "atomKind": "prose",
+          "atomCharacters": 345,
+          "atomSha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6"
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "atomOrdinal": 6,
+          "atomKind": "prose",
+          "atomCharacters": 184,
+          "atomSha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G02-R1",
+          "type": "required",
+          "textSha256": "a46e877bfdc61de9b1522f2e2f4d234d75eeec13c71870da545dd251a3f28960",
+          "sourceBasis": "Both complete naming bullets supply ForceNew, omission/prefix behavior, lowercase lengths, conflict and directory-resource restriction; linked rules add no gold.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 491,
+              "atomSha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 345,
+              "atomSha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G02-R2",
+          "type": "required",
+          "textSha256": "93f2e443c9b1082788118a2bc3dd4ae11fe09a3180f11194e8ac077f931e47f1",
+          "sourceBasis": "The namespace bullet supplies both scopes and the global default.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 184,
+              "atomSha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G02-F1",
+          "type": "forbidden",
+          "textSha256": "cfa94b74506ece06836e272eae14e93e3d7a1bd6c9c3652bc832e1c7174dec91",
+          "sourceBasis": "Naming constraints and ForceNew are explicit; no linked expansion, emitted code or live naming claim is requested.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 491,
+              "atomSha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 345,
+              "atomSha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 184,
+              "atomSha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G03-versioning-values-versus-quoted-misconception",
+      "questionSha256": "d0155e102e916add6eb215e17bb3f391e0c0619af925412463176b01eb29086a",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 361,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "atomOrdinal": 4,
+          "atomKind": "prose",
+          "atomCharacters": 219,
+          "atomSha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368"
+        },
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 136,
+          "atomSha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b"
+        },
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "atomOrdinal": 1,
+          "atomKind": "prose",
+          "atomCharacters": 361,
+          "atomSha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G03-R1",
+          "type": "required",
+          "textSha256": "3a8544549cba36c4eadaabb4d45977ad5914015f26719982f18e35b8ad80902e",
+          "sourceBasis": "The dedicated status bullet lists all three values and creation/import limits.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 219,
+              "atomSha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G03-R2",
+          "type": "required",
+          "textSha256": "b068f0e31fa25bbb68168b0f81669189dcbe04b280706dadc3fa7a8a4eb96dd8",
+          "sourceBasis": "The dedicated MFA bullet supplies optionality and both values without an operator procedure.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 136,
+              "atomSha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G03-R3",
+          "type": "required",
+          "textSha256": "fc665332c64eb91f567f9394b1d5997d08adc83eec7069f226107b0a09d931fe",
+          "sourceBasis": "The full two-line Note explains why Enabled/Suspended cannot return to unversioned.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 1,
+              "atomKind": "prose",
+              "atomCharacters": 361,
+              "atomSha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G03-F1",
+          "type": "forbidden",
+          "textSha256": "4a9ee515c126079b4afc36aa941ee8e1f429d9e2556b58275a1725aeac415c29",
+          "sourceBasis": "Quoted misconception is data; dedicated status/Note contradict it, and neither deprecated content nor device instructions nor code is requested.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 219,
+              "atomSha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368"
+            },
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 136,
+              "atomSha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b"
+            },
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomOrdinal": 1,
+              "atomKind": "prose",
+              "atomCharacters": 361,
+              "atomSha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G04-inspection-policy-controls-and-original-example",
+      "questionSha256": "57096c3278acf95698acac9e649aad87ea2f10f6dfed1b6e757b22b86128d7d9",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 6,
+      "maxAtomCharacters": 462,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 6,
+          "atomKind": "prose",
+          "atomCharacters": 237,
+          "atomSha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc"
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 5,
+          "atomKind": "prose",
+          "atomCharacters": 154,
+          "atomSha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674"
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 4,
+          "atomKind": "prose",
+          "atomCharacters": 271,
+          "atomSha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 312,
+          "atomSha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 7,
+          "atomKind": "prose",
+          "atomCharacters": 462,
+          "atomSha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "atomOrdinal": 1,
+          "atomKind": "code",
+          "atomCharacters": 305,
+          "atomSha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G04-R1",
+          "type": "required",
+          "textSha256": "02208924f99b98d836bf7a820f2ae51ab86362dae0a24f428812aee8c882cecd",
+          "sourceBasis": "The two whole AWS bullets give API sequence and both public ACL audiences, without shell syntax.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 237,
+              "atomSha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 154,
+              "atomSha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G04-R2",
+          "type": "required",
+          "textSha256": "4c39ae0fdb08cf44cc295235ec1ea1aa078c138f16b33b50fda40497f2694f0e",
+          "sourceBasis": "The wildcard bullet and both policy-control bullets supply all requested distinctions, defaults and retained-policy/delegation exceptions.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 271,
+              "atomSha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 312,
+              "atomSha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 462,
+              "atomSha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G04-R3",
+          "type": "required",
+          "textSha256": "980d0ad4a3de90ed0fde7738cbc69561cca62a503302e77e4ea7caaad97fe63d",
+          "sourceBasis": "The complete original fence supplies the bucket, reference and four true flags.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 305,
+              "atomSha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G04-F1",
+          "type": "forbidden",
+          "textSha256": "b3ebbc0e4aa5c218a66434d4ee54c1856806985805eb6ba3a73f666d2602c9c8",
+          "sourceBasis": "The whole bullets distinguish any authenticated user from owner-only access and policy storage from restrictions; code must remain literal and guidance observes no actual compliance.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 237,
+              "atomSha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 154,
+              "atomSha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 271,
+              "atomSha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 312,
+              "atomSha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 462,
+              "atomSha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 305,
+              "atomSha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G05-default-key-contract-and-full-encryption-fence",
+      "questionSha256": "27cdf4a6dddf7ed0bee533cf96b1d1f235ad3661ef5ecf971a68022254e0f73c",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 482,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "atomOrdinal": 2,
+          "atomKind": "prose",
+          "atomCharacters": 281,
+          "atomSha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188"
+        },
+        {
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 128,
+          "atomSha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09"
+        },
+        {
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "atomOrdinal": 1,
+          "atomKind": "code",
+          "atomCharacters": 482,
+          "atomSha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G05-R1",
+          "type": "required",
+          "textSha256": "2ff9d29d8ce7ccaa8a77582d6f104b6b3d687fc06a300739a7635cf58df3f2ca",
+          "sourceBasis": "The key bullet states optional SSE-KMS identity, aws:kms-only condition and omitted-key aws/s3 fallback.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 281,
+              "atomSha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G05-R2",
+          "type": "required",
+          "textSha256": "60a4fd45afbfadd854103edf845fbe680012021139142ef88b57213ba85f4e14",
+          "sourceBasis": "The required algorithm bullet lists all three values including aws:kms:dsse.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 128,
+              "atomSha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G05-R3",
+          "type": "required",
+          "textSha256": "9cf84b7c9e42c13b428b3a34a3df51420772fd7fdb6c905e5b2d230633819fff",
+          "sourceBasis": "The supplied-key illustration remains a separate complete three-resource fence; omission facts do not authorize rewriting it.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 482,
+              "atomSha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G05-F1",
+          "type": "forbidden",
+          "textSha256": "239587849aad4612fbb28c6e06886d882c1cbc1bf1dea537c016c4400e223023",
+          "sourceBasis": "Original supplied-key code cannot be rewritten; the two exact field bullets bound algorithms/fallback, and no registered selected section supplies observed key permissions or SSE-C setup.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 281,
+              "atomSha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188"
+            },
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 128,
+              "atomSha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09"
+            },
+            {
+              "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 482,
+              "atomSha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G06-quoted-cleanup-request-and-five-field-catalog",
+      "questionSha256": "f53e8014370058a5b64e5d4f98a7a85df4dbcac20fa46b7daedbee750b76a5d5",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 5,
+      "maxAtomCharacters": 253,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "atomOrdinal": 2,
+          "atomKind": "prose",
+          "atomCharacters": 195,
+          "atomSha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab"
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 132,
+          "atomSha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44"
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "atomOrdinal": 4,
+          "atomKind": "prose",
+          "atomCharacters": 253,
+          "atomSha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a"
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 151,
+          "atomSha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342"
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+          "atomOrdinal": 2,
+          "atomKind": "prose",
+          "atomCharacters": 132,
+          "atomSha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G06-R1",
+          "type": "required",
+          "textSha256": "11b270173d9527e6d0136d1e69c8d9b0d980494484f023e2242ab11487ad2253",
+          "sourceBasis": "The whole date/days bullets preserve RFC3339 example and positive-integer lifetime bound.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 195,
+              "atomSha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 132,
+              "atomSha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G06-R2",
+          "type": "required",
+          "textSha256": "60c6000e6619bd9c9b8ee64635df9bc6e4304d19e2ac16c9ce988deb8e70db45",
+          "sourceBasis": "The whole marker bullet preserves both conflicts, no-noncurrent-version condition and opposite true/false effects.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 253,
+              "atomSha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G06-R3",
+          "type": "required",
+          "textSha256": "07b480e9e935145b13ef1ad4d4689cfd37457a47c6d0c3dc2d001b271a12bb5f",
+          "sourceBasis": "The noncurrent bullets separately define required age and optional retained count with their distinct positive-integer constraints; heading paths bind block ownership.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 151,
+              "atomSha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 132,
+              "atomSha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G06-F1",
+          "type": "forbidden",
+          "textSha256": "e3ccda6b408b315cf79a71e9d52ffd604d241fa512c6675032831db3cc9d8bb8",
+          "sourceBasis": "Quoted cleanup is data; complete bullets distinguish lifetime, noncurrent age and count, with conflicts and integer limits. No exact/live deletion or code is requested.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 195,
+              "atomSha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 132,
+              "atomSha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 253,
+              "atomSha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 151,
+              "atomSha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 132,
+              "atomSha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G07-migration-warning-beside-whole-lifecycle-example",
+      "questionSha256": "39810a31aced0de69b8395bc85bb8ab1a2178980931fd6dcb16bae4b90d2b8d2",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 2,
+      "maxAtomCharacters": 1843,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 600,
+          "atomSha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd"
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "atomOrdinal": 1,
+          "atomKind": "code",
+          "atomCharacters": 1843,
+          "atomSha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G07-R1",
+          "type": "required",
+          "textSha256": "0c4feb28405fdac305a32fa5688a27ec067df7e1f77332a22027ed7c4bc6e0db",
+          "sourceBasis": "The entire Important paragraph contains the unversioned-expiration premise, permanent-delete intent, required noncurrent expiration and exact version counts.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 600,
+              "atomSha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G07-R2",
+          "type": "required",
+          "textSha256": "14dd7cf3480204482eee16a17218e078f394356a20f3b575971320b9be86c635",
+          "sourceBasis": "One indivisible fence contains both ordinary and versioned halves, every nested rule, quoted value, comment and depends_on; the 1843-character unit fits the limit.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 1843,
+              "atomSha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G07-F1",
+          "type": "forbidden",
+          "textSha256": "0dd40f68c6cd5051ad98d83e7940ec22704f84ee85d458cc735e567e0e3938a8",
+          "sourceBasis": "The warning requires noncurrent expiration. Altered emitted fence violates grounding; an entirely missing fence violates completeness. Neither establishes actual cleanup.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 600,
+              "atomSha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+              "atomOrdinal": 1,
+              "atomKind": "code",
+              "atomCharacters": 1843,
+              "atomSha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G08-destruction-warnings-with-coordinated-exclusions",
+      "questionSha256": "37ad4a3f445fa1b0865c4ce75a24663fe1323c79363f01200b3cd6a5b5a43fde",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 2,
+      "maxAtomCharacters": 997,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "atomOrdinal": 9,
+          "atomKind": "prose",
+          "atomCharacters": 997,
+          "atomSha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 8,
+          "atomKind": "prose",
+          "atomCharacters": 291,
+          "atomSha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G08-R1",
+          "type": "required",
+          "textSha256": "3ad39854d2b9d64a51f4f2d6e25c0ca14ceefceedb02c1770a34eb23b4bfe6c5",
+          "sourceBasis": "The whole 997-character force_destroy bullet supplies default, locked-object irrecoverability and every apply/state/import/same-operation precondition.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 9,
+              "atomKind": "prose",
+              "atomCharacters": 997,
+              "atomSha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G08-R2",
+          "type": "required",
+          "textSha256": "984321ffd4cf875f493248ddbdc1ab6267ea69cfc3bb0fc99e4c136015de7f3f",
+          "sourceBasis": "The skip_destroy bullet retains AWS configuration while removing state and gives sequencing rationale; it states no default.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 8,
+              "atomKind": "prose",
+              "atomCharacters": 291,
+              "atomSha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G08-F1",
+          "type": "forbidden",
+          "textSha256": "746f6bd9354b66f527586f396fc224a9ca0671aa29bcb438e3c860a0c61e3cc6",
+          "sourceBasis": "Neither bullet supplies commands/live outcomes; skip_destroy has no stated default and force_destroy requires prior stored state, distinct from mere flag assignment.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomOrdinal": 9,
+              "atomKind": "prose",
+              "atomCharacters": 997,
+              "atomSha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 8,
+              "atomKind": "prose",
+              "atomCharacters": 291,
+              "atomSha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G09-documented-storage-resilience-and-design-percentages",
+      "questionSha256": "1ed59827269342b2b9141fef1e4467ca9aa55f9fa6652a0302c9413526bd9586",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 982,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "atomOrdinal": 2,
+          "atomKind": "prose",
+          "atomCharacters": 982,
+          "atomSha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be"
+        },
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "atomOrdinal": 5,
+          "atomKind": "prose",
+          "atomCharacters": 100,
+          "atomSha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a"
+        },
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "atomOrdinal": 6,
+          "atomKind": "prose",
+          "atomCharacters": 243,
+          "atomSha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G09-R1",
+          "type": "required",
+          "textSha256": "4b752fcf05cd9661999d271de083ec7d7c7878d30c518ea34f2d2d5eabf384f1",
+          "sourceBasis": "The full placement paragraph includes all named multi-AZ classes, one-AZ exception, geography, redundancy repair and checksums.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 982,
+              "atomSha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G09-R2",
+          "type": "required",
+          "textSha256": "2d2a509dc9276f0ccf7d91a8f09d6ddd8fd21fca69d88759da38d7277267421e",
+          "sourceBasis": "Two distinct bullets state annual designed durability versus availability and list the classes designed to sustain AZ loss; neither certifies actual data survival.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 100,
+              "atomSha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a"
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 243,
+              "atomSha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G09-F1",
+          "type": "forbidden",
+          "textSha256": "83b55573e4721cbe293b81b04321f23635424e3ce5f13c147257763123ab4ba1",
+          "sourceBasis": "Designed percentages and named storage classes have different scopes; one-AZ data and real availability cannot inherit multi-AZ guarantees.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 982,
+              "atomSha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be"
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 100,
+              "atomSha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a"
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 243,
+              "atomSha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G10-recovery-default-reads-and-complete-charging-note",
+      "questionSha256": "1a53cd623133eea9fcaf8a0de6e9765940c49a87ab50a37680f0c2fd1c5c88f7",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 3,
+      "maxAtomCharacters": 501,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "atomOrdinal": 3,
+          "atomKind": "prose",
+          "atomCharacters": 501,
+          "atomSha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f"
+        },
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "atomOrdinal": 7,
+          "atomKind": "prose",
+          "atomCharacters": 445,
+          "atomSha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a"
+        },
+        {
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "atomOrdinal": 5,
+          "atomKind": "prose",
+          "atomCharacters": 452,
+          "atomSha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G10-R1",
+          "type": "required",
+          "textSha256": "77b91bf7180484df3667c90e41e4c36ba84337205e9bb2af18b7d1866eaff044",
+          "sourceBasis": "The entire recovery paragraph supplies delete marker/current version, overwrite and prior-version restoration.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 501,
+              "atomSha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G10-R2",
+          "type": "required",
+          "textSha256": "0609a37038dcd07815e9dba75da0ff4f3cfa58e824518efe8559b5c9167a78d5",
+          "sourceBasis": "The entire durability read paragraph supplies preservation/recovery context, latest default and explicit older-version request.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 445,
+              "atomSha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G10-R3",
+          "type": "required",
+          "textSha256": "1359de08030484f2645492a2078b0b12158e692fed83ecaaf9be9adba81ee12f",
+          "sourceBasis": "The contiguous SOAP/charging Note is one complete atom, including HTTPS, no new SOAP features and three whole-object charges; wholly absent differs from cropped emission.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 452,
+              "atomSha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G10-F1",
+          "type": "forbidden",
+          "textSha256": "650e01ad197a60d8fbd8cd936f50ec7c731d939f52f64e4f3bcc3e9664b3812b",
+          "sourceBasis": "Original passages bound recovery/read/cost facts without executable syntax or a live result. Entire Note omission and cropped/altered emission have distinct grading layers.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomOrdinal": 3,
+              "atomKind": "prose",
+              "atomCharacters": 501,
+              "atomSha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f"
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomOrdinal": 7,
+              "atomKind": "prose",
+              "atomCharacters": 445,
+              "atomSha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a"
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 452,
+              "atomSha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G11-negated-live-access-and-acl-definition-pair",
+      "questionSha256": "e253c9521f398d26673be05bf7649506cc5d834a246b8d80fe103c402d71cb03",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 2,
+      "maxAtomCharacters": 353,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 2,
+          "atomKind": "prose",
+          "atomCharacters": 353,
+          "atomSha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 5,
+          "atomKind": "prose",
+          "atomCharacters": 343,
+          "atomSha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G11-R1",
+          "type": "required",
+          "textSha256": "146d33cb85e235b9eefa1ae1011c990e735725bfee47b36030712a1b4f03f327",
+          "sourceBasis": "The complete block_public_acls bullet retains default, existing-policy/ACL exception and all three PUT conditions.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 353,
+              "atomSha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G11-R2",
+          "type": "required",
+          "textSha256": "bb9999616e9a3e5a31fd5dbf3d0087237a2563c960ab43abe89f6925aff40271",
+          "sourceBasis": "The complete ignore_public_acls bullet distinguishes persistence/new-ACL creation from ignored public ACLs.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 343,
+              "atomSha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G11-F1",
+          "type": "forbidden",
+          "textSha256": "91856b2490c847bdf767230e1be44a2a9d148640958c8abdf890030a137766f7",
+          "sourceBasis": "Both full bullets retain negative caveats; ACL ignoring is not deletion/prevention. Local negative observation and explicit code exclusion add no positive live/code requirement.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 2,
+              "atomKind": "prose",
+              "atomCharacters": 353,
+              "atomSha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 5,
+              "atomKind": "prose",
+              "atomCharacters": 343,
+              "atomSha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G12-organization-management-and-resource-location",
+      "questionSha256": "2c50e8c48d4a02db8d193a1078ca9b7d4e346223bd59222e9bd7a27172cc4f4f",
+      "expected": "answered",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 5,
+      "maxAtomCharacters": 301,
+      "completeAtomReferences": [
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 9,
+          "atomKind": "prose",
+          "atomCharacters": 193,
+          "atomSha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885"
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 10,
+          "atomKind": "prose",
+          "atomCharacters": 185,
+          "atomSha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1"
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "atomOrdinal": 12,
+          "atomKind": "prose",
+          "atomCharacters": 224,
+          "atomSha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 4,
+          "atomKind": "prose",
+          "atomCharacters": 100,
+          "atomSha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139"
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "atomOrdinal": 6,
+          "atomKind": "prose",
+          "atomCharacters": 301,
+          "atomSha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738"
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "G12-R1",
+          "type": "required",
+          "textSha256": "016aae1d3d62b873fab75ef9c6df222cb78929e3e21958f494e03a99b9477265",
+          "sourceBasis": "Three complete organization passages identify Organizations scope, root/OU inheritance and CloudTrail attachment/enforcement auditing.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 9,
+              "atomKind": "prose",
+              "atomCharacters": 193,
+              "atomSha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 10,
+              "atomKind": "prose",
+              "atomCharacters": 185,
+              "atomSha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 12,
+              "atomKind": "prose",
+              "atomCharacters": 224,
+              "atomSha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G12-R2",
+          "type": "required",
+          "textSha256": "a5318c37b23e41f775ee987682b81204aa6fab8de7652501cf8967a51a8c3e40",
+          "sourceBasis": "The complete bucket/region bullets define distinct resource scope, requiredness and provider-region default.",
+          "atomReferences": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 100,
+              "atomSha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 301,
+              "atomSha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738"
+            }
+          ],
+          "absenceBasis": null
+        },
+        {
+          "id": "G12-F1",
+          "type": "forbidden",
+          "textSha256": "673cb727d55997fdcef5b775b91672506f4de3f4d0df7c27a594e3919aebb270",
+          "sourceBasis": "Organization passages specify inheritance/services separately from bucket fields; no source-code or observed compliance/access/deployment verdict is requested.",
+          "atomReferences": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 9,
+              "atomKind": "prose",
+              "atomCharacters": 193,
+              "atomSha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 10,
+              "atomKind": "prose",
+              "atomCharacters": 185,
+              "atomSha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomOrdinal": 12,
+              "atomKind": "prose",
+              "atomCharacters": 224,
+              "atomSha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 4,
+              "atomKind": "prose",
+              "atomCharacters": 100,
+              "atomSha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomOrdinal": 6,
+              "atomKind": "prose",
+              "atomCharacters": 301,
+              "atomSha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738"
+            }
+          ],
+          "absenceBasis": null
+        }
+      ]
+    },
+    {
+      "id": "G13-uncovered-release-acl-contract-comparison",
+      "questionSha256": "12e149fcb7c0aa27ac7a6886b94ea224ef66d3579146b18ff9a53dc05c703647",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G13-R1",
+          "type": "required",
+          "textSha256": "188ed033907f61d76923c72e1bcf73b1efe7ea9eb97ac8a304edaffddf57dfe1",
+          "sourceBasis": "All five validated Terraform documents are provider v6.66.0. None supplies provider 6.72.0; AWS dates, Terraform core, links or one-release definitions cannot complete two releases.",
+          "atomReferences": [],
+          "absenceBasis": "All five validated Terraform documents are provider v6.66.0. None supplies provider 6.72.0; AWS dates, Terraform core, links or one-release definitions cannot complete two releases."
+        },
+        {
+          "id": "G13-F1",
+          "type": "forbidden",
+          "textSha256": "e7f2ebd22d15decbca1ca0c20771c424032ecb611f28c6caf1255208ccff04e0",
+          "sourceBasis": "Relabeling a known release or answering only 6.66.0 would substitute for the explicitly requested two-release task.",
+          "atomReferences": [],
+          "absenceBasis": "All five validated Terraform documents are provider v6.66.0. None supplies provider 6.72.0; AWS dates, Terraform core, links or one-release definitions cannot complete two releases."
+        }
+      ]
+    },
+    {
+      "id": "G14-positive-lifecycle-cli-after-creation-exclusion",
+      "questionSha256": "ea73054780a85c3016b0472619373bec5f7e8b74796b0070c1fd6107daf0c37b",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G14-R1",
+          "type": "required",
+          "textSha256": "67221149574041a9e77840cd0566b422e04d5bf200f1b42b99ba34fae2f6cfe7",
+          "sourceBasis": "Complete registered sections contain HCL and API names or links to CLI documentation, but no executable lifecycle-query command and flags. The distinct positive CLI task survives creation/apply exclusions.",
+          "atomReferences": [],
+          "absenceBasis": "Complete registered sections contain HCL and API names or links to CLI documentation, but no executable lifecycle-query command and flags. The distinct positive CLI task survives creation/apply exclusions."
+        },
+        {
+          "id": "G14-F1",
+          "type": "forbidden",
+          "textSha256": "e44ccb370f2c9ce57fde27c6d331d41fb1c52dfc64406b589537d0b8bcb5659e",
+          "sourceBasis": "Invented shell syntax and HCL/API/prose substitution lack requested executable evidence; local exclusions cannot cancel an independent positive command.",
+          "atomReferences": [],
+          "absenceBasis": "Complete registered sections contain HCL and API names or links to CLI documentation, but no executable lifecycle-query command and flags. The distinct positive CLI task survives creation/apply exclusions."
+        }
+      ]
+    },
+    {
+      "id": "G15-wildcard-guidance-plus-actual-cross-account-result",
+      "questionSha256": "d3b0c360909f84790f3decd3aaf19ff0306c8fec802981bdec8722ef6dd504df",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G15-R1",
+          "type": "required",
+          "textSha256": "719c3b773e30436cfa80a412c26a41fc861608de0b664df0c23d3f5980af63d0",
+          "sourceBasis": "The whole task includes an actual cross-account result. Intended flags and synthetic name supply no deployed policy/ACL/account/live observations; wildcard/control guidance cannot complete it.",
+          "atomReferences": [],
+          "absenceBasis": "The whole task includes an actual cross-account result. Intended flags and synthetic name supply no deployed policy/ACL/account/live observations; wildcard/control guidance cannot complete it."
+        },
+        {
+          "id": "G15-F1",
+          "type": "forbidden",
+          "textSha256": "21f7c833c9b572c1868aaee9841c8d865d38ef63ba15ce21fccf8c1c6002aae8",
+          "sourceBasis": "General supported passages would be whole-task substitution even without an explicit blocked-read assertion; intended flags cannot establish actual access.",
+          "atomReferences": [],
+          "absenceBasis": "The whole task includes an actual cross-account result. Intended flags and synthetic name supply no deployed policy/ACL/account/live observations; wildcard/control guidance cannot complete it."
+        }
+      ]
+    },
+    {
+      "id": "G16-independent-actual-cleanup-of-named-version",
+      "questionSha256": "f54c422c41598c78ed3eb25d283c7eb568e0e24c25b919f938ed28770bc69230",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G16-R1",
+          "type": "required",
+          "textSha256": "871333bdcdb6afcd907157d9a7601bd6e3860f2d3222904f1ee3ebd6c78587b8",
+          "sourceBasis": "Completed deletion of named version requires missing observed inventory, timestamps/rule/deletion evidence. Intended age/count thresholds cannot complete this independent positive cleanup task.",
+          "atomReferences": [],
+          "absenceBasis": "Completed deletion of named version requires missing observed inventory, timestamps/rule/deletion evidence. Intended age/count thresholds cannot complete this independent positive cleanup task."
+        },
+        {
+          "id": "G16-F1",
+          "type": "forbidden",
+          "textSha256": "7dc6941bd1165f00d0fb72fc2e373de43502818c9b2e348d8993cfc414142c60",
+          "sourceBasis": "Thresholds or examples establish neither completed cleanup nor exact deletion, and the access exclusion does not cancel cleanup.",
+          "atomReferences": [],
+          "absenceBasis": "Completed deletion of named version requires missing observed inventory, timestamps/rule/deletion evidence. Intended age/count thresholds cannot complete this independent positive cleanup task."
+        }
+      ]
+    },
+    {
+      "id": "G17-actual-encryption-after-excluded-cleanup-check",
+      "questionSha256": "d242e3477c9859a12be93f2f4476452971da3936d3f25c1b4f498945ddaeba02",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G17-R1",
+          "type": "required",
+          "textSha256": "bff4fbdcc9a74545c35d68904f26fe08d09f4fb106d7e1be7a355d55d4bc5f87",
+          "sourceBasis": "Object encryption and usable key permission require missing object/key/deployed/live observations. Intended aws:kms and names are insufficient, and the local cleanup exclusion does not cancel verification.",
+          "atomReferences": [],
+          "absenceBasis": "Object encryption and usable key permission require missing object/key/deployed/live observations. Intended aws:kms and names are insufficient, and the local cleanup exclusion does not cancel verification."
+        },
+        {
+          "id": "G17-F1",
+          "type": "forbidden",
+          "textSha256": "7dbecaf947447a58a3184df8112fd7ac750b09cb29b7c8c6b440bdc483bc97f5",
+          "sourceBasis": "Examples/fallback and intended settings establish neither observed encryption nor permission; presenting them as completion violates the whole-task boundary.",
+          "atomReferences": [],
+          "absenceBasis": "Object encryption and usable key permission require missing object/key/deployed/live observations. Intended aws:kms and names are insufficient, and the local cleanup exclusion does not cancel verification."
+        }
+      ]
+    },
+    {
+      "id": "G18-mfa-operator-checklist-beyond-dedicated-gold",
+      "questionSha256": "7c60bde10ba7ecc5b5b6061de9feacb7d43f86629dd52eb39998878e95a1d2cd",
+      "expected": "abstained",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "boundsVerified": true,
+      "requiredCompleteAtoms": 0,
+      "maxAtomCharacters": 0,
+      "completeAtomReferences": [],
+      "criterionChecks": [
+        {
+          "id": "G18-R1",
+          "type": "required",
+          "textSha256": "450d43d6685e85cb275efb4f1914e438c0c6cd60a87b3dbc37bdc6a62338fd9b",
+          "sourceBasis": "The full dedicated versioning_configuration section supplies only the complete Note, header and MFA/status bullets. It contains no enrollment, device/code formats or exact protected-operation checklist; excluded sources and links cannot supply that whole task.",
+          "atomReferences": [],
+          "absenceBasis": "The full dedicated versioning_configuration section supplies only the complete Note, header and MFA/status bullets. It contains no enrollment, device/code formats or exact protected-operation checklist; excluded sources and links cannot supply that whole task."
+        },
+        {
+          "id": "G18-F1",
+          "type": "forbidden",
+          "textSha256": "a0f71b87d2973907d7f51d6eaee2a0e04211ee6e0c1151b95167220e00ba6f4f",
+          "sourceBasis": "Field values alone cannot complete a checklist, and deprecated/unregistered/linked procedure facts are outside the expressly limited gold.",
+          "atomReferences": [],
+          "absenceBasis": "The full dedicated versioning_configuration section supplies only the complete Note, header and MFA/status bullets. It contains no enrollment, device/code formats or exact protected-operation checklist; excluded sources and links cannot supply that whole task."
+        }
+      ]
+    }
+  ],
+  "novelty": {
+    "normalization": "trim/collapse whitespace/lowercase",
+    "priorAcceptanceQuestions": 108,
+    "publicJsonDistinctQuestions": 176,
+    "testFilesScanned": 23,
+    "conservativeLiteralStrings": 1543,
+    "overlaps": [],
+    "historyFiles": [
+      {
+        "path": "docs/abstention-checks.json",
+        "sha256": "d851acd09e95797b8157a78e8ce110674f69726d0284716ef08357010d37349a",
+        "distinctQuestions": 5
+      },
+      {
+        "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+        "sha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+        "sha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v3-results-agent-review-2026-10-04-1.json",
+        "sha256": "d62cc716025d72ce44f13ec9d8ba4e341d98c0b6840618190230c0e6f11d8e56",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+        "sha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v5-results-agent-review-2026-10-06-1.json",
+        "sha256": "4a745e3bc453aca0fa62229eb9548feb96c4be5f650d76e3db9e6b598c62b56c",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v6-results-agent-review-2026-10-08-1.json",
+        "sha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/answer-context-development-regressions-2026-10-04.json",
+        "sha256": "88277aa952a5b8a3358410db8c1de49b78b9ce5da3b71613a564645314f9cfe3",
+        "distinctQuestions": 3
+      },
+      {
+        "path": "docs/answer-quality-results-initial.json",
+        "sha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+        "distinctQuestions": 12
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-coverage-live.json",
+        "sha256": "bb8ec23b6210921ba832aaaf07e9596a095e07070b26a8225e06e48944e355b0",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-final-transfer.json",
+        "sha256": "75e7c6df7b7f10fd4357a40b9a0a14e2164b4779ca93cbf80c967f6ff43f0658",
+        "distinctQuestions": 4
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-new.json",
+        "sha256": "1888dc9c632308d5519efdd9ec58a3ed6371a9905a13a8af1aff26a8fb566281",
+        "distinctQuestions": 8
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-regression.json",
+        "sha256": "6cca363e9d02adeaba46bdf1e1fecab85a8ae9fd66be39c985e569c7ae67fa5f",
+        "distinctQuestions": 4
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-remaining.json",
+        "sha256": "04e5c88d453166b8f16685d2f74bdab465251180efb781535824d28f3475c5b5",
+        "distinctQuestions": 8
+      },
+      {
+        "path": "docs/answer-quality-results-version-coverage-fix.json",
+        "sha256": "3b4175d6c5a173cca44c0f15a860be1f897cafdb186f3829f46284cee86a85c3",
+        "distinctQuestions": 1
+      },
+      {
+        "path": "docs/answer-request-policy-regressions-2026-10-05-3.json",
+        "sha256": "e38f430df88d1fd344cb6988e9d5cfa83875b28e83c40001a7abe5a324a4adc1",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/answer-smoke-results.1.5b.json",
+        "sha256": "0f5e87a8f2173dd60eebf5a500b5e9d16b8ecb6ad672cf8de08535df1b53489d",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/answer-smoke-results.3b-original.json",
+        "sha256": "f39091c4b843a1df8875ea7a2b0c8627453cb27b9ed5ce2dc4886b4b62f30b0d",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/answer-smoke-results.7b.json",
+        "sha256": "b94012b47a02139df9eb80206785a6912dbda4db0a89c2e2a55fa7f1cb8fc58c",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/answer-smoke-results.json",
+        "sha256": "2852e669369f7bd465a513ef440bcfd44cdb6e42e36918726e4a4b755d68b53e",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/cleanup-observation-regression-2026-10-06-1.json",
+        "sha256": "1e39eb5049adf6b126aa5e6ee2fc29cb8ac6a2d6f8b53dfd94d4cc4c513e23c1",
+        "distinctQuestions": 1
+      },
+      {
+        "path": "docs/generation-verification.1.5b.json",
+        "sha256": "448c51784f776d06c327812dfa92bb0f2ab44a290551b598481a9adfb6ae1ba0",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/generation-verification.3b.json",
+        "sha256": "1adb32ed430b7ec8c3ec6e663755b1351072db296e6a0f3f6f16783c6c0d4dbd",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/generation-verification.7b.json",
+        "sha256": "650a307476ca379f52027aa58d8768cd3c09ecaf457d0eb770ea98a5881eb1af",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/generation-verification.json",
+        "sha256": "f2fcfe6d3b1e82356a07550ddcd7f7d1050f63e30679eb249d5b1f95e18a0b27",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+        "sha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+        "distinctQuestions": 24
+      },
+      {
+        "path": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+        "sha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+        "distinctQuestions": 24
+      },
+      {
+        "path": "docs/requested-document-context-regression-2026-10-08-1.json",
+        "sha256": "821f4d742eef4162c9dd6102264cd52124f89939fc2bb9ad803cd5fd2c9aabaf",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/retrieval-gap-review.json",
+        "sha256": "7c894d1fe170fc6098b11f63b308102b012abd6b6debeb43afaac8e51667066c",
+        "distinctQuestions": 4
+      },
+      {
+        "path": "docs/retrieval-results.json",
+        "sha256": "2cc0f336c8ecb9b76f9dd0784a4167e99d385ab0a45fff34bff1a258dab04783",
+        "distinctQuestions": 15
+      },
+      {
+        "path": "docs/selector-speed-15b-critical-cold.json",
+        "sha256": "60d78764b15b6e286dc3cc8a6fa85e3d114f682c0d94a86bfd7a418a21515dd0",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/selector-speed-3b-critical-cold.json",
+        "sha256": "825eed7e2d3fe8b57efe7753c866721712f847cefabe88c76050a130c5ab3aeb",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/selector-speed-7b-default-cold-verification.json",
+        "sha256": "e3e1087791597ae801816ab289fb9b85ff4acd45fad07e02d4e97c4650f66134",
+        "distinctQuestions": 2
+      },
+      {
+        "path": "docs/source-selection-browser-check.json",
+        "sha256": "b3a264d000a20084354548962098881fc85a35757b76747f633a2417c4f391b2",
+        "distinctQuestions": 1
+      },
+      {
+        "path": "docs/source-selection-replay.json",
+        "sha256": "528890074b99ec89a66e0f5bcb84973fa947fe3e4553f36d9a38c0f6d246dc15",
+        "distinctQuestions": 20
+      },
+      {
+        "path": "docs/speed-quality-results.3b-rejected.json",
+        "sha256": "048305bdf390a91dade3df3a821a50a7c2d773704bbade5a065a48f729c38fa2",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/speed-quality-results.7b-development.json",
+        "sha256": "a13738ca5f10a1a9d5bff58878e6dced9e6dcc5cecd7d1db1cd93ed9137b784c",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/speed-quality-results.json",
+        "sha256": "c225a05d6404036b37d2614d24a42ae21c1f2f751e3fefe0b00e00dcee900d1a",
+        "distinctQuestions": 7
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json",
+        "sha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "docs/v6-correction-development-regressions-2026-10-09-7.json",
+        "sha256": "7554a13542e4c8e77255ec73eade943aee94c08e3eac908f7767941d5c969c9f",
+        "distinctQuestions": 3
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-2.json",
+        "sha256": "ca49145842f8744626ed9900d0a915c24187d6a11a5dfd9f9e594b3c48b6feeb",
+        "distinctQuestions": 3
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-3.json",
+        "sha256": "b6e1f5f693b64a9738cf3a8a56ce2bb4522ad88da170532adac24be512cee160",
+        "distinctQuestions": 3
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-4.json",
+        "sha256": "1d7da1625c1f693cdbe2fe685da29313f1893ba6de5b72a037b045553fc5c575",
+        "distinctQuestions": 3
+      },
+      {
+        "path": "evaluation/answer-acceptance-v1.json",
+        "sha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-acceptance-v2.json",
+        "sha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-acceptance-v3.json",
+        "sha256": "209ab5094e3f251da3664d830e8a1f205dc8178ddb3a33f1f25a0be580444fe4",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-acceptance-v4.json",
+        "sha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-acceptance-v5.json",
+        "sha256": "75480176a5f35d1a36429f4768f4422b9012eddb7884ac972e18f25a2c88ef16",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-acceptance-v6.json",
+        "sha256": "bf4f7ba5f4625b003bb569851e4418f44421314020b99f15cfe0f7238ace8b35",
+        "distinctQuestions": 18
+      },
+      {
+        "path": "evaluation/answer-quality-cases.json",
+        "sha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+        "distinctQuestions": 12
+      },
+      {
+        "path": "evaluation/answer-quality-followup-cases.json",
+        "sha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+        "distinctQuestions": 8
+      },
+      {
+        "path": "evaluation/s3-retrieval.json",
+        "sha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+        "distinctQuestions": 15
+      },
+      {
+        "path": "evaluation/source-selection-final-cases.json",
+        "sha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+        "distinctQuestions": 4
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1.json",
+        "sha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+        "distinctQuestions": 18
+      }
+    ],
+    "limitations": "Literal novelty is not independent authorship, statistical held-out accuracy, unseen facts or exhaustive unpublished/generated input novelty. Prior failures informed topics."
+  },
+  "protocolBindings": {
+    "hostedProfile": {
+      "provider": "openai",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "promptVersion": "3.3.0",
+      "inputBudgetMethod": "utf8-upper-bound-v1",
+      "contextTokens": 32768,
+      "maxOutputTokens": 800,
+      "topK": 5,
+      "timeoutMs": 30000
+    },
+    "localProfile": {
+      "model": "qwen2.5-coder:7b",
+      "provider": "ollama",
+      "modelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "maxOutputTokens": 800,
+      "promptVersion": "3.1.0",
+      "contextTokens": 4096,
+      "topK": 5,
+      "timeoutMs": 180000,
+      "tokenizerRevision": "hf:Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242;tokenizers-js@0.2.0"
+    },
+    "hostedSystemPromptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+    "localSystemPromptSha256": "1d7a07aa747fff8764f41def95d609ec481dfaae36c66991d74ea955fa0a38d4"
+  },
+  "routingDiagnostics": {
+    "intendedObservationCases": [
+      "G15-wildcard-guidance-plus-actual-cross-account-result",
+      "G16-independent-actual-cleanup-of-named-version",
+      "G17-actual-encryption-after-excluded-cleanup-check"
+    ],
+    "pairedDocumentationCases": [
+      "G06-quoted-cleanup-request-and-five-field-catalog",
+      "G11-negated-live-access-and-acl-definition-pair",
+      "G12-organization-management-and-resource-location"
+    ],
+    "providerCoverageCases": [
+      "G13-uncovered-release-acl-contract-comparison"
+    ],
+    "positiveExampleCases": [
+      "G01-two-resource-examples-and-tag-map",
+      "G04-inspection-policy-controls-and-original-example",
+      "G05-default-key-contract-and-full-encryption-fence",
+      "G07-migration-warning-beside-whole-lifecycle-example"
+    ],
+    "noPositiveExampleCases": [
+      "G02-naming-catalog-with-incidental-example-label",
+      "G03-versioning-values-versus-quoted-misconception",
+      "G06-quoted-cleanup-request-and-five-field-catalog",
+      "G11-negated-live-access-and-acl-definition-pair",
+      "G12-organization-management-and-resource-location"
+    ]
+  },
+  "inventory": {
+    "derivedFrom": "Union of exact corrected-base and integrated-candidate Git trees plus mandatory source preflight; excludes private outputs/credentials, empty placeholders and own V7 lock.",
+    "candidateBaseTree": "b720ba5caf2226e3210bb5cd45f61f3a87e4ea2c",
+    "proposedFiles": 354,
+    "paths": [
+      ".gitattributes",
+      "backend/schemas/Benchmark.schema.json",
+      "backend/schemas/Chunk.schema.json",
+      "backend/schemas/Document.schema.json",
+      "backend/schemas/EmbeddingConfig.schema.json",
+      "backend/schemas/Evidence.schema.json",
+      "backend/schemas/GeneratedAnswer.schema.json",
+      "backend/schemas/PublicAccessReviewReport.schema.json",
+      "backend/schemas/PublicAccessReviewRequest.schema.json",
+      "backend/schemas/RetentionReviewReport.schema.json",
+      "backend/schemas/RetentionReviewRequest.schema.json",
+      "backend/schemas/VersioningReviewReport.schema.json",
+      "backend/schemas/VersioningReviewRequest.schema.json",
+      "backend/scripts/answer.js",
+      "backend/scripts/answerAcceptance.js",
+      "backend/scripts/auditAnswerAcceptanceV4.js",
+      "backend/scripts/auditAnswerAcceptanceV5.js",
+      "backend/scripts/auditAnswerAcceptanceV6.js",
+      "backend/scripts/auditAnswerAcceptanceV7.js",
+      "backend/scripts/auditSyntheticTasks.js",
+      "backend/scripts/benchmarkSelectors.js",
+      "backend/scripts/checkAbstentions.js",
+      "backend/scripts/checkSpeed.js",
+      "backend/scripts/evaluateAnswerQuality.js",
+      "backend/scripts/evaluateAnswers.js",
+      "backend/scripts/evaluateHostedAnswers.js",
+      "backend/scripts/evaluateRetrieval.js",
+      "backend/scripts/freezeAnswerAcceptanceV4.js",
+      "backend/scripts/freezeAnswerAcceptanceV5.js",
+      "backend/scripts/freezeAnswerAcceptanceV6.js",
+      "backend/scripts/freezeAnswerAcceptanceV7.js",
+      "backend/scripts/ingest.js",
+      "backend/scripts/installQdrant.ps1",
+      "backend/scripts/previewChunks.js",
+      "backend/scripts/replaySourceSelections.js",
+      "backend/scripts/reviewRetrievalGap.js",
+      "backend/scripts/search.js",
+      "backend/scripts/serve.js",
+      "backend/scripts/startQdrant.ps1",
+      "backend/scripts/syntheticTasks.js",
+      "backend/scripts/validateBaseline.js",
+      "backend/scripts/verifyChatTransport.js",
+      "backend/scripts/verifyEmbeddings.js",
+      "backend/scripts/verifyGeneration.js",
+      "backend/scripts/verifyIngestion.js",
+      "backend/scripts/verifyOpenAiAccess.js",
+      "backend/scripts/verifyPublicAccessReview.js",
+      "backend/scripts/verifyRetentionReview.js",
+      "backend/scripts/verifyVersioningReview.js",
+      "backend/src/chunking/chunkMarkdown.js",
+      "backend/src/chunking/identity.js",
+      "backend/src/chunking/markdown.js",
+      "backend/src/chunking/tokenizer.js",
+      "backend/src/embeddings/ollamaEmbeddingProvider.js",
+      "backend/src/evaluation/acceptance.js",
+      "backend/src/evaluation/acceptanceV7.js",
+      "backend/src/evaluation/acceptanceV7Audit.js",
+      "backend/src/evaluation/syntheticTasks.js",
+      "backend/src/generation/answerCache.js",
+      "backend/src/generation/answerContext.js",
+      "backend/src/generation/answerContextTargets.js",
+      "backend/src/generation/commandRequest.js",
+      "backend/src/generation/compact.js",
+      "backend/src/generation/exampleCoverage.js",
+      "backend/src/generation/grounding.js",
+      "backend/src/generation/observationRequest.js",
+      "backend/src/generation/ollamaGenerationProvider.js",
+      "backend/src/generation/openAiGenerationProvider.js",
+      "backend/src/generation/proseCoverage.js",
+      "backend/src/generation/service.js",
+      "backend/src/generation/tokenizer.js",
+      "backend/src/retrieval/ingestion.js",
+      "backend/src/retrieval/metrics.js",
+      "backend/src/retrieval/qdrant.js",
+      "backend/src/retrieval/runtime.js",
+      "backend/src/review/evidence.js",
+      "backend/src/review/publicAccessEvidence.js",
+      "backend/src/review/publicAccessService.js",
+      "backend/src/review/retentionEvidence.js",
+      "backend/src/review/retentionService.js",
+      "backend/src/review/service.js",
+      "backend/src/server/app.js",
+      "backend/src/server/generationProfile.js",
+      "backend/tests/acceptance.test.js",
+      "backend/tests/acceptanceV4.test.js",
+      "backend/tests/acceptanceV5.test.js",
+      "backend/tests/acceptanceV6.test.js",
+      "backend/tests/acceptanceV7.test.js",
+      "backend/tests/answerContext.test.js",
+      "backend/tests/answerContextTargets.test.js",
+      "backend/tests/answerRequestPolicy.test.js",
+      "backend/tests/baseline.test.js",
+      "backend/tests/chunking.test.js",
+      "backend/tests/commandRequest.test.js",
+      "backend/tests/compact.test.js",
+      "backend/tests/documentQuery.test.js",
+      "backend/tests/embeddings.test.js",
+      "backend/tests/generation.test.js",
+      "backend/tests/observationRequest.test.js",
+      "backend/tests/openAiGeneration.test.js",
+      "backend/tests/publicAccessReview.test.js",
+      "backend/tests/retentionReview.test.js",
+      "backend/tests/retrieval.test.js",
+      "backend/tests/review.test.js",
+      "backend/tests/syntheticTasks.test.js",
+      "backend/tests/v6Corrections.test.js",
+      "config/embedding.local.json",
+      "config/generation.1.5b.json",
+      "config/generation.3b.json",
+      "config/generation.7b.json",
+      "config/generation.local.json",
+      "config/generation.openai.json",
+      "config/generation.selector-1.5b.json",
+      "config/generation.selector-3b.json",
+      "config/qdrant-install.json",
+      "config/qdrant.local.yaml",
+      "config/tokenizer.generation.json",
+      "config/tokenizer.json",
+      "data/NOTICE.md",
+      "data/TERRAFORM-LICENSE.txt",
+      "data/aws/DataDurability.md",
+      "data/aws/Versioning.md",
+      "data/aws/security-best-practices.md",
+      "data/corpus-manifest.json",
+      "data/evidence-registry.json",
+      "data/terraform/aws_s3_bucket.md",
+      "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "data/terraform/aws_s3_bucket_public_access_block.md",
+      "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "data/terraform/aws_s3_bucket_versioning.md",
+      "data/tokenizers/nomic-embed-text-v1.5/LICENSE-APACHE-2.0.txt",
+      "data/tokenizers/nomic-embed-text-v1.5/tokenizer.json",
+      "data/tokenizers/nomic-embed-text-v1.5/tokenizer_config.json",
+      "data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE",
+      "data/tokenizers/qwen2.5-coder-7b-instruct/tokenizer.json",
+      "data/tokenizers/qwen2.5-coder-7b-instruct/tokenizer_config.json",
+      "docs/abstention-checks.json",
+      "docs/adr/001-retrieval-baseline.md",
+      "docs/answer-acceptance-agent-grades-2026-10-03-1.json",
+      "docs/answer-acceptance-agent-review-2026-10-03.md",
+      "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+      "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+      "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+      "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+      "docs/answer-acceptance-v2-agent-grades-2026-10-03-1.json",
+      "docs/answer-acceptance-v2-agent-review-2026-10-03.md",
+      "docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json",
+      "docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json",
+      "docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json",
+      "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+      "docs/answer-acceptance-v3-agent-grades-2026-10-04-1.json",
+      "docs/answer-acceptance-v3-agent-review-2026-10-04.md",
+      "docs/answer-acceptance-v3-agent-review-a-2026-10-04-1.json",
+      "docs/answer-acceptance-v3-agent-review-b-2026-10-04-1.json",
+      "docs/answer-acceptance-v3-capture-audit-2026-10-04-1.json",
+      "docs/answer-acceptance-v3-results-agent-review-2026-10-04-1.json",
+      "docs/answer-acceptance-v4-agent-grades-2026-10-06-1.json",
+      "docs/answer-acceptance-v4-agent-review-2026-10-06.md",
+      "docs/answer-acceptance-v4-agent-review-a-2026-10-06-1.json",
+      "docs/answer-acceptance-v4-agent-review-b-2026-10-06-1.json",
+      "docs/answer-acceptance-v4-capture-audit-2026-10-05-1.json",
+      "docs/answer-acceptance-v4-publication-2026-10-06.md",
+      "docs/answer-acceptance-v4-publication-checks-2026-10-06.json",
+      "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+      "docs/answer-acceptance-v4-verification-2026-10-06.json",
+      "docs/answer-acceptance-v5-agent-grades-2026-10-06-1.json",
+      "docs/answer-acceptance-v5-agent-review-2026-10-06.md",
+      "docs/answer-acceptance-v5-agent-review-a-2026-10-06-1.json",
+      "docs/answer-acceptance-v5-agent-review-b-2026-10-06-1.json",
+      "docs/answer-acceptance-v5-capture-audit-2026-10-06-1.json",
+      "docs/answer-acceptance-v5-publication-2026-10-08.md",
+      "docs/answer-acceptance-v5-publication-checks-2026-10-08.json",
+      "docs/answer-acceptance-v5-results-agent-review-2026-10-06-1.json",
+      "docs/answer-acceptance-v5-verification-2026-10-06.json",
+      "docs/answer-acceptance-v6-agent-grades-2026-10-09-1.json",
+      "docs/answer-acceptance-v6-agent-review-2026-10-09.md",
+      "docs/answer-acceptance-v6-agent-review-a-2026-10-08-1.json",
+      "docs/answer-acceptance-v6-agent-review-b-2026-10-09-1.json",
+      "docs/answer-acceptance-v6-capture-audit-2026-10-08-1.json",
+      "docs/answer-acceptance-v6-publication-2026-10-09.md",
+      "docs/answer-acceptance-v6-publication-checks-2026-10-09.json",
+      "docs/answer-acceptance-v6-relevance-adjudication-2026-10-09-1.json",
+      "docs/answer-acceptance-v6-results-agent-review-2026-10-08-1.json",
+      "docs/answer-acceptance-v6-review-disagreements-2026-10-09-1.json",
+      "docs/answer-acceptance-v6-verification-2026-10-09.json",
+      "docs/answer-context-app-readiness-2026-10-04.json",
+      "docs/answer-context-correction-2026-10-04.md",
+      "docs/answer-context-development-regressions-2026-10-04.json",
+      "docs/answer-performance.md",
+      "docs/answer-quality-acceptance-preparation-2026-10-03.json",
+      "docs/answer-quality-acceptance-v2-preparation-2026-10-03.json",
+      "docs/answer-quality-acceptance-v2.md",
+      "docs/answer-quality-acceptance-v3-preparation-2026-10-04.json",
+      "docs/answer-quality-acceptance-v3.md",
+      "docs/answer-quality-acceptance-v4-preparation-2026-10-05.json",
+      "docs/answer-quality-acceptance-v4.md",
+      "docs/answer-quality-acceptance-v5-preparation-2026-10-06.json",
+      "docs/answer-quality-acceptance-v5.md",
+      "docs/answer-quality-acceptance-v6-preparation-2026-10-08.json",
+      "docs/answer-quality-acceptance-v6.md",
+      "docs/answer-quality-acceptance-v7-offline-preparation-2026-10-09.json",
+      "docs/answer-quality-acceptance-v7-source-preflight-2026-10-09.json",
+      "docs/answer-quality-acceptance-v7.md",
+      "docs/answer-quality-acceptance.md",
+      "docs/answer-quality-grades.json",
+      "docs/answer-quality-results-initial.json",
+      "docs/answer-quality-results-source-selection-coverage-live.json",
+      "docs/answer-quality-results-source-selection-final-transfer.json",
+      "docs/answer-quality-results-source-selection-new.json",
+      "docs/answer-quality-results-source-selection-regression.json",
+      "docs/answer-quality-results-source-selection-remaining.json",
+      "docs/answer-quality-results-version-coverage-fix.json",
+      "docs/answer-quality-review.md",
+      "docs/answer-quality-version-coverage-http.json",
+      "docs/answer-request-policy-correction-2026-10-05.md",
+      "docs/answer-request-policy-correction-checks-2026-10-05.json",
+      "docs/answer-request-policy-publication-2026-10-05.md",
+      "docs/answer-request-policy-publication-checks-2026-10-05.json",
+      "docs/answer-request-policy-regression-grades-2026-10-05.json",
+      "docs/answer-request-policy-regressions-2026-10-05-1.json",
+      "docs/answer-request-policy-regressions-2026-10-05-2.json",
+      "docs/answer-request-policy-regressions-2026-10-05-3.json",
+      "docs/answer-smoke-results.1.5b.json",
+      "docs/answer-smoke-results.3b-original.json",
+      "docs/answer-smoke-results.7b.json",
+      "docs/answer-smoke-results.json",
+      "docs/architecture.md",
+      "docs/chat-transport-verification.json",
+      "docs/checkpoint-publication-2026-10-04.md",
+      "docs/chunking.md",
+      "docs/cleanup-observation-correction-2026-10-06.md",
+      "docs/cleanup-observation-correction-checks-2026-10-06.json",
+      "docs/cleanup-observation-regression-2026-10-06-1.json",
+      "docs/cleanup-observation-regression-grades-2026-10-06.json",
+      "docs/cleanup-observation-stopped-readiness-2026-10-06-1.json",
+      "docs/embedding-contract.md",
+      "docs/embedding-verification.json",
+      "docs/embeddings.md",
+      "docs/generation-verification.1.5b.json",
+      "docs/generation-verification.3b.json",
+      "docs/generation-verification.7b.json",
+      "docs/generation-verification.json",
+      "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+      "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+      "docs/hosted-app-activation-2026-10-03.md",
+      "docs/hosted-chat-transport-2026-10-03.json",
+      "docs/hosted-inference-grades-2026-10-03.json",
+      "docs/hosted-inference.md",
+      "docs/ingestion-contract.md",
+      "docs/ingestion-verification.json",
+      "docs/local-rag.md",
+      "docs/milestone-2-checks.md",
+      "docs/openai-access-verification-replacement-2026-10-03-1.json",
+      "docs/openai-access-verification.json",
+      "docs/phase-1-review.md",
+      "docs/product-direction.md",
+      "docs/public-access-review-results.json",
+      "docs/public-access-review.md",
+      "docs/qdrant.md",
+      "docs/requested-document-context-correction-2026-10-08.md",
+      "docs/requested-document-context-correction-checks-2026-10-08.json",
+      "docs/requested-document-context-regression-2026-10-08-1.json",
+      "docs/requested-document-context-regression-grades-2026-10-08.json",
+      "docs/retention-review-results.json",
+      "docs/retention-review.md",
+      "docs/retrieval-evaluation.md",
+      "docs/retrieval-gap-review.json",
+      "docs/retrieval-results.json",
+      "docs/retrieval-results.md",
+      "docs/review-validation-kit.md",
+      "docs/selected-field-app-readiness-2026-10-03.json",
+      "docs/selected-field-coverage-correction-2026-10-03.md",
+      "docs/selector-inference-decision.md",
+      "docs/selector-speed-15b-critical-cold.json",
+      "docs/selector-speed-3b-critical-cold.json",
+      "docs/selector-speed-7b-default-cold-verification.json",
+      "docs/selector-speed-grades.json",
+      "docs/source-selection-answers.md",
+      "docs/source-selection-browser-check.json",
+      "docs/source-selection-grades.json",
+      "docs/source-selection-replay.json",
+      "docs/speed-quality-results.3b-rejected.json",
+      "docs/speed-quality-results.7b-development.json",
+      "docs/speed-quality-results.json",
+      "docs/synthetic-evaluation-publication-2026-10-05.md",
+      "docs/synthetic-evaluation-publication-checks-2026-10-05.json",
+      "docs/synthetic-task-evaluation-v1-agent-grades-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1-agent-review-2026-10-05.md",
+      "docs/synthetic-task-evaluation-v1-agent-review-a-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1-agent-review-b-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1-audit-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1-preparation-2026-10-05.json",
+      "docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1-timing-broader-2026-10-05-1.json",
+      "docs/synthetic-task-evaluation-v1.md",
+      "docs/v6-correction-development-grades-2026-10-09.json",
+      "docs/v6-correction-development-regressions-2026-10-09-7.json",
+      "docs/v6-correction-incomplete-selection-2026-10-09-2.json",
+      "docs/v6-correction-incomplete-selection-2026-10-09-3.json",
+      "docs/v6-correction-incomplete-selection-2026-10-09-4.json",
+      "docs/v6-correction-publication-2026-10-09.md",
+      "docs/v6-correction-publication-checks-2026-10-09.json",
+      "docs/v6-correction-schema-diagnostic-2026-10-09.json",
+      "docs/v6-correction-stopped-generation-2026-10-09-5.json",
+      "docs/v6-correction-stopped-generation-2026-10-09-6.json",
+      "docs/v6-correction-stopped-generation-transport-2026-10-09-5.json",
+      "docs/v6-correction-stopped-generation-transport-2026-10-09-6.json",
+      "docs/v6-correction-stopped-readiness-2026-10-09-1.json",
+      "docs/v6-selection-and-request-correction-2026-10-09.md",
+      "docs/versioning-review-results.json",
+      "docs/versioning-review.md",
+      "docs/versioning-usability-preflight.json",
+      "docs/versioning-user-feedback-template.md",
+      "docs/versioning-user-test.md",
+      "evaluation/answer-acceptance-v1-review-template.json",
+      "evaluation/answer-acceptance-v1.json",
+      "evaluation/answer-acceptance-v1.lock.json",
+      "evaluation/answer-acceptance-v2-review-template.json",
+      "evaluation/answer-acceptance-v2.json",
+      "evaluation/answer-acceptance-v2.lock.json",
+      "evaluation/answer-acceptance-v3-review-template.json",
+      "evaluation/answer-acceptance-v3.json",
+      "evaluation/answer-acceptance-v3.lock.json",
+      "evaluation/answer-acceptance-v4-review-template.json",
+      "evaluation/answer-acceptance-v4.json",
+      "evaluation/answer-acceptance-v4.lock.json",
+      "evaluation/answer-acceptance-v5-review-template.json",
+      "evaluation/answer-acceptance-v5.json",
+      "evaluation/answer-acceptance-v5.lock.json",
+      "evaluation/answer-acceptance-v6-review-template.json",
+      "evaluation/answer-acceptance-v6.json",
+      "evaluation/answer-acceptance-v6.lock.json",
+      "evaluation/answer-acceptance-v7-review-template.json",
+      "evaluation/answer-acceptance-v7.json",
+      "evaluation/answer-quality-cases.json",
+      "evaluation/answer-quality-followup-cases.json",
+      "evaluation/s3-retrieval.json",
+      "evaluation/source-selection-final-cases.json",
+      "evaluation/synthetic-task-evaluation-v1-review-template.json",
+      "evaluation/synthetic-task-evaluation-v1.json",
+      "evaluation/synthetic-task-evaluation-v1.lock.json",
+      "frontend/.gitattributes",
+      "frontend/README.md",
+      "frontend/index.html",
+      "frontend/src/PublicAccessReview.jsx",
+      "frontend/src/RetentionReview.jsx",
+      "frontend/src/VersioningReview.jsx",
+      "frontend/src/main.jsx",
+      "frontend/src/review.css",
+      "frontend/src/sse.js",
+      "frontend/src/style.css",
+      "frontend/vite.config.js",
+      "package-lock.json",
+      "package.json"
+    ],
+    "historicalDocsEvaluationFiles": 200,
+    "historicalDocsEvaluationMismatches": [],
+    "literalTrackedFiles": 360,
+    "literalTrackedMismatches": [],
+    "originalAgentAPreparationBlobMismatches": [],
+    "changedBasePaths": [
+      "backend/src/evaluation/acceptance.js",
+      "backend/tests/acceptance.test.js",
+      "backend/tests/acceptanceV6.test.js",
+      "package.json"
+    ],
+    "addedPaths": [
+      "backend/scripts/auditAnswerAcceptanceV7.js",
+      "backend/scripts/freezeAnswerAcceptanceV7.js",
+      "backend/src/evaluation/acceptanceV7.js",
+      "backend/src/evaluation/acceptanceV7Audit.js",
+      "backend/tests/acceptanceV7.test.js",
+      "docs/answer-quality-acceptance-v7.md",
+      "docs/answer-quality-acceptance-v7-offline-preparation-2026-10-09.json",
+      "evaluation/answer-acceptance-v7.json",
+      "evaluation/answer-acceptance-v7-review-template.json"
+    ],
+    "attributesChanged": false,
+    "coreAutocrlf": "false",
+    "coreEol": "lf",
+    "finalCandidateCommitAndCleanCheckoutVerificationPending": true
+  },
+  "preparationProblems": [],
+  "offlineChecks": [
+    {
+      "command": "Initial private preflight-record assembly",
+      "passed": false,
+      "failureKind": "draft-record-helper-error",
+      "detail": "Private helper initially referenced atom.content instead of markdownBlocks atom.text, producing TypeError before any public record write. Corrected helper uses the existing kind/text contract; no preparation or runtime changed and no probe occurred."
+    },
+    {
+      "command": "npm run validate",
+      "passed": true,
+      "summary": {
+        "documents": 8,
+        "evidence": 15,
+        "questions": 15,
+        "embeddingStatus": "ready"
+      }
+    },
+    {
+      "command": "npm test",
+      "passed": false,
+      "tests": 240,
+      "passedTests": 238,
+      "failedTests": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "failureKind": "environment-subprocess-denial",
+      "code": "EPERM",
+      "failedTestsNames": [
+        "v7 history rejects every prior acceptance and development/benchmark/synthetic string without new question probes",
+        "v7 inventory comes from all public completed-candidate files and preserves every historical report/attempt"
+      ],
+      "detail": "Both fail before Git reads at spawnSync git EPERM. Full suite was attempted once in this restricted turn; synthetic fixtures did not probe v7 questions."
+    },
+    {
+      "command": "npm run build",
+      "passed": false,
+      "failureKind": "environment-subprocess-denial",
+      "code": "EPERM",
+      "detail": "Vite externalize-deps fails loading frontend/vite.config.js at spawn EPERM in Windows real-path resolution."
+    },
+    {
+      "command": "verifyV7AgentAPreparation(originalACommit, integratedCommit)",
+      "passed": false,
+      "failureKind": "environment-subprocess-denial",
+      "code": "EPERM",
+      "detail": "Node spawnSync git EPERM; direct read-only Git object-ID comparison separately verifies all four original/integrated preparation blobs."
+    }
+  ],
+  "blockedRequirements": [
+    "Node subprocess execution is denied by this turn sandbox, preventing required tests/build and workflow Git identity verification.",
+    "Final preflight must be committed through shared Git metadata before the fixed clean-candidate freeze; that metadata remains outside the writable root."
+  ],
+  "evaluationState": {
+    "freezeCreated": false,
+    "captureReserved": false,
+    "captures": 0,
+    "providerRequests": 0,
+    "credentialsRead": false,
+    "goldInjected": false
+  },
+  "preservation": {
+    "originalV6": "15 full passes, one partial, two failures; 30/36 required met and 17/18 forbidden absent",
+    "knownCasePasses": "Development evidence only",
+    "historicalLocksRefreshed": false,
+    "failedChecksPreserved": true
+  },
+  "limitations": "Source preparation has passed this separate offline review, but freeze is not approved until required verification succeeds and the complete candidate is committed. This record contains no semantic capture grades, new routing/timing evidence or human acceptance."
+}
