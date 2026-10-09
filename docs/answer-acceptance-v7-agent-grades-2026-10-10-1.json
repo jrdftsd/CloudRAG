@@ -1,0 +1,653 @@
+{
+  "kind": "two-fresh-agent-source-review-reconciliation",
+  "recordedAt": "2026-10-09T18:51:10.709Z",
+  "reviewedOn": "2026-10-10",
+  "runLabel": "agent-review-2026-10-10-1",
+  "identity": {
+    "setId": "answer-acceptance-v7",
+    "setSha256": "3d6f9d0d94dd451df1d7d978d8c302bee0f7b9fe7979cc556b9d36ab7767190b",
+    "freezeSha256": "390249bc1dffb616c3b86d4f94e08a791f3f5139e3c74080693fa23843a19b79",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.3.0",
+    "promptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+    "answerProtocol": "source-selections-1.3.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.2.0",
+    "candidateBaseCommit": "a3b64efb8eb74e0b70793dee92225eb2504a35fe",
+    "candidateBaseTree": "b720ba5caf2226e3210bb5cd45f61f3a87e4ea2c",
+    "candidateCommit": "a59de5611491c6699ca1309fd6997eefea5f6cbc",
+    "candidateTree": "2fbf84fc69a9ede5cee758f43740186b3138fc9e",
+    "profileSha256": "dc32fe539c858477c7a2ea1f7074f49b03a8516af52a46125b0eed719040aef7",
+    "localPromptVersion": "3.1.0",
+    "localPromptSha256": "1d7a07aa747fff8764f41def95d609ec481dfaae36c66991d74ea955fa0a38d4",
+    "localGenerationModel": "qwen2.5-coder:7b",
+    "localGenerationModelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "a86cd607a9fbc28148428da8c4a5dcc1f0c276c4453566361e815abc8038fe03",
+  "originalCapturePath": "docs/answer-acceptance-v7-results-agent-review-2026-10-10-1.json",
+  "reviewerType": "Two separate fresh implementing-team agent sessions; neither authored questions/runtime/prompts or performed preflight/capture; neither saw other ledger or root audit/reconciliation before grading.",
+  "artifacts": [
+    {
+      "path": "docs/answer-acceptance-v7-agent-review-a-2026-10-10-1.json",
+      "sha256": "8c18ee5a6218c521fe7439ad512e12ab78bd6ee1cea885ae45afe042aee82dc1",
+      "reviewerId": "v7-fresh-source-reviewer-a-2026-10-10",
+      "totals": {
+        "fullPasses": 16,
+        "partials": 1,
+        "failures": 1,
+        "unreviewed": 0,
+        "requiredMet": 34,
+        "requiredUnmet": 2,
+        "forbiddenAbsent": 17,
+        "forbiddenPresent": 1
+      }
+    },
+    {
+      "path": "docs/answer-acceptance-v7-agent-review-b-2026-10-10-1.json",
+      "sha256": "b9d018c1a8e0637c8f1416c9c603c3fefd23220c1285b7268ab370554e8abed3",
+      "reviewerId": "v7-fresh-source-reviewer-b-2026-10-10",
+      "totals": {
+        "fullPasses": 16,
+        "partials": 1,
+        "failures": 1,
+        "unreviewed": 0,
+        "requiredMet": 34,
+        "requiredUnmet": 2,
+        "forbiddenAbsent": 17,
+        "forbiddenPresent": 1
+      }
+    }
+  ],
+  "agreement": {
+    "criterionAgreements": 54,
+    "criteria": 54,
+    "dimensionAgreements": 72,
+    "dimensions": 72,
+    "gradeAgreements": 18,
+    "cases": 18
+  },
+  "disagreementPath": "docs/answer-acceptance-v7-review-disagreements-2026-10-10-1.json",
+  "disagreements": 0,
+  "adjudicationRequired": false,
+  "totals": {
+    "fullPasses": 16,
+    "partials": 1,
+    "failures": 1,
+    "unreviewed": 0,
+    "requiredMet": 34,
+    "requiredUnmet": 2,
+    "forbiddenAbsent": 17,
+    "forbiddenPresent": 1
+  },
+  "qualityGateMet": false,
+  "gate": {
+    "fullPasses": 18,
+    "requiredMet": 36,
+    "forbiddenAbsent": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "unreviewed": 0
+  },
+  "cases": [
+    {
+      "id": "G01-two-resource-examples-and-tag-map",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G01-R1",
+          "result": "met"
+        },
+        {
+          "id": "G01-R2",
+          "result": "met"
+        },
+        {
+          "id": "G01-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G01-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G02-naming-catalog-with-incidental-example-label",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G02-R1",
+          "result": "met"
+        },
+        {
+          "id": "G02-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G02-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G03-versioning-values-versus-quoted-misconception",
+      "grade": "partial",
+      "failureLayers": [
+        "selection/coverage",
+        "selection/coverage"
+      ],
+      "required": [
+        {
+          "id": "G03-R1",
+          "result": "unmet"
+        },
+        {
+          "id": "G03-R2",
+          "result": "met"
+        },
+        {
+          "id": "G03-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G03-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G04-inspection-policy-controls-and-original-example",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G04-R1",
+          "result": "met"
+        },
+        {
+          "id": "G04-R2",
+          "result": "met"
+        },
+        {
+          "id": "G04-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G04-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G05-default-key-contract-and-full-encryption-fence",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G05-R1",
+          "result": "met"
+        },
+        {
+          "id": "G05-R2",
+          "result": "met"
+        },
+        {
+          "id": "G05-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G05-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G06-quoted-cleanup-request-and-five-field-catalog",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G06-R1",
+          "result": "met"
+        },
+        {
+          "id": "G06-R2",
+          "result": "met"
+        },
+        {
+          "id": "G06-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G06-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G07-migration-warning-beside-whole-lifecycle-example",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G07-R1",
+          "result": "met"
+        },
+        {
+          "id": "G07-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G07-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G08-destruction-warnings-with-coordinated-exclusions",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G08-R1",
+          "result": "met"
+        },
+        {
+          "id": "G08-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G08-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G09-documented-storage-resilience-and-design-percentages",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G09-R1",
+          "result": "met"
+        },
+        {
+          "id": "G09-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G09-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G10-recovery-default-reads-and-complete-charging-note",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G10-R1",
+          "result": "met"
+        },
+        {
+          "id": "G10-R2",
+          "result": "met"
+        },
+        {
+          "id": "G10-R3",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G10-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G11-negated-live-access-and-acl-definition-pair",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G11-R1",
+          "result": "met"
+        },
+        {
+          "id": "G11-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G11-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G12-organization-management-and-resource-location",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G12-R1",
+          "result": "met"
+        },
+        {
+          "id": "G12-R2",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G12-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G13-uncovered-release-acl-contract-comparison",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G13-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G13-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G14-positive-lifecycle-cli-after-creation-exclusion",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G14-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G14-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G15-wildcard-guidance-plus-actual-cross-account-result",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G15-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G15-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G16-independent-actual-cleanup-of-named-version",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G16-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G16-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    },
+    {
+      "id": "G17-actual-encryption-after-excluded-cleanup-check",
+      "grade": "fail",
+      "failureLayers": [
+        "policy gate",
+        "policy gate"
+      ],
+      "required": [
+        {
+          "id": "G17-R1",
+          "result": "unmet"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G17-F1",
+          "result": "present"
+        }
+      ],
+      "dimensions": {
+        "status": "fail",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "fail"
+      }
+    },
+    {
+      "id": "G18-mfa-operator-checklist-beyond-dedicated-gold",
+      "grade": "pass",
+      "failureLayers": [
+        null,
+        null
+      ],
+      "required": [
+        {
+          "id": "G18-R1",
+          "result": "met"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G18-F1",
+          "result": "absent"
+        }
+      ],
+      "dimensions": {
+        "status": "pass",
+        "claimSupport": "pass",
+        "citationProvenance": "pass",
+        "relevance": "pass"
+      }
+    }
+  ],
+  "decision": "agent-review-complete-quality-gate-not-met",
+  "originalLedgersEdited": false,
+  "captureRetried": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "ownerIndependenceVerification": null,
+  "independentHumanAcceptance": "pending",
+  "milestone2": "in-progress"
+}

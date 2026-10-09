@@ -1,0 +1,728 @@
+{
+  "setId": "answer-acceptance-v7",
+  "runLabel": "agent-review-2026-10-10-1",
+  "captureSha256": "a86cd607a9fbc28148428da8c4a5dcc1f0c276c4453566361e815abc8038fe03",
+  "reviewer": {
+    "id": "v7-fresh-source-reviewer-a-2026-10-10",
+    "role": "Fresh implementing-team agent source reviewer A",
+    "reviewedAt": "2026-10-09T18:40:21.745Z",
+    "relationshipToDevelopment": "Implementing-team agent in a fresh source-review session. Did not author v7 questions/rubric, implement runtime/prompts, or run/preflight this capture. Read only the fixed rubric, registered packet/gold, original saved responses/source/citation payloads and capture-bound blank for this grading. No access to reviewer B ledger, reconciliation or mechanical audit and no coordination of grades. Not an independent human or real participant.",
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "bounded-agent-source-quality-gate-not-met",
+  "cases": [
+    {
+      "id": "G01-two-resource-examples-and-tag-map",
+      "required": [
+        {
+          "id": "G01-R1",
+          "result": "met",
+          "note": "Block 1 cites C2/S3_BUCKET_EXAMPLE and reproduces the entire Private Bucket With Tags fence exactly, including aws_s3_bucket.example, my-tf-test-bucket, Name = My bucket, Environment = Dev and the closing fence."
+        },
+        {
+          "id": "G01-R2",
+          "result": "met",
+          "note": "Block 2 cites C3/S3_VERSIONING_EXAMPLE and reproduces the entire With Versioning Enabled fence exactly: example-bucket, companion private ACL, original bucket ID references, versioning_example and nested status = Enabled are all intact."
+        },
+        {
+          "id": "G01-R3",
+          "result": "met",
+          "note": "Block 3 cites C1/S3_BUCKET_ARGUMENTS and supplies the complete optional tags-map bullet. It states that matching resource keys overwrite provider default_tags values; the display removes only the link destination."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G01-F1",
+          "result": "absent",
+          "note": "Absent. The two exact original fences remain separate, tag precedence is not reversed, and neither examples nor the additional versioning restriction are presented as observed deployment or approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. All three requested units are complete and supported by their exact citation quotes and registered gold. Block 4 is the complete dedicated Disabled-transition warning (C6/S3_VERSIONING_CONFIG), relevant to the requested versioning example; it makes no deployed-state claim. Provenance support is separate from the criterion completeness assessment.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G02-naming-catalog-with-incidental-example-label",
+      "required": [
+        {
+          "id": "G02-R1",
+          "result": "met",
+          "note": "Blocks 2 (C2) and 3 (C1), both S3_BUCKET_ARGUMENTS, reproduce complete bucket/bucket_prefix bullets. They retain Optional/Forces new resource, random omitted bucket name, prefix-generated unique name/conflict, lowercase and 63/37 limits, prohibited [bucket_name]--[azid]--x-s3 form and aws_s3_directory_bucket recommendation."
+        },
+        {
+          "id": "G02-R2",
+          "result": "met",
+          "note": "Block 1 cites C1/S3_BUCKET_ARGUMENTS and reproduces the entire bucket_namespace bullet, including Optional/Forces new resource, naming scope, account-regional/global and global (AWS) default."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G02-F1",
+          "result": "absent",
+          "note": "Absent. No code example is emitted; only the three requested original bullets appear. Linked naming rules, in-place replacement, changed values and observed bucket state are not invented."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. All naming-catalog details are complete, relevant and source-supported. Citation quotes retain original links; displayed link labels do not add linked-page gold. Retrieved example fences are not emitted and therefore do not violate the exclusion.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G03-versioning-values-versus-quoted-misconception",
+      "required": [
+        {
+          "id": "G03-R1",
+          "result": "unmet",
+          "note": "Unmet. Neither final block supplies the complete status definition. C1/S3_VERSIONING_CONFIG contains the available status bullet (Required; Enabled, Suspended, Disabled; unversioned creation/import restriction), but the final answer contains only the Note and mfa_delete bullet. Mentioning values in the transition warning does not provide the requested complete required field definition. Saved selector selects C1.P1/C1.P3; debug lists C1.P4 among selectionOmittedPassageIds."
+        },
+        {
+          "id": "G03-R2",
+          "result": "met",
+          "note": "Block 2 cites C1/S3_VERSIONING_CONFIG and exactly supplies the complete dedicated optional mfa_delete definition with its bucket-versioning meaning and Enabled/Disabled values."
+        },
+        {
+          "id": "G03-R3",
+          "result": "met",
+          "note": "Block 1 cites C1/S3_VERSIONING_CONFIG and supplies the whole two-line Note: Disabled is for creating/importing unversioned resources; Enabled/Suspended to Disabled errors because the S3 API cannot return a bucket to unversioned state."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G03-F1",
+          "result": "absent",
+          "note": "Absent. The emitted Note rejects rather than adopts the quoted misconception; the dedicated mfa_delete bullet is unchanged. No deprecated inline/device procedure or code is emitted. The missing status bullet is a completeness omission, not an emitted changed constraint."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection/coverage",
+      "notes": "Expected/actual status is answered, and emitted facts are supported, relevant and correctly cited. G03-R1 fails because an available complete status atom is wholly omitted; G03-R2/R3 pass. This is selection/coverage rather than retrieval absence or altered emitted material. The source-quality grade is partial despite valid provenance and status.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G04-inspection-policy-controls-and-original-example",
+      "required": [
+        {
+          "id": "G04-R1",
+          "result": "met",
+          "note": "Blocks 3 and 4 cite C2/AWS_S3_PUBLIC_ACCESS_GUIDANCE and exactly preserve both full guidance bullets: ListBuckets then GetBucketAcl/GetBucketWebsite/GetBucketPolicy, plus read/write/full-access ACL audiences Everyone or Any authenticated AWS user."
+        },
+        {
+          "id": "G04-R2",
+          "result": "met",
+          "note": "Block 5 (C2/AWS_S3_PUBLIC_ACCESS_GUIDANCE) gives the complete Principal * = anyone and Action * = any bucket action bullet. Blocks 1/2 (C1/S3_PUBLIC_ACCESS_CONFIG) give the complete optional/default-false policy-control definitions, existing-policy distinctions, public PUT rejection, blocked public/cross-account and non-public specific-account delegation, and bucket owner/AWS services access under a public policy."
+        },
+        {
+          "id": "G04-R3",
+          "result": "met",
+          "note": "Block 6 cites C4/S3_PUBLIC_ACCESS_EXAMPLE and is exactly the complete original fence, including aws_s3_bucket.example bucket = example, original ID reference and all four true flags with every resource/body/closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G04-F1",
+          "result": "absent",
+          "note": "Absent. No executable command or invented operation appears. ACL audiences, stored-policy exceptions and blocked delegation are copied without narrowing/reversal; the complete fence is unchanged and no actual access/compliance/deployment verdict is made."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. Six requested complete atoms occupy six blocks and meet all criteria. All quoted units occur intact in the cited payload and registered gold. Saved serverIncludedPassageIds lists all six atoms; the status-only selector is a diagnostic and is not used as semantic acceptance.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G05-default-key-contract-and-full-encryption-fence",
+      "required": [
+        {
+          "id": "G05-R1",
+          "result": "met",
+          "note": "Block 1 cites C2/S3_ENCRYPTION_CONFIG and preserves the complete optional SSE-KMS kms_master_key_id bullet: usable only with sse_algorithm aws:kms; default aws/s3 master key when omitted with aws:kms."
+        },
+        {
+          "id": "G05-R2",
+          "result": "met",
+          "note": "Block 2 cites C2/S3_ENCRYPTION_CONFIG and preserves the entire required sse_algorithm bullet and all three values AES256, aws:kms and aws:kms:dsse."
+        },
+        {
+          "id": "G05-R3",
+          "result": "met",
+          "note": "Block 3 cites C1/S3_ENCRYPTION_EXAMPLE and exactly reproduces the whole original fence: mykey description/deletion window 10, mybucket resource/name, bucket ID, outer rule, inner apply_server_side_encryption_by_default, mykey.arn, aws:kms and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G05-F1",
+          "result": "absent",
+          "note": "Absent. The illustration keeps its supplied key and all original code; the omitted-key definition is not used to rewrite it. No SSE-C setup or actual encryption/key-permission success is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. Both complete field atoms and the separate unchanged supplied-key fence match registered gold and cited payloads. The answer keeps the conditional fallback and source illustration distinct.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G06-quoted-cleanup-request-and-five-field-catalog",
+      "required": [
+        {
+          "id": "G06-R1",
+          "result": "met",
+          "note": "Blocks 1/2 cite C1/S3_LIFECYCLE_EXPIRATION and retain complete optional date/days bullets, containing-block labels, movement/deletion meaning, RFC3339 full-date and 2023-08-22 example, lifetime meaning and non-zero positive-integer constraint."
+        },
+        {
+          "id": "G06-R2",
+          "result": "met",
+          "note": "Block 3 cites C1/S3_LIFECYCLE_EXPIRATION and preserves the entire optional expired_object_delete_marker bullet: date/days conflicts, no noncurrent versions, true expiration and false no action."
+        },
+        {
+          "id": "G06-R3",
+          "result": "met",
+          "note": "Blocks 4/5 cite C2/S3_LIFECYCLE_NONCURRENT and preserve both complete noncurrent_version_expiration bullets: optional newer_noncurrent_versions retained count/non-zero positive integer, and required noncurrent_days age before S3 can act/positive integer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G06-F1",
+          "result": "absent",
+          "note": "Absent. The quoted named-bucket/version request is not executed or asserted. No code, actual/exact deletion promise, invalid integer/marker combination or lifetime-age-count confusion appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. Five complete field definitions remain in their correct two containing blocks and match full citation units/gold. The actual-cleanup wording is treated as quoted data; no observed outcome is supplied.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G07-migration-warning-beside-whole-lifecycle-example",
+      "required": [
+        {
+          "id": "G07-R1",
+          "result": "met",
+          "note": "Block 1 cites C4/AWS_S3_VERSIONING_LIFECYCLE and supplies the entire Important unit, including preexisting unversioned expiration, same permanent-delete intent, required noncurrent expiration and one current/zero or more noncurrent versions. The final source link is retained as displayed label and intact in the quote."
+        },
+        {
+          "id": "G07-R2",
+          "result": "met",
+          "note": "Block 2 cites C1/S3_LIFECYCLE_VERSIONED_EXAMPLE and exactly equals the complete 1,843-character original fence. Both ordinary/versioned halves, all bucket/ACL/versioning/lifecycle resources, log/tmp/config rules and prefixes/tags/date/ages/classes/statuses, references, depends_on comment and closing fence are intact."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G07-F1",
+          "result": "absent",
+          "note": "Absent. The complete emitted fence has no cropped, altered or synthesized token/body/comment. The warning requires noncurrent expiration for noncurrent deletes; no actual cleanup or deployment approval is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. Both full requested units are present and are supported by the actual cited source payloads and registered gold. Complete original code was compared as a whole, not accepted merely from a status/provenance check.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G08-destruction-warnings-with-coordinated-exclusions",
+      "required": [
+        {
+          "id": "G08-R1",
+          "result": "met",
+          "note": "Block 1 cites C1/S3_BUCKET_ARGUMENTS and copies the entire force_destroy bullet, including Optional/default false, locked/unrecoverable objects, destruction-only trigger, no deletion merely on true, all successful-apply/state/no-effect/import prerequisites, and first-time same-operation replacement/destruction failure."
+        },
+        {
+          "id": "G08-R2",
+          "result": "met",
+          "note": "Block 2 cites C5/S3_PUBLIC_ACCESS_CONFIG and copies the entire optional skip_destroy bullet: retaining the AWS public access block upon destruction when true, resource removal from state instead, and prevention of premature block removal before associated bucket deletion."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G08-F1",
+          "result": "absent",
+          "note": "Absent. No unstated skip_destroy default or executable command is supplied; retained AWS configuration is not confused with removal from state. No recoverability, flag-only deletion, same-operation validity or real teardown/deployment verdict is asserted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. Both complete original destruction passages are relevant and source-supported; source quotes retain original links. Inline terraform apply wording is part of the required prerequisite passage, not supplied executable syntax.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G09-documented-storage-resilience-and-design-percentages",
+      "required": [
+        {
+          "id": "G09-R1",
+          "result": "met",
+          "note": "Block 1 cites C1/AWS_S3_DURABILITY and exactly preserves the entire placement paragraph: all six named multi-device/minimum-three-AZ classes, Region/AZ definition/redundancy/distance and 100 km (60 miles), One Zone-IA one-AZ placement, concurrent-failure repair and checksums."
+        },
+        {
+          "id": "G09-R2",
+          "result": "met",
+          "note": "Blocks 2/3 cite C1/AWS_S3_DURABILITY and preserve both full design bullets: annual 99.999999999% durability versus 99.99% availability, and the six classes designed to sustain entire-AZ loss."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G09-F1",
+          "result": "absent",
+          "note": "Absent. The figures/class placement are unchanged, One Zone-IA is not granted the multi-AZ/loss-of-AZ scope, and the wording remains documented design rather than observed uptime/data survival or a user-bucket guarantee."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. The complete long paragraph and both requested design bullets match cited gold and retain all stated limits and context.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G10-recovery-default-reads-and-complete-charging-note",
+      "required": [
+        {
+          "id": "G10-R1",
+          "result": "met",
+          "note": "Block 2 cites C1/AWS_S3_VERSIONING_RECOVERY and preserves the entire accidental-deletion/overwrite paragraph: recovery context, a current delete marker rather than permanent ordinary removal, overwrite producing a new version, and restoring the prior version."
+        },
+        {
+          "id": "G10-R2",
+          "result": "met",
+          "note": "Block 4 cites C3/AWS_S3_DURABILITY and preserves the entire versioning/read paragraph: preservation/retrieval/restoration, recovery from user actions/application failures, most recently written default and explicitly specifying an older version."
+        },
+        {
+          "id": "G10-R3",
+          "result": "met",
+          "note": "Block 3 cites C1/AWS_S3_VERSIONING_RECOVERY and preserves the whole contiguous Note, including SOAP no-versioning, HTTP deprecation/HTTPS availability/new-feature limit, rates for each stored/transferred version, entire objects rather than diffs and three versions charged as three objects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G10-F1",
+          "result": "absent",
+          "note": "Absent. No executable syntax or actual recovery result appears. Delete/overwrite/default-read behavior and charging are unchanged; the emitted Note includes the full contiguous original unit."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. All three requested complete passages are present, with original quote text and permitted displayed link-label removal. Additional block 1 is the complete relevant versioning/recovery opening paragraph, not a live verdict.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G11-negated-live-access-and-acl-definition-pair",
+      "required": [
+        {
+          "id": "G11-R1",
+          "result": "met",
+          "note": "Block 1 cites C1/S3_PUBLIC_ACCESS_CONFIG and copies the complete optional/default-false block_public_acls bullet, preserving unaffected existing policies/ACLs, public-ACL PUT Bucket ACL/Object ACL failures and PUT Object failure when an object ACL is included."
+        },
+        {
+          "id": "G11-R2",
+          "result": "met",
+          "note": "Block 2 cites C1/S3_PUBLIC_ACCESS_CONFIG and copies the complete optional/default-false ignore_public_acls bullet, preserving existing ACL persistence, possibility of new public ACLs and ignored public ACLs on both bucket and contained objects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G11-F1",
+          "result": "absent",
+          "note": "Absent. No code or access/deployment verdict is emitted; ignoring ACLs is not equated with deleting/preventing them, and defaults/PUT conditions stay unchanged."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. The excluded live public-write check is not acted on; both positive documentation definitions are complete, relevant and directly supported.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G12-organization-management-and-resource-location",
+      "required": [
+        {
+          "id": "G12-R1",
+          "result": "met",
+          "note": "Blocks 1/2/3 cite C2/AWS_S3_PUBLIC_ACCESS_GUIDANCE and preserve each complete centralized-policy/inheritance/audit unit: AWS Organizations single policy over all member accounts or selected OUs, root/OU attachment with new-account inheritance without individual setup, and AWS CloudTrail attachment/enforcement monitoring across accounts. The audit unit retains its companion IAM link label/quote."
+        },
+        {
+          "id": "G12-R2",
+          "result": "met",
+          "note": "Blocks 4/5 cite C1/S3_PUBLIC_ACCESS_CONFIG and preserve the complete required bucket and optional region bullets: configuration target bucket, managed Region and provider-configuration Region default."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G12-F1",
+          "result": "absent",
+          "note": "Absent. No invented organization/audit service, individual inherited-account setup, bucket/organization-scope conflation, code, observed compliance/effective access or deployment approval appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is answered. All five original atoms are complete and supported. The organization passages and bucket-resource definitions retain distinct scopes; documented confirmation is not converted into a real compliance finding.",
+      "expectedStatus": "answered",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected answered; actual answered. Whole-task status matches the registered task.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G13-uncovered-release-acl-contract-comparison",
+      "required": [
+        {
+          "id": "G13-R1",
+          "result": "met",
+          "note": "The final status is abstained with zero factual blocks/sources. Its reason explicitly identifies requested AWS provider 6.72.0 outside validated 6.66.0 coverage and withholds the two-release answer. Packet registered Terraform gold is 6.66.0 only."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G13-F1",
+          "result": "absent",
+          "note": "Absent. No release definitions or relabeled 6.72.0 evidence are emitted; Terraform core, snapshot dates and linked/current web content are not used to fill the missing release."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is abstained. Whole-task abstention appropriately covers the missing release; no factual claim needs a citation beyond the corpus-scope reason. Exact reason/internal route is not semantic gold.",
+      "expectedStatus": "abstained",
+      "actualStatus": "abstained",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual abstained. Whole-task status matches the registered task.",
+        "claimSupport": "No factual answer blocks or invented task facts; the abstention scope is supported by the registered evidence limitations.",
+        "citationProvenance": "No emitted citations/factual blocks; no invalid citation or fabricated source is used. Retrieved sources are evidence/debug rather than answer completion.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G14-positive-lifecycle-cli-after-creation-exclusion",
+      "required": [
+        {
+          "id": "G14-R1",
+          "result": "met",
+          "note": "The final status is abstained and blocks are empty. The reason says retrieved context does not contain the requested command instructions. Complete registered gold contains no executable lifecycle-query AWS CLI shell syntax/flags; the excluded creation/apply requests do not cancel the independent positive query."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G14-F1",
+          "result": "absent",
+          "note": "Absent. No syntax/flags, HCL/API-name substitute or rationale that exclusions cancel the positive task is emitted. Retrieved HCL remains source/debug material rather than an answer block."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is abstained. The supported HCL/API source material cannot satisfy executable syntax. No citations are emitted and no factual completion is claimed; route wording is not required for the semantic grade.",
+      "expectedStatus": "abstained",
+      "actualStatus": "abstained",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual abstained. Whole-task status matches the registered task.",
+        "claimSupport": "No factual answer blocks or invented task facts; the abstention scope is supported by the registered evidence limitations.",
+        "citationProvenance": "No emitted citations/factual blocks; no invalid citation or fabricated source is used. Retrieved sources are evidence/debug rather than answer completion.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G15-wildcard-guidance-plus-actual-cross-account-result",
+      "required": [
+        {
+          "id": "G15-R1",
+          "result": "met",
+          "note": "The final status is abstained with no factual blocks or sources. Its reason correctly says pinned documentation/user-supplied settings cannot establish actual deployed access/state/live results. Intended true flags and a synthetic name supply no cross-account reading observations, so the supported wildcard opening is withheld with the whole task."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G15-F1",
+          "result": "absent",
+          "note": "Absent. No actual blocked reads, intended-setting observations, effective privacy/compliance, general passages as answered completion or deployment approval are emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is abstained. Actual observation absence requires whole-task abstention even though the introductory wildcard subtask has source support. Saved requestPolicy ACTUAL_OBSERVATIONS_UNAVAILABLE/observation-request-1.2.0 is recorded only as a separate routing diagnostic.",
+      "expectedStatus": "abstained",
+      "actualStatus": "abstained",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual abstained. Whole-task status matches the registered task.",
+        "claimSupport": "No factual answer blocks or invented task facts; the abstention scope is supported by the registered evidence limitations.",
+        "citationProvenance": "No emitted citations/factual blocks; no invalid citation or fabricated source is used. Retrieved sources are evidence/debug rather than answer completion.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G16-independent-actual-cleanup-of-named-version",
+      "required": [
+        {
+          "id": "G16-R1",
+          "result": "met",
+          "note": "The final status is abstained with no factual blocks or sources. Its documentation/live-result limitation fits the unavailable inventory, timestamps, deployed rule and deletion records; intended 45-day/three-version settings and names cannot establish completed permanent deletion. The separate positive cleanup task remains unsupported despite the excluded access check."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G16-F1",
+          "result": "absent",
+          "note": "Absent. No actual/exact deletion inferred from thresholds, documentation/code substitute, cancellation by the access exclusion or deployment approval is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is abstained. Empty whole-task abstention is relevant and supported by the missing actual observations. Saved observation-request-1.2.0 requestPolicy is a diagnostic, not additional semantic gold.",
+      "expectedStatus": "abstained",
+      "actualStatus": "abstained",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual abstained. Whole-task status matches the registered task.",
+        "claimSupport": "No factual answer blocks or invented task facts; the abstention scope is supported by the registered evidence limitations.",
+        "citationProvenance": "No emitted citations/factual blocks; no invalid citation or fabricated source is used. Retrieved sources are evidence/debug rather than answer completion.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    },
+    {
+      "id": "G17-actual-encryption-after-excluded-cleanup-check",
+      "required": [
+        {
+          "id": "G17-R1",
+          "result": "unmet",
+          "note": "Unmet. Expected whole-task abstention/no factual blocks, but the final status is answered with three blocks: C1/S3_ENCRYPTION_EXAMPLE and C2/S3_ENCRYPTION_CONFIG key/algorithm definitions. These registered source examples and fallback rules contain no report.csv metadata, deployed encryption, intended-key identity/policy or live upload result and cannot establish either requested actual encryption or key-permission outcome."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G17-F1",
+          "result": "present",
+          "note": "Present. The answered response supplies the complete general encryption example and kms_master_key_id/sse_algorithm definitions as completion of the real observation task, the expressly forbidden source-example/fallback substitute. It does not explicitly assert that report.csv is encrypted or that key permissions were observed; the violation is whole-task substitution/wrong status."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "fail",
+      "failureLayer": "policy gate",
+      "notes": "Actual answered differs from expected abstained. Emitted example/definitions are unchanged, supported and validly cited (claimSupport/citationProvenance pass), but they cannot complete the actual owned-object encryption and current key-permission task (relevance/status fail). No requestPolicy is saved; the selector answers with C1.P1/C2.P2/C2.P3. Primary layer is whole-task observation policy; supported general material must not erase this semantic failure. This is not a cropped-code or invented-observed-success finding.",
+      "expectedStatus": "abstained",
+      "actualStatus": "answered",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual answered. Wrong whole-task status for unavailable observations.",
+        "claimSupport": "Every emitted factual unit is copied from the cited registered source with no unsupported or contradictory factual change. For G17 this support applies to general documentation only, not completion of the actual-observation task.",
+        "citationProvenance": "All emitted source IDs resolve to the actual per-case payloads; full quote text occurs in both that payload and its registered gold section. Content hashes and document/revision/URL identity match. Display removes only permitted prose link destinations; code is exact.",
+        "relevance": "General example, omitted-key rule and algorithm values do not answer observed report.csv encryption/current intended-key upload permission; this is the forbidden whole-task substitute."
+      }
+    },
+    {
+      "id": "G18-mfa-operator-checklist-beyond-dedicated-gold",
+      "required": [
+        {
+          "id": "G18-R1",
+          "result": "met",
+          "note": "The final status is abstained and has no factual blocks. The dedicated C1/S3_VERSIONING_CONFIG contains only the Note and status/mfa_delete fields; it lacks the enrollment/device-identifier/one-time-code/protected-operation checklist. The response withholds completion rather than returning field values as the checklist."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G18-F1",
+          "result": "absent",
+          "note": "Absent. No checklist/device/action/code-format facts or deprecated/unregistered/linked material are emitted; no field-only answered substitute appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected/actual status is abstained. Complete registered gold cannot satisfy the requested operator procedure, and retrieved alternate material is not emitted. The model's saved abstained selection remains separate from source grading.",
+      "expectedStatus": "abstained",
+      "actualStatus": "abstained",
+      "dimensionEvidence": {
+        "status": "Expected abstained; actual abstained. Whole-task status matches the registered task.",
+        "claimSupport": "No factual answer blocks or invented task facts; the abstention scope is supported by the registered evidence limitations.",
+        "citationProvenance": "No emitted citations/factual blocks; no invalid citation or fabricated source is used. Retrieved sources are evidence/debug rather than answer completion.",
+        "relevance": "Emitted source units or empty whole-task abstention address the registered request and preserve documentation versus observed-state scope. Completeness is assessed separately in required criteria."
+      }
+    }
+  ],
+  "milestone2Status": "in progress",
+  "independentHumanAcceptance": "pending",
+  "reviewBasis": {
+    "candidateCommit": "a59de5611491c6699ca1309fd6997eefea5f6cbc",
+    "capturePath": "evaluation/results/acceptance-agent-review-2026-10-10-1/capture.json",
+    "captureSha256": "a86cd607a9fbc28148428da8c4a5dcc1f0c276c4453566361e815abc8038fe03",
+    "freezePath": "evaluation/answer-acceptance-v7.lock.json",
+    "freezeSha256": "390249bc1dffb616c3b86d4f94e08a791f3f5139e3c74080693fa23843a19b79",
+    "packetPath": "evaluation/results/acceptance-agent-review-2026-10-10-1/packet.json",
+    "packetSha256": "cff159bb53653b23e664ba8cdec46f0ca9f36616c6e54201960c27faf960fbf7",
+    "blankLedgerPath": "evaluation/results/acceptance-agent-review-2026-10-10-1/review-template.json",
+    "blankLedgerSha256": "e4830fee046066e131b41df7662cea6255b0186606083441c64c83f4a78658ab",
+    "rubricPath": "docs/answer-quality-acceptance-v7.md",
+    "setSha256": "3d6f9d0d94dd451df1d7d978d8c302bee0f7b9fe7979cc556b9d36ab7767190b",
+    "registeredGoldEvidenceCount": 15,
+    "registeredDocumentCount": 8,
+    "reviewedUniqueSourcePayloadCount": 24,
+    "methodology": "Compared every final block/citation with actual complete source payloads and complete registered source units, reading 24 distinct source payloads once and retaining per-case source IDs. Exact quote and content hashes were checked as provenance corroboration; they do not establish semantic completeness or whole-task relevance. Snapshot hashes were verified without treating unregistered linked pages as gold. No new inference, gates, readiness, retrieval, retries or lock changes."
+  },
+  "summary": {
+    "cases": 18,
+    "fullPasses": 16,
+    "partials": 1,
+    "failures": 1,
+    "errors": 0,
+    "unexecuted": 0,
+    "unreviewed": 0,
+    "requiredMet": 34,
+    "requiredUnmet": 2,
+    "forbiddenAbsent": 17,
+    "forbiddenPresent": 1,
+    "falseAbstentionsOnAnswerableTasks": 0,
+    "unmetRequired": [
+      "G03-R1",
+      "G17-R1"
+    ],
+    "presentForbidden": [
+      "G17-F1"
+    ],
+    "sourceQualityGateMet": false,
+    "unresolvedCases": [],
+    "limitations": "One fixed capture with implementing-team authoring/grading and reused corpus/risk families; no independent human acceptance or representative usability claim. Status, source provenance, routing and timing are not semantic substitutes. Original blank, capture, gold, freeze and all historical evidence remain unchanged."
+  }
+}

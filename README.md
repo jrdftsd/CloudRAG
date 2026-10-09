@@ -391,3 +391,20 @@ none ran in this task. Human reviewers/participants remain zero and Milestone 2
 remains in progress. Hosted prompt 3.3/local prompt 3.1 retain their pinned models;
 local Qwen inference was not rerun. Corpus, raw rankings, bounds, frontend, review
 rules and server-only credentials remain. Docker, CI and deployment are later work.
+
+
+## Verified frozen v7 source review — 2026-10-10
+
+The different v7 set binds 356 literal candidate files and ran once as an ordered
+18-case fresh-service HTTP capture. Two fresh disclosed implementing-team source
+reviewers agree on 16 full passes, 1 partial and 1 failure: G03/G17.
+34/36 required are met and 17/18 forbidden absent; the 18/18 gate is unmet.
+All 412 mechanical checks and all 14 ten-second model targets pass separately.
+Read [the original v7 review](docs/answer-acceptance-v7-agent-review-2026-10-10.md).
+
+Aliases now select allowlisted v7; plain CLI retains v1. Preserve all original
+histories, both fresh ledgers, the one capture and new nonpasses. A correction
+informed by v7 makes it development regressions and needs a different frozen set.
+Human reviewers/participants remain zero; Milestone 2 remains in progress.
+Independent human acceptance and real-user testing are pending. Server-only
+credentials and literal bytes remain preserved; Docker, CI and deployment are later.

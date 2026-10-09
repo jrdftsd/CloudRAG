@@ -268,3 +268,21 @@ Aliases still select historical v6. Freeze a different set binding all changed
 protocols/prompts before a new acceptance evaluation. No new evaluation ran here.
 Human reviewers/participants remain zero; Milestone 2 stays in progress.
 Docker, CI and deployment remain later work.
+
+
+## Verified frozen v7 source review — 2026-10-10
+
+Read docs/answer-quality-acceptance-v7.md and
+docs/answer-acceptance-v7-agent-review-2026-10-10.md before follow-up. The separately
+preflighted 356-file freeze binds candidate a59de5611491c6699ca1309fd6997eefea5f6cbc.
+One ordered capture and two fresh disclosed implementing-team source ledgers
+agree on 16 full passes/1 partial/1 failure, 34/36 required met and
+17/18 forbidden absent. Preserve G03/G17 and every original artifact; the 18/18
+source-quality gate is unmet despite 412 mechanical passes and 14 ten-second
+model targets. Early observation routing is 2/3, paired documentation 3/3.
+Aliases select v7; plain CLI retains v1. Never retry/tune this frozen set, inject
+gold, normalize bytes or refresh any lock. If these outputs inform a correction,
+retain v7 as development regressions and freeze a different set before candidate
+evaluation. Preserve all 356 staged/clean-checkout frozen identities for publication.
+Human reviewers/participants remain zero, independent human acceptance pending
+and Milestone 2 in progress. Docker, CI and deployment remain later work.
