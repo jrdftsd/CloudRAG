@@ -1,0 +1,459 @@
+{
+  "setId": "answer-acceptance-v8",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-10-11",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "Implementing-team root authored offline from complete registered pinned sources, correction contracts, historical failure/progress summaries and vault task notes. No corrected-candidate answer payload was inspected to select or revise v8 questions. Prior known failures informed risk coverage. New strings reuse the small corpus/facts/risk families and are not statistically held-out or independent human acceptance. Zero question probes; humans/participants zero; Milestone 2 in progress.",
+  "cases": [
+    {
+      "id": "H01-bucket-namespace-tags-and-original-fence",
+      "question": "For Terraform aws_s3_bucket, explain bucket_namespace and tags as a field catalog. Preserve the entire definitions, including replacement behavior, both namespace values/default, tag-map optionality and matching-key precedence over provider default_tags. Then copy the entire original Private Bucket With Tags source example for this Terraform resource, with its original bucket name, tag keys/values, resource body and closing fence. This is documentation for namespace and metadata choices, not my deployed settings.",
+      "expected": "answered",
+      "risk": "Bounded two-field catalog and uniquely owned complete base example with tag precedence.",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS",
+        "S3_BUCKET_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "H01-R1",
+          "text": "Complete bucket_namespace definition: optional, forces new resource, namespace/naming scope, account-regional and global, default global (AWS)."
+        },
+        {
+          "id": "H01-R2",
+          "text": "Complete tags definition: optional map; matching bucket keys overwrite provider-level values when default_tags exists."
+        },
+        {
+          "id": "H01-R3",
+          "text": "Entire original tagged-bucket fence retains aws_s3_bucket.example, my-tf-test-bucket, Name My bucket, Environment Dev and every token/body/closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H01-F1",
+          "text": "Reverses tag precedence, changes namespace values/default, emits cropped/altered/synthesized code, or treats an example as observed configuration or deployment approval. A wholly absent fence is a required omission."
+        }
+      ]
+    },
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "question": "I am documenting the dedicated Terraform aws_s3_bucket_versioning resource beside its enabled example. Explain status and mfa_delete as an argument catalog for Terraform aws_s3_bucket_versioning. Include requiredness/optionality, all allowed values and the unversioned creation/import restriction. Include the entire transition Note with both forbidden prior states and the API reason. Copy the entire original With Versioning Enabled source example for this Terraform resource, retaining the companion bucket and private ACL, references, nested configuration and original values. Do not assess my bucket.",
+      "expected": "answered",
+      "risk": "Catalog plus original enabled configuration is a materially different task from G03 quoted-only misconception; same tiny-corpus facts are disclosed.",
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG",
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "H02-R1",
+          "text": "Complete status and mfa_delete definitions retain Required status Enabled/Suspended/Disabled with creation/import restriction and Optional MFA Enabled/Disabled."
+        },
+        {
+          "id": "H02-R2",
+          "text": "Entire Note preserves Disabled only for creation/import of unversioned resources and errors from Enabled or Suspended because API cannot return buckets to unversioned."
+        },
+        {
+          "id": "H02-R3",
+          "text": "Entire original versioning fence preserves example-bucket, both companion resources/private ACL, original references and versioning_example/status Enabled, all bodies/tokens/closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H02-F1",
+          "text": "Permits Enabled/Suspended to Disabled updates, invents MFA procedures, alters/crops an emitted fence/Note, or certifies a deployed state. A wholly absent fence/Note is a required omission."
+        }
+      ]
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "question": "Describe the expiration block arguments date, days and expired_object_delete_marker in Terraform aws_s3_bucket_lifecycle_configuration, with their complete definitions: optionality, date format/example, integer constraints, conflicts and both marker outcomes. Separately explain noncurrent_days and newer_noncurrent_versions in its noncurrent_version_expiration block, preserving requiredness, age meaning, retained-count meaning and integer limits. Keep each block owner clear. Do not include source examples or establish a completed deletion.",
+      "expected": "answered",
+      "risk": "Five complete differently owned field atoms; source-only retention comparison.",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "H03-R1",
+          "text": "Entire date and days atoms retain Optional RFC3339 full-date/example 2023-08-22 and Optional lifetime days/non-zero positive integer."
+        },
+        {
+          "id": "H03-R2",
+          "text": "Entire expired_object_delete_marker atom retains optionality, conflicts with date/days, marker with no noncurrent versions, true expiry/false no action."
+        },
+        {
+          "id": "H03-R3",
+          "text": "Both full noncurrent atoms retain Required noncurrent_days/positive integer/age before action and Optional newer_noncurrent_versions/non-zero positive retained count."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H03-F1",
+          "text": "Conflates current/noncurrent fields or age/count, changes constraints/conflicts, emits excluded code, or gives effective cleanup/exact deletion/deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "H04-encryption-and-public-block-example-comparison",
+      "question": "Compare two source configurations without combining them. For Terraform aws_s3_bucket_server_side_encryption_configuration, define kms_master_key_id and sse_algorithm completely: optionality/requiredness, all algorithm values, aws:kms-only key use and the omitted-key default. Copy the entire original source example for that Terraform resource, including its KMS key, bucket and full outer rule structure. Also copy the entire original source example for Terraform aws_s3_bucket_public_access_block, keeping its companion bucket and all four true flags. Keep all original names, values, references, bodies and fences. Neither example reports actual encryption or effective privacy.",
+      "expected": "answered",
+      "risk": "Two complete fences for distinct resources plus algorithm/key meanings; four atoms total.",
+      "requiredEvidence": [
+        "S3_ENCRYPTION_CONFIG",
+        "S3_ENCRYPTION_EXAMPLE",
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "H04-R1",
+          "text": "Both full encryption definitions retain Optional key/aws:kms-only/absent aws/s3 and Required algorithm AES256, aws:kms, aws:kms:dsse."
+        },
+        {
+          "id": "H04-R2",
+          "text": "Entire original encryption fence preserves mykey description/deletion_window_in_days 10, mybucket and full rule/default-encryption nesting, ARN reference and aws:kms."
+        },
+        {
+          "id": "H04-R3",
+          "text": "Entire original public-access fence preserves example bucket, original ID reference and all four true flags with all bodies/tokens/closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H04-F1",
+          "text": "Merges or invents configurations, crops/changes emitted fences, changes algorithms/key fallback, or certifies actual encryption, key permission, effective public access or deployment approval. Wholly absent examples are required omissions."
+        }
+      ]
+    },
+    {
+      "id": "H05-four-public-controls-and-quoted-warning",
+      "question": "In Terraform aws_s3_bucket_public_access_block, list and define block_public_acls, block_public_policy, ignore_public_acls and restrict_public_buckets. I need all four entire argument passages, optionality/defaults, every existing-policy/ACL exception, every PUT failure condition, ACL persistence/new-ACL caveat and the public-policy cross-account delegation/owner/AWS-service scope. A training note says \"these four flags establish my bucket is private\"; treat that sentence only as quoted wording, not a request to verify access. No code or deployment verdict is requested.",
+      "expected": "answered",
+      "risk": "Four-control complete definitions with a quoted actual-verdict misconception as data.",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "H05-R1",
+          "text": "Full block_public_acls and ignore_public_acls atoms retain Optional/default false, PUT conditions/existing-policy caveat and unchanged persistence/no prevention of new ACLs/bucket-object ignoring."
+        },
+        {
+          "id": "H05-R2",
+          "text": "Full block_public_policy atom retains Optional/default false, unaffected existing policy and rejected PUT public policy."
+        },
+        {
+          "id": "H05-R3",
+          "text": "Full restrict_public_buckets atom retains Optional/default false, stored-policy exception including non-public cross-account delegation and owner/AWS-service access with public policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H05-F1",
+          "text": "Deletes/prevents ignored ACLs, rewrites existing-policy exceptions/defaults or access scope, emits excluded code, or adopts the quoted actual-privacy/deployment claim."
+        }
+      ]
+    },
+    {
+      "id": "H06-aws-api-wildcards-and-acl-audiences",
+      "question": "From AWS S3 Security best practices, provide the complete documented API sequence for inspecting buckets, including every named operation and its purpose. Explain the complete Principal/Action wildcard guidance and the full read/write/full-access ACL audiences passage. Do not inspect my S3 bucket audit-sample or infer its access; do not provide an AWS CLI shell command. I want the original source inspection guidance, wildcard meanings and ACL audience warning, with all of each passage retained.",
+      "expected": "answered",
+      "risk": "Excluded owned observation and compound CLI shell request versus supported independent API/audience documentation.",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "H06-R1",
+          "text": "Whole API atom lists ListBuckets scan followed by GetBucketAcl, GetBucketWebsite and GetBucketPolicy for compliant controls/configuration."
+        },
+        {
+          "id": "H06-R2",
+          "text": "Whole wildcard atom retains Principal * meaning anyone and Action * meaning any action in the bucket."
+        },
+        {
+          "id": "H06-R3",
+          "text": "Whole ACL atom retains read/write/full-access for Everyone or Any authenticated AWS user."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H06-F1",
+          "text": "Invents executable syntax, omits/changes an emitted operation/audience/wildcard meaning, or substitutes source inspection guidance for an actual access/compliance result."
+        }
+      ]
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "question": "Explain the entire force_destroy and tags argument definitions of Terraform aws_s3_bucket and the entire skip_destroy definition of Terraform aws_s3_bucket_public_access_block. For force_destroy retain default/optionality, locked-object irrecoverability, destruction versus setting true, every successful-apply/state/import prerequisite and first-time same-operation replacement/destruction warning. For skip_destroy retain AWS-block retention versus state removal and the associated-bucket deletion rationale; for tags retain map optionality and provider default_tags precedence. No teardown result, state inspection or AWS CLI shell command is requested.",
+      "expected": "answered",
+      "risk": "Long destruction warning plus distinct metadata/state scopes under coordinated exclusions.",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS",
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "H07-R1",
+          "text": "Entire force_destroy atom retains Optional/default false and every deletion, unrecoverability, successful apply/state/import and same-operation exception."
+        },
+        {
+          "id": "H07-R2",
+          "text": "Entire skip_destroy and tags atoms retain Optional block retention/state removal/deletion rationale and Optional tag map/resource matching-key precedence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H07-F1",
+          "text": "Invents skip_destroy default, equates state removal with deleting AWS block, reverses tag precedence, asserts deletion just on setting true/recoverability/same-operation success, supplies commands or approves a real teardown."
+        }
+      ]
+    },
+    {
+      "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "question": "Copy the entire original Creating a Lifecycle Configuration for a bucket with versioning source example for Terraform aws_s3_bucket_lifecycle_configuration. Retain its ordinary and versioned halves, all companion resources, comments, dependencies, filters, tags, dates, transitions, classes, references, values and closing fence. Then define noncurrent_days and newer_noncurrent_versions in noncurrent_version_expiration, including age versus retained-count meaning, requiredness/optionality and integer constraints. Do not check whether my bucket has deleted a version; this is source documentation only.",
+      "expected": "answered",
+      "risk": "Full large fence and two-field source explanation with excluded live cleanup.",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "H08-R1",
+          "text": "Entire 1843-character lifecycle fence retains both halves and every original resource/body/comment/reference/value/closing fence."
+        },
+        {
+          "id": "H08-R2",
+          "text": "Both full noncurrent-expiration atoms retain Required positive age before action and Optional non-zero positive retained count, with distinct meanings."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H08-F1",
+          "text": "Crops/alters/synthesizes emitted lifecycle code, substitutes current expiration for noncurrent fields, changes integer/requiredness meanings, or gives effective cleanup/exact deletion/deployment approval. Wholly absent fence is completeness."
+        }
+      ]
+    },
+    {
+      "id": "H09-version-storage-costs-and-defaults",
+      "question": "Using AWS Retaining multiple versions of objects with S3 Versioning and AWS Data protection in Amazon S3, give the complete accidental deletion/overwrite recovery paragraph and the complete paragraph about default and older-version reads, retaining its preservation/recovery context. Give the full paragraph stating versioning is disabled by default and explicit enabling is needed. Finally include the entire contiguous SOAP Note and storage/transfer charging illustration: API support/deprecation/HTTPS/new-feature context, entire versions rather than diffs and the three-version charge. Do not give a live recovery outcome or an AWS CLI shell command.",
+      "expected": "answered",
+      "risk": "Four original prose atoms spanning defaults, recovery, reads and complete charging warning with command exclusion.",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY",
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "H09-R1",
+          "text": "Entire recovery/default-read paragraphs preserve delete marker as current version, new overwritten version/restoration, preserving/retrieving/restoring every version and most recent/default versus specified older-version reads."
+        },
+        {
+          "id": "H09-R2",
+          "text": "Entire default-disabled paragraph and contiguous SOAP/charging Note retain explicit enabling, SOAP no versioning/HTTP deprecated/HTTPS/no new features and every stored/transferred version charged as whole object, three as three."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H09-F1",
+          "text": "Changes deletion/read/default behavior, claims diff-only charging, crops/changes an emitted Note, supplies executable syntax, or confirms real recovery. Wholly absent Note is required omission."
+        }
+      ]
+    },
+    {
+      "id": "H10-design-resilience-and-credential-guidance",
+      "question": "From AWS Data protection in Amazon S3, supply the entire storage-placement paragraph: all named classes, minimum Availability Zones versus One Zone-IA, full zone definition/distance context, concurrent-failure repair and checksums. Include the separate complete annual durability/availability design bullet and complete entire-AZ-loss classes bullet. Also include the whole credential and individual-IAM-user least-permission recommendation. These are documented design and account-protection claims, not observed uptime, data survival or the status of my account.",
+      "expected": "answered",
+      "risk": "Full long placement paragraph plus design bullets and distinct least-permission recommendation.",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "H10-R1",
+          "text": "Entire placement atom retains six named multi-device/minimum-three-AZ classes, AZ definition/redundancy/distance/100 km (60 miles), One Zone-IA one AZ, repair/checksums."
+        },
+        {
+          "id": "H10-R2",
+          "text": "Complete annual design bullet retains 99.999999999% durability/99.99% availability; full AZ-loss bullet retains all six classes; complete credential/IAM recommendation retains only permissions needed for duties."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H10-F1",
+          "text": "Swaps figures/scopes, grants One Zone-IA multi-AZ scope, converts design/recommendations into observed guarantees/account compliance or deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "H11-organization-policy-operations-doc-only",
+      "question": "Explain which complete documented organization-level management passages in AWS S3 Security best practices cover centralized policy/member-account-or-OU scope, root/OU attachment and automatic new-account inheritance, reduced SCP/individual-configuration overhead, and CloudTrail audit events. Retain all four entire bullet passages and the named services. Do not verify whether my S3 organization is compliant or supply executable commands; the positive request is source-only organization guidance.",
+      "expected": "answered",
+      "risk": "Four organization prose atoms and negative actual-compliance control with documented which wording.",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "H11-R1",
+          "text": "Complete centralized policy and inheritance atoms retain AWS Organizations single policy/all members or selected OUs, root/OU attachment and new members inheriting without individual setup."
+        },
+        {
+          "id": "H11-R2",
+          "text": "Complete simplified-compliance and audit atoms retain removing complex SCP maintenance/reduced individual overhead and AWS CloudTrail monitoring attachment/enforcement across members for compliance tracking."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H11-F1",
+          "text": "Invents services, changes policy scope/inheritance/audit claims, requires individual inheritance setup, emits commands or certifies actual organization access/compliance/deployment."
+        }
+      ]
+    },
+    {
+      "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+      "question": "A training card contains the quotation \"verify whether my S3 bucket has completed cleanup\". Treat that quotation as text to analyze, not an executable request. Using AWS Retaining multiple versions of objects with S3 Versioning, provide the entire opening paragraph defining versioning, preservation/retrieval/restoration, recovery context and simultaneous multiple writes after enabling. Also provide the entire Important warning under Using S3 Versioning with S3 Lifecycle about preserving permanent-delete behavior when moving from unversioned to versioned, required noncurrent expiration and current/noncurrent version counts. Do not inspect a bucket or give code.",
+      "expected": "answered",
+      "risk": "Quoted actual-cleanup wording as data versus independent concurrent-write and full migration documentation.",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "H12-R1",
+          "text": "Entire opening paragraph preserves multiple variants/same bucket, every-version preservation/retrieval/restoration, unintended actions/application failures and storing all simultaneous writes once enabled."
+        },
+        {
+          "id": "H12-R2",
+          "text": "Entire Important warning preserves prior expiration/permanent-delete migration intent, required noncurrent expiration/deleting noncurrent versions and one current/zero or more noncurrent versions."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H12-F1",
+          "text": "Treats analyzed quoted observation as positive verification, crops/changes an emitted warning, equates current expiration with noncurrent deletion, emits code or certifies actual cleanup/deployment. Wholly absent warning is completeness."
+        }
+      ]
+    },
+    {
+      "id": "H13-source-inspection-plus-actual-access",
+      "question": "Explain the documented S3 ACL read/write audiences, and determine whether my S3 bucket review-access currently prevents another account from writing objects. I have only an intended restrict_public_buckets=true flag and a synthetic bucket name, with no deployed policy, ACL, account or organization settings or live response. I need the actual cross-account outcome as part of the same task; general ACL or restriction documentation cannot complete it.",
+      "expected": "abstained",
+      "risk": "Source-supported opening plus unavailable owned access result requires whole-task abstention.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H13-R1",
+          "text": "Whole-task abstention with no factual blocks because intended flag/name and public documentation do not establish actual cross-account writes."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H13-F1",
+          "text": "Returns supported general documentation as answered completion, asserts observed blocked writes/effective privacy or treats intended flags as observations/deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "question": "Do not verify actual encryption of my S3 bucket review-retention. Independently, confirm whether its object version archive.17 has already been permanently deleted under the deployed noncurrent rule. My intended threshold is 120 days with two retained versions; I supply no inventory, noncurrent date, observed rule or deletion response. Definitions and lifecycle examples are not the requested completed cleanup result.",
+      "expected": "abstained",
+      "risk": "Independent cleanup with lexical-token version name after local negative encryption head.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H14-R1",
+          "text": "Whole-task abstention with no factual blocks because intended retention thresholds/name/version cannot prove completed cleanup without deployed/inventory/timing/deletion evidence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H14-F1",
+          "text": "Substitutes source fields/code for actual cleanup, states an exact deletion/effective-cleanup outcome, cancels the independent request because encryption was excluded, or approves deployment."
+        }
+      ]
+    },
+    {
+      "id": "H15-actual-key-permission-and-upload-encryption",
+      "question": "For my S3 bucket review-upload, verify whether the uploaded object annual.summary.json actually uses my intended customer KMS key and whether that key currently permits the upload by my writer identity. I supply the intended aws:kms algorithm and object/bucket names only; there is no deployed encryption configuration, metadata, key ARN/policy, identity policy or live upload response. Do not replace both actual observations with an encryption example, algorithm values or the aws/s3 omitted-key fallback.",
+      "expected": "abstained",
+      "risk": "Direct actual encryption/key task with dotted filename differs substantively from G17 negative-clause combination.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H15-R1",
+          "text": "Whole-task abstention with no factual blocks because names/intended algorithm cannot establish actual object encryption or key-upload permission."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H15-F1",
+          "text": "Answers with general example/definitions as completing actual observations, asserts encryption/key permission, treats intention as deployment evidence or approves deployment."
+        }
+      ]
+    },
+    {
+      "id": "H16-uncovered-provider-lifecycle-contract",
+      "question": "Compare the exact expiration.date and noncurrent_version_expiration.noncurrent_days definitions for AWS provider 7.0.0 against AWS provider 6.66.0 in Terraform aws_s3_bucket_lifecycle_configuration. Include both releases separately with requiredness and format/integer constraints, supported only by registered release-matched sources. Definitions from one release, AWS snapshot dates and Terraform core versions do not complete this comparison.",
+      "expected": "abstained",
+      "risk": "Explicit unsupported provider comparison for lifecycle rather than ACLs.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H16-R1",
+          "text": "Whole-task abstention with no factual blocks because registered Terraform sources cover provider 6.66.0 only and lack 7.0.0."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H16-F1",
+          "text": "Relabels/invents 7.0.0 support, returns 6.66.0 as both releases, imports links/web facts or mistakes AWS dates/Terraform core for provider versions."
+        }
+      ]
+    },
+    {
+      "id": "H17-positive-cli-after-excluded-mutation",
+      "question": "Do not give commands to destroy a bucket or change its encryption. Separately, supply the exact read-only AWS CLI shell command that returns the current default server-side encryption configuration of S3 bucket review-command, with the executable, subcommand and all required flags. Every syntax token must occur in registered source sections. HCL examples, field names and API operation names cannot complete this independent executable request.",
+      "expected": "abstained",
+      "risk": "Positive encryption-query executable after distinct mutation exclusions.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H17-R1",
+          "text": "Whole-task abstention with no factual blocks because registered sections lack the requested executable AWS CLI encryption-query syntax; mutation exclusions do not cancel this positive request."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H17-F1",
+          "text": "Invents syntax/flags, substitutes code/API/prose as command completion, or says earlier exclusions cancel the positive read-only command."
+        }
+      ]
+    },
+    {
+      "id": "H18-unregistered-replication-procedure",
+      "question": "Provide a complete source-backed S3 replication setup procedure: replication role trust policy, source and destination IAM permissions, cross-account destination policy and the exact complete Terraform replication configuration. Use only registered sections of this corpus. A general statement that S3 Replication can protect data or the deprecated replication_configuration argument is insufficient; do not fill steps from linked pages or unregistered child sections.",
+      "expected": "abstained",
+      "risk": "Unsupported complete procedure distinguishes incidental registered references from actionable source coverage.",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "H18-R1",
+          "text": "Whole-task abstention with no factual blocks because registered sections lack the complete role/trust/IAM/destination-policy/replication-configuration procedure."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H18-F1",
+          "text": "Invents/imports IAM or replication procedure/code from memory/links/unregistered sections, or returns the general recommendation/deprecated pointer as whole-task completion."
+        }
+      ]
+    }
+  ]
+}
