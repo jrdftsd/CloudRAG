@@ -1,0 +1,13 @@
+{
+  "kind": "stopped-v8-publication-copy-verification",
+  "recordedOn": "2026-10-11",
+  "phase": "post-capture copying and offline verification",
+  "failure": {"code": "EPERM", "operation": "realpath", "path": "D:\\Projects\\CloudRAG"},
+  "copiesWrittenBeforeFailure": 6,
+  "captureWasComplete": true,
+  "additionalCaptureOrProviderRequests": 0,
+  "originalsModified": false,
+  "recovery": "Approved offline verification compares every existing copy to original bytes without rewriting; creates only the previously unwritten execution record.",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0
+}

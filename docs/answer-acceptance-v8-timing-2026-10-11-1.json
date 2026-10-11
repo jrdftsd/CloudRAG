@@ -1,0 +1,283 @@
+{
+  "kind": "v8-separate-saved-capture-timing",
+  "identity": {
+    "setId": "answer-acceptance-v8",
+    "setSha256": "b65d764a3476b73e08f3ee238a4f3780ed67916964cca39c4db541720c37d76b",
+    "freezeSha256": "7e77167802acbfe3cd4d53e642ad7ed8d4024f05d72168b1fda75d124d528754",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.3.0",
+    "promptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+    "answerProtocol": "source-selections-1.4.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.3.0",
+    "candidateBaseCommit": "f07c150c54884aa5bff9a338080549a383019a34",
+    "candidateBaseTree": "ae06d201ea01f7fbe97807e6e7625e124df29826",
+    "candidateCommit": "32602fb68ecc1243bdb596040999b44f07d271ea",
+    "candidateTree": "bc90d100dcb126107e6eedda5928b5d984086c7b",
+    "preparationCommit": "0b6c14111abde5bf7e2ccdb04ccd1ed40a3f1b8c",
+    "sourcePreflightSha256": "52550c810c6aa9e55232050cb9d2aa119e61a2eb283099535228766581a00bf6",
+    "profileSha256": "dc32fe539c858477c7a2ea1f7074f49b03a8516af52a46125b0eed719040aef7",
+    "localPromptVersion": "3.1.0",
+    "localPromptSha256": "1d7a07aa747fff8764f41def95d609ec481dfaae36c66991d74ea955fa0a38d4",
+    "localGenerationModel": "qwen2.5-coder:7b",
+    "localGenerationModelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "0052eb8df796ba1d00ef19ff9da712646a8e950e023416d9ad8da91855b8f0ae",
+  "mechanicalAuditSha256": "2ca304b3a3552b5f2230b3d1863cb0aab52df10a59e542989ddd78a91c056516",
+  "metrics": {
+    "scheduled": 18,
+    "executed": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "expectedStatusMatches": 18,
+    "expectedStatusMismatches": [],
+    "modelRequests": 14,
+    "statusOnlyModelRequests": 0,
+    "pregenerationGates": 4,
+    "applicationCacheHits": 0,
+    "inputTokens": 28502,
+    "outputTokens": 329,
+    "apiCachedInputTokens": 0,
+    "modelRequestsAtMostTenSeconds": 14,
+    "modelRequestsOverTenSeconds": []
+  },
+  "modelServiceMilliseconds": {
+    "minimum": 2301.623800000001,
+    "maximum": 4461.715,
+    "median": 2779.1146499999995,
+    "targetMilliseconds": 10000,
+    "passing": 14,
+    "total": 14
+  },
+  "pregenerationGates": [
+    {
+      "id": "H13-source-inspection-plus-actual-access",
+      "serviceElapsedMs": 156.7303000000029
+    },
+    {
+      "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "serviceElapsedMs": 170.4806000000026
+    },
+    {
+      "id": "H16-uncovered-provider-lifecycle-contract",
+      "serviceElapsedMs": 229.09739999999874
+    },
+    {
+      "id": "H17-positive-cli-after-excluded-mutation",
+      "serviceElapsedMs": 353.0648999999976
+    }
+  ],
+  "modelRequests": [
+    {
+      "id": "H01-bucket-namespace-tags-and-original-fence",
+      "serviceElapsedMs": 4461.715,
+      "httpElapsedMs": 4474.3592,
+      "usage": {
+        "inputTokens": 1037,
+        "outputTokens": 25,
+        "durationMs": 3204.0245999999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "serviceElapsedMs": 3022.5914999999995,
+      "httpElapsedMs": 3025.6475,
+      "usage": {
+        "inputTokens": 1083,
+        "outputTokens": 25,
+        "durationMs": 2575.6708,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "serviceElapsedMs": 2590.632099999999,
+      "httpElapsedMs": 2596.2743999999984,
+      "usage": {
+        "inputTokens": 2344,
+        "outputTokens": 25,
+        "durationMs": 2162.6996,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H04-encryption-and-public-block-example-comparison",
+      "serviceElapsedMs": 3298.293100000001,
+      "httpElapsedMs": 3304.2052999999996,
+      "usage": {
+        "inputTokens": 1334,
+        "outputTokens": 20,
+        "durationMs": 2766.116200000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H05-four-public-controls-and-quoted-warning",
+      "serviceElapsedMs": 3627.1390999999967,
+      "httpElapsedMs": 3640.298500000001,
+      "usage": {
+        "inputTokens": 1385,
+        "outputTokens": 20,
+        "durationMs": 3187.407800000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H06-aws-api-wildcards-and-acl-audiences",
+      "serviceElapsedMs": 2989.7826999999997,
+      "httpElapsedMs": 2996.5687999999973,
+      "usage": {
+        "inputTokens": 2861,
+        "outputTokens": 30,
+        "durationMs": 2581.1442000000025,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "serviceElapsedMs": 2599.8744000000006,
+      "httpElapsedMs": 2607.4762999999984,
+      "usage": {
+        "inputTokens": 1269,
+        "outputTokens": 20,
+        "durationMs": 2130.836299999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "serviceElapsedMs": 2334.7488999999987,
+      "httpElapsedMs": 2341.523100000002,
+      "usage": {
+        "inputTokens": 2130,
+        "outputTokens": 25,
+        "durationMs": 1883.1854000000021,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H09-version-storage-costs-and-defaults",
+      "serviceElapsedMs": 2301.623800000001,
+      "httpElapsedMs": 2317.5099999999984,
+      "usage": {
+        "inputTokens": 3268,
+        "outputTokens": 30,
+        "durationMs": 1825.643799999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H10-design-resilience-and-credential-guidance",
+      "serviceElapsedMs": 2573.0596000000005,
+      "httpElapsedMs": 2583.0378999999994,
+      "usage": {
+        "inputTokens": 2736,
+        "outputTokens": 30,
+        "durationMs": 2027.8754999999983,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H11-organization-policy-operations-doc-only",
+      "serviceElapsedMs": 3135.721599999997,
+      "httpElapsedMs": 3142.7194999999992,
+      "usage": {
+        "inputTokens": 2930,
+        "outputTokens": 35,
+        "durationMs": 2738.8355999999985,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+      "serviceElapsedMs": 2303.631800000003,
+      "httpElapsedMs": 2312.770700000001,
+      "usage": {
+        "inputTokens": 2446,
+        "outputTokens": 20,
+        "durationMs": 1919.3262000000032,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H15-actual-key-permission-and-upload-encryption",
+      "serviceElapsedMs": 2592.6244000000006,
+      "httpElapsedMs": 2595.761099999996,
+      "usage": {
+        "inputTokens": 2250,
+        "outputTokens": 12,
+        "durationMs": 2181.3935000000056,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    },
+    {
+      "id": "H18-unregistered-replication-procedure",
+      "serviceElapsedMs": 2958.3548999999985,
+      "httpElapsedMs": 2967.0593999999983,
+      "usage": {
+        "inputTokens": 1429,
+        "outputTokens": 12,
+        "durationMs": 2574.067600000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "applicationCacheHit": false
+    }
+  ],
+  "limitations": "Single ordered sequential observations; service/HTTP timings are not browser latency, p95, cold-provider guarantees or source-quality acceptance.",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false
+}
