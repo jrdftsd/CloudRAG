@@ -277,7 +277,7 @@ test('v7 CLI/aliases keep v1 default and offer no provider/path/runtime/subset/r
   assert.equal(parseAcceptanceArguments(['verify']).setId, 'answer-acceptance-v1');
   for (const command of ['verify', 'prepare', 'capture']) assert.equal(parseAcceptanceArguments(['--v7', command,
     ...(command === 'capture' ? ['fixture-original'] : [])]).setId, SET_ID);
-  for (const args of [['--v8', 'verify'], ['--v7', '--v6', 'verify'], ['--v7', 'capture', 'fixture', '--retry'],
+  for (const args of [['--v9', 'verify'], ['--v7', '--v6', 'verify'], ['--v7', 'capture', 'fixture', '--retry'],
     ['--v7', 'capture', 'fixture', '--case', 'G01'], ['--v7', 'verify', 'config/generation.openai.json'],
     ['--v7', '--provider', 'openai', 'capture', 'fixture'], ['--v7', 'capture', '../escape'], ['--v7', 'capture', 'fixture', '--gold'],
     ['--v7', 'capture', 'fixture', '--test-runtime']]) assert.throws(() => parseAcceptanceArguments(args), /or --v7/);
@@ -286,8 +286,8 @@ test('v7 CLI/aliases keep v1 default and offer no provider/path/runtime/subset/r
   assert.equal(blank.ownerIndependenceVerification, null); assert.ok(Object.values(blank.reviewer).every(value => value === null));
   assert.ok(blank.cases.every(entry => entry.grade === 'unreviewed' && [...entry.required, ...entry.forbidden].every(item => item.result === 'unreviewed')));
   const scripts = JSON.parse(await readFile(resolve(root, 'package.json'))).scripts;
-  assert.equal(scripts['acceptance:verify'], 'node backend/scripts/answerAcceptance.js --v7 verify');
-  assert.equal(scripts['acceptance:prepare'], 'node backend/scripts/answerAcceptance.js --v7 prepare');
+  assert.equal(scripts['acceptance:verify'], 'node backend/scripts/answerAcceptance.js --v8 verify');
+  assert.equal(scripts['acceptance:prepare'], 'node backend/scripts/answerAcceptance.js --v8 prepare');
   for (const version of [1, 2, 3, 4, 5, 6]) {
     const path = resolve(root, `evaluation/answer-acceptance-v${version}.lock.json`), before = await readFile(path);
     await assert.rejects(verifyAcceptance(`answer-acceptance-v${version}`), /Frozen identity changed/);
