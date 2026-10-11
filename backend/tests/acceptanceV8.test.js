@@ -203,7 +203,10 @@ test('v8 shared freeze reservation blocks a second freeze from any linked checko
 
 test('v8 preparation must be a published candidate ancestor, not a separate unmerged author commit', async () => temporary(async parent => {
   const directory = resolve(parent, 'single-branch-clone');
-  v8Git(['clone', '--quiet', '--no-checkout', '--single-branch', '--branch', 'main', root, directory]);
+  const sourceBranch = v8Git(['for-each-ref', '--contains', V8_BASE_COMMIT,
+    '--format=%(refname:short)', 'refs/heads'], root).toString().trim().split('\n')[0];
+  assert.ok(sourceBranch, 'The source checkout must retain a branch containing the published base.');
+  v8Git(['clone', '--quiet', '--no-checkout', '--single-branch', '--branch', sourceBranch, root, directory]);
   v8Git(['config', 'core.autocrlf', 'false'], directory); v8Git(['config', 'core.eol', 'lf'], directory);
   v8Git(['config', 'user.name', 'Workflow Fixture'], directory); v8Git(['config', 'user.email', 'fixture@example.invalid'], directory);
   v8Git(['checkout', '--quiet', '--detach', V8_BASE_COMMIT], directory);
