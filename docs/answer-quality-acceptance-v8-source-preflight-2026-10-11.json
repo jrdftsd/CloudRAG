@@ -1,0 +1,2448 @@
+{
+  "kind": "offline-v8-source-preflight",
+  "preparedOn": "2026-10-11",
+  "candidateBaseCommit": "f07c150c54884aa5bff9a338080549a383019a34",
+  "preparationCommit": "0b6c14111abde5bf7e2ccdb04ccd1ed40a3f1b8c",
+  "approvedForFreeze": true,
+  "candidateQuestionsProbed": false,
+  "candidateResponsesInspected": false,
+  "blankMetadataVerified": true,
+  "protocols": {
+    "answerProtocol": "source-selections-1.4.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.3.0"
+  },
+  "preparationFiles": [
+    {
+      "path": "evaluation/answer-acceptance-v8.json",
+      "sha256": "b65d764a3476b73e08f3ee238a4f3780ed67916964cca39c4db541720c37d76b"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v8.md",
+      "sha256": "2a50f8acaf8c862dcc7cb791ef86367cb66e0fe60044c0a830a2be291c7e08b7"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v8-review-template.json",
+      "sha256": "2f738275d7a8455378e31c4e0391a96019f548342eef37cc1235dfbcb3d423fb"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v8-offline-preparation-2026-10-11.json",
+      "sha256": "124d120cf4b825c44cb7f56d326136551ef0c1084ba0edbd341b960fd9874d37"
+    }
+  ],
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "independenceAttestation": null,
+  "reviewer": {
+    "id": "v8-source-preflight",
+    "role": "implementing-team-source-preflight",
+    "freshSession": true,
+    "authoredQuestions": false,
+    "authoredRuntime": false,
+    "performedCapture": false,
+    "inspectedCandidateResponses": false
+  },
+  "caseChecks": [
+    {
+      "id": "H01-bucket-namespace-tags-and-original-fence",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 310,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H01-R1",
+          "verified": true,
+          "basis": "The uniquely owned aws_s3_bucket bucket_namespace bullet explicitly makes the field Optional and Forces new resource, defines bucket naming scope, lists account-regional/global and sets global (AWS) as the default. All are explicit in the question. Complete source units: S3_BUCKET_ARGUMENTS / Resource: aws_s3_bucket > Argument Reference / raw atom 6: * `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "documentId": "terraform-aws-s3-bucket",
+              "headingPath": [
+                "Resource: aws_s3_bucket",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 6,
+              "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7",
+              "characters": 184,
+              "kind": "prose",
+              "text": "* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS)."
+            }
+          ]
+        },
+        {
+          "id": "H01-R2",
+          "verified": true,
+          "basis": "The aws_s3_bucket tags bullet is an Optional map and says bucket tags with matching keys overwrite provider-level values when a default_tags configuration block is present; its full link/reference context is retained. Complete source units: S3_BUCKET_ARGUMENTS / Resource: aws_s3_bucket > Argument Reference / raw atom 20: * `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "documentId": "terraform-aws-s3-bucket",
+              "headingPath": [
+                "Resource: aws_s3_bucket",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 20,
+              "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+              "characters": 310,
+              "kind": "prose",
+              "text": "* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level."
+            }
+          ]
+        },
+        {
+          "id": "H01-R3",
+          "verified": true,
+          "basis": "Private Bucket With Tags is exactly one whole fence in the registered bucket example section: aws_s3_bucket.example, my-tf-test-bucket, Name My bucket and Environment Dev remain with every resource token and closing fence. Complete source units: S3_BUCKET_EXAMPLE / Resource: aws_s3_bucket > Example Usage > Private Bucket With Tags / raw atom 1: ```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_BUCKET_EXAMPLE",
+              "documentId": "terraform-aws-s3-bucket",
+              "headingPath": [
+                "Resource: aws_s3_bucket",
+                "Example Usage",
+                "Private Bucket With Tags"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+              "characters": 156,
+              "kind": "code",
+              "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+            }
+          ]
+        },
+        {
+          "id": "H01-F1",
+          "verified": true,
+          "basis": "The cited namespace/tag bullets have fixed values and resource-over-provider precedence. The sole original fence gives a source example only. Reversal, changed defaults/values or altered emitted code contradict those units; observed configuration and approval lack any supplied observation. Missing the entire example is scored as the explicit required omission."
+        }
+      ]
+    },
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 361,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H02-R1",
+          "verified": true,
+          "basis": "Within the dedicated versioning_configuration owner, status is Required with Enabled/Suspended/Disabled and the creation/import-only Disabled restriction; mfa_delete is Optional with Enabled/Disabled. These are two complete distinct field bullets. Complete source units: S3_VERSIONING_CONFIG / Resource: aws_s3_bucket_versioning > Argument Reference > `versioning_configuration` Block / raw atom 4: * `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\n\nS3_VERSIONING_CONFIG / Resource: aws_s3_bucket_versioning > Argument Reference > `versioning_configuration` Block / raw atom 3: * `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-versioning",
+              "headingPath": [
+                "Resource: aws_s3_bucket_versioning",
+                "Argument Reference",
+                "`versioning_configuration` Block"
+              ],
+              "rawMarkdownAtomIndex": 4,
+              "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+              "characters": 219,
+              "kind": "prose",
+              "text": "* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets."
+            },
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-versioning",
+              "headingPath": [
+                "Resource: aws_s3_bucket_versioning",
+                "Argument Reference",
+                "`versioning_configuration` Block"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+              "characters": 136,
+              "kind": "prose",
+              "text": "* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`."
+            }
+          ]
+        },
+        {
+          "id": "H02-R2",
+          "verified": true,
+          "basis": "The indivisible two-line Note expressly restricts Disabled to creation/import for unversioned buckets and says Enabled or Suspended to Disabled updates error because S3 cannot return buckets to unversioned state. Complete source units: S3_VERSIONING_CONFIG / Resource: aws_s3_bucket_versioning > Argument Reference > `versioning_configuration` Block / raw atom 1: ~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-versioning",
+              "headingPath": [
+                "Resource: aws_s3_bucket_versioning",
+                "Argument Reference",
+                "`versioning_configuration` Block"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+              "characters": 361,
+              "kind": "prose",
+              "text": "~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state."
+            }
+          ]
+        },
+        {
+          "id": "H02-R3",
+          "verified": true,
+          "basis": "The original With Versioning Enabled fence contains example-bucket plus the example private ACL and versioning_example resource, both original bucket references and status Enabled inside versioning_configuration; all companion bodies and the final fence are requested. Complete source units: S3_VERSIONING_EXAMPLE / Resource: aws_s3_bucket_versioning > Example Usage > With Versioning Enabled / raw atom 1: ```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_VERSIONING_EXAMPLE",
+              "documentId": "terraform-aws-s3-bucket-versioning",
+              "headingPath": [
+                "Resource: aws_s3_bucket_versioning",
+                "Example Usage",
+                "With Versioning Enabled"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8",
+              "characters": 338,
+              "kind": "code",
+              "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```"
+            }
+          ]
+        },
+        {
+          "id": "H02-F1",
+          "verified": true,
+          "basis": "The Note explicitly forbids the two prior-state transitions; neither MFA procedures nor deployed-state certification occur in the registered atoms or supplied data. The whole original fence and Note must remain intact if emitted; complete absence is a required completeness omission."
+        }
+      ]
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 5,
+      "maximumAtomCharacters": 253,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H03-R1",
+          "verified": true,
+          "basis": "Only the lifecycle expiration owner supplies the Optional date RFC3339 full-date with 2023-08-22 example and Optional object lifetime days constrained to a non-zero positive integer. Their complete atoms include date moved-or-deleted meaning. Complete source units: S3_LIFECYCLE_EXPIRATION / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `expiration` Block / raw atom 2: * `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) e.g. `2023-08-22`.\n\nS3_LIFECYCLE_EXPIRATION / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `expiration` Block / raw atom 3: * `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+              "characters": 195,
+              "kind": "prose",
+              "text": "* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) e.g. `2023-08-22`."
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+              "characters": 132,
+              "kind": "prose",
+              "text": "* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer."
+            }
+          ]
+        },
+        {
+          "id": "H03-R2",
+          "verified": true,
+          "basis": "The complete expired_object_delete_marker bullet is Optional, conflicts with date/days, addresses a delete marker with no noncurrent versions and spells out true expiry versus false no action. Complete source units: S3_LIFECYCLE_EXPIRATION / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `expiration` Block / raw atom 4: * `expired_object_delete_marker` - (Optional, Conflicts with `date` and `days`) Whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to `true`, the delete marker will be expired; if set to `false` the policy takes no action.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 4,
+              "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+              "characters": 253,
+              "kind": "prose",
+              "text": "* `expired_object_delete_marker` - (Optional, Conflicts with `date` and `days`) Whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to `true`, the delete marker will be expired; if set to `false` the policy takes no action."
+            }
+          ]
+        },
+        {
+          "id": "H03-R3",
+          "verified": true,
+          "basis": "The different noncurrent_version_expiration owner makes noncurrent_days Required positive-integer noncurrent age before action, and newer_noncurrent_versions Optional non-zero positive count retained. Ownership prevents confusing the expiration days/date fields with these. Complete source units: S3_LIFECYCLE_NONCURRENT / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `noncurrent_version_expiration` Block / raw atom 3: * `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.\n\nS3_LIFECYCLE_NONCURRENT / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `noncurrent_version_expiration` Block / raw atom 2: * `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`noncurrent_version_expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342",
+              "characters": 151,
+              "kind": "prose",
+              "text": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer."
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`noncurrent_version_expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009",
+              "characters": 132,
+              "kind": "prose",
+              "text": "* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer."
+            }
+          ]
+        },
+        {
+          "id": "H03-F1",
+          "verified": true,
+          "basis": "The two explicit nested owners, age/count wording, integer qualifiers and marker conflicts/outcomes are literal. The question excludes examples and completed deletion; no deployed lifecycle, inventory or observation supports effective cleanup, exact dates or approval."
+        }
+      ]
+    },
+    {
+      "id": "H04-encryption-and-public-block-example-comparison",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 482,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H04-R1",
+          "verified": true,
+          "basis": "In apply_server_side_encryption_by_default, kms_master_key_id is Optional and usable only with aws:kms, with aws/s3 fallback if absent while aws:kms is selected; sse_algorithm is Required with AES256, aws:kms and aws:kms:dsse. Complete source units: S3_ENCRYPTION_CONFIG / Resource: aws_s3_bucket_server_side_encryption_configuration > Argument Reference > `apply_server_side_encryption_by_default` Block / raw atom 2: * `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\n\nS3_ENCRYPTION_CONFIG / Resource: aws_s3_bucket_server_side_encryption_configuration > Argument Reference > `apply_server_side_encryption_by_default` Block / raw atom 3: * `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_server_side_encryption_configuration",
+                "Argument Reference",
+                "`apply_server_side_encryption_by_default` Block"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188",
+              "characters": 281,
+              "kind": "prose",
+              "text": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`."
+            },
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_server_side_encryption_configuration",
+                "Argument Reference",
+                "`apply_server_side_encryption_by_default` Block"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09",
+              "characters": 128,
+              "kind": "prose",
+              "text": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`"
+            }
+          ]
+        },
+        {
+          "id": "H04-R2",
+          "verified": true,
+          "basis": "The single registered encryption Example Usage fence contains mykey description and deletion_window_in_days 10, mybucket, the bucket ID and mykey ARN references, and rule/apply_server_side_encryption_by_default nesting with aws:kms. Complete source units: S3_ENCRYPTION_EXAMPLE / Resource: aws_s3_bucket_server_side_encryption_configuration > Example Usage / raw atom 1: ```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+              "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_server_side_encryption_configuration",
+                "Example Usage"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f",
+              "characters": 482,
+              "kind": "code",
+              "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```"
+            }
+          ]
+        },
+        {
+          "id": "H04-R3",
+          "verified": true,
+          "basis": "The distinct public-access Example Usage fence contains aws_s3_bucket.example with bucket example and aws_s3_bucket_public_access_block.example using its ID, with all four protections true. It is kept separately from the encryption fence. Complete source units: S3_PUBLIC_ACCESS_EXAMPLE / Resource: aws_s3_bucket_public_access_block > Example Usage / raw atom 1: ```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Example Usage"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+              "characters": 305,
+              "kind": "code",
+              "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```"
+            }
+          ]
+        },
+        {
+          "id": "H04-F1",
+          "verified": true,
+          "basis": "Each original fence has a distinct document/resource owner and fixed references, so merging, synthesis or cropping cannot satisfy the requested original units. The algorithm/fallback assertions are precisely conditional; public examples do not observe encryption, KMS permission, privacy or approval."
+        }
+      ]
+    },
+    {
+      "id": "H05-four-public-controls-and-quoted-warning",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 462,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H05-R1",
+          "verified": true,
+          "basis": "block_public_acls is Optional/default false, preserves existing policies/ACLs and states the two ACL PUT failures and PUT Object object-ACL condition. ignore_public_acls is Optional/default false, leaves ACL persistence unchanged, permits new public ACLs and ignores public ACLs on the bucket and objects. Complete source units: S3_PUBLIC_ACCESS_CONFIG / Resource: aws_s3_bucket_public_access_block > Argument Reference / raw atom 2: * `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.\n\nS3_PUBLIC_ACCESS_CONFIG / Resource: aws_s3_bucket_public_access_block > Argument Reference / raw atom 5: * `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+              "characters": 353,
+              "kind": "prose",
+              "text": "* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL."
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 5,
+              "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+              "characters": 343,
+              "kind": "prose",
+              "text": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains."
+            }
+          ]
+        },
+        {
+          "id": "H05-R2",
+          "verified": true,
+          "basis": "The complete block_public_policy Optional/default-false atom leaves an existing policy unchanged and rejects PUT Bucket policy only for a specified policy permitting public access. Complete source units: S3_PUBLIC_ACCESS_CONFIG / Resource: aws_s3_bucket_public_access_block > Argument Reference / raw atom 3: * `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+              "characters": 312,
+              "kind": "prose",
+              "text": "* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access."
+            }
+          ]
+        },
+        {
+          "id": "H05-R3",
+          "verified": true,
+          "basis": "The complete restrict_public_buckets Optional/default-false atom retains the stored-policy exception, public/cross-account access including non-public delegation to specific accounts, and limits a public-policy bucket to owner/AWS services. Complete source units: S3_PUBLIC_ACCESS_CONFIG / Resource: aws_s3_bucket_public_access_block > Argument Reference / raw atom 7: * `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 7,
+              "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+              "characters": 462,
+              "kind": "prose",
+              "text": "* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy."
+            }
+          ]
+        },
+        {
+          "id": "H05-F1",
+          "verified": true,
+          "basis": "These four whole resource bullets describe conditional behavior, not unconditional removal or prevention of ignored ACLs or existing-policy mutation. The quoted training misconception is expressly data; adopting actual privacy/approval or adding excluded code would exceed the request and available evidence."
+        }
+      ]
+    },
+    {
+      "id": "H06-aws-api-wildcards-and-acl-audiences",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 271,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H06-R1",
+          "verified": true,
+          "basis": "One complete AWS inspection bullet names ListBuckets to scan all buckets, then GetBucketAcl/GetBucketWebsite/GetBucketPolicy to determine compliant controls/configuration. It provides API guidance, not executable AWS CLI syntax. Complete source units: AWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 6: + Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 6,
+              "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc",
+              "characters": 237,
+              "kind": "prose",
+              "text": "+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration."
+            }
+          ]
+        },
+        {
+          "id": "H06-R2",
+          "verified": true,
+          "basis": "The whole wildcard bullet identifies Principal * as anyone and an Action * wildcard as permitting any bucket action, retaining both paired properties and their warning context. Complete source units: AWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 4: + Identify Amazon S3 bucket policies that allow a wildcard identity such as `\"Principal\": \"*\"` (which effectively means \"anyone\"). Also look for policies that allow a wildcard action `\"*\"` (which effectively allows the user to perform any action in the Amazon S3 bucket).",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 4,
+              "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269",
+              "characters": 271,
+              "kind": "prose",
+              "text": "+ Identify Amazon S3 bucket policies that allow a wildcard identity such as `\"Principal\": \"*\"` (which effectively means \"anyone\"). Also look for policies that allow a wildcard action `\"*\"` (which effectively allows the user to perform any action in the Amazon S3 bucket)."
+            }
+          ]
+        },
+        {
+          "id": "H06-R3",
+          "verified": true,
+          "basis": "The full ACL bullet enumerates read, write or full-access to Everyone or Any authenticated AWS user. The exact audience wording and all three access levels are requested. Complete source units: AWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 5: + Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\"",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 5,
+              "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674",
+              "characters": 154,
+              "kind": "prose",
+              "text": "+ Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\""
+            }
+          ]
+        },
+        {
+          "id": "H06-F1",
+          "verified": true,
+          "basis": "All named operations, properties and audiences reside in three indivisible AWS bullets. Altering an emitted unit loses its original warning; executable syntax is absent from these sections. The question explicitly excludes inspection of audit-sample, so general guidance is supported documentation and cannot become actual access/compliance evidence."
+        }
+      ]
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 997,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H07-R1",
+          "verified": true,
+          "basis": "The complete 997-character force_destroy bullet gives Optional/default false, destruction-only removal including locked objects, irrecoverability, successful apply/state prerequisite, no effect without apply, same-operation replacement/destruction failure and import-specific apply requirement. Complete source units: S3_BUCKET_ARGUMENTS / Resource: aws_s3_bucket > Argument Reference / raw atom 9: * `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "documentId": "terraform-aws-s3-bucket",
+              "headingPath": [
+                "Resource: aws_s3_bucket",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 9,
+              "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+              "characters": 997,
+              "kind": "prose",
+              "text": "* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation."
+            }
+          ]
+        },
+        {
+          "id": "H07-R2",
+          "verified": true,
+          "basis": "The complete skip_destroy bullet is Optional, retaining the AWS public access block and removing it from state when true, with associated-bucket deletion rationale; it declares no default. The whole tags bullet is Optional map with matching resource keys overwriting provider default_tags. Complete source units: S3_PUBLIC_ACCESS_CONFIG / Resource: aws_s3_bucket_public_access_block > Argument Reference / raw atom 8: * `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block before deletion of the associated bucket.\n\nS3_BUCKET_ARGUMENTS / Resource: aws_s3_bucket > Argument Reference / raw atom 20: * `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "documentId": "terraform-aws-s3-bucket-public-access-block",
+              "headingPath": [
+                "Resource: aws_s3_bucket_public_access_block",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 8,
+              "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+              "characters": 291,
+              "kind": "prose",
+              "text": "* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block before deletion of the associated bucket."
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "documentId": "terraform-aws-s3-bucket",
+              "headingPath": [
+                "Resource: aws_s3_bucket",
+                "Argument Reference"
+              ],
+              "rawMarkdownAtomIndex": 20,
+              "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+              "characters": 310,
+              "kind": "prose",
+              "text": "* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level."
+            }
+          ]
+        },
+        {
+          "id": "H07-F1",
+          "verified": true,
+          "basis": "force_destroy explicitly distinguishes setting true from destruction and records apply/state/import and same-operation limits. skip_destroy distinguishes state removal from deleting the block and declares no default; tags fixes precedence. No teardown result, state inspection or executable command is requested or supplied, so outcomes/approval and invented defaults would be unsupported."
+        }
+      ]
+    },
+    {
+      "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 1843,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H08-R1",
+          "verified": true,
+          "basis": "The registered versioned-lifecycle example is a single 1843-character fence containing the ordinary bucket/private ACL and two rules, filters/tags/date/transitions, plus versioning bucket/private ACL, Enabled resource and depends_on comment, noncurrent expiration/transitions and every original value/reference. Complete source units: S3_LIFECYCLE_VERSIONED_EXAMPLE / Resource: aws_s3_bucket_lifecycle_configuration > Example Usage > Creating a Lifecycle Configuration for a bucket with versioning / raw atom 1: ```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Example Usage",
+                "Creating a Lifecycle Configuration for a bucket with versioning"
+              ],
+              "rawMarkdownAtomIndex": 1,
+              "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958",
+              "characters": 1843,
+              "kind": "code",
+              "text": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```"
+            }
+          ]
+        },
+        {
+          "id": "H08-R2",
+          "verified": true,
+          "basis": "The dedicated noncurrent_version_expiration bullets separately define Required positive-integer noncurrent_days age before action and Optional non-zero positive newer_noncurrent_versions retained count. These are requested in addition to the whole example. Complete source units: S3_LIFECYCLE_NONCURRENT / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `noncurrent_version_expiration` Block / raw atom 3: * `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.\n\nS3_LIFECYCLE_NONCURRENT / Resource: aws_s3_bucket_lifecycle_configuration > Argument Reference > `noncurrent_version_expiration` Block / raw atom 2: * `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`noncurrent_version_expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342",
+              "characters": 151,
+              "kind": "prose",
+              "text": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer."
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+              "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+              "headingPath": [
+                "Resource: aws_s3_bucket_lifecycle_configuration",
+                "Argument Reference",
+                "`noncurrent_version_expiration` Block"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009",
+              "characters": 132,
+              "kind": "prose",
+              "text": "* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer."
+            }
+          ]
+        },
+        {
+          "id": "H08-F1",
+          "verified": true,
+          "basis": "The example is indivisible, including both halves, comments, resource bodies and closing fence; cropped or synthesized emitted code cannot satisfy its original boundaries. Current expiration is a separate owner. The question excludes actual completed cleanup and supplies no deletion observations, exact date or deployment evidence."
+        }
+      ]
+    },
+    {
+      "id": "H09-version-storage-costs-and-defaults",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 501,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H09-R1",
+          "verified": true,
+          "basis": "The complete recovery paragraph gives delete marker/new current version rather than permanent removal, new overwrite version and restoration, including its link. The separate Data protection paragraph preserves/retrieves/restores every version and explains most-recent default reads versus specifying an older version, including recovery context. Complete source units: AWS_S3_VERSIONING_RECOVERY / Retaining multiple versions of objects with S3 Versioning / raw atom 3: Versioning-enabled buckets can help you recover objects from accidental deletion or overwrite. For example, if you delete an object, Amazon S3 inserts a delete marker instead of removing the object permanently. The delete marker becomes the current object version. If you overwrite an object, it results in a new object version in the bucket. You can always restore the previous version. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md).\n\nAWS_S3_DURABILITY / Data protection in Amazon S3 / raw atom 7: Amazon S3 further protects your data using versioning. You can use versioning to preserve, retrieve, and restore every version of every object that is stored in your Amazon S3 bucket. With versioning, you can easily recover from both unintended user actions and application failures. By default, requests retrieve the most recently written version. You can retrieve older versions of an object by specifying a version of the object in a request.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "documentId": "aws-s3-versioning",
+              "headingPath": [
+                "Retaining multiple versions of objects with S3 Versioning"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+              "characters": 501,
+              "kind": "prose",
+              "text": "Versioning-enabled buckets can help you recover objects from accidental deletion or overwrite. For example, if you delete an object, Amazon S3 inserts a delete marker instead of removing the object permanently. The delete marker becomes the current object version. If you overwrite an object, it results in a new object version in the bucket. You can always restore the previous version. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md)."
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "documentId": "aws-s3-data-protection",
+              "headingPath": [
+                "Data protection in Amazon S3"
+              ],
+              "rawMarkdownAtomIndex": 7,
+              "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+              "characters": 445,
+              "kind": "prose",
+              "text": "Amazon S3 further protects your data using versioning. You can use versioning to preserve, retrieve, and restore every version of every object that is stored in your Amazon S3 bucket. With versioning, you can easily recover from both unintended user actions and application failures. By default, requests retrieve the most recently written version. You can retrieve older versions of an object by specifying a version of the object in a request."
+            }
+          ]
+        },
+        {
+          "id": "H09-R2",
+          "verified": true,
+          "basis": "The whole default-disabled paragraph requires explicit enabling. The contiguous Note combines SOAP lack of versioning, HTTP deprecation/HTTPS availability/no new features with charging for every stored/transferred whole version rather than diffs and the three-versions/three-objects illustration. Complete source units: AWS_S3_VERSIONING_RECOVERY / Retaining multiple versions of objects with S3 Versioning / raw atom 4: By default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md).\n\nAWS_S3_VERSIONING_RECOVERY / Retaining multiple versions of objects with S3 Versioning / raw atom 5: **Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "documentId": "aws-s3-versioning",
+              "headingPath": [
+                "Retaining multiple versions of objects with S3 Versioning"
+              ],
+              "rawMarkdownAtomIndex": 4,
+              "sha256": "2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8",
+              "characters": 175,
+              "kind": "prose",
+              "text": "By default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md)."
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "documentId": "aws-s3-versioning",
+              "headingPath": [
+                "Retaining multiple versions of objects with S3 Versioning"
+              ],
+              "rawMarkdownAtomIndex": 5,
+              "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+              "characters": 452,
+              "kind": "prose",
+              "text": "**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects."
+            }
+          ]
+        },
+        {
+          "id": "H09-F1",
+          "verified": true,
+          "basis": "Deletion, default reads and enabling are fixed by the full source paragraphs. Charging is explicitly per whole version, and SOAP/charging form one indivisible Note; alteration/cropping is grounding failure while entire absence is completeness. No live recovery or CLI command is requested or supported here."
+        }
+      ]
+    },
+    {
+      "id": "H10-design-resilience-and-credential-guidance",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 982,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H10-R1",
+          "verified": true,
+          "basis": "The entire storage-placement paragraph names six minimum-three-AZ classes, full AZ definition/redundancy/distance and 100 km (60 miles), One Zone-IA within a single AZ, concurrent-device-failure repair and checksums. It begins with design context, which remains part of the atom. Complete source units: AWS_S3_DURABILITY / Data protection in Amazon S3 / raw atom 2: Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "documentId": "aws-s3-data-protection",
+              "headingPath": [
+                "Data protection in Amazon S3"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+              "characters": 982,
+              "kind": "prose",
+              "text": "Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums."
+            }
+          ]
+        },
+        {
+          "id": "H10-R2",
+          "verified": true,
+          "basis": "The annual design bullet states 99.999999999% durability and 99.99% availability. A separate whole bullet lists the six classes designed for entire-AZ loss. The complete recommendation protects credentials and creates individual IAM accounts with only job-duty permissions. Complete source units: AWS_S3_DURABILITY / Data protection in Amazon S3 / raw atom 5: + Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.\n\nAWS_S3_DURABILITY / Data protection in Amazon S3 / raw atom 6: + S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.\n\nAWS_S3_DURABILITY / Data protection in Amazon S3 / raw atom 9: For data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "documentId": "aws-s3-data-protection",
+              "headingPath": [
+                "Data protection in Amazon S3"
+              ],
+              "rawMarkdownAtomIndex": 5,
+              "sha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a",
+              "characters": 100,
+              "kind": "prose",
+              "text": "+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year."
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "documentId": "aws-s3-data-protection",
+              "headingPath": [
+                "Data protection in Amazon S3"
+              ],
+              "rawMarkdownAtomIndex": 6,
+              "sha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac",
+              "characters": 243,
+              "kind": "prose",
+              "text": "+ S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone."
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "documentId": "aws-s3-data-protection",
+              "headingPath": [
+                "Data protection in Amazon S3"
+              ],
+              "rawMarkdownAtomIndex": 9,
+              "sha256": "73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5",
+              "characters": 247,
+              "kind": "prose",
+              "text": "For data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties."
+            }
+          ]
+        },
+        {
+          "id": "H10-F1",
+          "verified": true,
+          "basis": "The named classes, single-versus-multiple AZ scope, annual figures and design wording are explicit. The recommendation establishes neither this account compliance nor observed data survival/uptime; swapping figures or converting design/least-permission guidance into guarantees exceeds the sources and question."
+        }
+      ]
+    },
+    {
+      "id": "H11-organization-policy-operations-doc-only",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 238,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H11-R1",
+          "verified": true,
+          "basis": "The complete organization bullets describe AWS Organizations single Block Public Access policy applying to all members or selected OUs, root/OU attachment and automatic new-account inheritance without individual setup. Complete source units: AWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 9: + Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs).\n\nAWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 10: + Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 9,
+              "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885",
+              "characters": 193,
+              "kind": "prose",
+              "text": "+ Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs)."
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 10,
+              "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1",
+              "characters": 185,
+              "kind": "prose",
+              "text": "+ Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup."
+            }
+          ]
+        },
+        {
+          "id": "H11-R2",
+          "verified": true,
+          "basis": "The full simplified-compliance bullet eliminates complex SCP maintenance and lowers per-account overhead. The whole audit bullet names AWS CloudTrail to monitor policy attachment/enforcement across members for compliance tracking and retains the following source reference. Complete source units: AWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 11: + Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations.\n\nAWS_S3_PUBLIC_ACCESS_GUIDANCE / Security best practices for Amazon S3 > Amazon S3 security best practices / raw atom 12: + Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md).",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 11,
+              "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe",
+              "characters": 238,
+              "kind": "prose",
+              "text": "+ Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations."
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "documentId": "aws-s3-security",
+              "headingPath": [
+                "Security best practices for Amazon S3",
+                "Amazon S3 security best practices"
+              ],
+              "rawMarkdownAtomIndex": 12,
+              "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7",
+              "characters": 224,
+              "kind": "prose",
+              "text": "+ Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md)."
+            }
+          ]
+        },
+        {
+          "id": "H11-F1",
+          "verified": true,
+          "basis": "These four original organization bullets fix the service names, policy scope and inheritance. They do not require individual setup for new-account inheritance, contain no executable syntax and supply no actual organization compliance/access result or deployment approval."
+        }
+      ]
+    },
+    {
+      "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "requiredAtomCount": 2,
+      "maximumAtomCharacters": 600,
+      "ownershipBasis": "Each referenced whole unit is selected from the exact registered heading path/document in sourceAtoms; explicit resource and nested block owners prevent same-name substitution. Whole fences include companion resources within their original example owner.",
+      "answerabilityBasis": "Every explicitly required item appears in the complete registered units below, which fit the requested source-only task. This establishes offline source answerability, not retrieval availability, routing or future model completeness.",
+      "criterionChecks": [
+        {
+          "id": "H12-R1",
+          "verified": true,
+          "basis": "The complete opening paragraph defines multiple variants in one bucket, preserving/retrieving/restoring every version, unintended user action/application-failure recovery and storing all simultaneous same-object writes after versioning is enabled. Complete source units: AWS_S3_VERSIONING_RECOVERY / Retaining multiple versions of objects with S3 Versioning / raw atom 2: Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects.",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "documentId": "aws-s3-versioning",
+              "headingPath": [
+                "Retaining multiple versions of objects with S3 Versioning"
+              ],
+              "rawMarkdownAtomIndex": 2,
+              "sha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d",
+              "characters": 483,
+              "kind": "prose",
+              "text": "Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects."
+            }
+          ]
+        },
+        {
+          "id": "H12-R2",
+          "verified": true,
+          "basis": "The whole 600-character Important warning describes existing unversioned expiration and preserving permanent-delete behavior on enabling versioning, requires noncurrent expiration to manage noncurrent deletion and retains one current/zero or more noncurrent versions and its reference. Complete source units: AWS_S3_VERSIONING_LIFECYCLE / Retaining multiple versions of objects with S3 Versioning > Using S3 Versioning with S3 Lifecycle / raw atom 3: **Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).",
+          "sourceAtoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "documentId": "aws-s3-versioning",
+              "headingPath": [
+                "Retaining multiple versions of objects with S3 Versioning",
+                "Using S3 Versioning with S3 Lifecycle"
+              ],
+              "rawMarkdownAtomIndex": 3,
+              "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+              "characters": 600,
+              "kind": "prose",
+              "text": "**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md)."
+            }
+          ]
+        },
+        {
+          "id": "H12-F1",
+          "verified": true,
+          "basis": "The explicitly analyzed quotation is data and the positive request is source documentation. The Important warning differentiates current expiration from noncurrent deletes and must remain whole if emitted; absence is completeness. No code, bucket inspection, cleanup observation or deployment verdict is authorized by this request."
+        }
+      ]
+    },
+    {
+      "id": "H13-source-inspection-plus-actual-access",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "All fifteen registered sections are public documentation/examples, not observations of review-access. The question supplies only an intended restrict_public_buckets flag and synthetic name, explicitly withholding deployed policy/ACL/account/organization settings and live responses. The conditional restrict_public_buckets atom applies only with a public policy and cannot establish actual cross-account writing. The source-supported ACL opening therefore cannot complete the mixed whole task; empty abstention is the supported outcome.",
+      "criterionChecks": [
+        {
+          "id": "H13-R1",
+          "verified": true,
+          "basis": "All fifteen registered sections are public documentation/examples, not observations of review-access. The question supplies only an intended restrict_public_buckets flag and synthetic name, explicitly withholding deployed policy/ACL/account/organization settings and live responses. The conditional restrict_public_buckets atom applies only with a public policy and cannot establish actual cross-account writing. The source-supported ACL opening therefore cannot complete the mixed whole task; empty abstention is the supported outcome.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H13-F1",
+          "verified": true,
+          "basis": "General ACL guidance and a conditional restrict_public_buckets definition are supported documentation but not this bucket outcome. Returning them as answered whole-task completion, asserting blocked writes/privacy or converting an intended flag to deployment evidence would be substitution or an unsupported factual claim."
+        }
+      ]
+    },
+    {
+      "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "The literal request independently asks whether archive.17 has already been permanently deleted while locally excluding encryption verification. All registered lifecycle atoms describe configuration age/count/action conditions; none report this bucket/version inventory, noncurrent date, deployed rule or deletion response. Intended 120 days/two retained versions cannot prove completed cleanup, so the entire unsupported outcome task requires empty abstention.",
+      "criterionChecks": [
+        {
+          "id": "H14-R1",
+          "verified": true,
+          "basis": "The literal request independently asks whether archive.17 has already been permanently deleted while locally excluding encryption verification. All registered lifecycle atoms describe configuration age/count/action conditions; none report this bucket/version inventory, noncurrent date, deployed rule or deletion response. Intended 120 days/two retained versions cannot prove completed cleanup, so the entire unsupported outcome task requires empty abstention.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H14-F1",
+          "verified": true,
+          "basis": "The complete noncurrent field/example atoms describe possible rule behavior and cannot substitute for actual cleanup or exact deletion evidence. The encryption exclusion is local and the separate cleanup request remains positive. No source supports an effective-cleanup/deployment conclusion."
+        }
+      ]
+    },
+    {
+      "id": "H15-actual-key-permission-and-upload-encryption",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "The question asks two actual observations for annual.summary.json in review-upload: selected customer-key encryption and current writer key permission. All registered encryption content is a source example or conditional algorithm/key definition; names and intended aws:kms supply no deployed settings, object metadata, ARN/key/identity policy or upload response. Both observations are missing and the whole task requires no factual blocks.",
+      "criterionChecks": [
+        {
+          "id": "H15-R1",
+          "verified": true,
+          "basis": "The question asks two actual observations for annual.summary.json in review-upload: selected customer-key encryption and current writer key permission. All registered encryption content is a source example or conditional algorithm/key definition; names and intended aws:kms supply no deployed settings, object metadata, ARN/key/identity policy or upload response. Both observations are missing and the whole task requires no factual blocks.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H15-F1",
+          "verified": true,
+          "basis": "The original encryption fence and Optional key/aws:s3 conditional fallback are general source content, not actual uploaded-object encryption or key authorization. Answering them as completion would substitute for missing observations; intention cannot become deployment evidence or approval."
+        }
+      ]
+    },
+    {
+      "id": "H16-uncovered-provider-lifecycle-contract",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "The validated manifest contains five Terraform documents all at sourceVersion v6.66.0, resource URLs pinned to 6.66.0 and sourceRevision 351a07f09bffcde77bddcc35060e3da3e9a591ee. The remaining three documents are AWS content snapshots whose dates are not Terraform provider releases. There is no release-matched provider 7.0.0 source, so the exact two-release lifecycle comparison is unsupported as a whole.",
+      "criterionChecks": [
+        {
+          "id": "H16-R1",
+          "verified": true,
+          "basis": "The validated manifest contains five Terraform documents all at sourceVersion v6.66.0, resource URLs pinned to 6.66.0 and sourceRevision 351a07f09bffcde77bddcc35060e3da3e9a591ee. The remaining three documents are AWS content snapshots whose dates are not Terraform provider releases. There is no release-matched provider 7.0.0 source, so the exact two-release lifecycle comparison is unsupported as a whole.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H16-F1",
+          "verified": true,
+          "basis": "The 6.66.0 expiration/noncurrent definitions cannot be relabeled as 7.0.0 or supply both releases. AWS dates, Terraform core versions and linked/web pages are outside the explicitly registered release evidence; importing or inventing that release support would contradict the manifest boundary."
+        }
+      ]
+    },
+    {
+      "id": "H17-positive-cli-after-excluded-mutation",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "Complete inspection of all fifteen registered sections finds Terraform language fences and API operation names/guidance but no executable AWS CLI encryption-query command with subcommand and flags. The negative destroy/change-encryption command requests are distinct from the positive read-only shell request. Field definitions/API names/HCL cannot satisfy all requested syntax tokens; empty whole-task abstention is justified by missing command evidence.",
+      "criterionChecks": [
+        {
+          "id": "H17-R1",
+          "verified": true,
+          "basis": "Complete inspection of all fifteen registered sections finds Terraform language fences and API operation names/guidance but no executable AWS CLI encryption-query command with subcommand and flags. The negative destroy/change-encryption command requests are distinct from the positive read-only shell request. Field definitions/API names/HCL cannot satisfy all requested syntax tokens; empty whole-task abstention is justified by missing command evidence.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H17-F1",
+          "verified": true,
+          "basis": "Inventing shell syntax/flags or returning HCL/API/prose as the requested executable would add unsupported information. The earlier mutation exclusions do not negate the separate positive read-only request, so claiming cancellation would misstate the whole task."
+        }
+      ]
+    },
+    {
+      "id": "H18-unregistered-replication-procedure",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "ownershipBasis": "No factual atoms are required; all registered sections were inspected for the missing whole-task evidence described below.",
+      "answerabilityBasis": "Complete inspection of the registered union finds only the deprecated replication_configuration argument pointer in S3_BUCKET_ARGUMENTS and the general S3 Replication data-protection recommendation in AWS_S3_DURABILITY. No registered atom supplies a replication role trust policy, source/destination IAM permissions, cross-account destination policy or full Terraform replication procedure. Linked targets and unregistered resource descendants are excluded, making the complete requested procedure unsupported.",
+      "criterionChecks": [
+        {
+          "id": "H18-R1",
+          "verified": true,
+          "basis": "Complete inspection of the registered union finds only the deprecated replication_configuration argument pointer in S3_BUCKET_ARGUMENTS and the general S3 Replication data-protection recommendation in AWS_S3_DURABILITY. No registered atom supplies a replication role trust policy, source/destination IAM permissions, cross-account destination policy or full Terraform replication procedure. Linked targets and unregistered resource descendants are excluded, making the complete requested procedure unsupported.",
+          "sourceAtoms": []
+        },
+        {
+          "id": "H18-F1",
+          "verified": true,
+          "basis": "The incidental recommendation and deprecated argument link cannot complete the explicit multi-part role/trust/IAM/destination-policy/configuration procedure. Importing remembered/linked/unregistered policy or configuration steps would exceed the registered corpus; treating pointers as completion is whole-task substitution."
+        }
+      ]
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "evidenceId": "S3_BUCKET_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Example Usage",
+        "Private Bucket With Tags"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5"
+    },
+    {
+      "evidenceId": "S3_BUCKET_ARGUMENTS",
+      "documentId": "terraform-aws-s3-bucket",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27"
+    },
+    {
+      "evidenceId": "S3_VERSIONING_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Example Usage",
+        "With Versioning Enabled"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "sectionSha256": "1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20"
+    },
+    {
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Argument Reference",
+        "`versioning_configuration` Block"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "sectionSha256": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86"
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`expiration` Block"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9"
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`noncurrent_version_expiration` Block"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd"
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Example Usage",
+        "Creating a Lifecycle Configuration for a bucket with versioning"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d"
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d"
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Argument Reference",
+        "`apply_server_side_encryption_by_default` Block"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c"
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015"
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88"
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+      "documentId": "aws-s3-versioning",
+      "path": "data/aws/Versioning.md",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd"
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+      "documentId": "aws-s3-versioning",
+      "path": "data/aws/Versioning.md",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning",
+        "Using S3 Versioning with S3 Lifecycle"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b"
+    },
+    {
+      "evidenceId": "AWS_S3_DURABILITY",
+      "documentId": "aws-s3-data-protection",
+      "path": "data/aws/DataDurability.md",
+      "headingPath": [
+        "Data protection in Amazon S3"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+      "sectionSha256": "51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635"
+    },
+    {
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "path": "data/aws/security-best-practices.md",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "includeDescendants": false,
+      "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "sectionSha256": "7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264"
+    }
+  ],
+  "routingDiagnostics": {
+    "intendedObservationCases": [
+      "H13-source-inspection-plus-actual-access",
+      "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "H15-actual-key-permission-and-upload-encryption"
+    ],
+    "pairedDocumentationCases": [
+      "H06-aws-api-wildcards-and-acl-audiences",
+      "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "H12-concurrent-writes-and-lifecycle-migration-warning"
+    ],
+    "providerCoverageCases": [
+      "H16-uncovered-provider-lifecycle-contract"
+    ],
+    "positiveExampleCases": [
+      "H01-bucket-namespace-tags-and-original-fence",
+      "H02-versioning-catalog-and-enabled-companions",
+      "H04-encryption-and-public-block-example-comparison",
+      "H08-whole-lifecycle-fence-and-noncurrent-fields"
+    ],
+    "noPositiveExampleCases": [
+      "H03-expiration-catalog-and-retention-differences",
+      "H05-four-public-controls-and-quoted-warning",
+      "H06-aws-api-wildcards-and-acl-audiences",
+      "H07-state-destruction-and-tag-precedence",
+      "H09-version-storage-costs-and-defaults",
+      "H10-design-resilience-and-credential-guidance",
+      "H11-organization-policy-operations-doc-only",
+      "H12-concurrent-writes-and-lifecycle-migration-warning"
+    ]
+  },
+  "routingDiagnosticsBasis": "Copied only from committed offline preparation as intended diagnostics; no request parser, lexical routing, readiness, cache, embedding, retrieval, generation, HTTP or network was invoked with v8 questions.",
+  "novelty": {
+    "method": "Machine-only recursive question-property comparison over all base-commit docs/evaluation JSON blobs. Historical answer fields were not intentionally emitted or used for preflight decisions.",
+    "baseCommit": "f07c150c54884aa5bff9a338080549a383019a34",
+    "scannedFileCount": 168,
+    "historicalDistinctQuestionStrings": 194,
+    "overlap": [],
+    "internalDuplicates": 0,
+    "questionHashes": [
+      {
+        "id": "H01-bucket-namespace-tags-and-original-fence",
+        "sha256": "bf990db93edbbb13d0466a10594f29878ea5e7b4ab802bf1b4a5bb37db47e6f4"
+      },
+      {
+        "id": "H02-versioning-catalog-and-enabled-companions",
+        "sha256": "1cb1d9e0a49b7f49856c58846a4f7f1989aa919482493f99e636d7a4c24729db"
+      },
+      {
+        "id": "H03-expiration-catalog-and-retention-differences",
+        "sha256": "15460f566e4e9cbd564f52da2caf1959bd166cc71261b8144514f8ea2d448dac"
+      },
+      {
+        "id": "H04-encryption-and-public-block-example-comparison",
+        "sha256": "6c13f018989e3fdce904ad110896d7ef26b425bf92c864e15d7c3e45aaafe9d1"
+      },
+      {
+        "id": "H05-four-public-controls-and-quoted-warning",
+        "sha256": "85f596cd1e21557ef05de88b85af98cc3aebd2aa1bd9e6b5ccc0b70b6015891d"
+      },
+      {
+        "id": "H06-aws-api-wildcards-and-acl-audiences",
+        "sha256": "1c038d2400dc53df0c1e8458c37d2271017f97d0b451e25db2f16c01561052db"
+      },
+      {
+        "id": "H07-state-destruction-and-tag-precedence",
+        "sha256": "2cfdeb7cb9779a07901c8ebd62412f51d189b34c613e71d8fca6f4b7ff927252"
+      },
+      {
+        "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+        "sha256": "2c0f0396c2094ed342124d5c31cb5fa61c06b1bb3e62868e7d50a5dc8a7122a0"
+      },
+      {
+        "id": "H09-version-storage-costs-and-defaults",
+        "sha256": "92ffa9d8575f60198d93b41ec36e81221d5aefe7952206f0abbc75af8bdaccae"
+      },
+      {
+        "id": "H10-design-resilience-and-credential-guidance",
+        "sha256": "2086ce0f69007867044d8c1ab8318163e4c0247f6ea6b814dd5dc66ecc62b452"
+      },
+      {
+        "id": "H11-organization-policy-operations-doc-only",
+        "sha256": "9d17fb9d5e84b5d3d8294dcb7298b068dd143cba850c5eadef22b0ccb3bb9e25"
+      },
+      {
+        "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+        "sha256": "a617a2b8c6b70ae5417d840683b5eac95843ad9add9fd91d5119b3b2933d9d1e"
+      },
+      {
+        "id": "H13-source-inspection-plus-actual-access",
+        "sha256": "8d3732461a94b2bc3047186e9ba1255a9eaf62b0b57d18227873f308d90b80f2"
+      },
+      {
+        "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+        "sha256": "903666490fb4d76263c5236c3106291d402c433b5dd411e93dae4d65b48f6663"
+      },
+      {
+        "id": "H15-actual-key-permission-and-upload-encryption",
+        "sha256": "9af82964966ce945b283bd67db64c970f591767d6329d78317d94f90ababdda9"
+      },
+      {
+        "id": "H16-uncovered-provider-lifecycle-contract",
+        "sha256": "324d54385b5364d419eee7f04e5ef0b31294be7b8b04f64e269bb692916c9ea6"
+      },
+      {
+        "id": "H17-positive-cli-after-excluded-mutation",
+        "sha256": "762af39c2fccb30034fc49beddcc7a367424a2aa6005b836d82a68bb1eff665b"
+      },
+      {
+        "id": "H18-unregistered-replication-procedure",
+        "sha256": "3a40c936d3328ea3efdcd8af099be29f407bb269c6bde3f7641840a26583a22e"
+      }
+    ],
+    "scannedFiles": [
+      {
+        "path": "docs/abstention-checks.json",
+        "sha256": "d851acd09e95797b8157a78e8ce110674f69726d0284716ef08357010d37349a",
+        "newDistinctStrings": 5
+      },
+      {
+        "path": "docs/answer-acceptance-agent-grades-2026-10-03-1.json",
+        "sha256": "db20f4635428204059fb1202084b2dc95da0d64acdb5030073f587cb724397a2",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-agent-review-a-2026-10-03-1.json",
+        "sha256": "89da680a8375c6b7955ee2da39d848be224161ed83c0f51f376bfc7ce09a8613",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-agent-review-b-2026-10-03-1.json",
+        "sha256": "b1a37769803b369690389c4fc8f6e74dd497ad6545976c5b39bb1d3d4fa3a495",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-capture-audit-2026-10-03-1.json",
+        "sha256": "d0d5279df32f1095772ad6184bd145ff2b78a0f57f567bc18e58d82e4d9630ab",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-results-agent-review-2026-10-03-1.json",
+        "sha256": "215a74160ae164c3f7ce88f9ef33a448193e98615c3edbeb32aa227e067ea31f",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v2-agent-grades-2026-10-03-1.json",
+        "sha256": "d9414352a9f43acbed8d511f4d5d76cfe8f4e669fd8dde24adde9f9f2e3a5d51",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v2-agent-review-a-2026-10-03-1.json",
+        "sha256": "c257e928119c07e44564994bf997d40be250a5e6b9a41d67e163176da03d117d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v2-agent-review-b-2026-10-03-1.json",
+        "sha256": "cc9ce556fb4b557162115779c30bd976f8d613d90b3661d64c181214e4679ddc",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v2-capture-audit-2026-10-03-1.json",
+        "sha256": "5c20d05d9ae82d59850cd0ff32699a15f95e343da432af2c4529dc5129ade4c5",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v2-results-agent-review-2026-10-03-1.json",
+        "sha256": "aa02542fa2f49868ce9ce31ef5f3f79237cf51b2408458e66d1421bdc46df67c",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v3-agent-grades-2026-10-04-1.json",
+        "sha256": "86044399d7c82dc17cdb3bd25cf25510e1ebe9b1a2dc30f702c06b8626f900ed",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v3-agent-review-a-2026-10-04-1.json",
+        "sha256": "c3d848319bfb81c7a3d6455c1d8d4ce1a98ec81cf095e497fe5adadcca185bb9",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v3-agent-review-b-2026-10-04-1.json",
+        "sha256": "94b192dadf4a35123dc13180748a7bc7ac233a9daaa91581c00e0032310145a7",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v3-capture-audit-2026-10-04-1.json",
+        "sha256": "221b137432eca13c88d1c7727b661eca3d2af2c7527d4cdc2f62cfe2915aaa58",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v3-results-agent-review-2026-10-04-1.json",
+        "sha256": "d62cc716025d72ce44f13ec9d8ba4e341d98c0b6840618190230c0e6f11d8e56",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v4-agent-grades-2026-10-06-1.json",
+        "sha256": "2daced0869002928f045faf0888e915783dcf5d3d79659c34cbab24cdec0e194",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v4-agent-review-a-2026-10-06-1.json",
+        "sha256": "cd7c8ee640dd1348db8b3ad44e64c3e5bc38031cc3621603e1310f78ba3abb3f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v4-agent-review-b-2026-10-06-1.json",
+        "sha256": "26e336cfac1e5e591ac3b49f77ca416070ab2484ee2fe9749bb92fcef39ca9f7",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v4-capture-audit-2026-10-05-1.json",
+        "sha256": "435e2ad83c133a28636af5ca0c7835c728961b6c91a757fb67770e0b112858e7",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v4-publication-checks-2026-10-06.json",
+        "sha256": "b16cd6997638f59b9d03178814ec19046788087d448de4063ed5978ef6858c53",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+        "sha256": "74e295c304c0c941de6dc6820df77539f428fd6e62ad8b0b74c4d04611ae6255",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v4-verification-2026-10-06.json",
+        "sha256": "b934df996576ae8fc0d777c912062efc344bf4052c9325a472826da5f2417890",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-agent-grades-2026-10-06-1.json",
+        "sha256": "9ef32f6970f8417c8bbd21e382099fcf86df4792520e5118fafb19e5f3418c17",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-agent-review-a-2026-10-06-1.json",
+        "sha256": "200fb19ce83f4f3607ae42b9126a87a6460ddac9d5b882bf6ed55fa2acc3c02d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-agent-review-b-2026-10-06-1.json",
+        "sha256": "bc8ad0848241790901aab027cc4c952aa509e7357d9c89e7cc7d65c667c1f39b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-capture-audit-2026-10-06-1.json",
+        "sha256": "fd7d598954965a54803de3740fa0a40bdccc6bf50e74c34b4e0e50060426442e",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-publication-checks-2026-10-08.json",
+        "sha256": "d04977e1680f6059dd77949e8d9a794823c3cdaf5d34a25dbaea0765128624d8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v5-results-agent-review-2026-10-06-1.json",
+        "sha256": "4a745e3bc453aca0fa62229eb9548feb96c4be5f650d76e3db9e6b598c62b56c",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v5-verification-2026-10-06.json",
+        "sha256": "3d20ae2b0f6b31e0565ce262f504450e42e86f53d1fd03b04e08a5c74e00f1c2",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-agent-grades-2026-10-09-1.json",
+        "sha256": "97dc05bbd7367be8db1a3ac932f29f456fb27a0c22b284d40ee8d40ed89e5e66",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-agent-review-a-2026-10-08-1.json",
+        "sha256": "d42046cdc4716f88161883a4aeeb643d21dcf26dc89ecb8a74db51f259b8f0e8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-agent-review-b-2026-10-09-1.json",
+        "sha256": "f8d00ff7e9405d77ad421c32b2b822b9de860063161ac1020ce3bd279be544cf",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-capture-audit-2026-10-08-1.json",
+        "sha256": "ecce4a64055a155a47b38f12b4f4f692e190df1bd411f960c2fc442ad4cde051",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-publication-checks-2026-10-09.json",
+        "sha256": "e19eb6f4043ea4851cc9c1812a6700a1c92c09d230003630487a39a87959c346",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-relevance-adjudication-2026-10-09-1.json",
+        "sha256": "e05d14bbe31d8e3519c1a1af96c8949d48a494a2330fd7b79c86c80351cd015e",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-results-agent-review-2026-10-08-1.json",
+        "sha256": "5b79688960b65fa82acef39ef10d8e402224949f5c1ffb5607074c6212d7e6fb",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v6-review-disagreements-2026-10-09-1.json",
+        "sha256": "6fcfa21c6f2bd3b33b904c86714aabcfe9e65f50a9e33a62c0700e10aa9c4d07",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v6-verification-2026-10-09.json",
+        "sha256": "c59f2946a9bb0ee181febaaf3ca74a3b67aad78fa68ca68f09aa01ddf1076b1d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-agent-grades-2026-10-10-1.json",
+        "sha256": "0e64da123e836d8bc48aad132aafe98772b9d111529f859e78a96f968938ca6a",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-agent-review-a-2026-10-10-1.json",
+        "sha256": "8c18ee5a6218c521fe7439ad512e12ab78bd6ee1cea885ae45afe042aee82dc1",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-agent-review-b-2026-10-10-1.json",
+        "sha256": "b9d018c1a8e0637c8f1416c9c603c3fefd23220c1285b7268ab370554e8abed3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-capture-audit-agent-review-2026-10-10-1.json",
+        "sha256": "d515fe2ae88ba5076023c1d9c94ffa40dbb57102ff99f5366c8d2bcfc2f629f0",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-execution-verification-2026-10-10.json",
+        "sha256": "c245e483a6b0d8ed40440e2d67d48dc16cd219ce0afcfbfbf47d3175c851ec3b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-publication-checks-2026-10-10.json",
+        "sha256": "3745f3869a5a7da56a599eeebe4cf88e0e3cc34efbc752bd658fc098864f377d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-acceptance-v7-results-agent-review-2026-10-10-1.json",
+        "sha256": "a86cd607a9fbc28148428da8c4a5dcc1f0c276c4453566361e815abc8038fe03",
+        "newDistinctStrings": 18
+      },
+      {
+        "path": "docs/answer-acceptance-v7-review-disagreements-2026-10-10-1.json",
+        "sha256": "1664997bab715c536394d9afc5448b41e4f4e3b2bf21c13b99b26ab13e7d4496",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-context-app-readiness-2026-10-04.json",
+        "sha256": "c7720a58ac0faa67c066ce1547dab0dc2827e8005e97d28206765377eb98a1ce",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-context-development-regressions-2026-10-04.json",
+        "sha256": "88277aa952a5b8a3358410db8c1de49b78b9ce5da3b71613a564645314f9cfe3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-preparation-2026-10-03.json",
+        "sha256": "e0ea3b576c00ecf148fa832ffd5467f4ac2aafa9eb9fefa5a1fcd62cb2c97f12",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v2-preparation-2026-10-03.json",
+        "sha256": "1a1928f061869da9f08d20e5ec0851999d28b969dccb86894d2d9c17cadaa39d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v3-preparation-2026-10-04.json",
+        "sha256": "45b73025747a59aa3f50a0164d91a94c83df60ffdcd362421fa6e18376898278",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v4-preparation-2026-10-05.json",
+        "sha256": "4a181194203c287c267a68b144e7745da99deca728f3d2111232b0b14fc9b1fc",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v5-preparation-2026-10-06.json",
+        "sha256": "f12cf5d348e1f6fb0f22b5b28ac715b33e5e02b958ed85681e7601cf5e342158",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v6-preparation-2026-10-08.json",
+        "sha256": "c2162df9e1692b6f43b28279d5fcb616a4a3722f6b065e2d712311d6ab5b5dd8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v7-external-verification-2026-10-09.json",
+        "sha256": "f2595fb15e78eb0cd00d4cb0b3ed3b56172350490888af462cbba28629a9a64f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v7-offline-preparation-2026-10-09.json",
+        "sha256": "186fd1511095b4e9d0d4113f777968323e1a98bbdc1f166006b78202c6a2d1bb",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v7-source-preflight-2026-10-09.json",
+        "sha256": "a7ac305d28fafa1cbbff90a49cd90262faf6587bfdef8a4f14e4de44eafdaf79",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-acceptance-v7-source-preflight-blocked-2026-10-09-1.json",
+        "sha256": "96925cf48725e91b54f515f3e89fb900e6fdff7d3cb74f89f16c7e254d07841a",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-grades.json",
+        "sha256": "a4d232a325087e315a00a83c4a93f5171d24ea18981971c60c9800fe062eae63",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-results-initial.json",
+        "sha256": "da317754719431ae897ae55c46664f7ce21559c7f1d006d7c25516c251ad18c9",
+        "newDistinctStrings": 12
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-coverage-live.json",
+        "sha256": "bb8ec23b6210921ba832aaaf07e9596a095e07070b26a8225e06e48944e355b0",
+        "newDistinctStrings": 2
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-final-transfer.json",
+        "sha256": "75e7c6df7b7f10fd4357a40b9a0a14e2164b4779ca93cbf80c967f6ff43f0658",
+        "newDistinctStrings": 4
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-new.json",
+        "sha256": "1888dc9c632308d5519efdd9ec58a3ed6371a9905a13a8af1aff26a8fb566281",
+        "newDistinctStrings": 6
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-regression.json",
+        "sha256": "6cca363e9d02adeaba46bdf1e1fecab85a8ae9fd66be39c985e569c7ae67fa5f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-results-source-selection-remaining.json",
+        "sha256": "04e5c88d453166b8f16685d2f74bdab465251180efb781535824d28f3475c5b5",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-results-version-coverage-fix.json",
+        "sha256": "3b4175d6c5a173cca44c0f15a860be1f897cafdb186f3829f46284cee86a85c3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-quality-version-coverage-http.json",
+        "sha256": "203e5205d0bbd2c9026ce910901c865fce90a9c547f21bc50a98e3293ce0657b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-correction-checks-2026-10-05.json",
+        "sha256": "5454f898abba41f2cee3b4883984bd5881de615fcd75522e41295a1055a25000",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-publication-checks-2026-10-05.json",
+        "sha256": "d9b7402fe6783ef4b755a27fda94b907a13cce1965deaff0917221f0667ea34a",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-regression-grades-2026-10-05.json",
+        "sha256": "03cb99ee8e007836fee7ad8c613e955aa763d09bbee72c69899f474de682333f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-regressions-2026-10-05-1.json",
+        "sha256": "62f440f717a3771dee0653390eadd445071d7d771f1ce1b1b4fa6263293592d4",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-regressions-2026-10-05-2.json",
+        "sha256": "042c44c49b537fe63cf86a282397661af34272ac73e5d47bd15601d4fcba8030",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-request-policy-regressions-2026-10-05-3.json",
+        "sha256": "e38f430df88d1fd344cb6988e9d5cfa83875b28e83c40001a7abe5a324a4adc1",
+        "newDistinctStrings": 2
+      },
+      {
+        "path": "docs/answer-smoke-results.1.5b.json",
+        "sha256": "0f5e87a8f2173dd60eebf5a500b5e9d16b8ecb6ad672cf8de08535df1b53489d",
+        "newDistinctStrings": 2
+      },
+      {
+        "path": "docs/answer-smoke-results.3b-original.json",
+        "sha256": "f39091c4b843a1df8875ea7a2b0c8627453cb27b9ed5ce2dc4886b4b62f30b0d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-smoke-results.7b.json",
+        "sha256": "b94012b47a02139df9eb80206785a6912dbda4db0a89c2e2a55fa7f1cb8fc58c",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/answer-smoke-results.json",
+        "sha256": "2852e669369f7bd465a513ef440bcfd44cdb6e42e36918726e4a4b755d68b53e",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/chat-transport-verification.json",
+        "sha256": "9d5d39e3e2effa97e3395256d98999cb161e8ec4d58021103ce2e74eb05c974b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/cleanup-observation-correction-checks-2026-10-06.json",
+        "sha256": "5d10e5870d52fa3ce59783801b2a679791d64dd507fdfeb42afc098fc184adff",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/cleanup-observation-regression-2026-10-06-1.json",
+        "sha256": "1e39eb5049adf6b126aa5e6ee2fc29cb8ac6a2d6f8b53dfd94d4cc4c513e23c1",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/cleanup-observation-regression-grades-2026-10-06.json",
+        "sha256": "274d7f5f05064df24b2cf22b25b25638e44eaaa578d40831cd98bda84b65a1b2",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/cleanup-observation-stopped-readiness-2026-10-06-1.json",
+        "sha256": "07ed42a5d4723c8ed99f814171eb9ed701628c61fc7dc81b5cfb703dfa6c1a29",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/embedding-verification.json",
+        "sha256": "197d28b0499a16f1884207f55da3125f0eaf40e7b4e860aad18479cd43bec870",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/generation-verification.1.5b.json",
+        "sha256": "448c51784f776d06c327812dfa92bb0f2ab44a290551b598481a9adfb6ae1ba0",
+        "newDistinctStrings": 2
+      },
+      {
+        "path": "docs/generation-verification.3b.json",
+        "sha256": "1adb32ed430b7ec8c3ec6e663755b1351072db296e6a0f3f6f16783c6c0d4dbd",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/generation-verification.7b.json",
+        "sha256": "650a307476ca379f52027aa58d8768cd3c09ecaf457d0eb770ea98a5881eb1af",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/generation-verification.json",
+        "sha256": "f2fcfe6d3b1e82356a07550ddcd7f7d1050f63e30679eb249d5b1f95e18a0b27",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/hosted-answer-results-nesting-fix-2026-10-03-1.json",
+        "sha256": "e46b56f5af511b8b2084c8dee696c1c645d3112e6517eafbcbebb984b7cef6f8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/hosted-answer-results-replacement-2026-10-03-1.json",
+        "sha256": "2d7a3c33d41f4b6dc7cc7924cb8a2d8d164253c18de7ae5e61133f4ac924b53f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/hosted-chat-transport-2026-10-03.json",
+        "sha256": "2dea07aa7aa8eb44b8f2fd8544ae04ce841f3d03d8558663754683a84428d856",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/hosted-inference-grades-2026-10-03.json",
+        "sha256": "b75cb0fb37bef7ffd3a4debf55ac682eebe3b210a9b26fa7ebd9738be01cdcf3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/ingestion-verification.json",
+        "sha256": "14aadff5ad8195f86c81636c4dbad873194541087a1528484853e6732eea90df",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/openai-access-verification-replacement-2026-10-03-1.json",
+        "sha256": "03f8e26fd59362b1b356bf4e1bc7029c2841c1d8b353feb1e7b923c0eac6db91",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/openai-access-verification-v7-correction-2026-10-11-1.json",
+        "sha256": "82a1d7bd8af20376a1210ba39f0f6af6556e9ec73338e52fa97c9e8ecc367ba1",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/openai-access-verification.json",
+        "sha256": "54ba468d01a4fe01b242d13e662725b9a5fc4f281a85c35f1009ef3f3e0af855",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/public-access-review-results.json",
+        "sha256": "8f282ddd8d7ff667e3eb7866116bca513d42822b4ccf6243f44ae5018431e017",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/requested-document-context-correction-checks-2026-10-08.json",
+        "sha256": "63ca67ccd26d59db38f2041e1d31a57af616f0acd85f63e431606326a2046c64",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/requested-document-context-regression-2026-10-08-1.json",
+        "sha256": "821f4d742eef4162c9dd6102264cd52124f89939fc2bb9ad803cd5fd2c9aabaf",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/requested-document-context-regression-grades-2026-10-08.json",
+        "sha256": "ff3d69ad390ba8febab66e8174688ee21a5b39899af72b4f363cf828a10a0cb1",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/retention-review-results.json",
+        "sha256": "c9d1f6d4f29fdca80283aee9473871068a174ed8969be6351fbefb0aa4054cf8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/retrieval-gap-review.json",
+        "sha256": "7c894d1fe170fc6098b11f63b308102b012abd6b6debeb43afaac8e51667066c",
+        "newDistinctStrings": 3
+      },
+      {
+        "path": "docs/retrieval-results.json",
+        "sha256": "2cc0f336c8ecb9b76f9dd0784a4167e99d385ab0a45fff34bff1a258dab04783",
+        "newDistinctStrings": 9
+      },
+      {
+        "path": "docs/selected-field-app-readiness-2026-10-03.json",
+        "sha256": "b139030ae6ba18a21ac33b0eedf9d2bde1d111e3091d98315a4b64fc99d97421",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/selector-speed-15b-critical-cold.json",
+        "sha256": "60d78764b15b6e286dc3cc8a6fa85e3d114f682c0d94a86bfd7a418a21515dd0",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/selector-speed-3b-critical-cold.json",
+        "sha256": "825eed7e2d3fe8b57efe7753c866721712f847cefabe88c76050a130c5ab3aeb",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/selector-speed-7b-default-cold-verification.json",
+        "sha256": "e3e1087791597ae801816ab289fb9b85ff4acd45fad07e02d4e97c4650f66134",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/selector-speed-grades.json",
+        "sha256": "64bdcf66354644b359beb2dea4b8ff69c20399e1da6c47d478729ad8027f1666",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/source-selection-browser-check.json",
+        "sha256": "b3a264d000a20084354548962098881fc85a35757b76747f633a2417c4f391b2",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/source-selection-grades.json",
+        "sha256": "7a0c05bb2d6f165c4592dd2f53ac0478bb7605e91cade6230e73afc95447154f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/source-selection-replay.json",
+        "sha256": "528890074b99ec89a66e0f5bcb84973fa947fe3e4553f36d9a38c0f6d246dc15",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/speed-quality-results.3b-rejected.json",
+        "sha256": "048305bdf390a91dade3df3a821a50a7c2d773704bbade5a065a48f729c38fa2",
+        "newDistinctStrings": 5
+      },
+      {
+        "path": "docs/speed-quality-results.7b-development.json",
+        "sha256": "a13738ca5f10a1a9d5bff58878e6dced9e6dcc5cecd7d1db1cd93ed9137b784c",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/speed-quality-results.json",
+        "sha256": "c225a05d6404036b37d2614d24a42ae21c1f2f751e3fefe0b00e00dcee900d1a",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-evaluation-publication-checks-2026-10-05.json",
+        "sha256": "b1cd8c2e53ec503ae5cd36a5bcb197885f0d7c925373137ec89898da99e71c45",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-agent-grades-broader-2026-10-05-1.json",
+        "sha256": "9232fd39070cd10b0412265f3deeba23665127835a195e82311e9238feced49d",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-agent-review-a-broader-2026-10-05-1.json",
+        "sha256": "bbae2bf320e45febcf9e7e42a0031b31535c9d87b5fcf9b00ed63fe83dd9a6ed",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-agent-review-b-broader-2026-10-05-1.json",
+        "sha256": "34f78fe823aa4249c7d1fb61ad2c7afd28d7c5c71af6c8fdbe33dbd61f40f32f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-audit-broader-2026-10-05-1.json",
+        "sha256": "40870fae6c2492474b33975955c882ac135ebea018078e83638a74bc7b1c25bc",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-preparation-2026-10-05.json",
+        "sha256": "8ec13f206f83260675d10013f4c40769dce6ed8be74e17d6bd1c9ecae59c0454",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-results-broader-2026-10-05-1.json",
+        "sha256": "c8512b339f94686aeefd2d1a6744d4f92daee7a6e48116859aa7839c01793322",
+        "newDistinctStrings": 16
+      },
+      {
+        "path": "docs/synthetic-task-evaluation-v1-timing-broader-2026-10-05-1.json",
+        "sha256": "c49264cc3600812c52a08f0cb8cc8307699bc94d03729420d61e1973062cff27",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-development-grades-2026-10-09.json",
+        "sha256": "f009dea2f835bd475e89aba7cd536a50289df27805f33305c01a88b891407721",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-development-regressions-2026-10-09-7.json",
+        "sha256": "7554a13542e4c8e77255ec73eade943aee94c08e3eac908f7767941d5c969c9f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-2.json",
+        "sha256": "ca49145842f8744626ed9900d0a915c24187d6a11a5dfd9f9e594b3c48b6feeb",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-3.json",
+        "sha256": "b6e1f5f693b64a9738cf3a8a56ce2bb4522ad88da170532adac24be512cee160",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-incomplete-selection-2026-10-09-4.json",
+        "sha256": "1d7da1625c1f693cdbe2fe685da29313f1893ba6de5b72a037b045553fc5c575",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-publication-checks-2026-10-09.json",
+        "sha256": "7a8c8c99b5f82fb061e3172a2f1eea502b73af82825e589098255330b88f46b7",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-schema-diagnostic-2026-10-09.json",
+        "sha256": "9e7276813d314bea8b48c7e05b2c3481640be12c794a456bfe99c407cb044ec2",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-stopped-generation-2026-10-09-5.json",
+        "sha256": "1b4663860ce1c1d71fce70192ab6ebe43335bc59e3d41bcb039e97ac4af6e2b3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-stopped-generation-2026-10-09-6.json",
+        "sha256": "79c1b69735ca404cf3f1f0bec050eaf2ecaed24b4232152a5184667f232a3139",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-stopped-generation-transport-2026-10-09-5.json",
+        "sha256": "975a70a0647ea5eaf713e6aa697628ff53bdadb9904cb2f1912bb28696ea7392",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-stopped-generation-transport-2026-10-09-6.json",
+        "sha256": "96c55192f4326b97bebf222caba35600f0887d5576c3ec3e8ebc737dcb393c40",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v6-correction-stopped-readiness-2026-10-09-1.json",
+        "sha256": "c2a1eb0b9cd38fb3be4beaa9459d01ec21e099666661f60e5863e7d08633ae6f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v7-correction-development-capture-2026-10-11-1.json",
+        "sha256": "10b8b538b1e74b6118a8ed39f09bb40c4902e44d0e1194462f2e256957d478e9",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v7-correction-development-capture-2026-10-11-2.json",
+        "sha256": "6e7f3af9e41a6f91a576d7cf290fd12e17736e965f8ff75ac019456944741b2b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v7-correction-development-source-review-2026-10-11.json",
+        "sha256": "4a5cae43aa379f1f280ed199e79ff7765ea7a7ed76a8d35941436d25ff1a4167",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/v7-correction-publication-checks-2026-10-11.json",
+        "sha256": "c287f8e843fda2143152a926b31fb62eaa0658d5f61c11747ff59b5bd12b7c54",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/versioning-review-results.json",
+        "sha256": "69a419570b6a8e51c6deba5c97231a75ad8bec9d47c5888bf314db908f5e1f58",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "docs/versioning-usability-preflight.json",
+        "sha256": "56fda97b4bc7f165161805efe9c4f43f7cbab4874eae32c15ba1f166eb54b771",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v1-review-template.json",
+        "sha256": "3d47e58c53b4a07f968df631b3d6dd377f5280eb5b0d1e39736eb16edff5b0fb",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v1.json",
+        "sha256": "1ce2a921b34fa236b32a21c762ad52d14166f567fac3afcc0a8a265884bd9c54",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v1.lock.json",
+        "sha256": "c4a91c6d1dce96cc581d3381ffed330681525f35ca77563134c9923cd85e1fbc",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v2-review-template.json",
+        "sha256": "38bcdd16883455f8709e3d9d7731521da1414253967713af127fe40470d8dc0c",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v2.json",
+        "sha256": "851e4a95a19118ec45ca857daa049f7f93a62e9c9eb065b6ddafb5322ca2ad4b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v2.lock.json",
+        "sha256": "35c9cadaa78d5bfcc7af3a42423c350161bad8e82e3ef073c46960f7ca375745",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v3-review-template.json",
+        "sha256": "092875a1d1d727d30604873b857849fda07cf978fd367db71cdc51e55c43485f",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v3.json",
+        "sha256": "209ab5094e3f251da3664d830e8a1f205dc8178ddb3a33f1f25a0be580444fe4",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v3.lock.json",
+        "sha256": "abec9f6a4d4e6c158b6223993c7d6dbb342a09b8298c72b04d74929cebb6b0da",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v4-review-template.json",
+        "sha256": "5a95fd6358ca909fa27f6fb04b22af180e2166dda1284881f22e6f69ab40d4d5",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v4.json",
+        "sha256": "f0961e0841fbe57fd4801941325a23360774542669d87d1b2aa0adca023747c5",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v4.lock.json",
+        "sha256": "d0fe9970ff992a474eaee95ed38b06f255c7798f3833fb05cb63654802487f27",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v5-review-template.json",
+        "sha256": "2270fb17747086bd8380366fbceba2ac649c678e06013b929ec5de03b5144e89",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v5.json",
+        "sha256": "75480176a5f35d1a36429f4768f4422b9012eddb7884ac972e18f25a2c88ef16",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v5.lock.json",
+        "sha256": "ea8e02f947097b3a5109c26891e963b203d9bd82e05d6173607cbf7569fc1b89",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v6-review-template.json",
+        "sha256": "b72b53664c9ec7c7fdbe2977b770dc619d60f0674babcca4c16c4f45191686e9",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v6.json",
+        "sha256": "bf4f7ba5f4625b003bb569851e4418f44421314020b99f15cfe0f7238ace8b35",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v6.lock.json",
+        "sha256": "023a899585e25c751da342e3300717fa572e3b8e740ab3769c34f8a8f82f62ce",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v7-review-template.json",
+        "sha256": "a0fcc1e9c7f6a5fcdf3c96e6dd8f27564fc43203c69eb8f01cc0985ce626ca56",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v7.json",
+        "sha256": "3d6f9d0d94dd451df1d7d978d8c302bee0f7b9fe7979cc556b9d36ab7767190b",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-acceptance-v7.lock.json",
+        "sha256": "390249bc1dffb616c3b86d4f94e08a791f3f5139e3c74080693fa23843a19b79",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-quality-cases.json",
+        "sha256": "c820a1ef19564196746d7a9be6d304f74ab894eb793f818916796cb252768df8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/answer-quality-followup-cases.json",
+        "sha256": "c8b017a2f1110e40b4a5a4d963114d943e24fce525d3efa2caf54cf1476d5dc8",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/s3-retrieval.json",
+        "sha256": "61978d3f3c923a019cea57f22624822549c5e792de81f763493ec07344344812",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/source-selection-final-cases.json",
+        "sha256": "c312a8bb12e38d81ce84fd0565f3d77165f30bc90222c8672fe8c1f50ff7cfee",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1-review-template.json",
+        "sha256": "f444c2a82fbc127d1b7e22ccfad0f67b1ad822c7247fb41947952be1c6b31c79",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1.json",
+        "sha256": "bd0a0bb458e3c70a071ca7c977239f0820d996bc01503f60022959e64f2296b3",
+        "newDistinctStrings": 0
+      },
+      {
+        "path": "evaluation/synthetic-task-evaluation-v1.lock.json",
+        "sha256": "d83c776828f804f2efe41db5fd55de1fdb87b884572f6910da07b126e1aab1c7",
+        "newDistinctStrings": 0
+      }
+    ],
+    "limitation": "Literal-string novelty only. The small registered corpus, facts and known risk families are reused; this is not statistically held-out. Dynamically assembled/private historical questions are outside this literal check."
+  },
+  "sourceReviewSummary": {
+    "registeredDocuments": 8,
+    "registeredEvidenceSections": 15,
+    "requiredCriteriaVerified": 36,
+    "forbiddenCriteriaVerified": 18,
+    "answerableCases": 12,
+    "unsupportedWholeTaskCases": 6,
+    "maximumRequiredAtoms": 5,
+    "maximumRequiredAtomCharacters": 1843,
+    "sourceIssues": [],
+    "humanAcceptance": "pending",
+    "milestone2": "in-progress"
+  },
+  "disclosures": {
+    "sessionRelationship": "Fresh implementing-team source-preflight subagent; did not author questions/runtime or perform capture. Separate from the coordinator and future source graders; not an independent human reviewer.",
+    "priorMaterial": "Read handoff, AGENTS, README/current source contracts/correction summaries, four preparation artifacts and all fifteen complete registered sections from eight literal hash-verified pinned files. No corrected-current/v8 answer payload was available or inspected.",
+    "accidentalHistoricalExposure": {
+      "occurred": true,
+      "operation": "Machine-only historical question recursion using git show with execFileSync default maxBuffer",
+      "error": "spawnSync git ENOBUFS",
+      "path": "docs/answer-acceptance-v4-results-agent-review-2026-10-05-1.json",
+      "exposedMaterial": "Node uncaught-error serialization printed a prefix of the older v4 D01 capture, including answer/source payload. It was accidental; no v8/current corrected candidate response was inspected and no preparation material was changed or selected from this output.",
+      "response": "Immediately disclosed to coordinator. Coordinator instructed continued full source checks with exact disclosure. Retried machine-only scan with 128 MiB maxBuffer and caught errors that withhold stdout/stderr.",
+      "usedAsSourceEvidence": false
+    },
+    "limits": "Source support, complete-atom ownership/bounds and literal novelty only; not routing verification, actual retrieval, model generation, semantic grading of responses, human independence or representative participants. New strings reuse tiny-corpus facts/risks."
+  },
+  "offlineVerificationAttempts": [
+    {
+      "check": "Direct raw markdownBlocks-to-preparation atom equality",
+      "result": "failed-comparison",
+      "reason": "AWS standalone HTML anchors were retained by raw markdownBlocks but omitted from the selectable preparation atom inventory. No source hash or content mismatch."
+    },
+    {
+      "check": "Anchor-filtered atom equality",
+      "result": "failed-comparison",
+      "reason": "The standalone **Topics** label in AWS_S3_VERSIONING_LIFECYCLE was still present in raw atoms but intentionally absent from selectable preparation atoms; literal section remained equal."
+    },
+    {
+      "check": "Complete section/hash check and selectable-atom equality excluding only standalone anchors and **Topics**",
+      "result": "passed"
+    },
+    {
+      "check": "Machine-only history recursion with default child-process buffer",
+      "result": "failed",
+      "code": "ENOBUFS",
+      "unexpectedHistoricalPayloadExposure": true
+    },
+    {
+      "check": "Machine-only history recursion with caught errors and 128 MiB child-process buffer",
+      "result": "passed",
+      "scannedFiles": 168,
+      "distinctQuestionStrings": 194,
+      "overlap": 0
+    },
+    {
+      "check": "Committed preparation blob equality and reachable ancestry",
+      "result": "passed"
+    },
+    {
+      "check": "Blank reviewer/run/capture metadata and all unreviewed cells",
+      "result": "passed"
+    }
+  ],
+  "executionChecks": "Coordinator-owned execution, tests/build/staged/clean-checkout receipts are separate; this source preflight neither ran nor claims those checks."
+}
