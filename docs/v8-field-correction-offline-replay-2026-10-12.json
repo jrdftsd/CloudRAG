@@ -1,0 +1,67 @@
+{
+  "kind": "offline replay, not new inference or acceptance",
+  "originalCaptureSha256": "0052eb8df796ba1d00ef19ff9da712646a8e950e023416d9ad8da91855b8f0ae",
+  "originalSelectionsUnchanged": true,
+  "validatedPinnedChunkPayloadChecks": "backend/tests/v8Corrections.test.js",
+  "cases": [
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "kind": "offline replay; no new inference or acceptance",
+      "savedSelection": {
+        "status": "answered",
+        "selections": [
+          "C1.P1",
+          "C1.P3",
+          "C2.P1"
+        ]
+      },
+      "completeExpectedPassageIds": [
+        "C1.P1",
+        "C1.P3",
+        "C1.P4",
+        "C2.P1"
+      ],
+      "grade": "pass",
+      "blocks": 4
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "kind": "offline replay; no new inference or acceptance",
+      "savedSelection": {
+        "status": "answered",
+        "selections": [
+          "C1.P2",
+          "C1.P3",
+          "C2.P2"
+        ]
+      },
+      "completeExpectedPassageIds": [
+        "C1.P2",
+        "C1.P3",
+        "C2.P2",
+        "C2.P3",
+        "C2.P4"
+      ],
+      "grade": "pass",
+      "blocks": 5
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "kind": "offline replay; no new inference or acceptance",
+      "savedSelection": {
+        "status": "answered",
+        "selections": [
+          "C1.P1",
+          "C5.P1"
+        ]
+      },
+      "completeExpectedPassageIds": [
+        "C1.P1",
+        "C4.P3",
+        "C5.P1"
+      ],
+      "grade": "pass",
+      "blocks": 3
+    }
+  ]
+}

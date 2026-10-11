@@ -61,7 +61,8 @@ async function fixtureRepository(parent) {
 }
 
 test('v8 binds unchanged corrected protocols and fixed composition while every historical default still rejects drift', () => {
-  assert.deepEqual(acceptanceProtocolIdentity(SET_ID), V8_PROTOCOLS);
+  assert.deepEqual(acceptanceProtocolIdentity(SET_ID, V8_PROTOCOLS), V8_PROTOCOLS);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen .*protocol/);
   for (const key of Object.keys(V8_PROTOCOLS)) assert.throws(() => acceptanceProtocolIdentity(SET_ID,
     { ...V8_PROTOCOLS, [key]: 'drift' }), /frozen .*protocol/);
   assert.deepEqual(validateAcceptanceSpec(fixture(), options), { cases: 18, criteria: 54 });

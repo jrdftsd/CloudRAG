@@ -1,0 +1,34 @@
+{
+  "kind": "v8-correction-development-readiness-and-provider-verification",
+  "checkedAt": "2026-10-11T17:42:10.286Z",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "candidateQuestionsExecuted": 0,
+  "sourceQuestionsSent": false,
+  "syntheticStaticReadinessOnly": true,
+  "goldInjected": false,
+  "credentialsReadOrPrinted": false,
+  "serverOnlyEnvLoad": true,
+  "sharedPaths": {
+    "checkout": "D:\\Projects\\CloudRAG\\",
+    "metadata": "D:\\Projects\\CloudRAG\\data\\generated\\collections\\cloudrag-local.json",
+    "operationLock": "D:\\Projects\\CloudRAG\\data\\generated\\collections\\operation.lock",
+    "sharedGitReservations": "D:\\Projects\\CloudRAG\\.git\\cloudrag-acceptance"
+  },
+  "reingestion": false,
+  "coveredProviderVersions": [
+    "6.66.0"
+  ],
+  "readiness": {
+    "ready": true,
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "collection": "cloudrag-local"
+  },
+  "ready": true,
+  "metadataSha256": "4c171be040d8009e09d4c720183c4c83c3bae0f8a687722065a7ab18f19bbc62",
+  "indexStatus": "ready",
+  "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+  "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+  "expectedIndexedPoints": 24
+}

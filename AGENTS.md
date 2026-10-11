@@ -315,3 +315,23 @@ Milestone 2 in progress. Docker, CI and deployment remain later work.
 The separately source-preflighted unchanged-app v8 freeze binds candidate 32602fb68ecc1243bdb596040999b44f07d271ea and 386 literal files. One ordered capture and two fresh disclosed implementing-team source ledgers agree on **15 full passes/3 partials/0 failures**, **33/36 required met** and **18/18 forbidden absent**. The 18/18 source-quality gate is unmet; preserve H02/H03/H07 omissions and every original artifact. Mechanical 412 checks and 14 ten-second targets pass; early observation routing 2/3, paired documentation 3/3/provider coverage 1/1 remain separate.
 
 Read [the v8 rubric](docs/answer-quality-acceptance-v8.md), [source report](docs/answer-acceptance-v8-agent-review-2026-10-11.md) and [publication verification](docs/answer-acceptance-v8-publication-checks-2026-10-11.json) before follow-up. Npm aliases select v8; plain CLI retains v1. Runtime/protocols/prompts/models/corpus/frontend/review rules remain unchanged from f07c150. Preserve all v1-v8/synthetic evidence/locks and literal bytes; historical verifiers reject drift, never refresh locks or retry/tune this frozen set. New strings reuse known facts/risks; fresh agents are not humans. If v8 informs later correction, retain it as development regressions and freeze a different set. Humans/participants zero; independent human acceptance pending and Milestone 2 in progress. No correction/v9/Docker/CI/deployment here.
+
+
+## Verified v8 field-completeness development correction — 2026-10-12
+
+The authorized H02/H03/H07 correction uses source-selections-1.5.0. Read
+[the correction contract](docs/v8-field-completeness-correction-2026-10-12.md)
+before changing selection-only bounded field/definition lists or resource/block
+ownership. Complete uniquely owned retrieved atoms are reserved consistently;
+missing/ambiguous definitions abstain. Shared document targeting, context 1.1,
+command 1.2, observation 1.3/H15, prompts/models, corpus/frontend and review rules
+remain unchanged. Validation, 276 tests and build pass; offline replay is separate
+from one new hosted development capture. Sole-implementer source review gives
+three full development passes: all eight required met/three forbidden absent.
+Original v8 remains 15 passes/three partials/zero failures and all v1-v8/synthetic
+evidence/locks remain literal. Historical verifiers reject candidate drift;
+aliases stay historical v8/plain CLI v1. Publication checks preserve 1991 frozen
+identities and eight pinned sources. Local Qwen inference was not rerun.
+Human testing owner-deferred/unperformed; human reviewers/participants zero and
+Milestone 2 in progress. No fresh acceptance, H15 correction, v9, Docker, CI
+or deployment. A different frozen acceptance evaluation is a separate task.

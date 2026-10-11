@@ -108,7 +108,7 @@ test('saved A03 raw selection retains the complete status definition in offline 
     return { ...entry, content: chunk.content };
   });
   assert.equal(saved.debug.answerProtocol, 'source-selections-1.1.0');
-  assert.equal(SELECTION_PROTOCOL, 'source-selections-1.4.0');
+  assert.equal(SELECTION_PROTOCOL, 'source-selections-1.5.0');
   assert.equal(saved.blocks.length, 3, 'Historical partial remains unchanged');
   assert.equal(saved.blocks.some((block) => block.citations[0].quote.startsWith('* `status` -')), false);
   assert.ok(saved.selection.selections.includes('C1.P4'), 'The model had already selected the needed definition');

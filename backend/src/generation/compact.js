@@ -1,9 +1,9 @@
 import { requestedProseCoverage } from './proseCoverage.js';
 import { requestedExampleCoverage } from './exampleCoverage.js';
-import { fieldCatalogRequests, requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
+import { requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.4.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.5.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -71,7 +71,7 @@ export function requestedBareFields(question, definitions) {
   return requested;
 }
 
-function coverNamedFields(selected, available, sources, question) {
+function coverNamedFields(selected, available, sources, question, catalog = requestedFieldCatalogCoverage(question, sources, available)) {
   const sourceMap = new Map(sources.map((source) => [source.sourceId, source]));
   const definitions = new Map();
   for (const choice of available) {
@@ -80,17 +80,15 @@ function coverNamedFields(selected, available, sources, question) {
     // Prefer an explicitly non-deprecated definition if both are in context.
     if (!definitions.has(name) || (definitions.get(name).text.includes('Deprecated') && !choice.text.includes('Deprecated'))) definitions.set(name,choice);
   }
-  const catalog = requestedFieldCatalogCoverage(question, sources, available);
   // Catalog requests require unique ownership. Do not let the legacy first-name
   // preference release a substitute for missing/ambiguous catalog atoms.
-  for (const request of fieldCatalogRequests(question)) for (const name of request.names) definitions.delete(name);
-  for (const choice of catalog.required) definitions.set(argumentName(choice), choice);
+  const scopedNames = new Set(catalog.requests.flatMap(request => request.names));
+  for (const name of scopedNames) definitions.delete(name);
   const bareFields = requestedBareFields(question, definitions);
-  for (const choice of catalog.required) bareFields.add(argumentName(choice));
   const required = [...definitions].filter(([name]) => {
     const escaped = escapePattern(name);
     return bareFields.has(name) || (name.includes('_') && new RegExp(`\\b${escaped}\\b`,'i').test(question)) || question.includes('`'+name+'`') || new RegExp(`\\b(?:[A-Za-z_]\\w*\\.)+${escaped}\\b`,'i').test(question);
-  }).map(([,choice])=>choice);
+  }).map(([,choice])=>choice).concat(catalog.required);
   if (!required.length) return selected;
   // Keep selected dependencies mentioned by exact field name in required
   // definitions, plus warnings/code. Never manufacture an absent definition.
@@ -98,7 +96,7 @@ function coverNamedFields(selected, available, sources, question) {
   for (const choice of required) for (const name of definitions.keys()) if (choice.text.includes('`'+name+'`')) allowed.add(name);
   const relevant = selected.filter((choice) => {
     const name = sourceMap.get(choice.sourceId)?.sourceType === 'terraform' ? argumentName(choice) : undefined;
-    return name ? allowed.has(name) : !/^(?:This resource|The `[^`]+` configuration block) supports the following arguments:/.test(choice.text);
+    return name ? (scopedNames.has(name) ? catalog.required.some(required => required.selectionId === choice.selectionId) : allowed.has(name)) : !/^(?:This resource|The `[^`]+` configuration block) supports the following arguments:/.test(choice.text);
   });
   const ids = new Set(relevant.map((choice)=>choice.selectionId));
   return [...relevant,...required.filter((choice)=>!ids.has(choice.selectionId))];
@@ -108,20 +106,21 @@ function coverNamedFields(selected, available, sources, question) {
 // passage IDs stable and every non-field prose/code atom available; irrelevant
 // sibling definitions must not consume the model's six selection slots.
 export function selectionChoices(sources, question = '') {
-  const available = passageChoices(sources);
-  return coverNamedFields(available, available, sources, question);
+  const plan = selectionPlan(sources, question);
+  return plan.offered;
 }
 
 export function selectionPlan(sources, question = '') {
-  const offered = selectionChoices(sources, question);
+  const available = passageChoices(sources);
+  const catalog = requestedFieldCatalogCoverage(question, sources, available);
+  const offered = coverNamedFields(available, available, sources, question, catalog);
   const examples = requestedExampleCoverage(question, sources, offered);
   const prose = requestedProseCoverage(question, sources, offered);
-  const fields = coverNamedFields([], passageChoices(sources), sources, question);
-  const catalog = requestedFieldCatalogCoverage(question, sources, passageChoices(sources));
+  const fields = coverNamedFields([], available, sources, question, catalog);
   const required = [...new Map([...fields, ...catalog.required, ...prose.required, ...examples.required].map(choice => [choice.selectionId, choice])).values()];
   const unresolved = [...examples.unresolved, ...prose.unresolved, ...catalog.unresolved];
   const ids = new Set(required.map(choice => choice.selectionId));
-  return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId)) };
+  return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId)), offered, catalog };
 }
 
 export function expandDraft(draft, sources, question = '') {
@@ -138,7 +137,7 @@ export function expandDraft(draft, sources, question = '') {
   });
   if (draft.status === 'abstained') return { status:'abstained',reason:'Missing evidence',blocks:[] };
   if (plan.unresolved.length) return { status:'abstained', reason:'A requested complete source passage is unavailable or ambiguous.', blocks:[] };
-  const fields = coverNamedFields(selected,available,sources,question);
+  const fields = coverNamedFields(selected,available,sources,question,plan.catalog);
   const ids = new Set(fields.map(choice => choice.selectionId));
   const covered = [...fields, ...plan.required.filter(choice => !ids.has(choice.selectionId))];
   if (covered.length > 6) return { status:'abstained',reason:'The requested complete passages exceed the answer block limit.',blocks:[] };

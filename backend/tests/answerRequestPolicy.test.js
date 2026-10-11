@@ -363,3 +363,45 @@ test('G17 returns only progress and empty terminal SSE, while HTTP profile/runti
   assert.deepEqual(events.at(-1).data.blocks, []); assert.deepEqual(events.at(-1).data.sources, []);
   for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
 });
+
+test('v8 field reservations survive mocked service and buffered HTTP SSE; cache uses the corrected protocol', async t => {
+  const entries = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v8-results-agent-review-2026-10-11-1.json'))).cases;
+  const entry = entries.find(entry => entry.id.startsWith('H03-'));
+  const keys = [];
+  const originalGet = AnswerCache.prototype.get;
+  t.mock.method(AnswerCache.prototype, 'get', function(key) { keys.push(key); return originalGet.call(this, key); });
+  let modelStatus = 'answered';
+  const { service, calls } = await fixture(t, {
+    rawPoints: entry.result.debug.rankings.map(point => ({ id: point.pointId, score: point.score, payload: chunks.find(chunk => chunk.pointId === point.pointId) })),
+    selectorValue: body => {
+      const data = JSON.parse(body.input);
+      assert.equal(data.serverIncludedPassages.length, 5);
+      assert.equal(data.selectionLimit, 1);
+      return { status: modelStatus, selections: [] };
+    },
+  });
+  const server = createApp(service).listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const response = await nativeFetch('http://127.0.0.1:' + server.address().port + '/api/chat', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: entry.question }) });
+  const events = []; for await (const frame of readSse(response.body)) events.push(frame);
+  const result = events.at(-1).data;
+  assert.equal(result.status, 'answered'); assert.equal(result.blocks.length, 5);
+  assert.equal(result.debug.answerProtocol, 'source-selections-1.5.0');
+  assert.equal(events.filter(frame => frame.event === 'delta').length, 5);
+  assert.ok(events.findIndex(frame => frame.event === 'sources') < events.findIndex(frame => frame.event === 'delta'));
+  const config = JSON.parse(await readFile(resolve(root, 'config/generation.openai.json')));
+  const schema = JSON.parse(await readFile(resolve(root, 'backend/schemas/GeneratedAnswer.schema.json')));
+  const { HOSTED_SYSTEM } = await import('../src/generation/grounding.js');
+  const { hash } = await import('../scripts/validateBaseline.js');
+  const identity = { config, schema, prompt: HOSTED_SYSTEM, protocol: 'source-selections-1.4.0',
+    answerContextProtocol: 'document-scoped-context-1.1.0', commandRequestProtocol: COMMAND_REQUEST_PROTOCOL,
+    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, question: entry.question,
+    datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
+  assert.notEqual(keys[0], hash(JSON.stringify(identity)));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.5.0' })));
+  assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
+  modelStatus = 'abstained';
+  const no = await service.answer(entry.question + ' Explain only the source.');
+  assert.equal(no.status, 'abstained'); assert.deepEqual(no.blocks, []);
+});

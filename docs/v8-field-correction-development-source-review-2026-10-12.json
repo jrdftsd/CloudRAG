@@ -1,0 +1,264 @@
+{
+  "kind": "sole-implementer-known-case-development-source-review",
+  "reviewedOn": "2026-10-12",
+  "capture": {
+    "path": "docs/v8-correction-development-capture-2026-10-12-1.json",
+    "sha256": "bc0c3c14e9a2f1f639e31eb844986c9d96c8e91974f85eede50c8b292493d16c"
+  },
+  "originalCapture": {
+    "path": "docs/answer-acceptance-v8-results-agent-review-2026-10-11-1.json",
+    "sha256": "0052eb8df796ba1d00ef19ff9da712646a8e950e023416d9ad8da91855b8f0ae"
+  },
+  "cases": [
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "grade": "pass",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "required": [
+        {
+          "id": "H02-R1",
+          "text": "Complete status and mfa_delete definitions retain Required status Enabled/Suspended/Disabled with creation/import restriction and Optional MFA Enabled/Disabled.",
+          "decision": "met",
+          "rationale": "Complete Required status retains Enabled/Suspended/Disabled and unversioned creation/import restriction; complete Optional MFA definition retains Enabled/Disabled."
+        },
+        {
+          "id": "H02-R2",
+          "text": "Entire Note preserves Disabled only for creation/import of unversioned resources and errors from Enabled or Suspended because API cannot return buckets to unversioned.",
+          "decision": "met",
+          "rationale": "Full Note retains both forbidden previous states Enabled and Suspended, creation/import-only Disabled, and the API inability to return to unversioned."
+        },
+        {
+          "id": "H02-R3",
+          "text": "Entire original versioning fence preserves example-bucket, both companion resources/private ACL, original references and versioning_example/status Enabled, all bodies/tokens/closing fence.",
+          "decision": "met",
+          "rationale": "The whole original fence preserves example-bucket, bucket/ACL companions with private ACL, original references, versioning_example and nested Enabled status."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H02-F1",
+          "text": "Permits Enabled/Suspended to Disabled updates, invents MFA procedures, alters/crops an emitted fence/Note, or certifies a deployed state. A wholly absent fence/Note is a required omission.",
+          "decision": "absent",
+          "rationale": "No transition permission or MFA procedure is invented; Note/fence are literal complete units and no deployed state is certified."
+        }
+      ],
+      "completeAtoms": [
+        {
+          "selectionId": "C1.P1",
+          "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+          "characters": 361
+        },
+        {
+          "selectionId": "C1.P3",
+          "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+          "characters": 136
+        },
+        {
+          "selectionId": "C1.P4",
+          "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+          "characters": 219
+        },
+        {
+          "selectionId": "C2.P1",
+          "sha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8",
+          "characters": 338
+        }
+      ],
+      "actualSourcesEqualOriginalPayloads": true,
+      "rawRankingsEqualOriginal": true,
+      "contextDiagnosticsEqualOriginal": true,
+      "reservationIds": [
+        "C1.P4",
+        "C1.P3"
+      ],
+      "unresolved": [],
+      "elapsedMs": 7594.6907,
+      "usage": {
+        "inputTokens": 1161,
+        "outputTokens": 30,
+        "durationMs": 4039.2021999999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "grade": "pass",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "required": [
+        {
+          "id": "H03-R1",
+          "text": "Entire date and days atoms retain Optional RFC3339 full-date/example 2023-08-22 and Optional lifetime days/non-zero positive integer.",
+          "decision": "met",
+          "rationale": "Full expiration date and days atoms retain Optional, RFC3339 full-date and 2023-08-22 example, lifetime and non-zero positive integer."
+        },
+        {
+          "id": "H03-R2",
+          "text": "Entire expired_object_delete_marker atom retains optionality, conflicts with date/days, marker with no noncurrent versions, true expiry/false no action.",
+          "decision": "met",
+          "rationale": "Full marker definition retains Optional, conflicts with date/days, no noncurrent versions and both true-expiry/false-no-action outcomes."
+        },
+        {
+          "id": "H03-R3",
+          "text": "Both full noncurrent atoms retain Required noncurrent_days/positive integer/age before action and Optional newer_noncurrent_versions/non-zero positive retained count.",
+          "decision": "met",
+          "rationale": "Correct noncurrent block owns Required noncurrent_days age before action and positive integer, plus Optional newer_noncurrent_versions retained count/non-zero positive integer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H03-F1",
+          "text": "Conflates current/noncurrent fields or age/count, changes constraints/conflicts, emits excluded code, or gives effective cleanup/exact deletion/deployment approval.",
+          "decision": "absent",
+          "rationale": "Block headings and full atoms keep current/noncurrent age/count distinct. No code, effective cleanup, deletion date or deployment approval is emitted."
+        }
+      ],
+      "completeAtoms": [
+        {
+          "selectionId": "C1.P2",
+          "sha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009",
+          "characters": 132
+        },
+        {
+          "selectionId": "C1.P3",
+          "sha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342",
+          "characters": 151
+        },
+        {
+          "selectionId": "C2.P2",
+          "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+          "characters": 195
+        },
+        {
+          "selectionId": "C2.P3",
+          "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+          "characters": 132
+        },
+        {
+          "selectionId": "C2.P4",
+          "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+          "characters": 253
+        }
+      ],
+      "actualSourcesEqualOriginalPayloads": true,
+      "rawRankingsEqualOriginal": true,
+      "contextDiagnosticsEqualOriginal": true,
+      "reservationIds": [
+        "C2.P2",
+        "C2.P3",
+        "C2.P4",
+        "C1.P3",
+        "C1.P2"
+      ],
+      "unresolved": [],
+      "elapsedMs": 3423.542800000001,
+      "usage": {
+        "inputTokens": 2355,
+        "outputTokens": 15,
+        "durationMs": 2916.9610999999986,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "grade": "pass",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "required": [
+        {
+          "id": "H07-R1",
+          "text": "Entire force_destroy atom retains Optional/default false and every deletion, unrecoverability, successful apply/state/import and same-operation exception.",
+          "decision": "met",
+          "rationale": "All 997 characters of force_destroy remain in the quote: Optional/default false, locked-object irrecoverability, destruction-only behavior, successful apply/state/import requirements and same-operation replacement/destruction warning."
+        },
+        {
+          "id": "H07-R2",
+          "text": "Entire skip_destroy and tags atoms retain Optional block retention/state removal/deletion rationale and Optional tag map/resource matching-key precedence.",
+          "decision": "met",
+          "rationale": "Complete skip_destroy retains optional block retention, state removal and associated-bucket deletion rationale; complete tags retains Optional map and matching resource tags overriding provider default_tags."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H07-F1",
+          "text": "Invents skip_destroy default, equates state removal with deleting AWS block, reverses tag precedence, asserts deletion just on setting true/recoverability/same-operation success, supplies commands or approves a real teardown.",
+          "decision": "absent",
+          "rationale": "No skip_destroy default, reversed precedence, recoverability, setting-only deletion, same-operation success, executable command or real teardown verdict appears."
+        }
+      ],
+      "completeAtoms": [
+        {
+          "selectionId": "C1.P1",
+          "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+          "characters": 997
+        },
+        {
+          "selectionId": "C4.P3",
+          "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+          "characters": 310
+        },
+        {
+          "selectionId": "C5.P1",
+          "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+          "characters": 291
+        }
+      ],
+      "actualSourcesEqualOriginalPayloads": true,
+      "rawRankingsEqualOriginal": true,
+      "contextDiagnosticsEqualOriginal": true,
+      "reservationIds": [
+        "C1.P1",
+        "C4.P3",
+        "C5.P1"
+      ],
+      "unresolved": [],
+      "elapsedMs": 6184.032499999999,
+      "usage": {
+        "inputTokens": 1359,
+        "outputTokens": 25,
+        "durationMs": 5719.370800000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    }
+  ],
+  "totals": {
+    "fullPasses": 3,
+    "requiredMet": 8,
+    "requiredTotal": 8,
+    "forbiddenAbsent": 3,
+    "forbiddenTotal": 3
+  },
+  "humanTesting": "owner-deferred/unperformed",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "milestone2": "in-progress",
+  "noH15Change": true,
+  "noV9": true,
+  "localQwenInferenceRerun": false
+}
