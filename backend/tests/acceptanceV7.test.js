@@ -39,7 +39,8 @@ async function temporary(callback) {
 }
 
 test('v7 binds the published shared correction, changed selection/command/observation and unchanged context', () => {
-  assert.deepEqual(acceptanceProtocolIdentity(SET_ID), V7_PROTOCOLS);
+  assert.deepEqual(acceptanceProtocolIdentity(SET_ID, V7_PROTOCOLS), V7_PROTOCOLS);
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen .*protocol/, 'Historical v7 must reject current candidate drift');
   for (const field of Object.keys(V7_PROTOCOLS)) assert.throws(() => acceptanceProtocolIdentity(SET_ID,
     { ...V7_PROTOCOLS, [field]: 'drift' }), /frozen .*protocol/);
   assert.deepEqual(validateAcceptanceSpec(fixture(), options), { cases: 18, criteria: 54 });

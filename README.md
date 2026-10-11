@@ -408,3 +408,25 @@ informed by v7 makes it development regressions and needs a different frozen set
 Human reviewers/participants remain zero; Milestone 2 remains in progress.
 Independent human acceptance and real-user testing are pending. Server-only
 credentials and literal bytes remain preserved; Docker, CI and deployment are later.
+
+
+## Verified v7 development correction — 2026-10-11
+
+The authorized G03/G17 correction uses source-selections-1.4.0 and
+observation-request-1.3.0. Read [the correction contract](docs/v7-quality-gap-correction-2026-10-11.md)
+before changing catalog coverage or clause routing. Positive bounded field catalogs
+reserve only complete uniquely owned retrieved atoms; quoted/excluded/ordinary
+mentions do not widen bare coverage. Missing/ambiguous context, model abstention,
+whole warnings/code, six blocks and strict status-only selection remain. One
+clause-head Independently marker and lexical-token period handling preserve local
+negation, documentation controls and unavailable whole-task observation abstention
+after readiness/provider checks, before every downstream operation. Shared
+document-target grammar/context 1.1, command 1.2, prompts 3.3/3.1, models, corpus,
+raw rankings, caps, frontend and review rules remain unchanged. Local Qwen inference
+was not rerun. Validation, 253 tests and build pass. Final known development source
+review: two passes, four required met/two forbidden absent; both captures preserved.
+Original v7 stays 16 passes/one partial/one failure; all locks/evidence stay literal
+and historical verifiers must reject candidate drift. Aliases remain v7; plain CLI
+retains v1. No v8 preparation/freeze/probe/capture is part of this task. Human
+reviewers/participants remain zero; independent human acceptance pending and
+Milestone 2 in progress. Docker, CI and deployment remain later work.

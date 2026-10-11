@@ -1,4 +1,4 @@
-export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.2.0';
+export const OBSERVATION_REQUEST_PROTOCOL = 'observation-request-1.3.0';
 
 const reason = 'This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.';
 
@@ -18,10 +18,10 @@ const negativeNounPrefix = /\b(?:not|no|without|rather\s+than|instead\s+of)\s+(?
 const listContinuation = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+)(?:(?:an?|the|any)\s+)?$/i;
 const stateQuery = /^(?:what|which)\s+(?:is|are)\b[\s\S]*\b(?:state|status|settings|configuration|result|outcome|access|privacy|permissions?)\b/i;
 
-// Recognize only the clause-head alternative marker followed by a supported
+// Recognize one clause-head alternative/independent marker followed by a supported
 // verification verb. Keep negation/procedural heads intact; arbitrary prose and
 // 'instead of' are not rewritten as requests.
-const alternativeRequestPrefix = /^instead(?:,\s*|\s+)(?=(?:please\s+)?(?:(?:do\s+not|don't|don’t|never)\s+)?(?:verify|confirm|check|determine|establish|prove|assess|infer|predict)\b)/i;
+const alternativeRequestPrefix = /^(?:instead|independently)(?:,\s*|\s+)(?=(?:please\s+)?(?:(?:do\s+not|don't|don’t|never)\s+)?(?:verify|confirm|check|determine|establish|prove|assess|infer|predict)\b)/i;
 
 function requestsActualNoun(clause) {
   let previous;
@@ -44,13 +44,21 @@ function requestClauses(question) {
   }
   // Split only coordinated requests, not lists of absent input. A negative
   // request never cancels an independent positive request in another clause.
-  return text.split(/[.;!?\n]|(?:,\s*)?\b(?:but|and\s+then|then|and)\s+(?=(?:please\s+)?(?:is|are|does|do|can|will|has|have|did|was|were|what|which|verify|confirm|check|determine|report|give|show|tell|establish|prove|assess|infer|predict)\b)/i)
+  // A period within a lexical token (filename, dotted identifier or version)
+  // is not a sentence boundary. Sentence-final periods still split requests.
+  return text.split(/[;!?\n]|(?<![A-Za-z0-9_])\.|\.(?![A-Za-z0-9_])|(?:,\s*)?\b(?:but|and\s+then|then|and)\s+(?=(?:please\s+)?(?:is|are|does|do|can|will|has|have|did|was|were|what|which|verify|confirm|check|determine|report|give|show|tell|establish|prove|assess|infer|predict)\b)/i)
     .map(clause => clause.trim()).filter(Boolean);
 }
 
 export function observationRequestReason(question) {
   if (!resourceContext.test(question)) return null;
+  let ownedAntecedent = false;
   for (let clause of requestClauses(question)) {
+    const directAsset = ownedAsset.test(clause) || namedAsset.test(clause);
+    // Only a preceding explicit owned/named asset supports these bare pronouns
+    // or possessive filenames. Generic source examples do not create ownership.
+    const referencedAsset = ownedAntecedent && /\b(?:it|they|its\s+(?:(?:newly|recently)\s+)?(?:uploaded\s+)?[a-z0-9_-]+(?:\.[a-z0-9_-]+)+)\b/i.test(clause);
+    ownedAntecedent ||= directAsset;
     clause = clause.replace(alternativeRequestPrefix, '');
     if (negativeRequest.test(clause)) continue;
     if (conditionExplanation.test(clause)) {
@@ -61,7 +69,7 @@ export function observationRequestReason(question) {
       if (!verification) continue;
       clause = `confirm whether ${verification[1]}`;
     }
-    const asset = ownedAsset.test(clause) || namedAsset.test(clause);
+    const asset = directAsset || referencedAsset;
     if (imperative.test(clause) && (requestsActualNoun(clause)
       || (confirmation.test(clause) && asset && (statePredicate.test(clause) || permissionPredicate.test(clause) || outcomePredicate.test(clause))))) return reason;
     const requestedState = /^(?:is|are|was|were)\b/i.test(clause) && statePredicate.test(clause);

@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-11T05:38:24.968Z",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "keyPresent": true,
+  "requests": [
+    {
+      "endpoint": "models",
+      "httpStatus": 200,
+      "elapsedMs": 971.1523
+    },
+    {
+      "endpoint": "responses",
+      "httpStatus": 200,
+      "elapsedMs": 3245.5854
+    }
+  ],
+  "generationVerified": true,
+  "modelVisible": true,
+  "usage": {
+    "input_tokens": 74,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 86
+  }
+}

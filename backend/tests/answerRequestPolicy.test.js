@@ -311,3 +311,55 @@ test('fully reserved F04 still requires a model answerability decision and relea
   assert.equal(rejected.status, 'abstained'); assert.deepEqual(rejected.blocks, []);
   assert.equal(calls.generations, 2, 'Server coverage cannot promote a model abstention');
 });
+
+const originalV7 = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v7-results-agent-review-2026-10-10-1.json'), 'utf8'));
+const g17 = originalV7.cases.find(entry => entry.id.startsWith('G17-'));
+
+test('G17 validates readiness/provider coverage before whole-task abstention with zero downstream operations, even with a primed cache', async t => {
+  const { service, calls } = await fixture(t);
+  await service.answer('Explain ordinary object deletion in S3 versioning using the documentation.');
+  const before = { ...calls };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const events = [];
+    const result = await service.answer(g17.question, { emit: async (event, data) => events.push({ event, data }) });
+    assert.equal(result.status, 'abstained');
+    assert.deepEqual(result.requestPolicy, { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+    assert.deepEqual(result.blocks, []); assert.deepEqual(result.sources, []);
+    assert.equal(result.usage, undefined); assert.equal(result.debug, undefined); assert.equal(result.cache, undefined);
+    assert.deepEqual(events.map(entry => entry.event), ['status', 'done']);
+    assert.deepEqual(calls.order.slice(-4), ['lock', 'context', 'validated', 'release']);
+  }
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], before[name], name);
+  const unsupported = await service.answer('Using AWS provider 6.72.0, ' + g17.question);
+  assert.match(unsupported.reason, /outside the validated corpus coverage/); assert.equal(unsupported.requestPolicy, undefined);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], before[name], name);
+});
+
+test('G17 readiness failure and cancellation retain precedence and release lock/busy state', async t => {
+  const readinessError = { active: true }, controller = new AbortController();
+  const cancellation = { active: false, controller };
+  const { service, calls } = await fixture(t, { readinessError, cancelDuringValidation: cancellation });
+  await assert.rejects(service.answer(g17.question), /not ready/);
+  readinessError.active = false; cancellation.active = true;
+  await assert.rejects(service.answer(g17.question, { signal: controller.signal }), { name: 'AbortError' });
+  assert.equal((await service.answer(g17.question)).requestPolicy.code, 'ACTUAL_OBSERVATIONS_UNAVAILABLE');
+  assert.equal(calls.locked, calls.releases);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});
+
+test('G17 returns only progress and empty terminal SSE, while HTTP profile/runtime injection stays rejected', async t => {
+  const { service, calls } = await fixture(t);
+  const server = createApp(service).listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const url = 'http://127.0.0.1:' + server.address().port + '/api/chat';
+  for (const extra of [{ generationConfigPath: 'arbitrary' }, { retrievalRuntime: {} }, { provider: 'openai' }]) {
+    const invalid = await nativeFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: g17.question, ...extra }) });
+    assert.equal(invalid.status, 400);
+  }
+  const response = await nativeFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: g17.question }) });
+  const events = []; for await (const frame of readSse(response.body)) events.push(frame);
+  assert.deepEqual(events.map(frame => frame.event), ['status', 'done']);
+  assert.deepEqual(events.at(-1).data.requestPolicy, { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' });
+  assert.deepEqual(events.at(-1).data.blocks, []); assert.deepEqual(events.at(-1).data.sources, []);
+  for (const name of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[name], 0, name);
+});

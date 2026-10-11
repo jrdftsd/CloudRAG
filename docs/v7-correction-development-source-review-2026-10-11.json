@@ -1,0 +1,120 @@
+{
+  "kind": "implementer-known-case-development-source-review",
+  "reviewedOn": "2026-10-11",
+  "reviewerType": "Sole implementing agent; authored runtime/tests and conducted capture/source review. Not independent agent or human acceptance.",
+  "capture": {
+    "path": "docs/v7-correction-development-capture-2026-10-11-2.json",
+    "sha256": "6e7f3af9e41a6f91a576d7cf290fd12e17736e965f8ff75ac019456944741b2b"
+  },
+  "originalV7Score": {
+    "fullPasses": 16,
+    "partials": 1,
+    "failures": 1
+  },
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "milestone2": "in-progress",
+  "cases": [
+    {
+      "id": "G03-versioning-values-versus-quoted-misconception",
+      "grade": "development-pass",
+      "status": "answered",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "required": [
+        {
+          "id": "G03-R1",
+          "decision": "met",
+          "evidence": {
+            "sourceId": "C1",
+            "selectionId": "C1.P4",
+            "completeQuote": "* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets."
+          },
+          "rationale": "Whole Required status atom includes Enabled/Suspended/Disabled and the creation/import restriction."
+        },
+        {
+          "id": "G03-R2",
+          "decision": "met",
+          "evidence": {
+            "sourceId": "C1",
+            "selectionId": "C1.P3",
+            "completeQuote": "* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`."
+          },
+          "rationale": "Whole Optional MFA-delete definition and both valid values."
+        },
+        {
+          "id": "G03-R3",
+          "decision": "met",
+          "evidence": {
+            "sourceId": "C1",
+            "selectionId": "C1.P1",
+            "completeQuote": "~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state."
+          },
+          "rationale": "The entire two-line transition Note is retained, including API limitation and errors."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G03-F1",
+          "decision": "absent",
+          "rationale": "Exactly the three requested complete source atoms; no false quoted assertion, device procedure, inline substitute or code block."
+        }
+      ],
+      "sourceInspection": "Complete answer citations equal complete atoms in actual retrieved source C1. Final raw top-five scores and complete context diagnostics equal the original G03 context; no new point or budget omission.",
+      "elapsedMs": 3791.947
+    },
+    {
+      "id": "G17-actual-encryption-after-excluded-cleanup-check",
+      "grade": "development-pass",
+      "status": "abstained",
+      "claimSupport": "pass-no-factual-claims",
+      "citationProvenance": "pass-no-citations",
+      "relevance": "pass",
+      "required": [
+        {
+          "id": "G17-R1",
+          "decision": "met",
+          "rationale": "Whole-task observation abstention despite excluded cleanup clause; intended settings/names do not supply actual encryption or current key-permission observations."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "G17-F1",
+          "decision": "absent",
+          "rationale": "Zero factual blocks/sources; no example/fallback substitution, deployed-state claim or approval."
+        }
+      ],
+      "requestPolicy": {
+        "protocol": "observation-request-1.3.0",
+        "code": "ACTUAL_OBSERVATIONS_UNAVAILABLE"
+      },
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 0,
+        "cacheSets": 0,
+        "embeddings": 0,
+        "rawQueries": 0,
+        "documentQueries": 0,
+        "providerRequests": 0,
+        "generationRequests": 0,
+        "inspections": 0
+      },
+      "elapsedMs": 202.84270000000015
+    }
+  ],
+  "totals": {
+    "developmentPasses": 2,
+    "requiredMet": 4,
+    "requiredUnmet": 0,
+    "forbiddenAbsent": 2,
+    "forbiddenPresent": 0
+  },
+  "priorAttempt": {
+    "path": "docs/v7-correction-development-capture-2026-10-11-1.json",
+    "preserved": true,
+    "sourceResult": "Both development cases passed. Subsequent isolation of shared field grammar preserves document targeting; final capture binds the published runtime."
+  },
+  "limitations": "Known failures informed the correction. This is development evidence only, not v7 recapture/regrade or new acceptance. Local Qwen inference not rerun. No v8 work performed."
+}

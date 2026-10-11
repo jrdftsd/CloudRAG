@@ -1,8 +1,9 @@
 import { requestedProseCoverage } from './proseCoverage.js';
 import { requestedExampleCoverage } from './exampleCoverage.js';
+import { fieldCatalogRequests, requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.3.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.4.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -79,7 +80,13 @@ function coverNamedFields(selected, available, sources, question) {
     // Prefer an explicitly non-deprecated definition if both are in context.
     if (!definitions.has(name) || (definitions.get(name).text.includes('Deprecated') && !choice.text.includes('Deprecated'))) definitions.set(name,choice);
   }
+  const catalog = requestedFieldCatalogCoverage(question, sources, available);
+  // Catalog requests require unique ownership. Do not let the legacy first-name
+  // preference release a substitute for missing/ambiguous catalog atoms.
+  for (const request of fieldCatalogRequests(question)) for (const name of request.names) definitions.delete(name);
+  for (const choice of catalog.required) definitions.set(argumentName(choice), choice);
   const bareFields = requestedBareFields(question, definitions);
+  for (const choice of catalog.required) bareFields.add(argumentName(choice));
   const required = [...definitions].filter(([name]) => {
     const escaped = escapePattern(name);
     return bareFields.has(name) || (name.includes('_') && new RegExp(`\\b${escaped}\\b`,'i').test(question)) || question.includes('`'+name+'`') || new RegExp(`\\b(?:[A-Za-z_]\\w*\\.)+${escaped}\\b`,'i').test(question);
@@ -110,8 +117,9 @@ export function selectionPlan(sources, question = '') {
   const examples = requestedExampleCoverage(question, sources, offered);
   const prose = requestedProseCoverage(question, sources, offered);
   const fields = coverNamedFields([], passageChoices(sources), sources, question);
-  const required = [...new Map([...fields, ...prose.required, ...examples.required].map(choice => [choice.selectionId, choice])).values()];
-  const unresolved = [...examples.unresolved, ...prose.unresolved];
+  const catalog = requestedFieldCatalogCoverage(question, sources, passageChoices(sources));
+  const required = [...new Map([...fields, ...catalog.required, ...prose.required, ...examples.required].map(choice => [choice.selectionId, choice])).values()];
+  const unresolved = [...examples.unresolved, ...prose.unresolved, ...catalog.unresolved];
   const ids = new Set(required.map(choice => choice.selectionId));
   return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId)) };
 }
