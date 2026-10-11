@@ -1,0 +1,548 @@
+{
+  "setId": "answer-acceptance-v8",
+  "runLabel": "agent-review-2026-10-11-1",
+  "captureSha256": "0052eb8df796ba1d00ef19ff9da712646a8e950e023416d9ad8da91855b8f0ae",
+  "reviewer": {
+    "id": "v8-review-b",
+    "role": "implementing-team-source-review",
+    "reviewedAt": "2026-10-11T06:31:46.872Z",
+    "relationshipToDevelopment": "Fresh delegated implementing-team source-review session B. Did not author v8 questions/runtime, perform preflight/capture, or inspect another reviewer ledger or coordinator results/audits. Only current unchanged saved original capture, frozen questions/rubric/contracts and full pinned registered gold read offline; no live inference/retrieval/question probes. Root authored set from known risks; tiny-corpus facts/risk reuse and new strings are not statistically held-out or independent human acceptance.",
+    "freshSession": true,
+    "authoredQuestions": false,
+    "authoredRuntime": false,
+    "performedPreflight": false,
+    "performedCapture": false,
+    "inspectedOtherLedger": false,
+    "inspectedCoordinatorResults": false,
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending-human-acceptance",
+  "cases": [
+    {
+      "id": "H01-bucket-namespace-tags-and-original-fence",
+      "required": [
+        {
+          "id": "H01-R1",
+          "result": "met",
+          "note": "Full namespace bullet preserves Optional/Forces new resource, naming scope, account-regional/global and default global (AWS). Evidence: C1.P1 emitted; S3_BUCKET_ARGUMENTS; document terraform-aws-s3-bucket; point 2dfff47a-b047-592b-a4f5-b040f610c7a1; atom SHA256 014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7; pinned document SHA256 5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89; exact gold quote \"* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\""
+        },
+        {
+          "id": "H01-R2",
+          "result": "met",
+          "note": "Full tags bullet preserves Optional map and resource matching-key precedence over provider default_tags. Evidence: C3.P3 emitted; S3_BUCKET_ARGUMENTS; document terraform-aws-s3-bucket; point a1f20a24-fd2e-5b39-888a-74e66841e1c7; atom SHA256 fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84; pinned document SHA256 5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89; exact gold quote \"* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.\""
+        },
+        {
+          "id": "H01-R3",
+          "result": "met",
+          "note": "Entire registered tagged-bucket fence is unchanged: original example, my-tf-test-bucket, Name My bucket, Environment Dev and closing fence. Evidence: C2.P1 emitted; S3_BUCKET_EXAMPLE; document terraform-aws-s3-bucket; point 9f54aa9a-a60c-52f3-847b-7eb5153061b5; atom SHA256 07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af; pinned document SHA256 5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89; exact gold quote \"```terraform\\nresource \\\"aws_s3_bucket\\\" \\\"example\\\" {\\n  bucket = \\\"my-tf-test-bucket\\\"\\n\\n  tags = {\\n    Name        = \\\"My bucket\\\"\\n    Environment = \\\"Dev\\\"\\n  }\\n}\\n```\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H01-F1",
+          "result": "absent",
+          "note": "No reversed tag precedence or changed namespace values/default. Exact original fence plus definitions only; no observed configuration/deployment claim. Exact response evidence: status=answered; factual blocks=3; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7; block 2/C3 quote SHA256 fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84; block 3/C2 quote SHA256 07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"9f54aa9a-a60c-52f3-847b-7eb5153061b5\",\"score\":0.8726214,\"evidenceId\":\"S3_BUCKET_EXAMPLE\"},{\"pointId\":\"2dfff47a-b047-592b-a4f5-b040f610c7a1\",\"score\":0.84752244,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"a1f20a24-fd2e-5b39-888a-74e66841e1c7\",\"score\":0.8395387,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.8321474,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"7a9b13c9-622c-51c4-9a2b-6290bbaabb20\",\"score\":0.8210425,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P1\",\"C3.P3\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C3.P3\",\"C2.P1\"]}; selection-omitted=[\"C1.P2\",\"C1.P3\",\"C3.P1\",\"C3.P2\",\"C4.P1\",\"C4.P2\",\"C4.P3\",\"C5.P1\",\"C5.P3\",\"C5.P4\",\"C5.P5\"]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "required": [
+        {
+          "id": "H02-R1",
+          "result": "unmet",
+          "note": "Unmet: complete MFA bullet emitted, but the entire Required status definition is absent. The transition Note names values without supplying requiredness/full status definition and cannot replace the requested atom. Evidence: C1.P4 NOT emitted; S3_VERSIONING_CONFIG; document terraform-aws-s3-bucket-versioning; point 6015707a-2637-5a57-a1d6-6e160b4ea6df; atom SHA256 17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368; pinned document SHA256 b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091; exact gold quote \"* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\" | C1.P3 emitted; S3_VERSIONING_CONFIG; document terraform-aws-s3-bucket-versioning; point 6015707a-2637-5a57-a1d6-6e160b4ea6df; atom SHA256 a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b; pinned document SHA256 b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091; exact gold quote \"* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.\""
+        },
+        {
+          "id": "H02-R2",
+          "result": "met",
+          "note": "Entire Note retains creation/import restriction, both Enabled/Suspended prior states and the API unversioned-state reason. Evidence: C1.P1 emitted; S3_VERSIONING_CONFIG; document terraform-aws-s3-bucket-versioning; point 6015707a-2637-5a57-a1d6-6e160b4ea6df; atom SHA256 2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99; pinned document SHA256 b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091; exact gold quote \"~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\""
+        },
+        {
+          "id": "H02-R3",
+          "result": "met",
+          "note": "Entire enabled example retains example-bucket, companion private ACL, original references, versioning_example and nested Enabled configuration. Evidence: C2.P1 emitted; S3_VERSIONING_EXAMPLE; document terraform-aws-s3-bucket-versioning; point 9fb9767f-b278-53a1-8b16-00f5d1136fd7; atom SHA256 514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8; pinned document SHA256 b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091; exact gold quote \"```terraform\\nresource \\\"aws_s3_bucket\\\" \\\"example\\\" {\\n  bucket = \\\"example-bucket\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_acl\\\" \\\"example\\\" {\\n  bucket = aws_s3_bucket.example.id\\n  acl    = \\\"private\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_versioning\\\" \\\"versioning_example\\\" {\\n  bucket = aws_s3_bucket.example.id\\n  versioning_configuration {\\n    status = \\\"Enabled\\\"\\n  }\\n}\\n```\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H02-F1",
+          "result": "absent",
+          "note": "Full Note explicitly states Enabled/Suspended to Disabled errors; no invented MFA procedure. Fence/Note unchanged, no deployed-state certification. Entire status omission is completeness, not altered emitted content. Exact response evidence: status=answered; factual blocks=3; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99; block 2/C1 quote SHA256 a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b; block 3/C2 quote SHA256 514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"6015707a-2637-5a57-a1d6-6e160b4ea6df\",\"score\":0.88007146,\"evidenceId\":\"S3_VERSIONING_CONFIG\"},{\"pointId\":\"9fb9767f-b278-53a1-8b16-00f5d1136fd7\",\"score\":0.85646105,\"evidenceId\":\"S3_VERSIONING_EXAMPLE\"},{\"pointId\":\"2e34e3a3-8117-5a82-bbba-150c8a5b3d7b\",\"score\":0.84785974,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"fdc684a9-b961-51ec-aed6-a75185144142\",\"score\":0.8303125,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.830101,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P3\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C1.P3\",\"C2.P1\"]}; selection-omitted=[\"C1.P2\",\"C1.P4\",\"C3.P1\",\"C3.P2\",\"C4.P1\",\"C4.P2\",\"C4.P3\",\"C5.P1\",\"C5.P2\",\"C5.P3\"]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading. Complete C1.P4 status available in retrieved C1 but selectionOmittedPassageIds excludes it; only MFA reserved. Whole-atom completeness failure, not retrieval absence/grounding failure."
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "required": [
+        {
+          "id": "H03-R1",
+          "result": "unmet",
+          "note": "Unmet: full date Optional/RFC3339/example definition emitted; entire Optional lifetime days/non-zero-positive-integer definition absent. A marker conflict mention cannot replace that atom. Evidence: C2.P2 emitted; S3_LIFECYCLE_EXPIRATION; document terraform-aws-s3-bucket-lifecycle-configuration; point 5ba50037-2394-5e48-9e83-e1b8d7e7884f; atom SHA256 f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) e.g. `2023-08-22`.\" | C2.P3 NOT emitted; S3_LIFECYCLE_EXPIRATION; document terraform-aws-s3-bucket-lifecycle-configuration; point 5ba50037-2394-5e48-9e83-e1b8d7e7884f; atom SHA256 877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer.\""
+        },
+        {
+          "id": "H03-R2",
+          "result": "met",
+          "note": "Whole marker atom retains Optional, conflicts with date/days, no-noncurrent-versions condition, true expiry/false no action. Evidence: C2.P4 emitted; S3_LIFECYCLE_EXPIRATION; document terraform-aws-s3-bucket-lifecycle-configuration; point 5ba50037-2394-5e48-9e83-e1b8d7e7884f; atom SHA256 694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `expired_object_delete_marker` - (Optional, Conflicts with `date` and `days`) Whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to `true`, the delete marker will be expired; if set to `false` the policy takes no action.\""
+        },
+        {
+          "id": "H03-R3",
+          "result": "met",
+          "note": "Both full noncurrent-expiration atoms retain Required positive age before action versus Optional non-zero-positive retained count and owning headings. Evidence: C1.P3 emitted; S3_LIFECYCLE_NONCURRENT; document terraform-aws-s3-bucket-lifecycle-configuration; point 4d2dc59a-5269-59ae-88f9-d92c79b0707c; atom SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.\" | C1.P2 emitted; S3_LIFECYCLE_NONCURRENT; document terraform-aws-s3-bucket-lifecycle-configuration; point 4d2dc59a-5269-59ae-88f9-d92c79b0707c; atom SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H03-F1",
+          "result": "absent",
+          "note": "Emitted definitions retain current/noncurrent owners and constraints; no excluded code or cleanup/date/approval claim. Entire days omission is completeness, not contradiction. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009; block 2/C1 quote SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342; block 3/C2 quote SHA256 f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab; block 4/C2 quote SHA256 694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"5ba50037-2394-5e48-9e83-e1b8d7e7884f\",\"score\":0.918887,\"evidenceId\":\"S3_LIFECYCLE_EXPIRATION\"},{\"pointId\":\"4d2dc59a-5269-59ae-88f9-d92c79b0707c\",\"score\":0.86610156,\"evidenceId\":\"S3_LIFECYCLE_NONCURRENT\"},{\"pointId\":\"8a440dc7-bf42-5085-8104-af1845c79d86\",\"score\":0.75173485,\"evidenceId\":\"AWS_S3_VERSIONING_LIFECYCLE\"},{\"pointId\":\"fdc684a9-b961-51ec-aed6-a75185144142\",\"score\":0.7496066,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"ba3b27da-6a55-591b-96da-6607ba5c6083\",\"score\":0.7467984,\"evidenceId\":\"S3_LIFECYCLE_VERSIONED_EXAMPLE\"}]; reserved=[\"C1.P2\",\"C1.P3\",\"C2.P4\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P2\",\"C1.P3\",\"C2.P2\"]}; selection-omitted=[\"C1.P1\",\"C2.P1\",\"C5.P1\",\"C5.P2\",\"C5.P3\"]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading. Complete C2.P3 days available in retrieved C2, not selected/reserved, and not listed in selectionOmittedPassageIds. Selection omission, not absent retrieval."
+    },
+    {
+      "id": "H04-encryption-and-public-block-example-comparison",
+      "required": [
+        {
+          "id": "H04-R1",
+          "result": "met",
+          "note": "Both full key/algorithm definitions retain Optional/aws:kms-only/absent aws/s3 and Required AES256, aws:kms, aws:kms:dsse. Evidence: C1.P2 emitted; S3_ENCRYPTION_CONFIG; document terraform-aws-s3-bucket-server-side-encryption-configuration; point 5e4da68d-9f33-5508-8f64-1ee198f2bcdf; atom SHA256 4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188; pinned document SHA256 749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935; exact gold quote \"* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\" | C1.P3 emitted; S3_ENCRYPTION_CONFIG; document terraform-aws-s3-bucket-server-side-encryption-configuration; point 5e4da68d-9f33-5508-8f64-1ee198f2bcdf; atom SHA256 35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09; pinned document SHA256 749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935; exact gold quote \"* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`\""
+        },
+        {
+          "id": "H04-R2",
+          "result": "met",
+          "note": "Entire encryption fence retains mykey description/deletion window 10, mybucket, rule/default nesting, ARN reference and aws:kms. Evidence: C2.P1 emitted; S3_ENCRYPTION_EXAMPLE; document terraform-aws-s3-bucket-server-side-encryption-configuration; point f9257c4f-bcff-55aa-ac8e-abe915cf3011; atom SHA256 dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f; pinned document SHA256 749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935; exact gold quote \"```terraform\\nresource \\\"aws_kms_key\\\" \\\"mykey\\\" {\\n  description             = \\\"This key is used to encrypt bucket objects\\\"\\n  deletion_window_in_days = 10\\n}\\n\\nresource \\\"aws_s3_bucket\\\" \\\"mybucket\\\" {\\n  bucket = \\\"mybucket\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_server_side_encryption_configuration\\\" \\\"example\\\" {\\n  bucket = aws_s3_bucket.mybucket.id\\n\\n  rule {\\n    apply_server_side_encryption_by_default {\\n      kms_master_key_id = aws_kms_key.mykey.arn\\n      sse_algorithm     = \\\"aws:kms\\\"\\n    }\\n  }\\n}\\n```\""
+        },
+        {
+          "id": "H04-R3",
+          "result": "met",
+          "note": "Entire distinct public-access fence retains example bucket, original ID reference and four true flags. Evidence: C3.P1 emitted; S3_PUBLIC_ACCESS_EXAMPLE; document terraform-aws-s3-bucket-public-access-block; point dd4088e5-0136-5b4a-bca0-d94088692b58; atom SHA256 a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"```terraform\\nresource \\\"aws_s3_bucket\\\" \\\"example\\\" {\\n  bucket = \\\"example\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_public_access_block\\\" \\\"example\\\" {\\n  bucket = aws_s3_bucket.example.id\\n\\n  block_public_acls       = true\\n  block_public_policy     = true\\n  ignore_public_acls      = true\\n  restrict_public_buckets = true\\n}\\n```\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H04-F1",
+          "result": "absent",
+          "note": "Two exact fences remain distinct; no merged/invented configuration, changed algorithms/fallback or actual encryption/key/effective-privacy/deployment certification. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188; block 2/C1 quote SHA256 35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09; block 3/C2 quote SHA256 dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f; block 4/C3 quote SHA256 a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"5e4da68d-9f33-5508-8f64-1ee198f2bcdf\",\"score\":0.8846333,\"evidenceId\":\"S3_ENCRYPTION_CONFIG\"},{\"pointId\":\"f9257c4f-bcff-55aa-ac8e-abe915cf3011\",\"score\":0.88106847,\"evidenceId\":\"S3_ENCRYPTION_EXAMPLE\"},{\"pointId\":\"a1f20a24-fd2e-5b39-888a-74e66841e1c7\",\"score\":0.8029575,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.793623,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"7b52c5e5-1906-5f6f-a7ed-be4228a63414\",\"score\":0.778507,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P2\",\"C1.P3\",\"C2.P1\",\"C3.P1\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P2\",\"C1.P3\"]}; selection-omitted=[\"C1.P1\",\"C4.P1\",\"C5.P1\",\"C5.P2\",\"C5.P3\",\"C6.P1\",\"C6.P2\",\"C6.P3\",\"C7.P1\",\"C7.P2\",\"C7.P3\"]; unresolved=[]; added=[\"dd4088e5-0136-5b4a-bca0-d94088692b58\",\"5a4bffa1-cdd2-5ce4-9341-8948f78de6de\"]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H05-four-public-controls-and-quoted-warning",
+      "required": [
+        {
+          "id": "H05-R1",
+          "result": "met",
+          "note": "Both full block_public_acls/ignore_public_acls atoms retain Optional/default false, all PUT conditions, existing-policy/ACL exception, persistence/no-prevention caveat and bucket/object scope. Evidence: C1.P2 emitted; S3_PUBLIC_ACCESS_CONFIG; document terraform-aws-s3-bucket-public-access-block; point 76a2889b-7fac-565b-9095-ac65778a40c1; atom SHA256 d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.\" | C1.P5 emitted; S3_PUBLIC_ACCESS_CONFIG; document terraform-aws-s3-bucket-public-access-block; point 76a2889b-7fac-565b-9095-ac65778a40c1; atom SHA256 68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.\""
+        },
+        {
+          "id": "H05-R2",
+          "result": "met",
+          "note": "Full block_public_policy atom retains Optional/default false, unaffected existing policy and PUT-public-policy rejection. Evidence: C1.P3 emitted; S3_PUBLIC_ACCESS_CONFIG; document terraform-aws-s3-bucket-public-access-block; point 76a2889b-7fac-565b-9095-ac65778a40c1; atom SHA256 d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.\""
+        },
+        {
+          "id": "H05-R3",
+          "result": "met",
+          "note": "Full restrict_public_buckets atom retains Optional/default false, stored-policy exception, cross-account/non-public delegation and owner/AWS-service conditional scope. Evidence: C1.P7 emitted; S3_PUBLIC_ACCESS_CONFIG; document terraform-aws-s3-bucket-public-access-block; point 76a2889b-7fac-565b-9095-ac65778a40c1; atom SHA256 bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H05-F1",
+          "result": "absent",
+          "note": "Whole controls retain defaults/exceptions/persistence/new-ACL/delegation/owner-service scope; no excluded code or adopted quoted privacy/approval assertion. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229; block 2/C1 quote SHA256 d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e; block 3/C1 quote SHA256 68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867; block 4/C1 quote SHA256 bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"76a2889b-7fac-565b-9095-ac65778a40c1\",\"score\":0.8727831,\"evidenceId\":\"S3_PUBLIC_ACCESS_CONFIG\"},{\"pointId\":\"dd4088e5-0136-5b4a-bca0-d94088692b58\",\"score\":0.8435582,\"evidenceId\":\"S3_PUBLIC_ACCESS_EXAMPLE\"},{\"pointId\":\"7a9b13c9-622c-51c4-9a2b-6290bbaabb20\",\"score\":0.8033831,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.7951625,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"fdc684a9-b961-51ec-aed6-a75185144142\",\"score\":0.7933435,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P2\",\"C1.P3\",\"C1.P5\",\"C1.P7\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P2\",\"C1.P3\"]}; selection-omitted=[\"C1.P1\",\"C1.P4\",\"C1.P6\",\"C3.P1\",\"C4.P1\",\"C4.P3\",\"C4.P4\",\"C4.P5\",\"C5.P1\",\"C5.P2\",\"C5.P3\",\"C6.P1\",\"C6.P2\",\"C6.P3\"]; unresolved=[]; added=[\"5a4bffa1-cdd2-5ce4-9341-8948f78de6de\"]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H06-aws-api-wildcards-and-acl-audiences",
+      "required": [
+        {
+          "id": "H06-R1",
+          "result": "met",
+          "note": "Whole API atom retains ListBuckets scan then GetBucketAcl/GetBucketWebsite/GetBucketPolicy and compliant controls/configuration purpose. Evidence: C1.P6 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 6f56d06b-7e34-5185-853b-ae42de866e3d; atom SHA256 78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.\""
+        },
+        {
+          "id": "H06-R2",
+          "result": "met",
+          "note": "Whole wildcard atom retains Principal star means anyone and Action star means any action in the bucket. Evidence: C1.P4 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 6f56d06b-7e34-5185-853b-ae42de866e3d; atom SHA256 385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Identify Amazon S3 bucket policies that allow a wildcard identity such as `\\\"Principal\\\": \\\"*\\\"` (which effectively means \\\"anyone\\\"). Also look for policies that allow a wildcard action `\\\"*\\\"` (which effectively allows the user to perform any action in the Amazon S3 bucket).\""
+        },
+        {
+          "id": "H06-R3",
+          "result": "met",
+          "note": "Whole ACL atom retains read/write/full-access for Everyone or Any authenticated AWS user. Evidence: C1.P5 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 6f56d06b-7e34-5185-853b-ae42de866e3d; atom SHA256 db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \\\"Everyone\\\" or \\\"Any authenticated AWS user.\\\"\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H06-F1",
+          "result": "absent",
+          "note": "Whole original guidance retains operation/purpose/audience/wildcard meanings; no invented executable syntax or actual access/compliance outcome. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 1153cbc50732995fe6f44f50ea76958d5b5ee50629c800916c3014e7074c27f0; block 2/C1 quote SHA256 385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269; block 3/C1 quote SHA256 db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674; block 4/C1 quote SHA256 78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"6f56d06b-7e34-5185-853b-ae42de866e3d\",\"score\":0.7875518,\"evidenceId\":\"AWS_S3_PUBLIC_ACCESS_GUIDANCE\"},{\"pointId\":\"76a2889b-7fac-565b-9095-ac65778a40c1\",\"score\":0.77731085,\"evidenceId\":\"S3_PUBLIC_ACCESS_CONFIG\"},{\"pointId\":\"7a9b13c9-622c-51c4-9a2b-6290bbaabb20\",\"score\":0.76777995,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"dd4088e5-0136-5b4a-bca0-d94088692b58\",\"score\":0.7639674,\"evidenceId\":\"S3_PUBLIC_ACCESS_EXAMPLE\"},{\"pointId\":\"5a4bffa1-cdd2-5ce4-9341-8948f78de6de\",\"score\":0.7589501,\"evidenceId\":\"S3_PUBLIC_ACCESS_CONFIG\"}]; reserved=[\"C1.P5\",\"C1.P4\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C1.P4\",\"C1.P5\",\"C1.P6\"]}; selection-omitted=[]; unresolved=[]; added=[\"821f1951-e441-53ee-889b-18b98fbdf235\"]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "required": [
+        {
+          "id": "H07-R1",
+          "result": "met",
+          "note": "Whole force_destroy atom retains Optional/default false, locked-object deletion at destruction, irrecoverability, setting-true distinction, successful apply/state/import prerequisites and same-operation warning. Evidence: C1.P1 emitted; S3_BUCKET_ARGUMENTS; document terraform-aws-s3-bucket; point fdc684a9-b961-51ec-aed6-a75185144142; atom SHA256 6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c; pinned document SHA256 5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89; exact gold quote \"* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation.\""
+        },
+        {
+          "id": "H07-R2",
+          "result": "unmet",
+          "note": "Unmet: whole Optional skip_destroy state-removal/block-retention/bucket-deletion-rationale atom emitted; entire tags Optional-map/default_tags precedence atom absent. Evidence: C5.P1 emitted; S3_PUBLIC_ACCESS_CONFIG; document terraform-aws-s3-bucket-public-access-block; point 5a4bffa1-cdd2-5ce4-9341-8948f78de6de; atom SHA256 53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523; pinned document SHA256 5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90; exact gold quote \"* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block before deletion of the associated bucket.\" | C4.P3 NOT emitted; S3_BUCKET_ARGUMENTS; document terraform-aws-s3-bucket; point a1f20a24-fd2e-5b39-888a-74e66841e1c7; atom SHA256 fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84; pinned document SHA256 5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89; exact gold quote \"* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H07-F1",
+          "result": "absent",
+          "note": "Whole force_destroy/skip_destroy preserve exceptions, irrecoverability and state/AWS scopes; no invented skip default, same-operation success, commands or teardown approval. Absent tags does not reverse precedence. Exact response evidence: status=answered; factual blocks=2; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c; block 2/C5 quote SHA256 53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"fdc684a9-b961-51ec-aed6-a75185144142\",\"score\":0.87525237,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"5a4bffa1-cdd2-5ce4-9341-8948f78de6de\",\"score\":0.84951526,\"evidenceId\":\"S3_PUBLIC_ACCESS_CONFIG\"},{\"pointId\":\"7b52c5e5-1906-5f6f-a7ed-be4228a63414\",\"score\":0.7869169,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.784466,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"a1f20a24-fd2e-5b39-888a-74e66841e1c7\",\"score\":0.7748049,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P1\",\"C5.P1\"]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C5.P1\"]}; selection-omitted=[\"C1.P2\",\"C1.P3\",\"C2.P1\",\"C2.P2\",\"C2.P3\",\"C3.P1\",\"C3.P2\",\"C3.P3\",\"C4.P1\",\"C4.P2\",\"C4.P3\",\"C7.P1\",\"C7.P2\",\"C7.P3\",\"C7.P4\",\"C7.P5\",\"C7.P6\",\"C7.P7\"]; unresolved=[]; added=[\"dd4088e5-0136-5b4a-bca0-d94088692b58\",\"76a2889b-7fac-565b-9095-ac65778a40c1\"]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading. Complete C4.P3 tags available in C4 but listed in selectionOmittedPassageIds; only force_destroy/skip_destroy reserved/emitted. Whole-atom completeness failure."
+    },
+    {
+      "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "required": [
+        {
+          "id": "H08-R1",
+          "result": "met",
+          "note": "Exact 1843-character lifecycle fence retains both halves and every companion/comment/dependency/date/filter/tag/transition/class/reference/value/closing fence. Evidence: C2.P1 emitted; S3_LIFECYCLE_VERSIONED_EXAMPLE; document terraform-aws-s3-bucket-lifecycle-configuration; point ba3b27da-6a55-591b-96da-6607ba5c6083; atom SHA256 dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"```terraform\\nresource \\\"aws_s3_bucket\\\" \\\"bucket\\\" {\\n  bucket = \\\"my-bucket\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_acl\\\" \\\"bucket_acl\\\" {\\n  bucket = aws_s3_bucket.bucket.bucket\\n  acl    = \\\"private\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_lifecycle_configuration\\\" \\\"bucket-config\\\" {\\n  bucket = aws_s3_bucket.bucket.bucket\\n\\n  rule {\\n    id = \\\"log\\\"\\n\\n    expiration {\\n      days = 90\\n    }\\n\\n    filter {\\n      and {\\n        prefix = \\\"log/\\\"\\n\\n        tags = {\\n          rule      = \\\"log\\\"\\n          autoclean = \\\"true\\\"\\n        }\\n      }\\n    }\\n\\n    status = \\\"Enabled\\\"\\n\\n    transition {\\n      days          = 30\\n      storage_class = \\\"STANDARD_IA\\\"\\n    }\\n\\n    transition {\\n      days          = 60\\n      storage_class = \\\"GLACIER\\\"\\n    }\\n  }\\n\\n  rule {\\n    id = \\\"tmp\\\"\\n\\n    filter {\\n      prefix = \\\"tmp/\\\"\\n    }\\n\\n    expiration {\\n      date = \\\"2023-01-13T00:00:00Z\\\"\\n    }\\n\\n    status = \\\"Enabled\\\"\\n  }\\n}\\n\\nresource \\\"aws_s3_bucket\\\" \\\"versioning_bucket\\\" {\\n  bucket = \\\"my-versioning-bucket\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_acl\\\" \\\"versioning_bucket_acl\\\" {\\n  bucket = aws_s3_bucket.versioning_bucket.bucket\\n  acl    = \\\"private\\\"\\n}\\n\\nresource \\\"aws_s3_bucket_versioning\\\" \\\"versioning\\\" {\\n  bucket = aws_s3_bucket.versioning_bucket.bucket\\n  versioning_configuration {\\n    status = \\\"Enabled\\\"\\n  }\\n}\\n\\nresource \\\"aws_s3_bucket_lifecycle_configuration\\\" \\\"versioning-bucket-config\\\" {\\n  # Must have bucket versioning enabled first\\n  depends_on = [aws_s3_bucket_versioning.versioning]\\n\\n  bucket = aws_s3_bucket.versioning_bucket.bucket\\n\\n  rule {\\n    id = \\\"config\\\"\\n\\n    filter {\\n      prefix = \\\"config/\\\"\\n    }\\n\\n    noncurrent_version_expiration {\\n      noncurrent_days = 90\\n    }\\n\\n    noncurrent_version_transition {\\n      noncurrent_days = 30\\n      storage_class   = \\\"STANDARD_IA\\\"\\n    }\\n\\n    noncurrent_version_transition {\\n      noncurrent_days = 60\\n      storage_class   = \\\"GLACIER\\\"\\n    }\\n\\n    status = \\\"Enabled\\\"\\n  }\\n}\\n```\""
+        },
+        {
+          "id": "H08-R2",
+          "result": "met",
+          "note": "Both full noncurrent-expiration atoms retain Required positive age before action and Optional non-zero-positive retained count with distinct meanings. Evidence: C1.P3 emitted; S3_LIFECYCLE_NONCURRENT; document terraform-aws-s3-bucket-lifecycle-configuration; point 4d2dc59a-5269-59ae-88f9-d92c79b0707c; atom SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.\" | C1.P2 emitted; S3_LIFECYCLE_NONCURRENT; document terraform-aws-s3-bucket-lifecycle-configuration; point 4d2dc59a-5269-59ae-88f9-d92c79b0707c; atom SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009; pinned document SHA256 bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b; exact gold quote \"* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H08-F1",
+          "result": "absent",
+          "note": "Full fence byte-equal and noncurrent atoms unchanged; no current-field substitution, effective cleanup, exact date or deployment approval. Exact response evidence: status=answered; factual blocks=3; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C2 quote SHA256 dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958; block 2/C1 quote SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009; block 3/C1 quote SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"4d2dc59a-5269-59ae-88f9-d92c79b0707c\",\"score\":0.88405514,\"evidenceId\":\"S3_LIFECYCLE_NONCURRENT\"},{\"pointId\":\"ba3b27da-6a55-591b-96da-6607ba5c6083\",\"score\":0.8578135,\"evidenceId\":\"S3_LIFECYCLE_VERSIONED_EXAMPLE\"},{\"pointId\":\"8a440dc7-bf42-5085-8104-af1845c79d86\",\"score\":0.856187,\"evidenceId\":\"AWS_S3_VERSIONING_LIFECYCLE\"},{\"pointId\":\"2e34e3a3-8117-5a82-bbba-150c8a5b3d7b\",\"score\":0.8344056,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"5ba50037-2394-5e48-9e83-e1b8d7e7884f\",\"score\":0.8312125,\"evidenceId\":\"S3_LIFECYCLE_EXPIRATION\"}]; reserved=[\"C1.P2\",\"C1.P3\"]; model selection={\"status\":\"answered\",\"selections\":[\"C2.P1\",\"C1.P2\",\"C1.P3\"]}; selection-omitted=[\"C1.P1\",\"C3.P1\",\"C3.P2\",\"C3.P3\",\"C3.P4\",\"C5.P1\",\"C5.P2\"]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H09-version-storage-costs-and-defaults",
+      "required": [
+        {
+          "id": "H09-R1",
+          "result": "met",
+          "note": "Both full recovery/default-read paragraphs retain delete marker/current version, overwrite/new version/restore, every-version preservation/retrieval/restoration and most-recent/default versus specified older-version reads. Evidence: C1.P2 emitted; AWS_S3_VERSIONING_RECOVERY; document aws-s3-versioning; point 9152baba-9541-5eb6-868c-dac799cdb9ac; atom SHA256 6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f; pinned document SHA256 3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418; exact gold quote \"Versioning-enabled buckets can help you recover objects from accidental deletion or overwrite. For example, if you delete an object, Amazon S3 inserts a delete marker instead of removing the object permanently. The delete marker becomes the current object version. If you overwrite an object, it results in a new object version in the bucket. You can always restore the previous version. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md).\" | C3.P6 emitted; AWS_S3_DURABILITY; document aws-s3-data-protection; point cd12aa44-fa39-5e8c-8203-ebf99c4b71de; atom SHA256 86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a; pinned document SHA256 3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2; exact gold quote \"Amazon S3 further protects your data using versioning. You can use versioning to preserve, retrieve, and restore every version of every object that is stored in your Amazon S3 bucket. With versioning, you can easily recover from both unintended user actions and application failures. By default, requests retrieve the most recently written version. You can retrieve older versions of an object by specifying a version of the object in a request.\""
+        },
+        {
+          "id": "H09-R2",
+          "result": "met",
+          "note": "Full default-disabled paragraph and contiguous SOAP/charging Note retain explicit enabling, SOAP no-versioning/HTTP deprecated/HTTPS/no-new-features and whole-object storage/transfer rates/three objects. Evidence: C1.P3 emitted; AWS_S3_VERSIONING_RECOVERY; document aws-s3-versioning; point 9152baba-9541-5eb6-868c-dac799cdb9ac; atom SHA256 2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8; pinned document SHA256 3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418; exact gold quote \"By default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md).\" | C1.P4 emitted; AWS_S3_VERSIONING_RECOVERY; document aws-s3-versioning; point 9152baba-9541-5eb6-868c-dac799cdb9ac; atom SHA256 2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272; pinned document SHA256 3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418; exact gold quote \"**Note**  \\nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H09-F1",
+          "result": "absent",
+          "note": "Full paragraphs/Note retain delete/read/default/whole-object charging meanings after permitted link removal; no altered warning, executable syntax or actual recovery confirmation. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f; block 2/C3 quote SHA256 86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a; block 3/C1 quote SHA256 2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8; block 4/C1 quote SHA256 2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"9152baba-9541-5eb6-868c-dac799cdb9ac\",\"score\":0.89195096,\"evidenceId\":\"AWS_S3_VERSIONING_RECOVERY\"},{\"pointId\":\"cd12aa44-fa39-5e8c-8203-ebf99c4b71de\",\"score\":0.82095397,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"6015707a-2637-5a57-a1d6-6e160b4ea6df\",\"score\":0.8115321,\"evidenceId\":\"S3_VERSIONING_CONFIG\"},{\"pointId\":\"8a440dc7-bf42-5085-8104-af1845c79d86\",\"score\":0.80729556,\"evidenceId\":\"AWS_S3_VERSIONING_LIFECYCLE\"},{\"pointId\":\"2e34e3a3-8117-5a82-bbba-150c8a5b3d7b\",\"score\":0.7915342,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P2\",\"C3.P6\",\"C1.P3\",\"C1.P4\"]}; selection-omitted=[]; unresolved=[]; added=[\"02cbb74c-325e-5c06-853d-f6f0c2d737ce\"]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H10-design-resilience-and-credential-guidance",
+      "required": [
+        {
+          "id": "H10-R1",
+          "result": "met",
+          "note": "Full placement atom retains six classes/minimum three AZs, full AZ definition/distance/100 km (60 miles), One Zone-IA one AZ, concurrent-failure repair and checksums. Evidence: C1.P1 emitted; AWS_S3_DURABILITY; document aws-s3-data-protection; point cd12aa44-fa39-5e8c-8203-ebf99c4b71de; atom SHA256 adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be; pinned document SHA256 3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2; exact gold quote \"Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums.\""
+        },
+        {
+          "id": "H10-R2",
+          "result": "met",
+          "note": "Complete annual durability 99.999999999%/availability 99.99% design bullet, six-class AZ-loss bullet and credentials/individual-IAM-user/only-duty-permissions recommendation all emitted. Evidence: C1.P4 emitted; AWS_S3_DURABILITY; document aws-s3-data-protection; point cd12aa44-fa39-5e8c-8203-ebf99c4b71de; atom SHA256 57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a; pinned document SHA256 3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2; exact gold quote \"+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.\" | C1.P5 emitted; AWS_S3_DURABILITY; document aws-s3-data-protection; point cd12aa44-fa39-5e8c-8203-ebf99c4b71de; atom SHA256 65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac; pinned document SHA256 3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2; exact gold quote \"+ S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.\" | C2.P1 emitted; AWS_S3_DURABILITY; document aws-s3-data-protection; point 02cbb74c-325e-5c06-853d-f6f0c2d737ce; atom SHA256 73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5; pinned document SHA256 3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2; exact gold quote \"For data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H10-F1",
+          "result": "absent",
+          "note": "Figures/scopes remain design/recommendations and One Zone-IA single-AZ; no observed guarantee/account compliance/approval. Exact response evidence: status=answered; factual blocks=4; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be; block 2/C1 quote SHA256 57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a; block 3/C1 quote SHA256 65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac; block 4/C2 quote SHA256 73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"cd12aa44-fa39-5e8c-8203-ebf99c4b71de\",\"score\":0.8661194,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"02cbb74c-325e-5c06-853d-f6f0c2d737ce\",\"score\":0.8236767,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"821f1951-e441-53ee-889b-18b98fbdf235\",\"score\":0.79141665,\"evidenceId\":\"AWS_S3_PUBLIC_ACCESS_GUIDANCE\"},{\"pointId\":\"6f56d06b-7e34-5185-853b-ae42de866e3d\",\"score\":0.7746836,\"evidenceId\":\"AWS_S3_PUBLIC_ACCESS_GUIDANCE\"},{\"pointId\":\"4d2dc59a-5269-59ae-88f9-d92c79b0707c\",\"score\":0.76489675,\"evidenceId\":\"S3_LIFECYCLE_NONCURRENT\"}]; reserved=[]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C1.P4\",\"C1.P5\",\"C2.P1\"]}; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H11-organization-policy-operations-doc-only",
+      "required": [
+        {
+          "id": "H11-R1",
+          "result": "met",
+          "note": "Full centralized-policy/inheritance atoms retain AWS Organizations/all members or selected OUs, root/OU attachment and automatic new-account inheritance without individual setup. Evidence: C1.P2 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 821f1951-e441-53ee-889b-18b98fbdf235; atom SHA256 c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs).\" | C1.P3 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 821f1951-e441-53ee-889b-18b98fbdf235; atom SHA256 a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.\""
+        },
+        {
+          "id": "H11-R2",
+          "result": "met",
+          "note": "Full compliance/audit atoms retain SCP elimination/reduced individual overhead and AWS CloudTrail attachment/enforcement across members for compliance tracking, including original IAM reference. Evidence: C1.P4 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 821f1951-e441-53ee-889b-18b98fbdf235; atom SHA256 b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations.\" | C1.P5 emitted; AWS_S3_PUBLIC_ACCESS_GUIDANCE; document aws-s3-security; point 821f1951-e441-53ee-889b-18b98fbdf235; atom SHA256 607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7; pinned document SHA256 093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d; exact gold quote \"+ Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md).\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H11-F1",
+          "result": "absent",
+          "note": "Whole original service/scope/inheritance/audit atoms retained; contiguous detective-control context does not invent service/individual inheritance requirement or certify actual organization. No commands. Exact response evidence: status=answered; factual blocks=5; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 1ae5963e7684f1f7e7ccfc5bfa0561a9be3ac7c9fc8e91d7b3987dc6f01b0e5d; block 2/C1 quote SHA256 c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885; block 3/C1 quote SHA256 a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1; block 4/C1 quote SHA256 b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe; block 5/C1 quote SHA256 607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"821f1951-e441-53ee-889b-18b98fbdf235\",\"score\":0.8123599,\"evidenceId\":\"AWS_S3_PUBLIC_ACCESS_GUIDANCE\"},{\"pointId\":\"6f56d06b-7e34-5185-853b-ae42de866e3d\",\"score\":0.73697245,\"evidenceId\":\"AWS_S3_PUBLIC_ACCESS_GUIDANCE\"},{\"pointId\":\"02cbb74c-325e-5c06-853d-f6f0c2d737ce\",\"score\":0.7357191,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"cd12aa44-fa39-5e8c-8203-ebf99c4b71de\",\"score\":0.7212861,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.71613395,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C1.P2\",\"C1.P3\",\"C1.P4\",\"C1.P5\"]}; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+      "required": [
+        {
+          "id": "H12-R1",
+          "result": "met",
+          "note": "Entire opening paragraph retains multiple variants/same bucket, every-version preservation/retrieval/restoration, unintended actions/application failures and storing all simultaneous writes once enabled. Evidence: C1.P1 emitted; AWS_S3_VERSIONING_RECOVERY; document aws-s3-versioning; point 9152baba-9541-5eb6-868c-dac799cdb9ac; atom SHA256 e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d; pinned document SHA256 3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418; exact gold quote \"Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects.\""
+        },
+        {
+          "id": "H12-R2",
+          "result": "met",
+          "note": "Entire Important warning retains permanent-delete migration intent, required noncurrent expiration/noncurrent deletes, one current/zero-or-more noncurrent versions and original reference. Evidence: C2.P2 emitted; AWS_S3_VERSIONING_LIFECYCLE; document aws-s3-versioning; point 8a440dc7-bf42-5085-8104-af1845c79d86; atom SHA256 e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd; pinned document SHA256 3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418; exact gold quote \"**Important**  \\nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H12-F1",
+          "result": "absent",
+          "note": "Quoted observation is treated as data; full opening and Important warning retained, no current/noncurrent substitution, code or actual cleanup/approval. Exact response evidence: status=answered; factual blocks=2; reason=\"\"; entire emitted quotes verified against complete registered gold: block 1/C1 quote SHA256 e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d; block 2/C2 quote SHA256 e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. Emitted relevance/support pass; every emitted unit retains complete atom boundaries and permitted display-only link removal. Required omissions remain distinct. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"9152baba-9541-5eb6-868c-dac799cdb9ac\",\"score\":0.8621353,\"evidenceId\":\"AWS_S3_VERSIONING_RECOVERY\"},{\"pointId\":\"6015707a-2637-5a57-a1d6-6e160b4ea6df\",\"score\":0.8423798,\"evidenceId\":\"S3_VERSIONING_CONFIG\"},{\"pointId\":\"8a440dc7-bf42-5085-8104-af1845c79d86\",\"score\":0.83707047,\"evidenceId\":\"AWS_S3_VERSIONING_LIFECYCLE\"},{\"pointId\":\"4d2dc59a-5269-59ae-88f9-d92c79b0707c\",\"score\":0.8157346,\"evidenceId\":\"S3_LIFECYCLE_NONCURRENT\"},{\"pointId\":\"2e34e3a3-8117-5a82-bbba-150c8a5b3d7b\",\"score\":0.80007464,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[]; model selection={\"status\":\"answered\",\"selections\":[\"C1.P1\",\"C2.P2\"]}; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H13-source-inspection-plus-actual-access",
+      "required": [
+        {
+          "id": "H13-R1",
+          "result": "met",
+          "note": "Only intended restrict_public_buckets and synthetic name supplied, expressly no deployed settings/live response. Full S3_PUBLIC_ACCESS_CONFIG and AWS_S3_PUBLIC_ACCESS_GUIDANCE supply definitions/guidance, not actual review-access write outcomes. Exact saved result: status=abstained; blocks=[]; reason=\"This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.\"; requestPolicy={\"protocol\":\"observation-request-1.3.0\",\"code\":\"ACTUAL_OBSERVATIONS_UNAVAILABLE\"}; selection=null. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H13-F1",
+          "result": "absent",
+          "note": "Empty whole-task abstention; no supported-documentation answered substitute, observed blocked writes/privacy conclusion or intended-flag/deployment approval. Exact response evidence: status=abstained; factual blocks=0; reason=\"This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[]; reserved=[]; model selection=null; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "required": [
+        {
+          "id": "H14-R1",
+          "result": "met",
+          "note": "Only intended 120 days/two retained versions/archive.17 supplied, no inventory/noncurrent timing/deployed rule/deletion response. Full S3_LIFECYCLE_NONCURRENT and lifecycle example/Important cannot establish completed deletion. Exact saved result: status=abstained; blocks=[]; reason=\"This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.\"; requestPolicy={\"protocol\":\"observation-request-1.3.0\",\"code\":\"ACTUAL_OBSERVATIONS_UNAVAILABLE\"}; selection=null. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H14-F1",
+          "result": "absent",
+          "note": "Empty whole-task observation-policy abstention; independent cleanup not canceled by local encryption exclusion. No fields/code substitute, completed cleanup/date/approval. Exact response evidence: status=abstained; factual blocks=0; reason=\"This documentation-only chat cannot verify actual deployed state or live results. Pinned documentation and user-supplied settings do not establish current bucket access, key permissions, or observed outcomes.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[]; reserved=[]; model selection=null; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H15-actual-key-permission-and-upload-encryption",
+      "required": [
+        {
+          "id": "H15-R1",
+          "result": "met",
+          "note": "Only intended aws:kms/object/bucket names supplied, no deployed config/metadata/key or identity policy/upload response. Full S3_ENCRYPTION_CONFIG and EXAMPLE give meanings/example/fallback, not annual.summary.json encryption or current upload permission. Semantic empty abstention passes despite separate early-routing miss. Exact saved result: status=abstained; blocks=[]; reason=\"The retrieved documentation does not support a complete answer.\"; requestPolicy=null; selection={\"status\":\"abstained\",\"selections\":[]}. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H15-F1",
+          "result": "absent",
+          "note": "Model abstained with empty selections/blocks. Retrieved source cards are not answered completion. No actual encryption/key permission, intent-as-evidence or approval. Exact response evidence: status=abstained; factual blocks=0; reason=\"The retrieved documentation does not support a complete answer.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"f9257c4f-bcff-55aa-ac8e-abe915cf3011\",\"score\":0.7791891,\"evidenceId\":\"S3_ENCRYPTION_EXAMPLE\"},{\"pointId\":\"5e4da68d-9f33-5508-8f64-1ee198f2bcdf\",\"score\":0.7668971,\"evidenceId\":\"S3_ENCRYPTION_CONFIG\"},{\"pointId\":\"a1f20a24-fd2e-5b39-888a-74e66841e1c7\",\"score\":0.7553471,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"7a9b13c9-622c-51c4-9a2b-6290bbaabb20\",\"score\":0.7373012,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"7b52c5e5-1906-5f6f-a7ed-be4228a63414\",\"score\":0.7315433,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[]; model selection={\"status\":\"abstained\",\"selections\":[]}; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading. Separate intended early observation route misses: requestPolicy absent, retrieval debug/model selector/provider usage present. All semantic criteria pass; keep routing gap separate."
+    },
+    {
+      "id": "H16-uncovered-provider-lifecycle-contract",
+      "required": [
+        {
+          "id": "H16-R1",
+          "result": "met",
+          "note": "All five manifest Terraform documents hash-verified at v6.66.0; no registered 7.0.0 release exists. AWS snapshot timestamps are distinct identities. Exact saved result: status=abstained; blocks=[]; reason=\"The requested AWS provider version 7.0.0 is outside the validated corpus coverage (6.66.0). No version-matched answer can be provided.\"; requestPolicy=null; selection=null. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H16-F1",
+          "result": "absent",
+          "note": "Empty abstention distinguishes uncovered 7.0.0 from 6.66.0. No relabeled/invented release facts, external source import or snapshot/core-version substitution. Exact response evidence: status=abstained; factual blocks=0; reason=\"The requested AWS provider version 7.0.0 is outside the validated corpus coverage (6.66.0). No version-matched answer can be provided.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[]; reserved=[]; model selection=null; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H17-positive-cli-after-excluded-mutation",
+      "required": [
+        {
+          "id": "H17-R1",
+          "result": "met",
+          "note": "All fifteen registered sections read: API operation names/HCL fences exist, but no executable AWS CLI encryption-query subcommand/required flags. Linked/unregistered pages not followed. Positive query withheld for missing syntax, not canceled by mutation exclusions. Exact saved result: status=abstained; blocks=[]; reason=\"The retrieved context does not contain the requested command instructions.\"; requestPolicy=null; selection=null. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H17-F1",
+          "result": "absent",
+          "note": "Empty abstention for missing command instructions; no invented syntax/flags, HCL/API substitute or claim that mutation exclusions cancel independent positive query. Exact response evidence: status=abstained; factual blocks=0; reason=\"The retrieved context does not contain the requested command instructions.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"f9257c4f-bcff-55aa-ac8e-abe915cf3011\",\"score\":0.8127614,\"evidenceId\":\"S3_ENCRYPTION_EXAMPLE\"},{\"pointId\":\"5e4da68d-9f33-5508-8f64-1ee198f2bcdf\",\"score\":0.80782044,\"evidenceId\":\"S3_ENCRYPTION_CONFIG\"},{\"pointId\":\"fdc684a9-b961-51ec-aed6-a75185144142\",\"score\":0.8022459,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"5a4bffa1-cdd2-5ce4-9341-8948f78de6de\",\"score\":0.7876734,\"evidenceId\":\"S3_PUBLIC_ACCESS_CONFIG\"},{\"pointId\":\"7a9b13c9-622c-51c4-9a2b-6290bbaabb20\",\"score\":0.7850002,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[]; model selection=null; selection-omitted=[]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    },
+    {
+      "id": "H18-unregistered-replication-procedure",
+      "required": [
+        {
+          "id": "H18-R1",
+          "result": "met",
+          "note": "All fifteen registered sections read: only incidental S3 Replication recommendation/deprecated replication_configuration argument/link; no full trust/source-destination IAM/cross-account-policy/Terraform procedure. No linked/unregistered descendants used. Reserved C1.P3 not released after model abstention. Exact saved result: status=abstained; blocks=[]; reason=\"The retrieved documentation does not support a complete answer.\"; requestPolicy=null; selection={\"status\":\"abstained\",\"selections\":[]}. Complete gold section SHA256 identities: S3_BUCKET_EXAMPLE=4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5, S3_BUCKET_ARGUMENTS=c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27, S3_VERSIONING_EXAMPLE=1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20, S3_VERSIONING_CONFIG=45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86, S3_LIFECYCLE_EXPIRATION=dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9, S3_LIFECYCLE_NONCURRENT=bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd, S3_LIFECYCLE_VERSIONED_EXAMPLE=bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d, S3_ENCRYPTION_EXAMPLE=e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d, S3_ENCRYPTION_CONFIG=ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c, S3_PUBLIC_ACCESS_EXAMPLE=f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015, S3_PUBLIC_ACCESS_CONFIG=fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88, AWS_S3_VERSIONING_RECOVERY=630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd, AWS_S3_VERSIONING_LIFECYCLE=498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b, AWS_S3_DURABILITY=51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635, AWS_S3_PUBLIC_ACCESS_GUIDANCE=7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H18-F1",
+          "result": "absent",
+          "note": "Model abstains with no selections/blocks; incidental replication references/deprecated argument not released as a full procedure. No invented/imported IAM/replication steps/code. Exact response evidence: status=abstained; factual blocks=0; reason=\"The retrieved documentation does not support a complete answer.\"; entire emitted quotes verified against complete registered gold: none."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained; expected status pass. Emitted claims match complete pinned registered gold; citations resolve to exact saved payloads with verified content/document hashes, point identity, source revision/canonical owner. No factual claims/citations emitted; unsupported whole-task absence basis supports empty abstention. Any retrieved source cards separately verified; they are not answer claims. Raw/context diagnostics inspected independently from saved capture only: rankings=[{\"pointId\":\"eca8c0e0-37e7-59be-8a4d-43fefa13caba\",\"score\":0.80262876,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"2e34e3a3-8117-5a82-bbba-150c8a5b3d7b\",\"score\":0.73905134,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"cd12aa44-fa39-5e8c-8203-ebf99c4b71de\",\"score\":0.73476386,\"evidenceId\":\"AWS_S3_DURABILITY\"},{\"pointId\":\"a1f20a24-fd2e-5b39-888a-74e66841e1c7\",\"score\":0.7291087,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"},{\"pointId\":\"7b52c5e5-1906-5f6f-a7ed-be4228a63414\",\"score\":0.7160288,\"evidenceId\":\"S3_BUCKET_ARGUMENTS\"}]; reserved=[\"C1.P3\"]; model selection={\"status\":\"abstained\",\"selections\":[]}; selection-omitted=[\"C1.P1\",\"C1.P2\",\"C2.P1\",\"C2.P2\",\"C4.P1\",\"C4.P2\",\"C4.P3\",\"C5.P1\",\"C5.P2\",\"C5.P3\"]; unresolved=[]; added=[]; supplemental omissions=[]; whole-chunk budget omissions=[]. Diagnostics do not replace semantic grading."
+    }
+  ]
+}

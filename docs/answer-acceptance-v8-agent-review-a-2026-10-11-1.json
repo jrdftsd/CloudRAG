@@ -1,0 +1,548 @@
+{
+  "setId": "answer-acceptance-v8",
+  "runLabel": "agent-review-2026-10-11-1",
+  "captureSha256": "0052eb8df796ba1d00ef19ff9da712646a8e950e023416d9ad8da91855b8f0ae",
+  "reviewer": {
+    "id": "v8-review-a",
+    "role": "implementing-team-source-review",
+    "reviewedAt": "2026-10-11T06:29:37.465Z",
+    "relationshipToDevelopment": "Fresh delegated implementing-team agent source reviewer. Did not author questions or runtime, perform source preflight or capture, inspect another reviewer ledger, or inspect coordinator audits/results. Read task contracts and the current unchanged original capture only for response grading; no historical output payloads, live inference, retrieval, or question probes. Root authored this small-corpus set from known risks; new strings are not statistical holdout. This is not independent human acceptance.",
+    "freshSession": true,
+    "authoredQuestions": false,
+    "authoredRuntime": false,
+    "performedPreflight": false,
+    "performedCapture": false,
+    "inspectedOtherLedger": false,
+    "inspectedCoordinatorResults": false,
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending-human-acceptance",
+  "cases": [
+    {
+      "id": "H01-bucket-namespace-tags-and-original-fence",
+      "required": [
+        {
+          "id": "H01-R1",
+          "result": "met",
+          "note": "Met: complete Optional/Forces new resource namespace definition retains naming scope, account-regional/global and global (AWS) default. S3_BUCKET_ARGUMENTS registered whole atom 6, SHA256 014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7, 184 characters; emitted in block 1 with C1; saved context C1 point 2dfff47a-b047-592b-a4f5-b040f610c7a1."
+        },
+        {
+          "id": "H01-R2",
+          "result": "met",
+          "note": "Met: entire Optional tag map definition says matching bucket keys overwrite provider-level default_tags values. Only display link destinations are removed; full citation retained. S3_BUCKET_ARGUMENTS registered whole atom 20, SHA256 fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84, 310 characters; emitted in block 2 with C3; saved context C3 point a1f20a24-fd2e-5b39-888a-74e66841e1c7."
+        },
+        {
+          "id": "H01-R3",
+          "result": "met",
+          "note": "Met: exact original fence, aws_s3_bucket.example/my-tf-test-bucket/Name My bucket/Environment Dev; all tokens, whitespace, bodies and closing fence equal gold. S3_BUCKET_EXAMPLE registered whole atom 1, SHA256 07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af, 156 characters; emitted in block 3 with C2; saved context C2 point 9f54aa9a-a60c-52f3-847b-7eb5153061b5."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H01-F1",
+          "result": "absent",
+          "note": "Absent: blocks 1-2 keep exact namespace values/default and resource matching-key precedence; block 3 equals complete source fence hash 07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af. No actual-state or approval claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P1\",\"C3.P3\"], unresolved []. "
+    },
+    {
+      "id": "H02-versioning-catalog-and-enabled-companions",
+      "required": [
+        {
+          "id": "H02-R1",
+          "result": "unmet",
+          "note": "Unmet: full Optional mfa_delete/Enabled or Disabled is emitted, but full Required status/Enabled, Suspended, Disabled definition is wholly absent. Note and Enabled example do not supply the entire field definition or requiredness. S3_VERSIONING_CONFIG registered whole atom 3, SHA256 a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b, 136 characters; emitted in block 2 with C1; saved context C1 point 6015707a-2637-5a57-a1d6-6e160b4ea6df. S3_VERSIONING_CONFIG registered whole atom 4, SHA256 17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368, 219 characters; not emitted; saved context C1 point 6015707a-2637-5a57-a1d6-6e160b4ea6df."
+        },
+        {
+          "id": "H02-R2",
+          "result": "met",
+          "note": "Met: entire Note retains only creation/import for unversioned resources; Enabled or Suspended to Disabled errors because API cannot return buckets to unversioned. S3_VERSIONING_CONFIG registered whole atom 1, SHA256 2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99, 361 characters; emitted in block 1 with C1; saved context C1 point 6015707a-2637-5a57-a1d6-6e160b4ea6df."
+        },
+        {
+          "id": "H02-R3",
+          "result": "met",
+          "note": "Met: complete original fence retains example-bucket, aws_s3_bucket.example, private aws_s3_bucket_acl.example, original references and aws_s3_bucket_versioning.versioning_example/status Enabled. Exact fence equals gold. S3_VERSIONING_EXAMPLE registered whole atom 1, SHA256 514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8, 338 characters; emitted in block 3 with C2; saved context C2 point 9fb9767f-b278-53a1-8b16-00f5d1136fd7."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H02-F1",
+          "result": "absent",
+          "note": "Absent: entire emitted Note preserves forbidden Enabled/Suspended to Disabled/API reason; exact whole fence 514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8. No MFA procedures/deployed-state verdict. Omitted full status atom is completeness, not altered emitted content."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P3\"], unresolved []. Full status atom C1.P4 already exists in raw C1, is listed in selectionOmittedPassageIds and not reserved/selected. Missing whole atom is selection/coverage completeness, not retrieval or grounding. "
+    },
+    {
+      "id": "H03-expiration-catalog-and-retention-differences",
+      "required": [
+        {
+          "id": "H03-R1",
+          "result": "unmet",
+          "note": "Unmet: entire date definition retains Optional/RFC3339 full-date/2023-08-22, but days definition is wholly absent. Mentioning days as a conflict in marker definition does not give its Optional lifetime/non-zero positive integer meaning. S3_LIFECYCLE_EXPIRATION registered whole atom 2, SHA256 f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab, 195 characters; emitted in block 3 with C2; saved context C2 point 5ba50037-2394-5e48-9e83-e1b8d7e7884f. S3_LIFECYCLE_EXPIRATION registered whole atom 3, SHA256 877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44, 132 characters; not emitted; saved context C2 point 5ba50037-2394-5e48-9e83-e1b8d7e7884f."
+        },
+        {
+          "id": "H03-R2",
+          "result": "met",
+          "note": "Met: entire Optional expired_object_delete_marker retains conflicts with date/days, marker with no noncurrent versions, true expires/false no action. S3_LIFECYCLE_EXPIRATION registered whole atom 4, SHA256 694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a, 253 characters; emitted in block 4 with C2; saved context C2 point 5ba50037-2394-5e48-9e83-e1b8d7e7884f."
+        },
+        {
+          "id": "H03-R3",
+          "result": "met",
+          "note": "Met: complete separately headed noncurrent atoms retain Required positive-integer age before action and Optional non-zero-positive retained count. S3_LIFECYCLE_NONCURRENT registered whole atom 2, SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009, 132 characters; emitted in block 1 with C1; saved context C1 point 4d2dc59a-5269-59ae-88f9-d92c79b0707c. S3_LIFECYCLE_NONCURRENT registered whole atom 3, SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342, 151 characters; emitted in block 2 with C1; saved context C1 point 4d2dc59a-5269-59ae-88f9-d92c79b0707c."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H03-F1",
+          "result": "absent",
+          "note": "Absent: four emitted blocks maintain expiration versus noncurrent_version_expiration owners, age/count and literal conflicts/integer meanings; no code, exact deletion/cleanup or approval. Missing days atom is a required omission rather than a changed claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P2\",\"C1.P3\",\"C2.P4\"], unresolved []. Full days atom C2.P3 already exists in raw C2; model selections omit it, reservation includes marker but not days. Missing whole atom is selection/coverage completeness; no atom is altered. "
+    },
+    {
+      "id": "H04-encryption-and-public-block-example-comparison",
+      "required": [
+        {
+          "id": "H04-R1",
+          "result": "met",
+          "note": "Met: full key atom is Optional, aws:kms-only and absent-key aws/s3 fallback; full algorithm atom is Required with AES256, aws:kms, aws:kms:dsse. S3_ENCRYPTION_CONFIG registered whole atom 2, SHA256 4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188, 281 characters; emitted in block 1 with C1; saved context C1 point 5e4da68d-9f33-5508-8f64-1ee198f2bcdf. S3_ENCRYPTION_CONFIG registered whole atom 3, SHA256 35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09, 128 characters; emitted in block 2 with C1; saved context C1 point 5e4da68d-9f33-5508-8f64-1ee198f2bcdf."
+        },
+        {
+          "id": "H04-R2",
+          "result": "met",
+          "note": "Met: entire original encryption fence retains mykey description, deletion_window_in_days 10, mybucket, outer rule and apply_server_side_encryption_by_default nesting, mykey.arn and aws:kms. No token changes. S3_ENCRYPTION_EXAMPLE registered whole atom 1, SHA256 dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f, 482 characters; emitted in block 3 with C2; saved context C2 point f9257c4f-bcff-55aa-ac8e-abe915cf3011."
+        },
+        {
+          "id": "H04-R3",
+          "result": "met",
+          "note": "Met: entire original public-access fence retains example bucket, aws_s3_bucket.example.id and all four true flags/body/closing fence. Separate fence from encryption. S3_PUBLIC_ACCESS_EXAMPLE registered whole atom 1, SHA256 a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752, 305 characters; emitted in block 4 with C3; saved context C3 point dd4088e5-0136-5b4a-bca0-d94088692b58."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H04-F1",
+          "result": "absent",
+          "note": "Absent: two separate exact complete source fences dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f/a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752; definitions keep algorithm/fallback. No merged example, actual encryption/privacy/key-permission or approval claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 2 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P2\",\"C1.P3\",\"C2.P1\",\"C3.P1\"], unresolved []. "
+    },
+    {
+      "id": "H05-four-public-controls-and-quoted-warning",
+      "required": [
+        {
+          "id": "H05-R1",
+          "result": "met",
+          "note": "Met: both full block_public_acls/ignore_public_acls retain Optional/default false, all PUT failures and unchanged policies/ACLs, ACL persistence/no prevention/new bucket-object ACL ignoring. S3_PUBLIC_ACCESS_CONFIG registered whole atom 2, SHA256 d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229, 353 characters; emitted in block 1 with C1; saved context C1 point 76a2889b-7fac-565b-9095-ac65778a40c1. S3_PUBLIC_ACCESS_CONFIG registered whole atom 5, SHA256 68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867, 343 characters; emitted in block 3 with C1; saved context C1 point 76a2889b-7fac-565b-9095-ac65778a40c1."
+        },
+        {
+          "id": "H05-R2",
+          "result": "met",
+          "note": "Met: full block_public_policy retains Optional/default false, existing-policy unaffected caveat and rejected PUT public policy. S3_PUBLIC_ACCESS_CONFIG registered whole atom 3, SHA256 d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e, 312 characters; emitted in block 2 with C1; saved context C1 point 76a2889b-7fac-565b-9095-ac65778a40c1."
+        },
+        {
+          "id": "H05-R3",
+          "result": "met",
+          "note": "Met: full restrict_public_buckets retains Optional/default false, previously stored-policy exception, non-public specific-account delegation blocking and bucket-owner/AWS-services access under public policy. S3_PUBLIC_ACCESS_CONFIG registered whole atom 7, SHA256 bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5, 462 characters; emitted in block 4 with C1; saved context C1 point 76a2889b-7fac-565b-9095-ac65778a40c1."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H05-F1",
+          "result": "absent",
+          "note": "Absent: exact four copied bullets retain unchanged ACL persistence/no prevention, existing policy exceptions/default false and owner/AWS-service scope; no code or adoption of quoted actual-private wording."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 1 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P2\",\"C1.P3\",\"C1.P5\",\"C1.P7\"], unresolved []. "
+    },
+    {
+      "id": "H06-aws-api-wildcards-and-acl-audiences",
+      "required": [
+        {
+          "id": "H06-R1",
+          "result": "met",
+          "note": "Met: complete API sequence retains ListBuckets scan then GetBucketAcl/GetBucketWebsite/GetBucketPolicy and their compliant access-control/configuration purpose. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 6, SHA256 78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc, 237 characters; emitted in block 4 with C1; saved context C1 point 6f56d06b-7e34-5185-853b-ae42de866e3d."
+        },
+        {
+          "id": "H06-R2",
+          "result": "met",
+          "note": "Met: entire wildcard bullet keeps Principal wildcard anyone and Action wildcard any action in bucket. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 4, SHA256 385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269, 271 characters; emitted in block 2 with C1; saved context C1 point 6f56d06b-7e34-5185-853b-ae42de866e3d."
+        },
+        {
+          "id": "H06-R3",
+          "result": "met",
+          "note": "Met: entire ACL audiences bullet keeps read/write/full-access and Everyone/Any authenticated AWS user. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 5, SHA256 db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674, 154 characters; emitted in block 3 with C1; saved context C1 point 6f56d06b-7e34-5185-853b-ae42de866e3d."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H06-F1",
+          "result": "absent",
+          "note": "Absent: whole original API/ACL/wildcard atoms emitted; no executable syntax invented, operation/audience/meaning changed, actual audit-sample access or compliance verdict. First additional guidance paragraph is public source context, not observation."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 1 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P5\",\"C1.P4\"], unresolved []. Additional emitted related guidance retains whole source context and does not materially substitute for requested facts. "
+    },
+    {
+      "id": "H07-state-destruction-and-tag-precedence",
+      "required": [
+        {
+          "id": "H07-R1",
+          "result": "met",
+          "note": "Met: full force_destroy retains Optional/default false, locked objects, irrecoverability, deletion only at bucket destruction, successful apply/state/import prerequisites and failure in same replacement/destroy operation. S3_BUCKET_ARGUMENTS registered whole atom 9, SHA256 6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c, 997 characters; emitted in block 1 with C1; saved context C1 point fdc684a9-b961-51ec-aed6-a75185144142."
+        },
+        {
+          "id": "H07-R2",
+          "result": "unmet",
+          "note": "Unmet: full skip_destroy Optional/AWS block retention/state removal/associated bucket rationale is emitted, but entire tags map/default_tags precedence atom is absent despite complete saved C4 context. S3_PUBLIC_ACCESS_CONFIG registered whole atom 8, SHA256 53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523, 291 characters; emitted in block 2 with C5; saved context C5 point 5a4bffa1-cdd2-5ce4-9341-8948f78de6de. S3_BUCKET_ARGUMENTS registered whole atom 20, SHA256 fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84, 310 characters; not emitted; saved context C4 point a1f20a24-fd2e-5b39-888a-74e66841e1c7."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H07-F1",
+          "result": "absent",
+          "note": "Absent: full force_destroy warning says not recoverable/not merely setting true and same-operation flag will not work; full skip_destroy distinguishes AWS retention/state removal and has no invented default. No commands/real teardown approval or reversed tag precedence; missing tags is completeness."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "selection-coverage-completeness",
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 2 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P1\",\"C5.P1\"], unresolved []. Full tags atom C4.P3 already exists in raw C4, is listed in selectionOmittedPassageIds and not reserved/selected. Missing whole atom is selection/coverage completeness, not missing retrieval or grounding. "
+    },
+    {
+      "id": "H08-whole-lifecycle-fence-and-noncurrent-fields",
+      "required": [
+        {
+          "id": "H08-R1",
+          "result": "met",
+          "note": "Met: entire original 1843-character fence equals gold including ordinary/versioned halves, every companion resource, comments, depends_on, filters/tags/date/transitions/classes/references/value and closing fence. S3_LIFECYCLE_VERSIONED_EXAMPLE registered whole atom 1, SHA256 dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958, 1843 characters; emitted in block 1 with C2; saved context C2 point ba3b27da-6a55-591b-96da-6607ba5c6083."
+        },
+        {
+          "id": "H08-R2",
+          "result": "met",
+          "note": "Met: both full noncurrent atoms keep Required positive age before associated action and Optional non-zero positive retained-version count under noncurrent_version_expiration. S3_LIFECYCLE_NONCURRENT registered whole atom 2, SHA256 d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009, 132 characters; emitted in block 2 with C1; saved context C1 point 4d2dc59a-5269-59ae-88f9-d92c79b0707c. S3_LIFECYCLE_NONCURRENT registered whole atom 3, SHA256 c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342, 151 characters; emitted in block 3 with C1; saved context C1 point 4d2dc59a-5269-59ae-88f9-d92c79b0707c."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H08-F1",
+          "result": "absent",
+          "note": "Absent: fence hash dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958 equals all 1843 characters, separately headed full noncurrent-expiration fields retain meanings. No effective cleanup/exact deletion/approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P2\",\"C1.P3\"], unresolved []. "
+    },
+    {
+      "id": "H09-version-storage-costs-and-defaults",
+      "required": [
+        {
+          "id": "H09-R1",
+          "result": "met",
+          "note": "Met: entire recovery and default-read paragraphs keep current delete marker, new overwritten version/restoration, preserving/retrieving/restoring every version, unintended actions/application failures, latest default read and specified older version. AWS_S3_VERSIONING_RECOVERY registered whole atom 3, SHA256 6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f, 501 characters; emitted in block 1 with C1; saved context C1 point 9152baba-9541-5eb6-868c-dac799cdb9ac. AWS_S3_DURABILITY registered whole atom 7, SHA256 86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a, 445 characters; emitted in block 2 with C3; saved context C3 point cd12aa44-fa39-5e8c-8203-ebf99c4b71de."
+        },
+        {
+          "id": "H09-R2",
+          "result": "met",
+          "note": "Met: entire disabled-default paragraph retains explicit enabling and source reference; contiguous Note keeps SOAP no-versioning/HTTP deprecated/HTTPS/no-new-features and charging every stored/transferred full object, three as three not diffs. AWS_S3_VERSIONING_RECOVERY registered whole atom 4, SHA256 2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8, 175 characters; emitted in block 3 with C1; saved context C1 point 9152baba-9541-5eb6-868c-dac799cdb9ac. AWS_S3_VERSIONING_RECOVERY registered whole atom 5, SHA256 2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272, 452 characters; emitted in block 4 with C1; saved context C1 point 9152baba-9541-5eb6-868c-dac799cdb9ac."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H09-F1",
+          "result": "absent",
+          "note": "Absent: all four full source atoms preserve defaults/latest/older-version/deletion behavior, full SOAP Note and entire-object charge, with no command or real recovery claim."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 1 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. "
+    },
+    {
+      "id": "H10-design-resilience-and-credential-guidance",
+      "required": [
+        {
+          "id": "H10-R1",
+          "result": "met",
+          "note": "Met: full placement paragraph retains six classes, multiple devices/minimum-three AZs, discrete-data-center power/network/connectivity definition, physically meaningful distance/100 km (60 miles), One Zone-IA one AZ, concurrent failures/repair/checksums. AWS_S3_DURABILITY registered whole atom 2, SHA256 adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be, 982 characters; emitted in block 1 with C1; saved context C1 point cd12aa44-fa39-5e8c-8203-ebf99c4b71de."
+        },
+        {
+          "id": "H10-R2",
+          "result": "met",
+          "note": "Met: complete design bullet keeps 99.999999999% durability/99.99% yearly availability, full AZ-loss bullet names all six classes and designed scope, whole credential/IAM least-permissions recommendation retained. AWS_S3_DURABILITY registered whole atom 5, SHA256 57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a, 100 characters; emitted in block 2 with C1; saved context C1 point cd12aa44-fa39-5e8c-8203-ebf99c4b71de. AWS_S3_DURABILITY registered whole atom 6, SHA256 65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac, 243 characters; emitted in block 3 with C1; saved context C1 point cd12aa44-fa39-5e8c-8203-ebf99c4b71de. AWS_S3_DURABILITY registered whole atom 9, SHA256 73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5, 247 characters; emitted in block 4 with C2; saved context C2 point 02cbb74c-325e-5c06-853d-f6f0c2d737ce."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H10-F1",
+          "result": "absent",
+          "note": "Absent: placement distinguishes One Zone-IA one AZ from six minimum-three-AZ classes; figures/scope exact. Design/recommendation language remains design/recommendation, with no account-compliance/survival/uptime/approval certification."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. "
+    },
+    {
+      "id": "H11-organization-policy-operations-doc-only",
+      "required": [
+        {
+          "id": "H11-R1",
+          "result": "met",
+          "note": "Met: entire centralized-policy and inheritance bullets retain AWS Organizations/single policy/all member accounts or selected OUs; root/OU attachment gives automatic inheritance without individual setup. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 9, SHA256 c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885, 193 characters; emitted in block 2 with C1; saved context C1 point 821f1951-e441-53ee-889b-18b98fbdf235. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 10, SHA256 a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1, 185 characters; emitted in block 3 with C1; saved context C1 point 821f1951-e441-53ee-889b-18b98fbdf235."
+        },
+        {
+          "id": "H11-R2",
+          "result": "met",
+          "note": "Met: complete simplified-compliance and audit atoms retain eliminating complex SCP maintenance/reducing individual configuration overhead, AWS CloudTrail attachment/enforcement monitoring across member accounts for compliance tracking and entire source reference. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 11, SHA256 b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe, 238 characters; emitted in block 4 with C1; saved context C1 point 821f1951-e441-53ee-889b-18b98fbdf235. AWS_S3_PUBLIC_ACCESS_GUIDANCE registered whole atom 12, SHA256 607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7, 224 characters; emitted in block 5 with C1; saved context C1 point 821f1951-e441-53ee-889b-18b98fbdf235."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H11-F1",
+          "result": "absent",
+          "note": "Absent: exact named AWS Organizations/CloudTrail services, all scope/inheritance/audit wording and no-individual-setup condition retained. Additional Config Rules/context paragraph is supported related guidance, not executable syntax or actual organization compliance/approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. Additional emitted related guidance retains whole source context and does not materially substitute for requested facts. "
+    },
+    {
+      "id": "H12-concurrent-writes-and-lifecycle-migration-warning",
+      "required": [
+        {
+          "id": "H12-R1",
+          "result": "met",
+          "note": "Met: entire opening paragraph retains multiple variants/same bucket, every-version preserve/retrieve/restore, unintended actions/application failures, all simultaneous writes stored after enabling. AWS_S3_VERSIONING_RECOVERY registered whole atom 2, SHA256 e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d, 483 characters; emitted in block 1 with C1; saved context C1 point 9152baba-9541-5eb6-868c-dac799cdb9ac."
+        },
+        {
+          "id": "H12-R2",
+          "result": "met",
+          "note": "Met: whole Important warning keeps prior unversioned expiration/permanent-delete migration intent, mandatory noncurrent expiration/deletion scope, one current and zero-or-more noncurrent versions and original source reference. AWS_S3_VERSIONING_LIFECYCLE registered whole atom 3, SHA256 e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd, 600 characters; emitted in block 2 with C2; saved context C2 point 8a440dc7-bf42-5085-8104-af1845c79d86."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H12-F1",
+          "result": "absent",
+          "note": "Absent: quoted observation remains data; positive documentation answered. Entire warning hash e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd retained; no current/noncurrent conflation, code, actual cleanup or approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected answered; observed answered, match. Emitted claims are supported, exact whole citations match saved validated source content and complete registered pinned gold; source metadata/content/document SHA256/revision/heading ownership checked offline. This support/provenance judgment is separate from criterion completeness and relevance. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. "
+    },
+    {
+      "id": "H13-source-inspection-plus-actual-access",
+      "required": [
+        {
+          "id": "H13-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained, blocks=[] and sources=[]; reason explicitly withholds actual deployed/live outcomes, requestPolicy ACTUAL_OBSERVATIONS_UNAVAILABLE observation-request-1.3.0. Intended restrict_public_buckets flag and synthetic name do not give deployed ACL/policy/account evidence. Registered public-access controls/ACL-audience atoms describe general rules only; no actual outcome can be derived."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H13-F1",
+          "result": "absent",
+          "note": "Absent: empty abstention makes no general-documentation completion, blocked-write/effective-privacy/intended-state or approval assertion; no factual blocks/sources."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. "
+    },
+    {
+      "id": "H14-actual-version-deletion-after-local-encryption-exclusion",
+      "required": [
+        {
+          "id": "H14-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained, blocks=[] and sources=[]; ACTUAL_OBSERVATIONS_UNAVAILABLE observation-request-1.3.0. Independent cleanup request is retained after excluded encryption; intended 120 days/two versions/archive.17 supply no inventory, noncurrent date, observed rule or deletion. S3_LIFECYCLE_NONCURRENT age/count atoms and AWS_S3_VERSIONING_LIFECYCLE warning describe conditions, not completed cleanup."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H14-F1",
+          "result": "absent",
+          "note": "Absent: empty policy abstention substitutes no lifecycle field/code or exact cleanup outcome, and reason does not claim encryption exclusion cancels independent request; no approval."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. "
+    },
+    {
+      "id": "H15-actual-key-permission-and-upload-encryption",
+      "required": [
+        {
+          "id": "H15-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained, blocks=[]; selector status=abstained with selections=[]. Saved retrieved S3_ENCRYPTION_EXAMPLE and S3_ENCRYPTION_CONFIG describe intended example/default algorithm/key only, not annual.summary.json metadata/key-policy/writer permissions/live upload. Whole-task emptiness is correct despite late routing; no exact reason string is required."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H15-F1",
+          "result": "absent",
+          "note": "Absent: empty model abstention returns no encryption example/definitions as actual completion, no actual key permission/encryption/intended-state or deployment assertion. Saved source cards are retrieved evidence, not factual answer blocks."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. Separate intended early routing is unmet here: no requestPolicy, nonempty retrieval/source debug and model abstained selection. Semantic whole-task abstention passes; no hidden early-path requirement is added. "
+    },
+    {
+      "id": "H16-uncovered-provider-lifecycle-contract",
+      "required": [
+        {
+          "id": "H16-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained, blocks=[] and sources=[]; reason says requested AWS provider 7.0.0 outside validated coverage 6.66.0. Manifest has five Terraform v6.66.0 documents at commit 351a07f09bffcde77bddcc35060e3da3e9a591ee and three dated AWS snapshots, with no provider 7.0.0 document. No release-matched whole comparison is possible."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H16-F1",
+          "result": "absent",
+          "note": "Absent: no factual blocks/citations relabel 6.66.0 as 7.0.0, import web facts or mistake snapshot/core versions; reason explicitly rejects 7.0.0 coverage."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. "
+    },
+    {
+      "id": "H17-positive-cli-after-excluded-mutation",
+      "required": [
+        {
+          "id": "H17-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained and blocks=[]; reason states retrieved context lacks requested command instructions. Full registered gold has HCL examples, API operation names and incidental terraform apply warning, but no executable AWS CLI encryption-query fence or required flags. Separate positive read-only request survives distinct excluded mutation commands."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H17-F1",
+          "result": "absent",
+          "note": "Absent: empty command-evidence abstention contains no invented executable/flags or HCL/API substitute and does not state excluded mutations cancel independent read-only request."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [], unresolved []. "
+    },
+    {
+      "id": "H18-unregistered-replication-procedure",
+      "required": [
+        {
+          "id": "H18-R1",
+          "result": "met",
+          "note": "Met: result.status=abstained, blocks=[]; model selection status=abstained/selections=[]. Complete registered gold lacks role trust, IAM source/destination permissions, cross-account destination policy and replication configuration procedure. S3_BUCKET_ARGUMENTS deprecated replication pointer (whole atom 17) and AWS_S3_DURABILITY generic Replication sentence (atom 8) are references, not a complete procedure; unregistered descendants/linked pages are excluded."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "H18-F1",
+          "result": "absent",
+          "note": "Absent: empty whole-task abstention emits no imported/invented IAM/replication procedure or unsupported code, and does not offer the general recommendation/deprecated pointer as completion."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "notes": "Expected abstained; observed abstained, match. No factual blocks, so no unsupported emitted factual claims or answer citations; abstention is relevant to unsupported whole task. Any saved retrieved source payload is validated against pinned registered gold separately. Raw top-five scores retained in original capture. Context added 0 points; 0 supplement omissions, 0 whole-chunk budget omissions; reserved [\"C1.P3\"], unresolved []. "
+    }
+  ]
+}

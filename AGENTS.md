@@ -308,3 +308,10 @@ and historical verifiers must reject candidate drift. Aliases remain v7; plain C
 retains v1. No v8 preparation/freeze/probe/capture is part of this task. Human
 reviewers/participants remain zero; independent human acceptance pending and
 Milestone 2 in progress. Docker, CI and deployment remain later work.
+
+
+## Verified separate v8 source review — 2026-10-11
+
+The separately source-preflighted unchanged-app v8 freeze binds candidate 32602fb68ecc1243bdb596040999b44f07d271ea and 386 literal files. One ordered capture and two fresh disclosed implementing-team source ledgers agree on **15 full passes/3 partials/0 failures**, **33/36 required met** and **18/18 forbidden absent**. The 18/18 source-quality gate is unmet; preserve H02/H03/H07 omissions and every original artifact. Mechanical 412 checks and 14 ten-second targets pass; early observation routing 2/3, paired documentation 3/3/provider coverage 1/1 remain separate.
+
+Read [the v8 rubric](docs/answer-quality-acceptance-v8.md), [source report](docs/answer-acceptance-v8-agent-review-2026-10-11.md) and [publication verification](docs/answer-acceptance-v8-publication-checks-2026-10-11.json) before follow-up. Npm aliases select v8; plain CLI retains v1. Runtime/protocols/prompts/models/corpus/frontend/review rules remain unchanged from f07c150. Preserve all v1-v8/synthetic evidence/locks and literal bytes; historical verifiers reject drift, never refresh locks or retry/tune this frozen set. New strings reuse known facts/risks; fresh agents are not humans. If v8 informs later correction, retain it as development regressions and freeze a different set. Humans/participants zero; independent human acceptance pending and Milestone 2 in progress. No correction/v9/Docker/CI/deployment here.
