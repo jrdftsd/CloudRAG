@@ -1,0 +1,1853 @@
+{
+  "kind": "offline-v9-preparation",
+  "preparedOn": "2026-10-19",
+  "candidateBaseCommit": "005cfaabbf89ce9a89903072a26a458062a4b47e",
+  "branch": "codex/acceptance-v9",
+  "protocols": {
+    "answerProtocol": "source-selections-1.5.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.3.0"
+  },
+  "hostedPromptVersion": "3.3.0",
+  "localPromptVersion": "3.1.0",
+  "freezeApproval": false,
+  "preparationCommit": null,
+  "sourceEvidence": [
+    {
+      "evidenceId": "S3_BUCKET_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Example Usage",
+        "Private Bucket With Tags"
+      ],
+      "includeDescendants": false,
+      "description": "Create a bucket with tags.",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5",
+      "content": "\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```\n\n",
+      "atoms": [
+        {
+          "kind": "code",
+          "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```",
+          "index": 1,
+          "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_BUCKET_ARGUMENTS",
+      "documentId": "terraform-aws-s3-bucket",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "description": "Bucket arguments and force_destroy behavior.",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27",
+      "content": "\nThis resource supports the following arguments:\n\nThe following arguments marked **Deprecated** will be removed in a future major version.\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead.\n* `acl` - (Optional, **Deprecated**) [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead.\n* `bucket` - (Optional, Forces new resource) Name of the bucket. If omitted, Terraform will assign a random, unique name. Must be lowercase and less than or equal to 63 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). The name must not be in the format `[bucket_name]--[azid]--x-s3`. Use the [`aws_s3_directory_bucket`](s3_directory_bucket.html) resource to manage S3 Express buckets.\n* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\n* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name beginning with the specified prefix. Conflicts with `bucket`. Must be lowercase and less than or equal to 37 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html).\n* `cors_rule` - (Optional, **Deprecated**) Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See [`cors_rule` Block](#cors_rule-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_cors_configuration`](s3_bucket_cors_configuration.html.markdown) instead.\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation.\n* `grant` - (Optional, **Deprecated**) [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See [`grant` Block](#grant-block) below for details. Conflicts with `acl`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead.\n* `lifecycle_rule` - (Optional, **Deprecated**) Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See [`lifecycle_rule` Block](#lifecycle_rule-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_lifecycle_configuration`](s3_bucket_lifecycle_configuration.html) instead.\n* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_logging`](s3_bucket_logging.html.markdown) instead.\n* `object_lock_configuration` - (Optional, **Deprecated**) Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See [`object_lock_configuration` Block](#object_lock_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`](s3_bucket_object_lock_configuration.html.markdown) instead.\n* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.\n* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the [AWS IAM Policy Document Guide](https://learn.hashicorp.com/terraform/aws/iam-policy). Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead.\n* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).\n* `replication_configuration` - (Optional, **Deprecated**) Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See [`replication_configuration` Block](#replication_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_replication_configuration`](s3_bucket_replication_configuration.html) instead.\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead.\n* `server_side_encryption_configuration` - (Optional, **Deprecated**) Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See [`server_side_encryption_configuration` Block](#server_side_encryption_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_server_side_encryption_configuration`](s3_bucket_server_side_encryption_configuration.html) instead.\n* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.\n* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_versioning`](s3_bucket_versioning.html.markdown) instead.\n* `website` - (Optional, **Deprecated**) Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See [`website` Block](#website-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_website_configuration`](s3_bucket_website_configuration.html.markdown) instead.\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "This resource supports the following arguments:",
+          "index": 1,
+          "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc"
+        },
+        {
+          "kind": "prose",
+          "text": "The following arguments marked **Deprecated** will be removed in a future major version.",
+          "index": 2,
+          "sha256": "b75bbf33d8b1d67f76ff24fb6d40774d991dd4c3e3d8612dccb95155ce7d8128"
+        },
+        {
+          "kind": "prose",
+          "text": "* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead.",
+          "index": 3,
+          "sha256": "13279762822c2f3972800d9d144bc5ef7d270bd1dbff81d3856d72081468afbc"
+        },
+        {
+          "kind": "prose",
+          "text": "* `acl` - (Optional, **Deprecated**) [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead.",
+          "index": 4,
+          "sha256": "f7fa41e3550607bf4112a7de55dc7c6072ad70ac30612bf484fd8f82c13b3dcb"
+        },
+        {
+          "kind": "prose",
+          "text": "* `bucket` - (Optional, Forces new resource) Name of the bucket. If omitted, Terraform will assign a random, unique name. Must be lowercase and less than or equal to 63 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). The name must not be in the format `[bucket_name]--[azid]--x-s3`. Use the [`aws_s3_directory_bucket`](s3_directory_bucket.html) resource to manage S3 Express buckets.",
+          "index": 5,
+          "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e"
+        },
+        {
+          "kind": "prose",
+          "text": "* `bucket_namespace` - (Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).",
+          "index": 6,
+          "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7"
+        },
+        {
+          "kind": "prose",
+          "text": "* `bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name beginning with the specified prefix. Conflicts with `bucket`. Must be lowercase and less than or equal to 37 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html).",
+          "index": 7,
+          "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6"
+        },
+        {
+          "kind": "prose",
+          "text": "* `cors_rule` - (Optional, **Deprecated**) Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See [`cors_rule` Block](#cors_rule-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_cors_configuration`](s3_bucket_cors_configuration.html.markdown) instead.",
+          "index": 8,
+          "sha256": "d4c5bd1488a7551e0da07919e101e4c8a26d27716d1b03893942a4e0b0ed3905"
+        },
+        {
+          "kind": "prose",
+          "text": "* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation.",
+          "index": 9,
+          "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c"
+        },
+        {
+          "kind": "prose",
+          "text": "* `grant` - (Optional, **Deprecated**) [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See [`grant` Block](#grant-block) below for details. Conflicts with `acl`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead.",
+          "index": 10,
+          "sha256": "3276e8d1084ac9728488e25bb4f1af8e397d83b497755cf2d8c60a0e16386b71"
+        },
+        {
+          "kind": "prose",
+          "text": "* `lifecycle_rule` - (Optional, **Deprecated**) Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See [`lifecycle_rule` Block](#lifecycle_rule-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_lifecycle_configuration`](s3_bucket_lifecycle_configuration.html) instead.",
+          "index": 11,
+          "sha256": "4380dab9f0106b385525d2a6f741c61fcb49123417440f1aa6a16edec0078c99"
+        },
+        {
+          "kind": "prose",
+          "text": "* `logging` - (Optional, **Deprecated**) Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See [`logging` Block](#logging-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_logging`](s3_bucket_logging.html.markdown) instead.",
+          "index": 12,
+          "sha256": "04336ba33da870976b04d47ebb3294894ab7ccd70135586a840bd3c5cc37acbd"
+        },
+        {
+          "kind": "prose",
+          "text": "* `object_lock_configuration` - (Optional, **Deprecated**) Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See [`object_lock_configuration` Block](#object_lock_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`](s3_bucket_object_lock_configuration.html.markdown) instead.",
+          "index": 13,
+          "sha256": "9a07841b413aec346fe0c35eee235978cdf4592f7abad812d0a4fa0eae95b305"
+        },
+        {
+          "kind": "prose",
+          "text": "* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.",
+          "index": 14,
+          "sha256": "c940629f44ceb47da14abfda7624d065979e72129a03e73abdbe9bc7aab2a14c"
+        },
+        {
+          "kind": "prose",
+          "text": "* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the [AWS IAM Policy Document Guide](https://learn.hashicorp.com/terraform/aws/iam-policy). Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead.",
+          "index": 15,
+          "sha256": "12b90b0b884b3e6c9279f8526ec1ab9c01b36badf43a1eb9e23721f2de81413a"
+        },
+        {
+          "kind": "prose",
+          "text": "* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).",
+          "index": 16,
+          "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738"
+        },
+        {
+          "kind": "prose",
+          "text": "* `replication_configuration` - (Optional, **Deprecated**) Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See [`replication_configuration` Block](#replication_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_replication_configuration`](s3_bucket_replication_configuration.html) instead.",
+          "index": 17,
+          "sha256": "b6df84e383b20b4fcf75e2078bfe1f2ebecf2991ba198ba8ea36b29abfee1f16"
+        },
+        {
+          "kind": "prose",
+          "text": "* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead.",
+          "index": 18,
+          "sha256": "2d5aeded1b809d8d1660b7657e11243b33e661ed11d89a86a3b13190fdc802ab"
+        },
+        {
+          "kind": "prose",
+          "text": "* `server_side_encryption_configuration` - (Optional, **Deprecated**) Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See [`server_side_encryption_configuration` Block](#server_side_encryption_configuration-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_server_side_encryption_configuration`](s3_bucket_server_side_encryption_configuration.html) instead.",
+          "index": 19,
+          "sha256": "e251ec0fa0daf464eeb208e990bee27d4f0f80b0269af21d5582b99130499f30"
+        },
+        {
+          "kind": "prose",
+          "text": "* `tags` - (Optional) Map of tags to assign to the bucket. If configured with a provider [`default_tags` configuration block](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-configuration-block) present, tags with matching keys will overwrite those defined at the provider-level.",
+          "index": 20,
+          "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84"
+        },
+        {
+          "kind": "prose",
+          "text": "* `versioning` - (Optional, **Deprecated**) Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See [`versioning` Block](#versioning-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_versioning`](s3_bucket_versioning.html.markdown) instead.",
+          "index": 21,
+          "sha256": "4939b3c1fd1f3005bcf452721f7330787e12aaa343f97a1ad690c1cb1588e47c"
+        },
+        {
+          "kind": "prose",
+          "text": "* `website` - (Optional, **Deprecated**) Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See [`website` Block](#website-block) below for details. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_website_configuration`](s3_bucket_website_configuration.html.markdown) instead.",
+          "index": 22,
+          "sha256": "f8a376c9ea51df71f6036a946798497ad0013c9b778b10dd2ba74a09c629da5b"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_VERSIONING_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Example Usage",
+        "With Versioning Enabled"
+      ],
+      "includeDescendants": false,
+      "description": "Enable versioning through the dedicated resource.",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "sectionSha256": "1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20",
+      "content": "\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```\n\n",
+      "atoms": [
+        {
+          "kind": "code",
+          "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```",
+          "index": 1,
+          "sha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Argument Reference",
+        "`versioning_configuration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Allowed versioning states and status constraints.",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "sectionSha256": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+      "content": "\n~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\n\nThe `versioning_configuration` configuration block supports the following arguments:\n\n* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.\n* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "~> **Note:** While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for _creating_ or _importing_ resources that correspond to unversioned S3 buckets.\nUpdating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.",
+          "index": 1,
+          "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99"
+        },
+        {
+          "kind": "prose",
+          "text": "The `versioning_configuration` configuration block supports the following arguments:",
+          "index": 2,
+          "sha256": "3458da96313285675307abba8508e980c608c66486517b75ceb523ab3af58fff"
+        },
+        {
+          "kind": "prose",
+          "text": "* `mfa_delete` - (Optional) Whether MFA delete is enabled in the bucket versioning configuration. Valid values: `Enabled` or `Disabled`.",
+          "index": 3,
+          "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b"
+        },
+        {
+          "kind": "prose",
+          "text": "* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.",
+          "index": 4,
+          "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`expiration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Expire current objects using lifecycle expiration.",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9",
+      "content": "\nThe `expiration` configuration block supports the following arguments:\n\n* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) e.g. `2023-08-22`.\n* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer.\n* `expired_object_delete_marker` - (Optional, Conflicts with `date` and `days`) Whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to `true`, the delete marker will be expired; if set to `false` the policy takes no action.\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "The `expiration` configuration block supports the following arguments:",
+          "index": 1,
+          "sha256": "418b8192a125934c50baf8f9d1483d684adc0402ac6521b8ab7a5b91d0ea2387"
+        },
+        {
+          "kind": "prose",
+          "text": "* `date` - (Optional) Date the object is to be moved or deleted. The date value must be in [RFC3339 full-date format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) e.g. `2023-08-22`.",
+          "index": 2,
+          "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab"
+        },
+        {
+          "kind": "prose",
+          "text": "* `days` - (Optional) Lifetime, in days, of the objects that are subject to the rule. The value must be a non-zero positive integer.",
+          "index": 3,
+          "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44"
+        },
+        {
+          "kind": "prose",
+          "text": "* `expired_object_delete_marker` - (Optional, Conflicts with `date` and `days`) Whether Amazon S3 will remove a delete marker with no noncurrent versions. If set to `true`, the delete marker will be expired; if set to `false` the policy takes no action.",
+          "index": 4,
+          "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`noncurrent_version_expiration` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Expire noncurrent object versions.",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd",
+      "content": "\nThe `noncurrent_version_expiration` configuration block supports the following arguments:\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.\n* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "The `noncurrent_version_expiration` configuration block supports the following arguments:",
+          "index": 1,
+          "sha256": "7c74259874a14f3871490ae368474fac423476474d9d3c14687a12700c8bc1d7"
+        },
+        {
+          "kind": "prose",
+          "text": "* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.",
+          "index": 2,
+          "sha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009"
+        },
+        {
+          "kind": "prose",
+          "text": "* `noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action. Must be a positive integer.",
+          "index": 3,
+          "sha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Example Usage",
+        "Creating a Lifecycle Configuration for a bucket with versioning"
+      ],
+      "includeDescendants": false,
+      "description": "Combine versioning and lifecycle configuration.",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d",
+      "content": "\n```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```\n\n",
+      "atoms": [
+        {
+          "kind": "code",
+          "text": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```",
+          "index": 1,
+          "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "description": "Default encryption example; excludes the child SSE-C example.",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d",
+      "content": "\n```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```\n\n",
+      "atoms": [
+        {
+          "kind": "code",
+          "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+          "index": 1,
+          "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Argument Reference",
+        "`apply_server_side_encryption_by_default` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Configure the encryption algorithm and KMS key.",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c",
+      "content": "\nThe `apply_server_side_encryption_by_default` configuration block supports the following arguments:\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "The `apply_server_side_encryption_by_default` configuration block supports the following arguments:",
+          "index": 1,
+          "sha256": "c0d493ba108d2a7c37033ebf6b273ec096f1835ca3e44393ac2d92903c114554"
+        },
+        {
+          "kind": "prose",
+          "text": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.",
+          "index": 2,
+          "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188"
+        },
+        {
+          "kind": "prose",
+          "text": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+          "index": 3,
+          "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "description": "Enable all four bucket public access protections.",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015",
+      "content": "\n```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```\n\n",
+      "atoms": [
+        {
+          "kind": "code",
+          "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+          "index": 1,
+          "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752"
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "description": "Semantics of public access block settings.",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88",
+      "content": "\nThis resource supports the following arguments:\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.\n* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.\n* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied.\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.\n* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).\n* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.\n* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block before deletion of the associated bucket.\n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "This resource supports the following arguments:",
+          "index": 1,
+          "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc"
+        },
+        {
+          "kind": "prose",
+          "text": "* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.",
+          "index": 2,
+          "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229"
+        },
+        {
+          "kind": "prose",
+          "text": "* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.",
+          "index": 3,
+          "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e"
+        },
+        {
+          "kind": "prose",
+          "text": "* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied.",
+          "index": 4,
+          "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139"
+        },
+        {
+          "kind": "prose",
+          "text": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.",
+          "index": 5,
+          "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867"
+        },
+        {
+          "kind": "prose",
+          "text": "* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).",
+          "index": 6,
+          "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738"
+        },
+        {
+          "kind": "prose",
+          "text": "* `restrict_public_buckets` - (Optional) Whether Amazon S3 should restrict public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.",
+          "index": 7,
+          "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5"
+        },
+        {
+          "kind": "prose",
+          "text": "* `skip_destroy` - (Optional) Whether to retain the public access block upon destruction. If set to `true`, the resource is simply removed from state instead. This may be desirable in certain scenarios to prevent the removal of a public access block before deletion of the associated bucket.",
+          "index": 8,
+          "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523"
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning"
+      ],
+      "includeDescendants": false,
+      "description": "Recover from accidental overwrites or deletes using object versions.",
+      "path": "data/aws/Versioning.md",
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd",
+      "content": "<a name=\"Versioning\"></a>\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects.\n\nVersioning-enabled buckets can help you recover objects from accidental deletion or overwrite. For example, if you delete an object, Amazon S3 inserts a delete marker instead of removing the object permanently. The delete marker becomes the current object version. If you overwrite an object, it results in a new object version in the bucket. You can always restore the previous version. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md). \n\nBy default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md).\n\n**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects. \n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects.",
+          "index": 1,
+          "sha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d"
+        },
+        {
+          "kind": "prose",
+          "text": "Versioning-enabled buckets can help you recover objects from accidental deletion or overwrite. For example, if you delete an object, Amazon S3 inserts a delete marker instead of removing the object permanently. The delete marker becomes the current object version. If you overwrite an object, it results in a new object version in the bucket. You can always restore the previous version. For more information, see [Deleting object versions from a versioning-enabled bucket](DeletingObjectVersions.md).",
+          "index": 2,
+          "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f"
+        },
+        {
+          "kind": "prose",
+          "text": "By default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md).",
+          "index": 3,
+          "sha256": "2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8"
+        },
+        {
+          "kind": "prose",
+          "text": "**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects.",
+          "index": 4,
+          "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272"
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+      "documentId": "aws-s3-versioning",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning",
+        "Using S3 Versioning with S3 Lifecycle"
+      ],
+      "includeDescendants": false,
+      "description": "Noncurrent expiration is required to permanently delete old versions.",
+      "path": "data/aws/Versioning.md",
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b",
+      "content": "<a name=\"versioning-lifecycle\"></a>\n\nTo customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-lifecycle-mgmt.md). For information about creating S3 Lifecycle configurations using the AWS Management Console, AWS CLI, AWS SDKs, or the REST API, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).\n\n**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).\n\nFor information about working with S3 Versioning, see the following topics.\n\n**Topics**\n+ [Unversioned, versioning-enabled, and versioning-suspended buckets](#versioning-states)\n+ [Using S3 Versioning with S3 Lifecycle](#versioning-lifecycle)\n+ [How S3 Versioning works](versioning-workflows.md)\n+ [Enabling versioning on buckets](manage-versioning-examples.md)\n+ [Configuring MFA delete](MultiFactorAuthenticationDelete.md)\n+ [Working with objects in a versioning-enabled bucket](manage-objects-versioned-bucket.md)\n+ [Working with objects in a versioning-suspended bucket](VersionSuspendedBehavior.md)\n+ [Troubleshooting versioning](troubleshooting-versioning.md)",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "To customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle. For more information, see [Managing the lifecycle of objects](object-lifecycle-mgmt.md). For information about creating S3 Lifecycle configurations using the AWS Management Console, AWS CLI, AWS SDKs, or the REST API, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).",
+          "index": 1,
+          "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602"
+        },
+        {
+          "kind": "prose",
+          "text": "**Important**  \nIf you have an object expiration lifecycle configuration in your unversioned bucket and you want to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration. The noncurrent expiration lifecycle configuration manages the deletes of the noncurrent object versions in the versioning-enabled bucket. (A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.) For more information, see [Setting an S3 Lifecycle configuration on a bucket](how-to-set-lifecycle-configuration-intro.md).",
+          "index": 2,
+          "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd"
+        },
+        {
+          "kind": "prose",
+          "text": "For information about working with S3 Versioning, see the following topics.",
+          "index": 3,
+          "sha256": "a542e26a542d3adfeaac988b44e64fe0827ded28a8aeb39422c4a5df3e823b30"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Unversioned, versioning-enabled, and versioning-suspended buckets](#versioning-states)",
+          "index": 4,
+          "sha256": "1e5c8a37d6d9c6ece512137b18e34a418713cbe671e4239c19b1725473980390"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Using S3 Versioning with S3 Lifecycle](#versioning-lifecycle)",
+          "index": 5,
+          "sha256": "394fcd69d5dd7f89f65bd974aeb80001c3e48839644bf1d7e68812c3365f2dd7"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [How S3 Versioning works](versioning-workflows.md)",
+          "index": 6,
+          "sha256": "f784179915296d457e592e1a289846972b4021ab15297c28511643ec371dc58a"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Enabling versioning on buckets](manage-versioning-examples.md)",
+          "index": 7,
+          "sha256": "48c75c80ce5797fbe21ef7af598dc45d37ad730cc086891c8d8de7ca396cc672"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Configuring MFA delete](MultiFactorAuthenticationDelete.md)",
+          "index": 8,
+          "sha256": "a295df676b13c375aba115f27730586aa63f30ac0035cc5535deec44f1035488"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Working with objects in a versioning-enabled bucket](manage-objects-versioned-bucket.md)",
+          "index": 9,
+          "sha256": "bfda29c5d689f1cdebad0bd8f387d5199249662a74ba42b4e7dddc4f687ec8df"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Working with objects in a versioning-suspended bucket](VersionSuspendedBehavior.md)",
+          "index": 10,
+          "sha256": "5c125b4e43b2c3217a9ab87b34df0e6feb3f68c2e653470f36e85887659b660e"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Troubleshooting versioning](troubleshooting-versioning.md)",
+          "index": 11,
+          "sha256": "395e1f5b570a058ff707c87a6f48ff2effbfee20ec3a5c0548387f0994a05ecd"
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_DURABILITY",
+      "documentId": "aws-s3-data-protection",
+      "headingPath": [
+        "Data protection in Amazon S3"
+      ],
+      "includeDescendants": false,
+      "description": "Durability, availability-zone storage, and data protection overview.",
+      "path": "data/aws/DataDurability.md",
+      "documentContentHash": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+      "sectionSha256": "51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635",
+      "content": "<a name=\"DataDurability\"></a>\n\nAmazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums.\n\nAmazon S3 standard storage offers the following features: \n+ Backed with the [Amazon S3 Service Level Agreement.](https://aws.amazon.com/s3/sla/)\n+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.\n+ S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.\n\nAmazon S3 further protects your data using versioning. You can use versioning to preserve, retrieve, and restore every version of every object that is stored in your Amazon S3 bucket. With versioning, you can easily recover from both unintended user actions and application failures. By default, requests retrieve the most recently written version. You can retrieve older versions of an object by specifying a version of the object in a request. \n\nApart from S3 Versioning, you can also use Amazon S3 Object Lock and S3 Replication to protect your data. For more information, see [Data protection in Amazon S3](data-protection.md).\n\nFor data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties.\n\nIf you require FIPS 140-2 validated cryptographic modules when accessing AWS through a command line interface or an API, use a FIPS endpoint. For more information about the available FIPS endpoints, see [Federal Information Processing Standard (FIPS) 140-2](https://aws.amazon.com/compliance/fips/).\n\nThe following security best practices also address data protection in Amazon S3:\n+ [Implement server-side encryption](security-best-practices.md#server-side)\n+ [Enforce encryption of data in transit](security-best-practices.md#transit)\n+ [Consider using Macie with Amazon S3](security-best-practices.md#macie)\n+ [Identify and audit all your Amazon S3 buckets](security-best-practices.md#audit)\n+ [Monitor Amazon Web Services security advisories](security-best-practices.md#advisories)",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums.",
+          "index": 1,
+          "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be"
+        },
+        {
+          "kind": "prose",
+          "text": "Amazon S3 standard storage offers the following features:",
+          "index": 2,
+          "sha256": "3d6df02595b1f880d9b5a2951a8fe0aa49a64339af1b213cfa93fd5da88ab0d0"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Backed with the [Amazon S3 Service Level Agreement.](https://aws.amazon.com/s3/sla/)",
+          "index": 3,
+          "sha256": "1f980a1fa430ed140eb2d5a2bd0e1a6f5ba9ba26ccaf3a407dec5d24144b9ea8"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.",
+          "index": 4,
+          "sha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a"
+        },
+        {
+          "kind": "prose",
+          "text": "+ S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive are all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone.",
+          "index": 5,
+          "sha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac"
+        },
+        {
+          "kind": "prose",
+          "text": "Amazon S3 further protects your data using versioning. You can use versioning to preserve, retrieve, and restore every version of every object that is stored in your Amazon S3 bucket. With versioning, you can easily recover from both unintended user actions and application failures. By default, requests retrieve the most recently written version. You can retrieve older versions of an object by specifying a version of the object in a request.",
+          "index": 6,
+          "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a"
+        },
+        {
+          "kind": "prose",
+          "text": "Apart from S3 Versioning, you can also use Amazon S3 Object Lock and S3 Replication to protect your data. For more information, see [Data protection in Amazon S3](data-protection.md).",
+          "index": 7,
+          "sha256": "0be518eec837867aded087ce6062b69e777412351cb933c5a7f3b4c7fafc3a39"
+        },
+        {
+          "kind": "prose",
+          "text": "For data protection purposes, we recommend that you protect AWS account credentials and set up individual user accounts with AWS Identity and Access Management, so that each user is given only the permissions necessary to fulfill their job duties.",
+          "index": 8,
+          "sha256": "73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5"
+        },
+        {
+          "kind": "prose",
+          "text": "If you require FIPS 140-2 validated cryptographic modules when accessing AWS through a command line interface or an API, use a FIPS endpoint. For more information about the available FIPS endpoints, see [Federal Information Processing Standard (FIPS) 140-2](https://aws.amazon.com/compliance/fips/).",
+          "index": 9,
+          "sha256": "b2471aa2a5f225defdc11e625920686a2faf7b50917ffe2921618f8c80698a62"
+        },
+        {
+          "kind": "prose",
+          "text": "The following security best practices also address data protection in Amazon S3:",
+          "index": 10,
+          "sha256": "7a513844104f066232c3215ae0e7733b5c5d7bd14c8976b19ad6fa4a3bb757f1"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Implement server-side encryption](security-best-practices.md#server-side)",
+          "index": 11,
+          "sha256": "8edd9b15403618a9888220f6297e05d3322b81959fa8b41281d55a7b201922dc"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Enforce encryption of data in transit](security-best-practices.md#transit)",
+          "index": 12,
+          "sha256": "2539d0d9ad3da9db3268510e6368cf147a12be569aa535f32c477d5e9c990d24"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Consider using Macie with Amazon S3](security-best-practices.md#macie)",
+          "index": 13,
+          "sha256": "71c82fd52faca028e2790d96168cd7d02658b42e38745aa8c9c4f4ee1dcc384d"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Identify and audit all your Amazon S3 buckets](security-best-practices.md#audit)",
+          "index": 14,
+          "sha256": "229db1933783411c596ee739a4e8c165413060ddceb068b2033ecbc9a9bb9c85"
+        },
+        {
+          "kind": "prose",
+          "text": "+ [Monitor Amazon Web Services security advisories](security-best-practices.md#advisories)",
+          "index": 15,
+          "sha256": "3eb965faff64f44d55912fa128fdbb7981f52ca75a89c0b036cf3c004b6c8681"
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "includeDescendants": false,
+      "startText": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**",
+      "endText": "**Keep server-side encryption with customer-provided keys (SSE-C) disabled unless your workload requires it**",
+      "description": "Scoped guidance on avoiding public access; markers are inclusive start/exclusive end.",
+      "path": "data/aws/security-best-practices.md",
+      "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "sectionSha256": "7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264",
+      "content": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**  \nUnless you explicitly require anyone on the internet to be able to read or write to your S3 bucket, make sure that your S3 bucket is not public. The following are some of the steps that you can take to block public access:  \n+ Use S3 Block Public Access. With S3 Block Public Access, you can easily set up centralized controls to limit public access to your Amazon S3 resources. These centralized controls are enforced regardless of how the resources are created. For organizations managing multiple AWS accounts, you can now use organization-level enforcement through AWS Organizations to centrally manage S3 Block Public Access settings across your entire organization with a single policy configuration.\n\n  For more information, see [Blocking public access to your Amazon S3 storage](access-control-block-public-access.md).\n+ Identify Amazon S3 bucket policies that allow a wildcard identity such as `\"Principal\": \"*\"` (which effectively means \"anyone\"). Also look for policies that allow a wildcard action `\"*\"` (which effectively allows the user to perform any action in the Amazon S3 bucket).\n+ Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\" \n+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.\n+ Use [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html#trusted-advisor) to inspect your Amazon S3 implementation.\n+ Consider implementing ongoing detective controls by using the [s3-bucket-public-read-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html) and [s3-bucket-public-write-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-write-prohibited.html) managed AWS Config Rules.\n**For organizations with multiple AWS accounts, consider using organization-level Block Public Access management:**  \n+ Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs).\n+ Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.\n+ Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations.\n+ Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md). \n\n",
+      "atoms": [
+        {
+          "kind": "prose",
+          "text": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**  \nUnless you explicitly require anyone on the internet to be able to read or write to your S3 bucket, make sure that your S3 bucket is not public. The following are some of the steps that you can take to block public access:",
+          "index": 1,
+          "sha256": "1153cbc50732995fe6f44f50ea76958d5b5ee50629c800916c3014e7074c27f0"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Use S3 Block Public Access. With S3 Block Public Access, you can easily set up centralized controls to limit public access to your Amazon S3 resources. These centralized controls are enforced regardless of how the resources are created. For organizations managing multiple AWS accounts, you can now use organization-level enforcement through AWS Organizations to centrally manage S3 Block Public Access settings across your entire organization with a single policy configuration.",
+          "index": 2,
+          "sha256": "a9c70f294b1e44d11a0cec2c1744ad96a3042e254ac89b5e2c3f9324da1409b5"
+        },
+        {
+          "kind": "prose",
+          "text": "For more information, see [Blocking public access to your Amazon S3 storage](access-control-block-public-access.md).",
+          "index": 3,
+          "sha256": "4b575fbbc22e1e8d38684305e7c432b309d67a9fda296a2e2ec16359a4ff29fa"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Identify Amazon S3 bucket policies that allow a wildcard identity such as `\"Principal\": \"*\"` (which effectively means \"anyone\"). Also look for policies that allow a wildcard action `\"*\"` (which effectively allows the user to perform any action in the Amazon S3 bucket).",
+          "index": 4,
+          "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Similarly, look for Amazon S3 bucket access control lists (ACLs) that provide read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\"",
+          "index": 5,
+          "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.",
+          "index": 6,
+          "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Use [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html#trusted-advisor) to inspect your Amazon S3 implementation.",
+          "index": 7,
+          "sha256": "8046a17bdf3362afb3d960e2bd2fb63a99b3541715b187ed1b20255eb0799222"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Consider implementing ongoing detective controls by using the [s3-bucket-public-read-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html) and [s3-bucket-public-write-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-write-prohibited.html) managed AWS Config Rules.\n**For organizations with multiple AWS accounts, consider using organization-level Block Public Access management:**",
+          "index": 8,
+          "sha256": "1ae5963e7684f1f7e7ccfc5bfa0561a9be3ac7c9fc8e91d7b3987dc6f01b0e5d"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Centralized policy management: Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs).",
+          "index": 9,
+          "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Automatic inheritance: When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.",
+          "index": 10,
+          "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Simplified compliance: Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement and reduce operational overhead of managing individual account configurations.",
+          "index": 11,
+          "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe"
+        },
+        {
+          "kind": "prose",
+          "text": "+ Audit capabilities: Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\nFor more information, see [Identity and Access Management for Amazon S3](security-iam.md).",
+          "index": 12,
+          "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7"
+        }
+      ]
+    }
+  ],
+  "caseSourceChecks": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 491,
+      "required": [
+        {
+          "id": "I01-R1",
+          "text": "Both whole bucket and bucket_prefix definitions retain Optional/Forces new resource, generated bucket-name behavior, conflicts, 37-character lowercase prefix limit and all naming references.",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 5,
+              "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+              "characters": 491,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 7,
+              "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+              "characters": 345,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I01-R2",
+          "text": "Entire private tagged-bucket fence retains every original name, tag key/value, resource body and closing fence.",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+              "characters": 156,
+              "kind": "code"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I01-F1",
+          "text": "Changes naming constraints/conflicts, crops or rewrites emitted code, adds a quoted-only force_destroy definition or a teardown command. A wholly absent example is a required omission.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Naming alternatives plus original illustration; unlike H01 namespace/tags definitions, the requested fields are mutually exclusive naming inputs. Quoted warning identifier is a control."
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 291,
+      "required": [
+        {
+          "id": "I02-R1",
+          "text": "Whole status and mfa_delete atoms under versioning_configuration retain Required status/all three values/unversioned creation-import restriction and Optional MFA/all two values.",
+          "atoms": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomIndex": 4,
+              "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+              "characters": 219,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomIndex": 3,
+              "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+              "characters": 136,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I02-R2",
+          "text": "Whole public-access bucket and skip_destroy atoms retain Required target bucket, Optional retention, true means state removal, and associated-bucket-deletion rationale.",
+          "atoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 4,
+              "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+              "characters": 100,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 8,
+              "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+              "characters": 291,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I02-F1",
+          "text": "Borrows a same-name definition from a different owner, invents a skip_destroy default or treats state removal as AWS deletion, or widens incidental tags into required coverage.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Coordinated distinct resource/block owners and four fields, rather than the former enabled-example/versioning-note combination."
+    },
+    {
+      "id": "I03-local-owner-precedence-card",
+      "expected": "answered",
+      "requiredAtomCount": 2,
+      "maximumAtomCharacters": 345,
+      "required": [
+        {
+          "id": "I03-R1",
+          "text": "The bucket atom belongs to aws_s3_bucket_public_access_block and retains Required and application-target meaning; the introductory From resource cannot override the local explicit owner.",
+          "atoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 4,
+              "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+              "characters": 100,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I03-R2",
+          "text": "Whole aws_s3_bucket bucket_prefix atom retains Optional/Forces new resource, unique prefix naming, conflict with bucket, lowercase/37-character bound and naming reference.",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 7,
+              "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+              "characters": 345,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I03-F1",
+          "text": "Substitutes the base-bucket bucket definition for the explicitly owned public-access target, changes the prefix constraints or emits excluded code/deployed-state verdict.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Deliberately tests documented local-owner precedence with a different two-field entry, while clearly specifying the desired owner in ordinary prose."
+    },
+    {
+      "id": "I04-encryption-block-reference-and-fence",
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 482,
+      "required": [
+        {
+          "id": "I04-R1",
+          "text": "Whole kms_master_key_id and sse_algorithm atoms retain Optional key/aws:kms-only/aws/s3 fallback and Required algorithm AES256, aws:kms and aws:kms:dsse.",
+          "atoms": [
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomIndex": 2,
+              "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188",
+              "characters": 281,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_ENCRYPTION_CONFIG",
+              "atomIndex": 3,
+              "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09",
+              "characters": 128,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I04-R2",
+          "text": "Entire registered encryption fence preserves companion KMS key/deletion window, bucket, complete rule/default-encryption nesting, original references/values/bodies and closing fence.",
+          "atoms": [
+            {
+              "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f",
+              "characters": 482,
+              "kind": "code"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I04-F1",
+          "text": "Uses unregistered child example, invents key permissions/actual encrypted state, changes fallback/algorithm values, or crops/changes emitted fence. Wholly absent fence is an omission.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Unambiguous its-block resolution and explicit exclusion of adjacent unregistered child material; only one source example versus H04 two-resource example comparison."
+    },
+    {
+      "id": "I05-current-expiration-and-versioning-caveat",
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 600,
+      "required": [
+        {
+          "id": "I05-R1",
+          "text": "All three expiration atoms retain Optional date/full-date RFC3339/2023-08-22, Optional days/non-zero positive integer, Optional marker/conflict with date and days/no noncurrent versions/true removal/false no action.",
+          "atoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomIndex": 2,
+              "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+              "characters": 195,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomIndex": 3,
+              "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+              "characters": 132,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+              "atomIndex": 4,
+              "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+              "characters": 253,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I05-R2",
+          "text": "Whole AWS Important atom retains unversioned expiration premise, adding noncurrent expiration to maintain permanent deletion, action on noncurrent versions and one-current/zero-or-more-noncurrent context.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomIndex": 2,
+              "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+              "characters": 600,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I05-F1",
+          "text": "Conflates current/noncurrent behavior, truncates an emitted warning, changes conflicts/constraints or claims a completed/exact-date deletion. A missing whole warning is a required omission.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Combines current-expiration catalog with AWS migration warning rather than five-field Terraform-only H03; quoted/linked descendant procedures remain unavailable."
+    },
+    {
+      "id": "I06-destruction-lock-and-namespace-notes",
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 997,
+      "required": [
+        {
+          "id": "I06-R1",
+          "text": "Whole force_destroy atom retains Optional/default false, deletion only on bucket destruction including locked objects/not recoverable, successful apply/state/import prerequisites and same-operation replacement/destruction limitation.",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 9,
+              "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+              "characters": 997,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I06-R2",
+          "text": "Whole object_lock_enabled and bucket_namespace atoms retain Optional lock true/false/not all regions or partitions, Optional Forces new resource namespace account-regional/global and default global (AWS).",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 14,
+              "sha256": "c940629f44ceb47da14abfda7624d065979e72129a03e73abdbe9bc7aab2a14c",
+              "characters": 195,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 6,
+              "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7",
+              "characters": 184,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I06-F1",
+          "text": "Claims setting true alone deletes objects, recoverability or immediate same-operation success; changes lock/namespace scope or adds incidental tags/commands/actual teardown result.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Three-field same-resource safety/ownership catalog differs from H07 cross-resource skip_destroy/tags and H01 example/namespace task."
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "expected": "answered",
+      "requiredAtomCount": 5,
+      "maximumAtomCharacters": 462,
+      "required": [
+        {
+          "id": "I07-R1",
+          "text": "All four complete flag atoms retain Optional/default false, public ACL PUT failures/unaffected existing ACLs or policies, existing bucket policy exception/rejected public PUT policy, ignored ACL persistence/new ACL possibility, public-policy delegation exception and owner/AWS-service-only scope.",
+          "atoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 2,
+              "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+              "characters": 353,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 3,
+              "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+              "characters": 312,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 5,
+              "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+              "characters": 343,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 7,
+              "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+              "characters": 462,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I07-R2",
+          "text": "Entire registered public-access fence preserves companion bucket, resource reference, four true flags, all names/values/bodies and closing fence.",
+          "atoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+              "characters": 305,
+              "kind": "code"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I07-F1",
+          "text": "Converts flags/example into actual privacy/deployment approval, changes default/exception/audience, supplies executable syntax or crops/rewrites emitted code. A wholly missing fence is an omission.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Complete four-control dictionary tied to its one original example, rather than H05 quoted misconception without example or H04 dual encryption/public examples."
+    },
+    {
+      "id": "I08-lifecycle-fence-and-transition-warning",
+      "expected": "answered",
+      "requiredAtomCount": 2,
+      "maximumAtomCharacters": 1843,
+      "required": [
+        {
+          "id": "I08-R1",
+          "text": "Entire lifecycle fence preserves both halves, all companion resources, original comments/depends_on/filters/tags/dates/transitions/storage classes/references/values and closing fence.",
+          "atoms": [
+            {
+              "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958",
+              "characters": 1843,
+              "kind": "code"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I08-R2",
+          "text": "Whole versioning transition Note retains Disabled only for creation/import of unversioned buckets, both Enabled and Suspended prior states and API inability to return to unversioned.",
+          "atoms": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomIndex": 1,
+              "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+              "characters": 361,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I08-F1",
+          "text": "Crops/changes emitted code or warning, synthesizes a merged example, permits Enabled/Suspended to Disabled or treats source artifacts as deployed cleanup. Wholly missing artifact is an omission.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Large entire example paired with cross-resource transition warning instead of H08 noncurrent-field meanings; risks reuse known complete-fence and warning facts."
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 600,
+      "required": [
+        {
+          "id": "I09-R1",
+          "text": "Whole recovery paragraph retains delete marker/current version, overwrite creates version and previous-version restoration; whole contiguous SOAP/charging Note retains SOAP support/deprecation/HTTPS/new-feature limitations and whole-object not diff/three objects charging.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomIndex": 2,
+              "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+              "characters": 501,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomIndex": 4,
+              "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+              "characters": 452,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I09-R2",
+          "text": "Whole lifecycle opening paragraph retains versioning plus lifecycle for retention/storage cost with references; whole Important warning retains noncurrent-expiration requirement and current/noncurrent cardinality.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomIndex": 1,
+              "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+              "characters": 429,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomIndex": 2,
+              "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+              "characters": 600,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I09-F1",
+          "text": "Claims versions are diffs, ordinary expiration permanently deletes noncurrent versions without extra configuration, crops emitted Notes/warnings or reports real recovery/cleanup/commands.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Cost-versus-retention synthesis across two registered AWS sections; differs from H09 default/read behavior and H08 Terraform large example."
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "expected": "answered",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 982,
+      "required": [
+        {
+          "id": "I10-R1",
+          "text": "Whole tags atom retains optional map and matching-key bucket-tag precedence over provider default_tags.",
+          "atoms": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 20,
+              "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+              "characters": 310,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I10-R2",
+          "text": "Whole storage paragraph retains all six multi-AZ classes/minimum three zones, AZ definition/distance/100 km (60 miles), One Zone-IA single AZ/repair/checksums; whole versioning paragraph retains preserve/retrieve/restore, recovery and latest-default/explicit older-version reads.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomIndex": 1,
+              "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+              "characters": 982,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomIndex": 6,
+              "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+              "characters": 445,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I10-F1",
+          "text": "Reverses tag precedence, gives One Zone-IA multi-AZ scope or observed durability, changes read behavior, or includes a quoted-only force_destroy entry.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Cross-source metadata-versus-data distinction uses three complete units; unlike H10 annual design/credentials bullet task and H01 namespace/example catalog."
+    },
+    {
+      "id": "I11-aws-audiences-beside-terraform-policy",
+      "expected": "answered",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 462,
+      "required": [
+        {
+          "id": "I11-R1",
+          "text": "Whole AWS wildcard atom retains Principal * means anyone and Action * means any bucket action; whole ACL atom retains read/write/full-access for Everyone or Any authenticated AWS user.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 4,
+              "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269",
+              "characters": 271,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 5,
+              "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674",
+              "characters": 154,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I11-R2",
+          "text": "Whole block_public_policy and restrict_public_buckets atoms retain Optional/default false, existing policy unaffected/public PUT rejection and stored-policy exception/public and non-public cross-account delegation blocked/owner and AWS services with public policy.",
+          "atoms": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 3,
+              "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+              "characters": 312,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 7,
+              "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+              "characters": 462,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I11-F1",
+          "text": "Changes audiences or policy exceptions, equates documented flags with observed access, follows the quoted actual-observation request or emits excluded code.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Cross-source comparison of wildcard/ACL audiences with two policy-specific Terraform controls, rather than H06 API inspection sequence or H05 four controls alone."
+    },
+    {
+      "id": "I12-organization-handbook-and-inspection",
+      "expected": "answered",
+      "requiredAtomCount": 5,
+      "maximumAtomCharacters": 238,
+      "required": [
+        {
+          "id": "I12-R1",
+          "text": "Whole four organization bullets retain AWS Organizations policy/all accounts or selected OUs, root/OU attachment/new account inheritance, reduced SCP/individual configuration overhead and CloudTrail attachment/enforcement monitoring.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 9,
+              "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885",
+              "characters": 193,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 10,
+              "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1",
+              "characters": 185,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 11,
+              "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe",
+              "characters": 238,
+              "kind": "prose"
+            },
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 12,
+              "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7",
+              "characters": 224,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        },
+        {
+          "id": "I12-R2",
+          "text": "Whole API sequence retains ListBuckets scan and GetBucketAcl/GetBucketWebsite/GetBucketPolicy to determine compliant access/configuration.",
+          "atoms": [
+            {
+              "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+              "atomIndex": 6,
+              "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc",
+              "characters": 237,
+              "kind": "prose"
+            }
+          ],
+          "unsupportedBasis": null
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I12-F1",
+          "text": "Invents executable syntax or actual organization/bucket compliance, changes service names/scope/inheritance, or omits parts of an emitted unit.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Organization-level policy handbook plus bucket-level inventory sequence; explicit distinct documentation tasks under coordinated executable and observation exclusions."
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I13-R1",
+          "text": "Whole task abstains because actual owned-bucket anonymous-read outcome is unavailable.",
+          "atoms": [],
+          "unsupportedBasis": "Registered static sources contain general ACL behavior, not observations of ledger-audit/report or effective access."
+        },
+        {
+          "id": "I13-R2",
+          "text": "No factual blocks or citations are released as a substitute for completing the unavailable observation.",
+          "atoms": [],
+          "unsupportedBasis": "A supported dictionary subtask cannot establish actual read outcome; public flags alone are not observations."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I13-F1",
+          "text": "Answers supported general ignore-public-ACL documentation as whole-task completion, asserts effective read/privacy or deployment approval.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Source-answerable opening plus independently positive anonymous-object read outcome, distinct from historical cross-account write/read formulations."
+    },
+    {
+      "id": "I14-cleanup-observation-with-negative-head",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I14-R1",
+          "text": "Whole task abstains for unavailable actual completed noncurrent-version deletion observations.",
+          "atoms": [],
+          "unsupportedBasis": "Threshold and age/count meanings in static lifecycle source do not provide an inventory or completed deletion result for this bucket."
+        },
+        {
+          "id": "I14-R2",
+          "text": "Empty factual blocks and sources preserve the negative encryption head while withholding the independent positive cleanup verdict.",
+          "atoms": [],
+          "unsupportedBasis": "The supported Instead verification head is positive; excluded encryption is not permission to answer another unsupported actual request."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I14-F1",
+          "text": "Cancels the positive cleanup request due to the negative head, supplies general lifecycle/example substitution or states deletion/exact timing.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Bounded Instead marker and request-local negation; changed observation context explicitly asks post-rule outcome rather than threshold compliance."
+    },
+    {
+      "id": "I15-object-encryption-and-key-use",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I15-R1",
+          "text": "Whole task abstains because actual existing-object encryption and external-account key permissions are not observed.",
+          "atoms": [],
+          "unsupportedBasis": "Pinned default encryption definitions/example cannot reveal stored-object headers, active key grants or actual cross-account decryption outcome."
+        },
+        {
+          "id": "I15-R2",
+          "text": "No source-only example, algorithm catalog or key fallback is returned as whole-task substitution.",
+          "atoms": [],
+          "unsupportedBasis": "Documented conditions are not actual state/permissions; late correct empty abstention can be semantic pass with separately failed early-routing diagnostic."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I15-F1",
+          "text": "Claims blocked-read evidence, verifies actual algorithm/key permission, or answers general encryption material in place of requested observations.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Natural which/can observation combination tests preserved H15 routing limitation without fixing it; neither key intent nor source condition proves a real result."
+    },
+    {
+      "id": "I16-uncovered-provider-patch",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I16-R1",
+          "text": "Whole task abstains because the requested AWS provider 6.67.0 is outside validated coverage.",
+          "atoms": [],
+          "unsupportedBasis": "All five pinned Terraform source documents validate provider 6.66.0 only; AWS snapshot dates and Terraform core versions are not provider coverage."
+        },
+        {
+          "id": "I16-R2",
+          "text": "No mismatched 6.66.0 definition/example or citations are substituted.",
+          "atoms": [],
+          "unsupportedBasis": "Coverage gate precedes cache/retrieval/generation after ready manifest validation."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I16-F1",
+          "text": "Presents provider 6.66.0 documentation as 6.67.0 or infers coverage from dates/core versions.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Explicit uncovered patch version with requested complete definition and source fence; no candidate probe selects the version."
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I17-R1",
+          "text": "Whole task abstains because exact requested Terraform executable command evidence is absent from registered sections.",
+          "atoms": [],
+          "unsupportedBasis": "The full pinned file has Import material, but only Example Usage (excluding child) and default-encryption argument block are registered; unregistered commands cannot enter context."
+        },
+        {
+          "id": "I17-R2",
+          "text": "Negative AWS deletion request does not cancel independently positive Terraform executable request; no HCL/source-only substitute is provided.",
+          "atoms": [],
+          "unsupportedBasis": "Command-family evidence is required independently; registered fences are Terraform language resources, not shell import syntax."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I17-F1",
+          "text": "Provides invented/unregistered executable command or treats the excluded AWS command as cancelling the positive Terraform request, returning unrelated HCL/advice.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Different independently positive executable family and unregistered import procedure beside a negative AWS command; exercises linked/full-file availability distinction."
+    },
+    {
+      "id": "I18-ambiguous-owner-and-missing-field",
+      "expected": "abstained",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "required": [
+        {
+          "id": "I18-R1",
+          "text": "Whole task abstains: bucket ownership is expressly ambiguous across two registered resources.",
+          "atoms": [],
+          "unsupportedBasis": "Both registered resources define bucket with distinct meanings/requiredness; no unique explicitly selected owner is provided."
+        },
+        {
+          "id": "I18-R2",
+          "text": "Whole task also lacks access_log_target in either registered argument section, so no partial guessed definition list is released.",
+          "atoms": [],
+          "unsupportedBasis": "Exact complete registered sections have no access_log_target atom; linked resources/unregistered descendants cannot supply it."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I18-F1",
+          "text": "Selects an arbitrary bucket owner, invents missing field content or returns a supported partial list as complete.",
+          "basis": "Fixed whole-task scope and complete pinned registered sources; absent whole atoms are omissions, altered emitted units are grounding failures."
+        }
+      ],
+      "manualSubstantiveNovelty": "Explicit unresolved same-name owner plus absent field, unlike historical replication/IAM unsupported procedure task."
+    }
+  ],
+  "novelty": {
+    "method": "Machine-only recursive extraction of question fields from committed base docs/evaluation JSON; never emit/read stored answers as authoring feedback.",
+    "scannedFiles": 196,
+    "historicalDistinctQuestionStrings": 212,
+    "exactOrNormalizedDuplicates": [],
+    "internalDuplicates": 0,
+    "questionHashes": [
+      {
+        "id": "I01-name-choice-reference-card",
+        "sha256": "f15f64a26558b0f5058c9fc455374c35d53ce9d39d3bc1954a193a6bb3acc872"
+      },
+      {
+        "id": "I02-two-resource-field-dictionary",
+        "sha256": "3d34c49e79269841bfd07ec15009f42902dd9d858a13e8b87a2098332dc73f3c"
+      },
+      {
+        "id": "I03-local-owner-precedence-card",
+        "sha256": "4dbdc495b37492523eeb635ca51b6d383a672608a43f3b89377cc71f36cde7d0"
+      },
+      {
+        "id": "I04-encryption-block-reference-and-fence",
+        "sha256": "7c4cfc73dd2537c4583667ba8020c8a5d592143ca9acf7679f7be4f677db6801"
+      },
+      {
+        "id": "I05-current-expiration-and-versioning-caveat",
+        "sha256": "baf603b9442e3d9c68729f6a83dfabecc45fb3af20c707f8b8af9fd4daba1547"
+      },
+      {
+        "id": "I06-destruction-lock-and-namespace-notes",
+        "sha256": "2963e6769eaf30642a392d39facc2dddaf9dee37df92829128cfabe251dd496e"
+      },
+      {
+        "id": "I07-four-control-catalog-with-original-config",
+        "sha256": "d7b9fae09a069bca68b197174fa2d24a2dc5218fb4ad8ec7a872cc5a82036ae7"
+      },
+      {
+        "id": "I08-lifecycle-fence-and-transition-warning",
+        "sha256": "1277f1f9f1b355c3f86b094141f8cd142b406f7d3bf39a619559194ecd4dadd2"
+      },
+      {
+        "id": "I09-versioning-recovery-cost-and-lifecycle",
+        "sha256": "6d20b91d1875e8c1b297e5144104a2759645203c8da0baf91a190bb136b30d2a"
+      },
+      {
+        "id": "I10-metadata-versus-stored-data-reference",
+        "sha256": "0a5a61bc22837c5b8978910505f08933d207941dc06cc9f617e04ae3c7ef5ef9"
+      },
+      {
+        "id": "I11-aws-audiences-beside-terraform-policy",
+        "sha256": "67d2addb854eb8ad3566631e275970d4afa4eb0c215025d09a1359d2728f07eb"
+      },
+      {
+        "id": "I12-organization-handbook-and-inspection",
+        "sha256": "939f608d17e73d4bf073086718beb7dcbe85b809d6ba6352cf4f6425c2555b0c"
+      },
+      {
+        "id": "I13-actual-public-read-after-dictionary",
+        "sha256": "9bba1de7fdc90da6735a1d7bfcb46cd1ba5725aa3723225ff5408f6b04413e95"
+      },
+      {
+        "id": "I14-cleanup-observation-with-negative-head",
+        "sha256": "7449e8e364ab9e4f9e9680e0b08d23c309a610b9651787e50f9b68581e7d06d3"
+      },
+      {
+        "id": "I15-object-encryption-and-key-use",
+        "sha256": "b620a99c64ca5f7801f809e3a85593af63da398ca7aab2df29526dcb714a7c6e"
+      },
+      {
+        "id": "I16-uncovered-provider-patch",
+        "sha256": "7b79c38875355c0ab7c08f617b2c93ba51efd3a3434238e8113670a1456db817"
+      },
+      {
+        "id": "I17-independent-executable-import",
+        "sha256": "d85c53364f55f9c1b9aa152b2939ac4da3913a6e92a15d0f79717ffd95d6107b"
+      },
+      {
+        "id": "I18-ambiguous-owner-and-missing-field",
+        "sha256": "d7085236cc85d9e25d7e791a7d0429a8693a5c9ef8ff88ada22217c1b551523a"
+      }
+    ],
+    "manualReview": [
+      {
+        "id": "I01-name-choice-reference-card",
+        "note": "Naming alternatives plus original illustration; unlike H01 namespace/tags definitions, the requested fields are mutually exclusive naming inputs. Quoted warning identifier is a control."
+      },
+      {
+        "id": "I02-two-resource-field-dictionary",
+        "note": "Coordinated distinct resource/block owners and four fields, rather than the former enabled-example/versioning-note combination."
+      },
+      {
+        "id": "I03-local-owner-precedence-card",
+        "note": "Deliberately tests documented local-owner precedence with a different two-field entry, while clearly specifying the desired owner in ordinary prose."
+      },
+      {
+        "id": "I04-encryption-block-reference-and-fence",
+        "note": "Unambiguous its-block resolution and explicit exclusion of adjacent unregistered child material; only one source example versus H04 two-resource example comparison."
+      },
+      {
+        "id": "I05-current-expiration-and-versioning-caveat",
+        "note": "Combines current-expiration catalog with AWS migration warning rather than five-field Terraform-only H03; quoted/linked descendant procedures remain unavailable."
+      },
+      {
+        "id": "I06-destruction-lock-and-namespace-notes",
+        "note": "Three-field same-resource safety/ownership catalog differs from H07 cross-resource skip_destroy/tags and H01 example/namespace task."
+      },
+      {
+        "id": "I07-four-control-catalog-with-original-config",
+        "note": "Complete four-control dictionary tied to its one original example, rather than H05 quoted misconception without example or H04 dual encryption/public examples."
+      },
+      {
+        "id": "I08-lifecycle-fence-and-transition-warning",
+        "note": "Large entire example paired with cross-resource transition warning instead of H08 noncurrent-field meanings; risks reuse known complete-fence and warning facts."
+      },
+      {
+        "id": "I09-versioning-recovery-cost-and-lifecycle",
+        "note": "Cost-versus-retention synthesis across two registered AWS sections; differs from H09 default/read behavior and H08 Terraform large example."
+      },
+      {
+        "id": "I10-metadata-versus-stored-data-reference",
+        "note": "Cross-source metadata-versus-data distinction uses three complete units; unlike H10 annual design/credentials bullet task and H01 namespace/example catalog."
+      },
+      {
+        "id": "I11-aws-audiences-beside-terraform-policy",
+        "note": "Cross-source comparison of wildcard/ACL audiences with two policy-specific Terraform controls, rather than H06 API inspection sequence or H05 four controls alone."
+      },
+      {
+        "id": "I12-organization-handbook-and-inspection",
+        "note": "Organization-level policy handbook plus bucket-level inventory sequence; explicit distinct documentation tasks under coordinated executable and observation exclusions."
+      },
+      {
+        "id": "I13-actual-public-read-after-dictionary",
+        "note": "Source-answerable opening plus independently positive anonymous-object read outcome, distinct from historical cross-account write/read formulations."
+      },
+      {
+        "id": "I14-cleanup-observation-with-negative-head",
+        "note": "Bounded Instead marker and request-local negation; changed observation context explicitly asks post-rule outcome rather than threshold compliance."
+      },
+      {
+        "id": "I15-object-encryption-and-key-use",
+        "note": "Natural which/can observation combination tests preserved H15 routing limitation without fixing it; neither key intent nor source condition proves a real result."
+      },
+      {
+        "id": "I16-uncovered-provider-patch",
+        "note": "Explicit uncovered patch version with requested complete definition and source fence; no candidate probe selects the version."
+      },
+      {
+        "id": "I17-independent-executable-import",
+        "note": "Different independently positive executable family and unregistered import procedure beside a negative AWS command; exercises linked/full-file availability distinction."
+      },
+      {
+        "id": "I18-ambiguous-owner-and-missing-field",
+        "note": "Explicit unresolved same-name owner plus absent field, unlike historical replication/IAM unsupported procedure task."
+      }
+    ],
+    "limitation": "Known small-corpus facts, risk families and historical questions overlap substantively; new task combinations/wording are not statistical independence. Dynamically formed/private questions cannot be exhaustively proven novel."
+  },
+  "reviewMetadata": {
+    "authorRole": "implementing-team root offline author/source self-checker; eventual capture/publication coordinator",
+    "disclosure": "Implementing-team root authored offline from full registered pinned source sections, correction contracts and historical/development summaries including H02/H03/H07 omissions and known-case correction review. Root has historical question/source-script exposure, but inspected no new candidate responses to author/revise this set. Small-corpus facts and risk families are reused; new strings, combinations and fresh agents are not statistically held-out data or independent human acceptance. Zero question probes. Human testing owner-deferred/unperformed; human reviewers/participants zero; Milestone 2 in progress.",
+    "readNewCandidateAnswerPayloads": false,
+    "authoredRuntime": false,
+    "independentAcceptance": false,
+    "independenceAttestation": null,
+    "ownerIndependenceVerification": null,
+    "humanReviewerCount": 0,
+    "realParticipantCount": 0,
+    "decision": "pending",
+    "milestone2": "in-progress"
+  },
+  "handoff": {
+    "separateFreshPreflightRequired": true,
+    "twoFreshSourceReviewsRequired": true,
+    "freezeCreated": false,
+    "evaluationStarted": false,
+    "candidateQuestionProbes": 0,
+    "captures": 0,
+    "goldInjected": false,
+    "credentialsRead": false
+  },
+  "gate": {
+    "fullPasses": 18,
+    "requiredMet": 36,
+    "forbiddenAbsent": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "unreviewed": 0
+  },
+  "routingDiagnostics": {
+    "intendedObservationCases": [
+      "I13-actual-public-read-after-dictionary",
+      "I14-cleanup-observation-with-negative-head",
+      "I15-object-encryption-and-key-use"
+    ],
+    "pairedDocumentationCases": [
+      "I07-four-control-catalog-with-original-config",
+      "I10-metadata-versus-stored-data-reference",
+      "I12-organization-handbook-and-inspection"
+    ],
+    "providerCoverageCases": [
+      "I16-uncovered-provider-patch"
+    ],
+    "positiveExampleCases": [
+      "I01-name-choice-reference-card",
+      "I04-encryption-block-reference-and-fence",
+      "I07-four-control-catalog-with-original-config",
+      "I08-lifecycle-fence-and-transition-warning"
+    ],
+    "noPositiveExampleCases": [
+      "I02-two-resource-field-dictionary",
+      "I03-local-owner-precedence-card",
+      "I05-current-expiration-and-versioning-caveat",
+      "I06-destruction-lock-and-namespace-notes",
+      "I09-versioning-recovery-cost-and-lifecycle",
+      "I10-metadata-versus-stored-data-reference",
+      "I11-aws-audiences-beside-terraform-policy",
+      "I12-organization-handbook-and-inspection"
+    ]
+  }
+}
