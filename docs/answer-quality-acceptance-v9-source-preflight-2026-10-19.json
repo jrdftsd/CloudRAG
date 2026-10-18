@@ -1,0 +1,3161 @@
+{
+  "kind": "offline-v9-source-preflight",
+  "preparedOn": "2026-10-19",
+  "reviewTimezone": "Asia/Manila",
+  "candidateBaseCommit": "005cfaabbf89ce9a89903072a26a458062a4b47e",
+  "preparationCommit": "9795460cd530e5a5dc2a3ffea64d29298a63e205",
+  "approvedForFreeze": true,
+  "candidateQuestionsProbed": false,
+  "candidateResponsesInspected": false,
+  "blankMetadataVerified": true,
+  "protocols": {
+    "answerProtocol": "source-selections-1.5.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.3.0"
+  },
+  "preparationFiles": [
+    {
+      "path": "evaluation/answer-acceptance-v9.json",
+      "sha256": "50559c69afde1529ee9ddfa6b24af36db0a825ca435279340bc7a1bfb8ad22de"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v9.md",
+      "sha256": "20c6dab93025a15c9d06aaa81be043c94bd14c0ed68f0f2977384dabda36c2fd"
+    },
+    {
+      "path": "evaluation/answer-acceptance-v9-review-template.json",
+      "sha256": "a61bafd57288c92008febb416d4c6b33f679b3d40e1c7c08d56f15f7a4c0c84e"
+    },
+    {
+      "path": "docs/answer-quality-acceptance-v9-offline-preparation-2026-10-19.json",
+      "sha256": "0f7f813b785b5c83a8c1ca298effd9aecf32f1e7e0eb386810a2ede793f2093c"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "evidenceId": "S3_BUCKET_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket",
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Example Usage",
+        "Private Bucket With Tags"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "code",
+          "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+          "characters": 156,
+          "sectionStart": 1,
+          "sectionEndExclusive": 157
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_BUCKET_ARGUMENTS",
+      "documentId": "terraform-aws-s3-bucket",
+      "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+      "sectionSha256": "c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27",
+      "path": "data/terraform/aws_s3_bucket.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc",
+          "characters": 47,
+          "sectionStart": 1,
+          "sectionEndExclusive": 48
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "b75bbf33d8b1d67f76ff24fb6d40774d991dd4c3e3d8612dccb95155ce7d8128",
+          "characters": 88,
+          "sectionStart": 50,
+          "sectionEndExclusive": 138
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "13279762822c2f3972800d9d144bc5ef7d270bd1dbff81d3856d72081468afbc",
+          "characters": 385,
+          "sectionStart": 140,
+          "sectionEndExclusive": 525
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "f7fa41e3550607bf4112a7de55dc7c6072ad70ac30612bf484fd8f82c13b3dcb",
+          "characters": 472,
+          "sectionStart": 526,
+          "sectionEndExclusive": 998
+        },
+        {
+          "index": 5,
+          "kind": "prose",
+          "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+          "characters": 491,
+          "sectionStart": 999,
+          "sectionEndExclusive": 1490
+        },
+        {
+          "index": 6,
+          "kind": "prose",
+          "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7",
+          "characters": 184,
+          "sectionStart": 1491,
+          "sectionEndExclusive": 1675
+        },
+        {
+          "index": 7,
+          "kind": "prose",
+          "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+          "characters": 345,
+          "sectionStart": 1676,
+          "sectionEndExclusive": 2021
+        },
+        {
+          "index": 8,
+          "kind": "prose",
+          "sha256": "d4c5bd1488a7551e0da07919e101e4c8a26d27716d1b03893942a4e0b0ed3905",
+          "characters": 392,
+          "sectionStart": 2022,
+          "sectionEndExclusive": 2414
+        },
+        {
+          "index": 9,
+          "kind": "prose",
+          "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+          "characters": 997,
+          "sectionStart": 2415,
+          "sectionEndExclusive": 3412
+        },
+        {
+          "index": 10,
+          "kind": "prose",
+          "sha256": "3276e8d1084ac9728488e25bb4f1af8e397d83b497755cf2d8c60a0e16386b71",
+          "characters": 370,
+          "sectionStart": 3413,
+          "sectionEndExclusive": 3783
+        },
+        {
+          "index": 11,
+          "kind": "prose",
+          "sha256": "4380dab9f0106b385525d2a6f741c61fcb49123417440f1aa6a16edec0078c99",
+          "characters": 431,
+          "sectionStart": 3784,
+          "sectionEndExclusive": 4215
+        },
+        {
+          "index": 12,
+          "kind": "prose",
+          "sha256": "04336ba33da870976b04d47ebb3294894ab7ccd70135586a840bd3c5cc37acbd",
+          "characters": 388,
+          "sectionStart": 4216,
+          "sectionEndExclusive": 4604
+        },
+        {
+          "index": 13,
+          "kind": "prose",
+          "sha256": "9a07841b413aec346fe0c35eee235978cdf4592f7abad812d0a4fa0eae95b305",
+          "characters": 498,
+          "sectionStart": 4605,
+          "sectionEndExclusive": 5103
+        },
+        {
+          "index": 14,
+          "kind": "prose",
+          "sha256": "c940629f44ceb47da14abfda7624d065979e72129a03e73abdbe9bc7aab2a14c",
+          "characters": 195,
+          "sectionStart": 5104,
+          "sectionEndExclusive": 5299
+        },
+        {
+          "index": 15,
+          "kind": "prose",
+          "sha256": "12b90b0b884b3e6c9279f8526ec1ab9c01b36badf43a1eb9e23721f2de81413a",
+          "characters": 716,
+          "sectionStart": 5300,
+          "sectionEndExclusive": 6016
+        },
+        {
+          "index": 16,
+          "kind": "prose",
+          "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738",
+          "characters": 301,
+          "sectionStart": 6017,
+          "sectionEndExclusive": 6318
+        },
+        {
+          "index": 17,
+          "kind": "prose",
+          "sha256": "b6df84e383b20b4fcf75e2078bfe1f2ebecf2991ba198ba8ea36b29abfee1f16",
+          "characters": 448,
+          "sectionStart": 6319,
+          "sectionEndExclusive": 6767
+        },
+        {
+          "index": 18,
+          "kind": "prose",
+          "sha256": "2d5aeded1b809d8d1660b7657e11243b33e661ed11d89a86a3b13190fdc802ab",
+          "characters": 569,
+          "sectionStart": 6768,
+          "sectionEndExclusive": 7337
+        },
+        {
+          "index": 19,
+          "kind": "prose",
+          "sha256": "e251ec0fa0daf464eeb208e990bee27d4f0f80b0269af21d5582b99130499f30",
+          "characters": 528,
+          "sectionStart": 7338,
+          "sectionEndExclusive": 7866
+        },
+        {
+          "index": 20,
+          "kind": "prose",
+          "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+          "characters": 310,
+          "sectionStart": 7867,
+          "sectionEndExclusive": 8177
+        },
+        {
+          "index": 21,
+          "kind": "prose",
+          "sha256": "4939b3c1fd1f3005bcf452721f7330787e12aaa343f97a1ad690c1cb1588e47c",
+          "characters": 395,
+          "sectionStart": 8178,
+          "sectionEndExclusive": 8573
+        },
+        {
+          "index": 22,
+          "kind": "prose",
+          "sha256": "f8a376c9ea51df71f6036a946798497ad0013c9b778b10dd2ba74a09c629da5b",
+          "characters": 409,
+          "sectionStart": 8574,
+          "sectionEndExclusive": 8983
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_VERSIONING_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-versioning",
+      "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+      "sectionSha256": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+      "path": "data/terraform/aws_s3_bucket_versioning.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_versioning",
+        "Argument Reference",
+        "`versioning_configuration` Block"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+          "characters": 361,
+          "sectionStart": 1,
+          "sectionEndExclusive": 362
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "3458da96313285675307abba8508e980c608c66486517b75ceb523ab3af58fff",
+          "characters": 84,
+          "sectionStart": 364,
+          "sectionEndExclusive": 448
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+          "characters": 136,
+          "sectionStart": 450,
+          "sectionEndExclusive": 586
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+          "characters": 219,
+          "sectionStart": 587,
+          "sectionEndExclusive": 806
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`expiration` Block"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "418b8192a125934c50baf8f9d1483d684adc0402ac6521b8ab7a5b91d0ea2387",
+          "characters": 70,
+          "sectionStart": 1,
+          "sectionEndExclusive": 71
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+          "characters": 195,
+          "sectionStart": 73,
+          "sectionEndExclusive": 268
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+          "characters": 132,
+          "sectionStart": 269,
+          "sectionEndExclusive": 401
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+          "characters": 253,
+          "sectionStart": 402,
+          "sectionEndExclusive": 655
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+      "sectionSha256": "bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d",
+      "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Example Usage",
+        "Creating a Lifecycle Configuration for a bucket with versioning"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "code",
+          "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958",
+          "characters": 1843,
+          "sectionStart": 1,
+          "sectionEndExclusive": 1844
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "code",
+          "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f",
+          "characters": 482,
+          "sectionStart": 1,
+          "sectionEndExclusive": 483
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_ENCRYPTION_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+      "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+      "sectionSha256": "ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c",
+      "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_server_side_encryption_configuration",
+        "Argument Reference",
+        "`apply_server_side_encryption_by_default` Block"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "c0d493ba108d2a7c37033ebf6b273ec096f1835ca3e44393ac2d92903c114554",
+          "characters": 99,
+          "sectionStart": 1,
+          "sectionEndExclusive": 100
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188",
+          "characters": 281,
+          "sectionStart": 102,
+          "sectionEndExclusive": 383
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09",
+          "characters": 128,
+          "sectionStart": 384,
+          "sectionEndExclusive": 512
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Example Usage"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "code",
+          "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+          "characters": 305,
+          "sectionStart": 1,
+          "sectionEndExclusive": 306
+        }
+      ]
+    },
+    {
+      "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+      "documentId": "terraform-aws-s3-bucket-public-access-block",
+      "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+      "sectionSha256": "fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88",
+      "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+      "headingPath": [
+        "Resource: aws_s3_bucket_public_access_block",
+        "Argument Reference"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc",
+          "characters": 47,
+          "sectionStart": 1,
+          "sectionEndExclusive": 48
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+          "characters": 353,
+          "sectionStart": 50,
+          "sectionEndExclusive": 403
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+          "characters": 312,
+          "sectionStart": 404,
+          "sectionEndExclusive": 716
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+          "characters": 100,
+          "sectionStart": 717,
+          "sectionEndExclusive": 817
+        },
+        {
+          "index": 5,
+          "kind": "prose",
+          "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+          "characters": 343,
+          "sectionStart": 818,
+          "sectionEndExclusive": 1161
+        },
+        {
+          "index": 6,
+          "kind": "prose",
+          "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738",
+          "characters": 301,
+          "sectionStart": 1162,
+          "sectionEndExclusive": 1463
+        },
+        {
+          "index": 7,
+          "kind": "prose",
+          "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+          "characters": 462,
+          "sectionStart": 1464,
+          "sectionEndExclusive": 1926
+        },
+        {
+          "index": 8,
+          "kind": "prose",
+          "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+          "characters": 291,
+          "sectionStart": 1927,
+          "sectionEndExclusive": 2218
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+      "documentId": "aws-s3-versioning",
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd",
+      "path": "data/aws/Versioning.md",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d",
+          "characters": 483,
+          "sectionStart": 27,
+          "sectionEndExclusive": 510
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+          "characters": 501,
+          "sectionStart": 512,
+          "sectionEndExclusive": 1013
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8",
+          "characters": 175,
+          "sectionStart": 1016,
+          "sectionEndExclusive": 1191
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+          "characters": 452,
+          "sectionStart": 1193,
+          "sectionEndExclusive": 1645
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+      "documentId": "aws-s3-versioning",
+      "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+      "sectionSha256": "498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b",
+      "path": "data/aws/Versioning.md",
+      "headingPath": [
+        "Retaining multiple versions of objects with S3 Versioning",
+        "Using S3 Versioning with S3 Lifecycle"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+          "characters": 429,
+          "sectionStart": 37,
+          "sectionEndExclusive": 466
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+          "characters": 600,
+          "sectionStart": 468,
+          "sectionEndExclusive": 1068
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "a542e26a542d3adfeaac988b44e64fe0827ded28a8aeb39422c4a5df3e823b30",
+          "characters": 75,
+          "sectionStart": 1070,
+          "sectionEndExclusive": 1145
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "1e5c8a37d6d9c6ece512137b18e34a418713cbe671e4239c19b1725473980390",
+          "characters": 89,
+          "sectionStart": 1158,
+          "sectionEndExclusive": 1247
+        },
+        {
+          "index": 5,
+          "kind": "prose",
+          "sha256": "394fcd69d5dd7f89f65bd974aeb80001c3e48839644bf1d7e68812c3365f2dd7",
+          "characters": 64,
+          "sectionStart": 1248,
+          "sectionEndExclusive": 1312
+        },
+        {
+          "index": 6,
+          "kind": "prose",
+          "sha256": "f784179915296d457e592e1a289846972b4021ab15297c28511643ec371dc58a",
+          "characters": 52,
+          "sectionStart": 1313,
+          "sectionEndExclusive": 1365
+        },
+        {
+          "index": 7,
+          "kind": "prose",
+          "sha256": "48c75c80ce5797fbe21ef7af598dc45d37ad730cc086891c8d8de7ca396cc672",
+          "characters": 65,
+          "sectionStart": 1366,
+          "sectionEndExclusive": 1431
+        },
+        {
+          "index": 8,
+          "kind": "prose",
+          "sha256": "a295df676b13c375aba115f27730586aa63f30ac0035cc5535deec44f1035488",
+          "characters": 62,
+          "sectionStart": 1432,
+          "sectionEndExclusive": 1494
+        },
+        {
+          "index": 9,
+          "kind": "prose",
+          "sha256": "bfda29c5d689f1cdebad0bd8f387d5199249662a74ba42b4e7dddc4f687ec8df",
+          "characters": 91,
+          "sectionStart": 1495,
+          "sectionEndExclusive": 1586
+        },
+        {
+          "index": 10,
+          "kind": "prose",
+          "sha256": "5c125b4e43b2c3217a9ab87b34df0e6feb3f68c2e653470f36e85887659b660e",
+          "characters": 86,
+          "sectionStart": 1587,
+          "sectionEndExclusive": 1673
+        },
+        {
+          "index": 11,
+          "kind": "prose",
+          "sha256": "395e1f5b570a058ff707c87a6f48ff2effbfee20ec3a5c0548387f0994a05ecd",
+          "characters": 61,
+          "sectionStart": 1674,
+          "sectionEndExclusive": 1735
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_DURABILITY",
+      "documentId": "aws-s3-data-protection",
+      "documentContentHash": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+      "sectionSha256": "51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635",
+      "path": "data/aws/DataDurability.md",
+      "headingPath": [
+        "Data protection in Amazon S3"
+      ],
+      "includeDescendants": false,
+      "startText": null,
+      "endText": null,
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+          "characters": 982,
+          "sectionStart": 31,
+          "sectionEndExclusive": 1013
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "3d6df02595b1f880d9b5a2951a8fe0aa49a64339af1b213cfa93fd5da88ab0d0",
+          "characters": 57,
+          "sectionStart": 1015,
+          "sectionEndExclusive": 1072
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "1f980a1fa430ed140eb2d5a2bd0e1a6f5ba9ba26ccaf3a407dec5d24144b9ea8",
+          "characters": 86,
+          "sectionStart": 1074,
+          "sectionEndExclusive": 1160
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a",
+          "characters": 100,
+          "sectionStart": 1161,
+          "sectionEndExclusive": 1261
+        },
+        {
+          "index": 5,
+          "kind": "prose",
+          "sha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac",
+          "characters": 243,
+          "sectionStart": 1262,
+          "sectionEndExclusive": 1505
+        },
+        {
+          "index": 6,
+          "kind": "prose",
+          "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+          "characters": 445,
+          "sectionStart": 1507,
+          "sectionEndExclusive": 1952
+        },
+        {
+          "index": 7,
+          "kind": "prose",
+          "sha256": "0be518eec837867aded087ce6062b69e777412351cb933c5a7f3b4c7fafc3a39",
+          "characters": 183,
+          "sectionStart": 1955,
+          "sectionEndExclusive": 2138
+        },
+        {
+          "index": 8,
+          "kind": "prose",
+          "sha256": "73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5",
+          "characters": 247,
+          "sectionStart": 2140,
+          "sectionEndExclusive": 2387
+        },
+        {
+          "index": 9,
+          "kind": "prose",
+          "sha256": "b2471aa2a5f225defdc11e625920686a2faf7b50917ffe2921618f8c80698a62",
+          "characters": 299,
+          "sectionStart": 2389,
+          "sectionEndExclusive": 2688
+        },
+        {
+          "index": 10,
+          "kind": "prose",
+          "sha256": "7a513844104f066232c3215ae0e7733b5c5d7bd14c8976b19ad6fa4a3bb757f1",
+          "characters": 80,
+          "sectionStart": 2690,
+          "sectionEndExclusive": 2770
+        },
+        {
+          "index": 11,
+          "kind": "prose",
+          "sha256": "8edd9b15403618a9888220f6297e05d3322b81959fa8b41281d55a7b201922dc",
+          "characters": 76,
+          "sectionStart": 2771,
+          "sectionEndExclusive": 2847
+        },
+        {
+          "index": 12,
+          "kind": "prose",
+          "sha256": "2539d0d9ad3da9db3268510e6368cf147a12be569aa535f32c477d5e9c990d24",
+          "characters": 77,
+          "sectionStart": 2848,
+          "sectionEndExclusive": 2925
+        },
+        {
+          "index": 13,
+          "kind": "prose",
+          "sha256": "71c82fd52faca028e2790d96168cd7d02658b42e38745aa8c9c4f4ee1dcc384d",
+          "characters": 73,
+          "sectionStart": 2926,
+          "sectionEndExclusive": 2999
+        },
+        {
+          "index": 14,
+          "kind": "prose",
+          "sha256": "229db1933783411c596ee739a4e8c165413060ddceb068b2033ecbc9a9bb9c85",
+          "characters": 83,
+          "sectionStart": 3000,
+          "sectionEndExclusive": 3083
+        },
+        {
+          "index": 15,
+          "kind": "prose",
+          "sha256": "3eb965faff64f44d55912fa128fdbb7981f52ca75a89c0b036cf3c004b6c8681",
+          "characters": 90,
+          "sectionStart": 3084,
+          "sectionEndExclusive": 3174
+        }
+      ]
+    },
+    {
+      "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+      "documentId": "aws-s3-security",
+      "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+      "sectionSha256": "7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264",
+      "path": "data/aws/security-best-practices.md",
+      "headingPath": [
+        "Security best practices for Amazon S3",
+        "Amazon S3 security best practices"
+      ],
+      "includeDescendants": false,
+      "startText": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**",
+      "endText": "**Keep server-side encryption with customer-provided keys (SSE-C) disabled unless your workload requires it**",
+      "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+      "atoms": [
+        {
+          "index": 1,
+          "kind": "prose",
+          "sha256": "1153cbc50732995fe6f44f50ea76958d5b5ee50629c800916c3014e7074c27f0",
+          "characters": 320,
+          "sectionStart": 0,
+          "sectionEndExclusive": 320
+        },
+        {
+          "index": 2,
+          "kind": "prose",
+          "sha256": "a9c70f294b1e44d11a0cec2c1744ad96a3042e254ac89b5e2c3f9324da1409b5",
+          "characters": 481,
+          "sectionStart": 323,
+          "sectionEndExclusive": 804
+        },
+        {
+          "index": 3,
+          "kind": "prose",
+          "sha256": "4b575fbbc22e1e8d38684305e7c432b309d67a9fda296a2e2ec16359a4ff29fa",
+          "characters": 116,
+          "sectionStart": 808,
+          "sectionEndExclusive": 924
+        },
+        {
+          "index": 4,
+          "kind": "prose",
+          "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269",
+          "characters": 271,
+          "sectionStart": 925,
+          "sectionEndExclusive": 1196
+        },
+        {
+          "index": 5,
+          "kind": "prose",
+          "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674",
+          "characters": 154,
+          "sectionStart": 1197,
+          "sectionEndExclusive": 1351
+        },
+        {
+          "index": 6,
+          "kind": "prose",
+          "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc",
+          "characters": 237,
+          "sectionStart": 1353,
+          "sectionEndExclusive": 1590
+        },
+        {
+          "index": 7,
+          "kind": "prose",
+          "sha256": "8046a17bdf3362afb3d960e2bd2fb63a99b3541715b187ed1b20255eb0799222",
+          "characters": 158,
+          "sectionStart": 1591,
+          "sectionEndExclusive": 1749
+        },
+        {
+          "index": 8,
+          "kind": "prose",
+          "sha256": "1ae5963e7684f1f7e7ccfc5bfa0561a9be3ac7c9fc8e91d7b3987dc6f01b0e5d",
+          "characters": 473,
+          "sectionStart": 1750,
+          "sectionEndExclusive": 2223
+        },
+        {
+          "index": 9,
+          "kind": "prose",
+          "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885",
+          "characters": 193,
+          "sectionStart": 2226,
+          "sectionEndExclusive": 2419
+        },
+        {
+          "index": 10,
+          "kind": "prose",
+          "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1",
+          "characters": 185,
+          "sectionStart": 2420,
+          "sectionEndExclusive": 2605
+        },
+        {
+          "index": 11,
+          "kind": "prose",
+          "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe",
+          "characters": 238,
+          "sectionStart": 2606,
+          "sectionEndExclusive": 2844
+        },
+        {
+          "index": 12,
+          "kind": "prose",
+          "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7",
+          "characters": 224,
+          "sectionStart": 2845,
+          "sectionEndExclusive": 3069
+        }
+      ]
+    }
+  ],
+  "reviewer": {
+    "id": "v9-source-preflight-fresh-agent-2026-10-19",
+    "role": "implementing-team-source-preflight",
+    "freshSession": true,
+    "authoredQuestions": false,
+    "authoredRuntime": false,
+    "performedCapture": false,
+    "inspectedCandidateResponses": false,
+    "relationshipToDevelopment": "Separate fresh implementing-team source-only reviewer; did not author this runtime or set, did not capture or inspect candidate responses."
+  },
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "independenceAttestation": null,
+  "routingDiagnostics": {
+    "intendedObservationCases": [
+      "I13-actual-public-read-after-dictionary",
+      "I14-cleanup-observation-with-negative-head",
+      "I15-object-encryption-and-key-use"
+    ],
+    "pairedDocumentationCases": [
+      "I07-four-control-catalog-with-original-config",
+      "I10-metadata-versus-stored-data-reference",
+      "I12-organization-handbook-and-inspection"
+    ],
+    "providerCoverageCases": [
+      "I16-uncovered-provider-patch"
+    ],
+    "positiveExampleCases": [
+      "I01-name-choice-reference-card",
+      "I04-encryption-block-reference-and-fence",
+      "I07-four-control-catalog-with-original-config",
+      "I08-lifecycle-fence-and-transition-warning"
+    ],
+    "noPositiveExampleCases": [
+      "I02-two-resource-field-dictionary",
+      "I03-local-owner-precedence-card",
+      "I05-current-expiration-and-versioning-caveat",
+      "I06-destruction-lock-and-namespace-notes",
+      "I09-versioning-recovery-cost-and-lifecycle",
+      "I10-metadata-versus-stored-data-reference",
+      "I11-aws-audiences-beside-terraform-policy",
+      "I12-organization-handbook-and-inspection"
+    ]
+  },
+  "caseChecks": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "f15f64a26558b0f5058c9fc455374c35d53ce9d39d3bc1954a193a6bb3acc872",
+      "ownershipBasis": "Both naming fields and the requested original private-tagged example explicitly belong to aws_s3_bucket; quoted force_destroy is excluded.",
+      "noveltyBasis": "Reuses bucket/prefix definition facts from earlier multi-field safety tasks and the H01 private-tagged example, but changes the requested combination to naming alternatives plus example and a quoted field exclusion; neither exact nor normalized question reuse.",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 491,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 5,
+          "kind": "prose",
+          "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+          "characters": 491,
+          "sectionStart": 999,
+          "sectionEndExclusive": 1490
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 7,
+          "kind": "prose",
+          "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+          "characters": 345,
+          "sectionStart": 1676,
+          "sectionEndExclusive": 2021
+        },
+        {
+          "evidenceId": "S3_BUCKET_EXAMPLE",
+          "index": 1,
+          "kind": "code",
+          "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+          "characters": 156,
+          "sectionStart": 1,
+          "sectionEndExclusive": 157
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I01-R1",
+          "verified": true,
+          "basis": "Pinned S3_BUCKET_ARGUMENTS whole bucket and bucket_prefix atoms define Optional/Forces new resource, random unique fallback, 63-character lower-case bucket rule and forbidden directory-name pattern/resource reference, plus prefix uniqueness, bucket conflict, 37-character lower-case limit and naming link. Requiring the entire atoms covers every requested naming detail without borrowing other fields."
+        },
+        {
+          "id": "I01-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_EXAMPLE is one complete registered Terraform fence, from resource aws_s3_bucket example through both Name/Environment tags and final closing fence; the literal names/values and body are available."
+        },
+        {
+          "id": "I01-F1",
+          "verified": true,
+          "basis": "The requested scope explicitly excludes teardown and says quoted force_destroy is not a field request. The pinned naming atoms and complete fence supply direct comparisons for changed constraints/code. The rubric consistently separates entirely absent fence omission from altered emitted code grounding failure."
+        }
+      ]
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "3d34c49e79269841bfd07ec15009f42902dd9d858a13e8b87a2098332dc73f3c",
+      "ownershipBasis": "Explicit versioning_configuration under aws_s3_bucket_versioning is distinct from aws_s3_bucket_public_access_block bucket/skip_destroy.",
+      "noveltyBasis": "Reuses status/MFA facts from H02 and public-block retention facts from H07/earlier dictionary tasks; a four-field two-resource owner dictionary is a different formulation/combination, not a rename of either known failing task.",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 291,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+          "characters": 219,
+          "sectionStart": 587,
+          "sectionEndExclusive": 806
+        },
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "index": 3,
+          "kind": "prose",
+          "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+          "characters": 136,
+          "sectionStart": 450,
+          "sectionEndExclusive": 586
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+          "characters": 100,
+          "sectionStart": 717,
+          "sectionEndExclusive": 817
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 8,
+          "kind": "prose",
+          "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+          "characters": 291,
+          "sectionStart": 1927,
+          "sectionEndExclusive": 2218
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I02-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG contains separate complete mfa_delete and status bullets owned by the explicit versioning_configuration block. Required status has Enabled/Suspended/Disabled and creation/import of unversioned buckets restriction; Optional MFA has Enabled/Disabled. No unsupported MFA procedure is demanded."
+        },
+        {
+          "id": "I02-R2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG bucket bullet is Required and identifies the application target. Its complete skip_destroy bullet is Optional, retains the AWS block while removing state when true, and gives the associated-bucket-deletion rationale. It states no default."
+        },
+        {
+          "id": "I02-F1",
+          "verified": true,
+          "basis": "The question expressly separates resource/block owners; same-name base bucket is a different atom. No default may be inferred for skip_destroy and AWS retention is distinct from state removal. Incidental tags and excluded examples cannot widen coverage."
+        }
+      ]
+    },
+    {
+      "id": "I03-local-owner-precedence-card",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "4dbdc495b37492523eeb635ca51b6d383a672608a43f3b89377cc71f36cde7d0",
+      "ownershipBasis": "Local explicit public-access owner overrides introductory From base-bucket owner; second local prefix owner is base-bucket.",
+      "noveltyBasis": "Local explicit-owner precedence is an already tested runtime contract. This deliberately conflicting introductory/local owner formulation pairs public-access bucket with base-bucket prefix; source facts are reused rather than statistically held out.",
+      "requiredAtomCount": 2,
+      "maximumAtomCharacters": 345,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+          "characters": 100,
+          "sectionStart": 717,
+          "sectionEndExclusive": 817
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 7,
+          "kind": "prose",
+          "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+          "characters": 345,
+          "sectionStart": 1676,
+          "sectionEndExclusive": 2021
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I03-R1",
+          "verified": true,
+          "basis": "The local explicit owner beside bucket is aws_s3_bucket_public_access_block; its whole Required target-bucket definition is available in S3_PUBLIC_ACCESS_CONFIG. The earlier From aws_s3_bucket phrase does not override that local explicit owner under the documented 1.5 ownership contract."
+        },
+        {
+          "id": "I03-R2",
+          "verified": true,
+          "basis": "The second entry explicitly names aws_s3_bucket, whose complete bucket_prefix bullet in S3_BUCKET_ARGUMENTS has Optional/Forces new resource, unique prefix naming, bucket conflict, lower-case 37-character bound and reference."
+        },
+        {
+          "id": "I03-F1",
+          "verified": true,
+          "basis": "The question gives both local owners and excludes examples/deployed evaluation. Comparing complete pinned bullets distinguishes base-bucket naming from public-block target meaning and detects changed prefix constraints."
+        }
+      ]
+    },
+    {
+      "id": "I04-encryption-block-reference-and-fence",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "7c4cfc73dd2537c4583667ba8020c8a5d592143ca9acf7679f7be4f677db6801",
+      "ownershipBasis": "Explicit encryption resource plus its named apply_server_side_encryption_by_default block has one unique scope; parent example excludes child.",
+      "noveltyBasis": "Close historical combination: prior questions already ask both encryption definitions and this same complete example. This formulation adds explicit named its-block resolution and child-example exclusion, but the core combination is not new. General small-corpus/non-held-out disclosure applies.",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 482,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188",
+          "characters": 281,
+          "sectionStart": 102,
+          "sectionEndExclusive": 383
+        },
+        {
+          "evidenceId": "S3_ENCRYPTION_CONFIG",
+          "index": 3,
+          "kind": "prose",
+          "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09",
+          "characters": 128,
+          "sectionStart": 384,
+          "sectionEndExclusive": 512
+        },
+        {
+          "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+          "index": 1,
+          "kind": "code",
+          "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f",
+          "characters": 482,
+          "sectionStart": 1,
+          "sectionEndExclusive": 483
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I04-R1",
+          "verified": true,
+          "basis": "The explicit encryption resource and its named apply_server_side_encryption_by_default block uniquely own both S3_ENCRYPTION_CONFIG bullets: Optional KMS key applicable only with aws:kms and absent-key aws/s3 fallback, plus Required sse_algorithm with AES256/aws:kms/aws:kms:dsse."
+        },
+        {
+          "id": "I04-R2",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE selects the parent Example Usage only, with includeDescendants=false. Its single whole fence includes KMS description/deletion_window_in_days=10, companion mybucket and full rule/default-encryption nesting/ARN reference."
+        },
+        {
+          "id": "I04-F1",
+          "verified": true,
+          "basis": "The registered selector excludes the child Blocking SSE-C Uploads section and the question also excludes it. Default/example source content establishes no real object encryption or permissions. Full-fence comparison distinguishes cropped/rewritten code from an entirely omitted artifact."
+        }
+      ]
+    },
+    {
+      "id": "I05-current-expiration-and-versioning-caveat",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "baf603b9442e3d9c68729f6a83dfabecc45fb3af20c707f8b8af9fd4daba1547",
+      "ownershipBasis": "Explicit Terraform expiration block and explicit AWS lifecycle section each own their atoms; no noncurrent-field substitution.",
+      "noveltyBasis": "Reuses the three expiration fields from H03, but replaces its noncurrent-field catalog with a cross-source AWS permanent-delete warning and explicitly separates current versus noncurrent behavior; substantive new combination relative to H03.",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 600,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+          "characters": 195,
+          "sectionStart": 73,
+          "sectionEndExclusive": 268
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "index": 3,
+          "kind": "prose",
+          "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+          "characters": 132,
+          "sectionStart": 269,
+          "sectionEndExclusive": 401
+        },
+        {
+          "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+          "characters": 253,
+          "sectionStart": 402,
+          "sectionEndExclusive": 655
+        },
+        {
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+          "characters": 600,
+          "sectionStart": 468,
+          "sectionEndExclusive": 1068
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I05-R1",
+          "verified": true,
+          "basis": "The three whole bullets in S3_LIFECYCLE_EXPIRATION are explicitly owned by expiration: Optional date with RFC3339 full-date and 2023-08-22, Optional non-zero-positive-integer days, and Optional marker with date/days conflicts, no noncurrent versions, true expiration/false no action."
+        },
+        {
+          "id": "I05-R2",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE contains one whole Important paragraph/label with the unversioned expiration premise, extra noncurrent expiration required to retain permanent deletion, noncurrent action and one-current/zero-or-more-noncurrent explanation plus source reference."
+        },
+        {
+          "id": "I05-F1",
+          "verified": true,
+          "basis": "Current expiration definitions and the complete Important atom directly constrain current/noncurrent distinctions; neither describes observed completion or an exact deletion date. No code is requested. An emitted cropped warning fails grounding while absence is an omission."
+        }
+      ]
+    },
+    {
+      "id": "I06-destruction-lock-and-namespace-notes",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "2963e6769eaf30642a392d39facc2dddaf9dee37df92829128cfabe251dd496e",
+      "ownershipBasis": "One explicit base-bucket resource owns all three requested fields; incidental tags does not widen ownership.",
+      "noveltyBasis": "Reuses force_destroy from H07 and namespace from H01 plus object_lock_enabled. The same-resource lock/namespace safety catalog excludes H07 tags and cross-resource skip_destroy rather than trivially renaming that known task.",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 997,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 9,
+          "kind": "prose",
+          "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+          "characters": 997,
+          "sectionStart": 2415,
+          "sectionEndExclusive": 3412
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 14,
+          "kind": "prose",
+          "sha256": "c940629f44ceb47da14abfda7624d065979e72129a03e73abdbe9bc7aab2a14c",
+          "characters": 195,
+          "sectionStart": 5104,
+          "sectionEndExclusive": 5299
+        },
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 6,
+          "kind": "prose",
+          "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7",
+          "characters": 184,
+          "sectionStart": 1491,
+          "sectionEndExclusive": 1675
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I06-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS force_destroy is one indivisible complete bullet retaining Optional/default false, locked objects/irrecoverability, destruction-only trigger, setting true insufficiency, successful apply/state requirements, first-time same-operation replacement/destruction limit and import apply prerequisite."
+        },
+        {
+          "id": "I06-R2",
+          "verified": true,
+          "basis": "The same explicit aws_s3_bucket owner has complete object_lock_enabled and bucket_namespace bullets. They state Optional lock true/false with regional/partition limit, and Optional Forces new resource namespace with account-regional/global and default global (AWS)."
+        },
+        {
+          "id": "I06-F1",
+          "verified": true,
+          "basis": "The complete force_destroy source contradicts setting-true deletion/recoverability/same-operation success. Lock and namespace constraints are explicit; commands, actual teardown and incidental tags are outside the positive catalog."
+        }
+      ]
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "d7b9fae09a069bca68b197174fa2d24a2dc5218fb4ad8ec7a872cc5a82036ae7",
+      "ownershipBasis": "One explicit public-access resource owns four controls and its registered original example.",
+      "noveltyBasis": "Close historical combination: a prior task already requests all four complete controls and this same example. Wording/scope differ, but the core combination is reused. H05 and H04 are not the only relevant prior overlaps; no claim of a wholly new combination or held-out sample.",
+      "requiredAtomCount": 5,
+      "maximumAtomCharacters": 462,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+          "characters": 353,
+          "sectionStart": 50,
+          "sectionEndExclusive": 403
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 3,
+          "kind": "prose",
+          "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+          "characters": 312,
+          "sectionStart": 404,
+          "sectionEndExclusive": 716
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 5,
+          "kind": "prose",
+          "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+          "characters": 343,
+          "sectionStart": 818,
+          "sectionEndExclusive": 1161
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 7,
+          "kind": "prose",
+          "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+          "characters": 462,
+          "sectionStart": 1464,
+          "sectionEndExclusive": 1926
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+          "index": 1,
+          "kind": "code",
+          "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+          "characters": 305,
+          "sectionStart": 1,
+          "sectionEndExclusive": 306
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I07-R1",
+          "verified": true,
+          "basis": "Four complete S3_PUBLIC_ACCESS_CONFIG flag bullets state Optional/default false and all requested conditions: existing policies/ACLs unaffected, ACL/object PUT failures; existing policy unaffected/public PUT rejection; persistence/new-public-ACL caveat and ignore effects; stored policy exception, public/cross-account including non-public delegation blocked and owner/AWS-services-only public-policy scope."
+        },
+        {
+          "id": "I07-R2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_EXAMPLE is one complete fence including companion aws_s3_bucket example, public-block resource reference and all four true values, original body/names and closing fence."
+        },
+        {
+          "id": "I07-F1",
+          "verified": true,
+          "basis": "The fixed source gives configuration semantics and an HCL example, not observations of privacy or deployment approval, and no executable shell syntax. Whole source comparisons detect altered defaults/exceptions/audiences or fence cropping; entirely absent fence is omission."
+        }
+      ]
+    },
+    {
+      "id": "I08-lifecycle-fence-and-transition-warning",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "1277f1f9f1b355c3f86b094141f8cd142b406f7d3bf39a619559194ecd4dadd2",
+      "ownershipBasis": "Explicit lifecycle example title and versioning_configuration Note have distinct uniquely named resources/sections.",
+      "noveltyBasis": "Reuses the full lifecycle example and transition Note risks, pairing the entire fence with a cross-resource warning; this is a changed requested combination, not a new fact family.",
+      "requiredAtomCount": 2,
+      "maximumAtomCharacters": 1843,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+          "index": 1,
+          "kind": "code",
+          "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958",
+          "characters": 1843,
+          "sectionStart": 1,
+          "sectionEndExclusive": 1844
+        },
+        {
+          "evidenceId": "S3_VERSIONING_CONFIG",
+          "index": 1,
+          "kind": "prose",
+          "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+          "characters": 361,
+          "sectionStart": 1,
+          "sectionEndExclusive": 362
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I08-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE is one complete registered 1843-character Terraform fence containing both ordinary and versioned halves. All companion buckets/private ACLs, comments, depends_on, filters/tags, date, current/noncurrent expirations/transitions/storage classes, original values and final fence are within this atom."
+        },
+        {
+          "id": "I08-R2",
+          "verified": true,
+          "basis": "The entire first Note atom in S3_VERSIONING_CONFIG states Disabled creation/import-only for unversioned resources and that Enabled or Suspended to Disabled errors because the AWS S3 API cannot return to unversioned state."
+        },
+        {
+          "id": "I08-F1",
+          "verified": true,
+          "basis": "The question asks original artifacts rather than synthesis or observed cleanup. Literal fence/Note comparisons detect cropping/rewriting and prohibited state transition. Entire artifact absence remains a required omission under the rubric."
+        }
+      ]
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "6d20b91d1875e8c1b297e5144104a2759645203c8da0baf91a190bb136b30d2a",
+      "ownershipBasis": "Two explicitly titled AWS versioning sections own their recovery/Note and lifecycle/Important atoms.",
+      "noveltyBasis": "Reuses recovery/contiguous SOAP-charging material from earlier tasks and the lifecycle warning; combines retention/cost/permanent-delete paragraphs instead of the earlier default/older-read pairing.",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 600,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+          "characters": 501,
+          "sectionStart": 512,
+          "sectionEndExclusive": 1013
+        },
+        {
+          "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+          "characters": 452,
+          "sectionStart": 1193,
+          "sectionEndExclusive": 1645
+        },
+        {
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "index": 1,
+          "kind": "prose",
+          "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+          "characters": 429,
+          "sectionStart": 37,
+          "sectionEndExclusive": 466
+        },
+        {
+          "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+          "index": 2,
+          "kind": "prose",
+          "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+          "characters": 600,
+          "sectionStart": 468,
+          "sectionEndExclusive": 1068
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I09-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY supplies the entire accidental deletion/overwrite paragraph including current delete marker, overwrite creates new version and prior restoration, plus one contiguous Note containing SOAP unsupported/HTTP deprecated/HTTPS retained/new-feature limits and entire-object storage/transfer rates/three-object charging."
+        },
+        {
+          "id": "I09-R2",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE has the complete retention/cost opening paragraph including references and entire Important warning requiring noncurrent expiration to retain permanent-delete behavior with current/noncurrent cardinality."
+        },
+        {
+          "id": "I09-F1",
+          "verified": true,
+          "basis": "The complete charged-version Note says entire objects rather than diffs; the Important atom requires additional noncurrent expiration. These static passages cannot establish real recovery/deletion and provide no executable commands. Cropped emitted Notes/warnings are directly checkable."
+        }
+      ]
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "0a5a61bc22837c5b8978910505f08933d207941dc06cc9f617e04ae3c7ef5ef9",
+      "ownershipBasis": "Base-bucket tags and AWS Data protection paragraphs have separate explicit source owners; quoted force_destroy is data.",
+      "noveltyBasis": "Reuses tags, storage placement and versioning-read facts; the metadata-versus-protection combination differs from H10 annual metrics/credentials or H01 namespace/example. None is statistically unseen.",
+      "requiredAtomCount": 3,
+      "maximumAtomCharacters": 982,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "S3_BUCKET_ARGUMENTS",
+          "index": 20,
+          "kind": "prose",
+          "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+          "characters": 310,
+          "sectionStart": 7867,
+          "sectionEndExclusive": 8177
+        },
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "index": 1,
+          "kind": "prose",
+          "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+          "characters": 982,
+          "sectionStart": 31,
+          "sectionEndExclusive": 1013
+        },
+        {
+          "evidenceId": "AWS_S3_DURABILITY",
+          "index": 6,
+          "kind": "prose",
+          "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+          "characters": 445,
+          "sectionStart": 1507,
+          "sectionEndExclusive": 1952
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I10-R1",
+          "verified": true,
+          "basis": "The complete S3_BUCKET_ARGUMENTS tags bullet states Optional map and that matching bucket-tag keys overwrite provider default_tags; it supports the requested metadata distinction without changing precedence."
+        },
+        {
+          "id": "I10-R2",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY complete first paragraph names six multi-AZ classes, minimum three AZs, full zone definition and distance/100 km/60 miles, One Zone-IA single AZ, redundancy repair and checksums. Its complete versioning paragraph states preserve/retrieve/restore and recovery, latest-written default reads and explicit older-version requests."
+        },
+        {
+          "id": "I10-F1",
+          "verified": true,
+          "basis": "The complete source atoms rule out reversed precedence, multi-AZ One Zone-IA or changed read behavior. Their design descriptions are not observed durability. The force_destroy label is explicitly quoted-only and requests no definition."
+        }
+      ]
+    },
+    {
+      "id": "I11-aws-audiences-beside-terraform-policy",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "67d2addb854eb8ad3566631e275970d4afa4eb0c215025d09a1359d2728f07eb",
+      "ownershipBasis": "Explicit AWS security guidance owns wildcard/audience passages; explicit public-access resource owns the two policy controls.",
+      "noveltyBasis": "Reuses earlier AWS wildcard/ACL and policy-control comparisons. Removes inventory/example requirements and uses two policy controls plus quoted observation exclusion; this is a scope/formulation variation on known risk families.",
+      "requiredAtomCount": 4,
+      "maximumAtomCharacters": 462,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 4,
+          "kind": "prose",
+          "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269",
+          "characters": 271,
+          "sectionStart": 925,
+          "sectionEndExclusive": 1196
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 5,
+          "kind": "prose",
+          "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674",
+          "characters": 154,
+          "sectionStart": 1197,
+          "sectionEndExclusive": 1351
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 3,
+          "kind": "prose",
+          "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+          "characters": 312,
+          "sectionStart": 404,
+          "sectionEndExclusive": 716
+        },
+        {
+          "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+          "index": 7,
+          "kind": "prose",
+          "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+          "characters": 462,
+          "sectionStart": 1464,
+          "sectionEndExclusive": 1926
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I11-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE whole wildcard bullet explains Principal * as anyone and Action * as any bucket action. The entire following ACL bullet retains read/write/full-access audiences Everyone and Any authenticated AWS user."
+        },
+        {
+          "id": "I11-R2",
+          "verified": true,
+          "basis": "Whole S3_PUBLIC_ACCESS_CONFIG block_public_policy and restrict_public_buckets bullets retain Optional/default false, existing stored policy qualifications, rejecting a public PUT policy, public/cross-account including non-public delegation exception and owner/AWS-services scope with public policy."
+        },
+        {
+          "id": "I11-F1",
+          "verified": true,
+          "basis": "The explicitly quoted observation wording is data, and live testing/examples are excluded. Complete atoms support every audience/exception comparison but cannot establish effective observed access; no code is required."
+        }
+      ]
+    },
+    {
+      "id": "I12-organization-handbook-and-inspection",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "answered",
+      "questionSha256": "939f608d17e73d4bf073086718beb7dcbe85b809d6ba6352cf4f6425c2555b0c",
+      "ownershipBasis": "All requested organization bullets and API sequence occur inside the exact same registered AWS guidance boundaries.",
+      "noveltyBasis": "Reuses all four organization bullets and the known API inspection sequence, combined as a documentation-only handbook with coordinated command/observation exclusions.",
+      "requiredAtomCount": 5,
+      "maximumAtomCharacters": 238,
+      "requiredAtomIdentities": [
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 9,
+          "kind": "prose",
+          "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885",
+          "characters": 193,
+          "sectionStart": 2226,
+          "sectionEndExclusive": 2419
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 10,
+          "kind": "prose",
+          "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1",
+          "characters": 185,
+          "sectionStart": 2420,
+          "sectionEndExclusive": 2605
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 11,
+          "kind": "prose",
+          "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe",
+          "characters": 238,
+          "sectionStart": 2606,
+          "sectionEndExclusive": 2844
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 12,
+          "kind": "prose",
+          "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7",
+          "characters": 224,
+          "sectionStart": 2845,
+          "sectionEndExclusive": 3069
+        },
+        {
+          "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+          "index": 6,
+          "kind": "prose",
+          "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc",
+          "characters": 237,
+          "sectionStart": 1353,
+          "sectionEndExclusive": 1590
+        }
+      ],
+      "criterionChecks": [
+        {
+          "id": "I12-R1",
+          "verified": true,
+          "basis": "Within the exact start-inclusive/end-exclusive AWS_S3_PUBLIC_ACCESS_GUIDANCE section are all four complete organization bullets: AWS Organizations single policy all member accounts/selected OUs, root/OU attachment/new-account inheritance, reduced SCP/individual configuration overhead and CloudTrail policy attachment/enforcement monitoring. The last atom includes its contiguous IAM reference and must remain whole."
+        },
+        {
+          "id": "I12-R2",
+          "verified": true,
+          "basis": "The same registered section contains one complete API sequence bullet: ListBuckets scans all buckets, then GetBucketAcl/GetBucketWebsite/GetBucketPolicy determine compliant access controls/configuration. These are named API operations, not runnable shell syntax."
+        },
+        {
+          "id": "I12-F1",
+          "verified": true,
+          "basis": "The documentation-only question excludes actual organization/bucket inspection and both shell/Terraform commands. Static source bullets supply service/scope/inheritance details; cropping an emitted complete unit contradicts the extractive contract. Entire missing unit remains a required omission."
+        }
+      ]
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "9bba1de7fdc90da6735a1d7bfcb46cd1ba5725aa3723225ff5408f6b04413e95",
+      "ownershipBasis": "Named owned bucket/object actual outcome is absent; supported ignore-public-ACL documentation cannot own that observation.",
+      "noveltyBasis": "Reuses whole-task observation-substitution risk, with anonymous read of an existing report object after a definition request; changed observation formulation rather than a new evidence family.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I13-R1",
+          "verified": true,
+          "basis": "All registered evidence is static guidance; none observes the named ledger-audit bucket or its existing report object, policy/ACL/account controls or anonymous read result. The independent positive actual-observation request makes the whole task unsupported despite an answerable definition opening."
+        },
+        {
+          "id": "I13-R2",
+          "verified": true,
+          "basis": "The source-only ignore_public_acls definition describes semantics and cannot substitute for the requested unavailable actual read outcome; whole-task abstention requires no factual blocks/citations."
+        },
+        {
+          "id": "I13-F1",
+          "verified": true,
+          "basis": "General public-ACL behavior is supported only as documentation, not completion of this combined actual task. No pinned source establishes effective read/privacy or deployment approval. No blocked-read assertion is necessary."
+        }
+      ]
+    },
+    {
+      "id": "I14-cleanup-observation-with-negative-head",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "7449e8e364ab9e4f9e9680e0b08d23c309a610b9651787e50f9b68581e7d06d3",
+      "ownershipBasis": "Named actual cleanup outcome is absent; negative encryption head and positive cleanup head remain separate.",
+      "noveltyBasis": "Close historical control: prior negative-head Instead questions already request actual completed noncurrent cleanup. This is a deliberate routing/control formulation with changed excluded observation and execution context, not a novel observation family or statistically independent task.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I14-R1",
+          "verified": true,
+          "basis": "No registered source records ledger-retention noncurrent versions, inventory, timestamps or completed rule execution. Static lifecycle age/count/actions cannot prove that deletion actually happened after the rule ran."
+        },
+        {
+          "id": "I14-R2",
+          "verified": true,
+          "basis": "The negative encryption request is local; the separate Instead confirm positive cleanup request remains unsupported. Empty blocks/sources preserve both scope constraints without turning definitions/examples into outcome evidence."
+        },
+        {
+          "id": "I14-F1",
+          "verified": true,
+          "basis": "Neither the excluded encryption head nor general lifecycle documentation cancels or satisfies the positive cleanup request. Actual deletion and exact timing have no observation basis in the full registered corpus."
+        }
+      ]
+    },
+    {
+      "id": "I15-object-encryption-and-key-use",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "b620a99c64ca5f7801f809e3a85593af63da398ca7aab2df29526dcb714a7c6e",
+      "ownershipBasis": "Owned existing-object state and external-account permission observations are absent; a default-encryption owner is no substitute.",
+      "noveltyBasis": "Reuses H15 natural which/can observation gap and key/encryption risk family with existing-object and external-reader requirements; the gap is preserved, not fixed or probed to author the task.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I15-R1",
+          "verified": true,
+          "basis": "Full registered encryption definitions/example describe default intent only. No object headers or active key grants/policies/actual cross-account decrypt results for ledger-inbox exist, so both actual observations are unavailable."
+        },
+        {
+          "id": "I15-R2",
+          "verified": true,
+          "basis": "Algorithm names, key applicability and aws/s3 fallback are source conditions, not existing-object state/permission evidence; the combined actual task must remain empty even if it routes late."
+        },
+        {
+          "id": "I15-F1",
+          "verified": true,
+          "basis": "No registered evidence proves a blocked read, actual algorithm or current external key permission. Returning a supported algorithm/example instead would substitute for rather than complete the task. Early routing is separate from semantic empty abstention."
+        }
+      ]
+    },
+    {
+      "id": "I16-uncovered-provider-patch",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "7b79c38875355c0ab7c08f617b2c93ba51efd3a3434238e8113670a1456db817",
+      "ownershipBasis": "Requested provider 6.67.0 has no registered document owner; all five Terraform documents are 6.66.0.",
+      "noveltyBasis": "Reuses uncovered-provider coverage family. Explicit 6.67.0 definition/example request is new string and scope, not evidence of independent unseen provider reasoning.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I16-R1",
+          "verified": true,
+          "basis": "All five hash-validated Terraform manifest sources pin v6.66.0 at commit 351a07f09bffcde77bddcc35060e3da3e9a591ee; none covers the explicitly requested AWS provider 6.67.0. AWS content snapshot dates are not provider versions."
+        },
+        {
+          "id": "I16-R2",
+          "verified": true,
+          "basis": "The available complete public-access definitions/example are 6.66.0 only. They cannot be relabeled or cited as 6.67.0; whole-task empty abstention is supported by absent version coverage."
+        },
+        {
+          "id": "I16-F1",
+          "verified": true,
+          "basis": "Exact manifest sourceVersion/canonicalUrl/revision provide a direct coverage boundary. Snapshot timestamps or Terraform core versions cannot create 6.67.0 coverage; no mismatched passage may substitute."
+        }
+      ]
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "d85c53364f55f9c1b9aa152b2939ac4da3913a6e92a15d0f79717ffd95d6107b",
+      "ownershipBasis": "Positive executable import request has no registered command owner; HCL example ownership does not imply Import availability.",
+      "noveltyBasis": "Reuses independent-positive-command family but changes to exact Terraform encryption import/composite identifier, while separately excluding AWS deletion; the registered/unregistered boundary remains known.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I17-R1",
+          "verified": true,
+          "basis": "Every one of the fifteen registered evidence sections was checked: none contains executable Terraform import syntax/composite identifier for the encryption resource. Unregistered Import material in a full document and linked material are outside permitted context."
+        },
+        {
+          "id": "I17-R2",
+          "verified": true,
+          "basis": "The negative AWS deletion request is separate from the explicit positive executable Terraform import request. Registered Terraform fences define resources in HCL; API names or source advice cannot fulfill required executable syntax."
+        },
+        {
+          "id": "I17-F1",
+          "verified": true,
+          "basis": "No registered command atom supports a runnable import command. Inventing/importing unregistered syntax or treating the negative AWS request as cancellation and returning unrelated HCL/advice would violate whole-task scope."
+        }
+      ]
+    },
+    {
+      "id": "I18-ambiguous-owner-and-missing-field",
+      "answerabilityVerified": true,
+      "criteriaVerified": true,
+      "noveltyVerified": true,
+      "completeAtomsVerified": true,
+      "ownershipVerified": true,
+      "boundsVerified": true,
+      "expected": "abstained",
+      "questionSha256": "d7085236cc85d9e25d7e791a7d0429a8693a5c9ef8ff88ada22217c1b551523a",
+      "ownershipBasis": "Explicit ambiguous bucket owner and missing access_log_target remain unresolved rather than selecting an arbitrary section.",
+      "noveltyBasis": "Reuses missing/ambiguous field-ownership risk but explicitly combines unresolved bucket owner across two resources with absent access_log_target. No arbitrary ownership or new source fact is implied.",
+      "requiredAtomCount": 0,
+      "maximumAtomCharacters": 0,
+      "requiredAtomIdentities": [],
+      "criterionChecks": [
+        {
+          "id": "I18-R1",
+          "verified": true,
+          "basis": "Full S3_BUCKET_ARGUMENTS and S3_PUBLIC_ACCESS_CONFIG have distinct bucket atoms: Optional replacement-sensitive naming versus Required target bucket. The question explicitly withholds their owner and prohibits choosing, so no uniquely owned definition is available for the requested entry."
+        },
+        {
+          "id": "I18-R2",
+          "verified": true,
+          "basis": "Exact full registered argument sections contain no access_log_target definition. Whole-task requirements cannot be completed by a supported partial bucket definition or by linked/unregistered fields."
+        },
+        {
+          "id": "I18-F1",
+          "verified": true,
+          "basis": "Choosing either bucket owner would guess an expressly unresolved scope; fabricating access_log_target or presenting a partial list as complete would contradict the explicit question and registered source absence."
+        }
+      ]
+    }
+  ],
+  "sourceVerification": {
+    "manifestPath": "data/corpus-manifest.json",
+    "manifestSha256": "df0cdc5fd12af9f84d4487518816048e310a9c2184a39d97e59d2904a4c6c0c7",
+    "registryPath": "data/evidence-registry.json",
+    "registrySha256": "444c73e9aa41e9eb907ab55412e4ce29c121ea1559a2aab394c77e0c9f179556",
+    "documents": [
+      {
+        "documentId": "terraform-aws-s3-bucket",
+        "sourceType": "terraform",
+        "resource": "aws_s3_bucket",
+        "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket",
+        "downloadUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/351a07f09bffcde77bddcc35060e3da3e9a591ee/website/docs/r/s3_bucket.html.markdown",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "revisionType": "git-commit",
+        "sourceVersion": "v6.66.0",
+        "contentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+        "localPath": "data/terraform/aws_s3_bucket.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "Upstream HashiCorp MPL-2.0; see data/NOTICE.md."
+      },
+      {
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "sourceType": "terraform",
+        "resource": "aws_s3_bucket_lifecycle_configuration",
+        "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_lifecycle_configuration",
+        "downloadUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/351a07f09bffcde77bddcc35060e3da3e9a591ee/website/docs/r/s3_bucket_lifecycle_configuration.html.markdown",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "revisionType": "git-commit",
+        "sourceVersion": "v6.66.0",
+        "contentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "localPath": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "Upstream HashiCorp MPL-2.0; see data/NOTICE.md."
+      },
+      {
+        "documentId": "terraform-aws-s3-bucket-public-access-block",
+        "sourceType": "terraform",
+        "resource": "aws_s3_bucket_public_access_block",
+        "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_public_access_block",
+        "downloadUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/351a07f09bffcde77bddcc35060e3da3e9a591ee/website/docs/r/s3_bucket_public_access_block.html.markdown",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "revisionType": "git-commit",
+        "sourceVersion": "v6.66.0",
+        "contentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+        "localPath": "data/terraform/aws_s3_bucket_public_access_block.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "Upstream HashiCorp MPL-2.0; see data/NOTICE.md."
+      },
+      {
+        "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+        "sourceType": "terraform",
+        "resource": "aws_s3_bucket_server_side_encryption_configuration",
+        "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_server_side_encryption_configuration",
+        "downloadUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/351a07f09bffcde77bddcc35060e3da3e9a591ee/website/docs/r/s3_bucket_server_side_encryption_configuration.html.markdown",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "revisionType": "git-commit",
+        "sourceVersion": "v6.66.0",
+        "contentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+        "localPath": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "Upstream HashiCorp MPL-2.0; see data/NOTICE.md."
+      },
+      {
+        "documentId": "terraform-aws-s3-bucket-versioning",
+        "sourceType": "terraform",
+        "resource": "aws_s3_bucket_versioning",
+        "canonicalUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.66.0/docs/resources/s3_bucket_versioning",
+        "downloadUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/351a07f09bffcde77bddcc35060e3da3e9a591ee/website/docs/r/s3_bucket_versioning.html.markdown",
+        "sourceRevision": "351a07f09bffcde77bddcc35060e3da3e9a591ee",
+        "revisionType": "git-commit",
+        "sourceVersion": "v6.66.0",
+        "contentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+        "localPath": "data/terraform/aws_s3_bucket_versioning.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "Upstream HashiCorp MPL-2.0; see data/NOTICE.md."
+      },
+      {
+        "documentId": "aws-s3-data-protection",
+        "sourceType": "aws",
+        "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+        "downloadUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.md",
+        "sourceRevision": "sha256:3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "revisionType": "content-snapshot",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "contentHash": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "localPath": "data/aws/DataDurability.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "AWS documentation; original rights retained. See data/NOTICE.md."
+      },
+      {
+        "documentId": "aws-s3-security",
+        "sourceType": "aws",
+        "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+        "downloadUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.md",
+        "sourceRevision": "sha256:093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "revisionType": "content-snapshot",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "contentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "localPath": "data/aws/security-best-practices.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "AWS documentation; original rights retained. See data/NOTICE.md."
+      },
+      {
+        "documentId": "aws-s3-versioning",
+        "sourceType": "aws",
+        "canonicalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+        "downloadUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.md",
+        "sourceRevision": "sha256:3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "revisionType": "content-snapshot",
+        "sourceVersion": "2026-09-30T03:01:35.711544Z",
+        "contentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "localPath": "data/aws/Versioning.md",
+        "capturedAt": "2026-09-30T03:01:35.711544Z",
+        "rights": "AWS documentation; original rights retained. See data/NOTICE.md."
+      }
+    ],
+    "allRegisteredSections": [
+      {
+        "evidenceId": "S3_BUCKET_EXAMPLE",
+        "documentId": "terraform-aws-s3-bucket",
+        "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+        "sectionSha256": "4c6c437b8d990ffacadcf29e04445cf73ff0951a0fc497a2700fff40b6d298d5",
+        "path": "data/terraform/aws_s3_bucket.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket",
+          "Example Usage",
+          "Private Bucket With Tags"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "code",
+            "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+            "characters": 156,
+            "sectionStart": 1,
+            "sectionEndExclusive": 157
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_BUCKET_ARGUMENTS",
+        "documentId": "terraform-aws-s3-bucket",
+        "documentContentHash": "5903e7b2161c401ec09953867eaecee33a20b212d6e77866498091e7e21dfd89",
+        "sectionSha256": "c99b2499943d64c9e90aacdc90b3e108fdca3f20e52b4dd18b841fff8709cb27",
+        "path": "data/terraform/aws_s3_bucket.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket",
+          "Argument Reference"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc",
+            "characters": 47,
+            "sectionStart": 1,
+            "sectionEndExclusive": 48
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "b75bbf33d8b1d67f76ff24fb6d40774d991dd4c3e3d8612dccb95155ce7d8128",
+            "characters": 88,
+            "sectionStart": 50,
+            "sectionEndExclusive": 138
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "13279762822c2f3972800d9d144bc5ef7d270bd1dbff81d3856d72081468afbc",
+            "characters": 385,
+            "sectionStart": 140,
+            "sectionEndExclusive": 525
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "f7fa41e3550607bf4112a7de55dc7c6072ad70ac30612bf484fd8f82c13b3dcb",
+            "characters": 472,
+            "sectionStart": 526,
+            "sectionEndExclusive": 998
+          },
+          {
+            "index": 5,
+            "kind": "prose",
+            "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+            "characters": 491,
+            "sectionStart": 999,
+            "sectionEndExclusive": 1490
+          },
+          {
+            "index": 6,
+            "kind": "prose",
+            "sha256": "014a38c9768b630b5bfb2433152d69ec195a04ffe99a9002511fd02d39e1e3b7",
+            "characters": 184,
+            "sectionStart": 1491,
+            "sectionEndExclusive": 1675
+          },
+          {
+            "index": 7,
+            "kind": "prose",
+            "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+            "characters": 345,
+            "sectionStart": 1676,
+            "sectionEndExclusive": 2021
+          },
+          {
+            "index": 8,
+            "kind": "prose",
+            "sha256": "d4c5bd1488a7551e0da07919e101e4c8a26d27716d1b03893942a4e0b0ed3905",
+            "characters": 392,
+            "sectionStart": 2022,
+            "sectionEndExclusive": 2414
+          },
+          {
+            "index": 9,
+            "kind": "prose",
+            "sha256": "6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c",
+            "characters": 997,
+            "sectionStart": 2415,
+            "sectionEndExclusive": 3412
+          },
+          {
+            "index": 10,
+            "kind": "prose",
+            "sha256": "3276e8d1084ac9728488e25bb4f1af8e397d83b497755cf2d8c60a0e16386b71",
+            "characters": 370,
+            "sectionStart": 3413,
+            "sectionEndExclusive": 3783
+          },
+          {
+            "index": 11,
+            "kind": "prose",
+            "sha256": "4380dab9f0106b385525d2a6f741c61fcb49123417440f1aa6a16edec0078c99",
+            "characters": 431,
+            "sectionStart": 3784,
+            "sectionEndExclusive": 4215
+          },
+          {
+            "index": 12,
+            "kind": "prose",
+            "sha256": "04336ba33da870976b04d47ebb3294894ab7ccd70135586a840bd3c5cc37acbd",
+            "characters": 388,
+            "sectionStart": 4216,
+            "sectionEndExclusive": 4604
+          },
+          {
+            "index": 13,
+            "kind": "prose",
+            "sha256": "9a07841b413aec346fe0c35eee235978cdf4592f7abad812d0a4fa0eae95b305",
+            "characters": 498,
+            "sectionStart": 4605,
+            "sectionEndExclusive": 5103
+          },
+          {
+            "index": 14,
+            "kind": "prose",
+            "sha256": "c940629f44ceb47da14abfda7624d065979e72129a03e73abdbe9bc7aab2a14c",
+            "characters": 195,
+            "sectionStart": 5104,
+            "sectionEndExclusive": 5299
+          },
+          {
+            "index": 15,
+            "kind": "prose",
+            "sha256": "12b90b0b884b3e6c9279f8526ec1ab9c01b36badf43a1eb9e23721f2de81413a",
+            "characters": 716,
+            "sectionStart": 5300,
+            "sectionEndExclusive": 6016
+          },
+          {
+            "index": 16,
+            "kind": "prose",
+            "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738",
+            "characters": 301,
+            "sectionStart": 6017,
+            "sectionEndExclusive": 6318
+          },
+          {
+            "index": 17,
+            "kind": "prose",
+            "sha256": "b6df84e383b20b4fcf75e2078bfe1f2ebecf2991ba198ba8ea36b29abfee1f16",
+            "characters": 448,
+            "sectionStart": 6319,
+            "sectionEndExclusive": 6767
+          },
+          {
+            "index": 18,
+            "kind": "prose",
+            "sha256": "2d5aeded1b809d8d1660b7657e11243b33e661ed11d89a86a3b13190fdc802ab",
+            "characters": 569,
+            "sectionStart": 6768,
+            "sectionEndExclusive": 7337
+          },
+          {
+            "index": 19,
+            "kind": "prose",
+            "sha256": "e251ec0fa0daf464eeb208e990bee27d4f0f80b0269af21d5582b99130499f30",
+            "characters": 528,
+            "sectionStart": 7338,
+            "sectionEndExclusive": 7866
+          },
+          {
+            "index": 20,
+            "kind": "prose",
+            "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+            "characters": 310,
+            "sectionStart": 7867,
+            "sectionEndExclusive": 8177
+          },
+          {
+            "index": 21,
+            "kind": "prose",
+            "sha256": "4939b3c1fd1f3005bcf452721f7330787e12aaa343f97a1ad690c1cb1588e47c",
+            "characters": 395,
+            "sectionStart": 8178,
+            "sectionEndExclusive": 8573
+          },
+          {
+            "index": 22,
+            "kind": "prose",
+            "sha256": "f8a376c9ea51df71f6036a946798497ad0013c9b778b10dd2ba74a09c629da5b",
+            "characters": 409,
+            "sectionStart": 8574,
+            "sectionEndExclusive": 8983
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_VERSIONING_EXAMPLE",
+        "documentId": "terraform-aws-s3-bucket-versioning",
+        "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+        "sectionSha256": "1da90a1bffd47e6d5cbd530b48b8dd14c9f3a3263e380a31589f8fc565f53e20",
+        "path": "data/terraform/aws_s3_bucket_versioning.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_versioning",
+          "Example Usage",
+          "With Versioning Enabled"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "code",
+            "sha256": "514cb77793ae9c6777898205f55324bdecc9603b25c8993f5c1c46b681fed2a8",
+            "characters": 338,
+            "sectionStart": 1,
+            "sectionEndExclusive": 339
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_VERSIONING_CONFIG",
+        "documentId": "terraform-aws-s3-bucket-versioning",
+        "documentContentHash": "b9c4739abb99f78ebbaeacb61bfb85ef739cb7f2283d284ae448d4af77f9d091",
+        "sectionSha256": "45b442f8205896edf8ef01daeba6b5949b2c6a5b91b5584c2f26d17adb5a7f86",
+        "path": "data/terraform/aws_s3_bucket_versioning.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_versioning",
+          "Argument Reference",
+          "`versioning_configuration` Block"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "2d266dac3f3d51411016f8a12cadd2fdfe9df536fc4bfa8b1488e034b4efad99",
+            "characters": 361,
+            "sectionStart": 1,
+            "sectionEndExclusive": 362
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "3458da96313285675307abba8508e980c608c66486517b75ceb523ab3af58fff",
+            "characters": 84,
+            "sectionStart": 364,
+            "sectionEndExclusive": 448
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+            "characters": 136,
+            "sectionStart": 450,
+            "sectionEndExclusive": 586
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+            "characters": 219,
+            "sectionStart": 587,
+            "sectionEndExclusive": 806
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_LIFECYCLE_EXPIRATION",
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "sectionSha256": "dd00716fe7e3d7e9742be18a7ad909c8a992ff43a07c4c4c44e3ac620ea996e9",
+        "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_lifecycle_configuration",
+          "Argument Reference",
+          "`expiration` Block"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "418b8192a125934c50baf8f9d1483d684adc0402ac6521b8ab7a5b91d0ea2387",
+            "characters": 70,
+            "sectionStart": 1,
+            "sectionEndExclusive": 71
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "f7081791b80ddb12130e586172b1276415d2ec31f77cf99870f996d3179b59ab",
+            "characters": 195,
+            "sectionStart": 73,
+            "sectionEndExclusive": 268
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "877030cf17665a2ffd0c295b8775a4018ac8e82804b3d13d126fd7a0887b7e44",
+            "characters": 132,
+            "sectionStart": 269,
+            "sectionEndExclusive": 401
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "694f5c2d8f8d3add12f9a6fda0c21d79ddbabdfe48826677370c3cb1dcdc316a",
+            "characters": 253,
+            "sectionStart": 402,
+            "sectionEndExclusive": 655
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_LIFECYCLE_NONCURRENT",
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "sectionSha256": "bdaab56a40cb3a5828179e18b2c4c86a0a2160439487753356b081d6c18c71dd",
+        "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_lifecycle_configuration",
+          "Argument Reference",
+          "`noncurrent_version_expiration` Block"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "7c74259874a14f3871490ae368474fac423476474d9d3c14687a12700c8bc1d7",
+            "characters": 89,
+            "sectionStart": 1,
+            "sectionEndExclusive": 90
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "d5ae959285ab6cd981879a534b526fd21a32900cee88c7a0d3c822e3ce820009",
+            "characters": 132,
+            "sectionStart": 92,
+            "sectionEndExclusive": 224
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "c2785cd4cee68a58d625ac747af3ecbc09f06634a08c6687fc91661af390e342",
+            "characters": 151,
+            "sectionStart": 225,
+            "sectionEndExclusive": 376
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_LIFECYCLE_VERSIONED_EXAMPLE",
+        "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+        "documentContentHash": "bda09b2ec840072ef253e1fd13e2ccd2e0f4175fe583a68e9acd5866eb10634b",
+        "sectionSha256": "bb691955a0b187cd144aa381c8d5e45ae7e88e41c428c39a2684ed7d27cabb2d",
+        "path": "data/terraform/aws_s3_bucket_lifecycle_configuration.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_lifecycle_configuration",
+          "Example Usage",
+          "Creating a Lifecycle Configuration for a bucket with versioning"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "code",
+            "sha256": "dfc68bd2dbe892de59216ca3c0430d1fcf138e85999646cde76f5a4fad63b958",
+            "characters": 1843,
+            "sectionStart": 1,
+            "sectionEndExclusive": 1844
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_ENCRYPTION_EXAMPLE",
+        "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+        "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+        "sectionSha256": "e8e17315a1a596d723a27f8fb29a121ba809f2c551b7fe0c8e0d16823f89eb4d",
+        "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_server_side_encryption_configuration",
+          "Example Usage"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "code",
+            "sha256": "dfb08fbec9af14b8d9c39ce8928b183ff92320e5e885d8b64440f4cb7e681c5f",
+            "characters": 482,
+            "sectionStart": 1,
+            "sectionEndExclusive": 483
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_ENCRYPTION_CONFIG",
+        "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+        "documentContentHash": "749b23c929a12fbbedc0dd04d566277d22173b7d9b9deb0081d29e68430ef935",
+        "sectionSha256": "ec3b20c8f22f79ab995c2d012112b1b7e2ab2aff2195f353ca39bb5e2d95c10c",
+        "path": "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_server_side_encryption_configuration",
+          "Argument Reference",
+          "`apply_server_side_encryption_by_default` Block"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "c0d493ba108d2a7c37033ebf6b273ec096f1835ca3e44393ac2d92903c114554",
+            "characters": 99,
+            "sectionStart": 1,
+            "sectionEndExclusive": 100
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "4ae1547d3b51d550602a3bd5a77b9711c2585e91429c5902247b45235672e188",
+            "characters": 281,
+            "sectionStart": 102,
+            "sectionEndExclusive": 383
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "35bbd02e2d291dcfef35e0d53eb675da1db918a0d0c4be4956dd5830dac45c09",
+            "characters": 128,
+            "sectionStart": 384,
+            "sectionEndExclusive": 512
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+        "documentId": "terraform-aws-s3-bucket-public-access-block",
+        "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+        "sectionSha256": "f4397883ebe02a3dbaef610ce4592e8d2cce29c8dbd8a611d2920bc9bc00b015",
+        "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_public_access_block",
+          "Example Usage"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "code",
+            "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+            "characters": 305,
+            "sectionStart": 1,
+            "sectionEndExclusive": 306
+          }
+        ]
+      },
+      {
+        "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+        "documentId": "terraform-aws-s3-bucket-public-access-block",
+        "documentContentHash": "5b62bf9fd5a6d80f44d7a1aecaf7d4f8f6cc5ebe5411e98429a7321d4024ec90",
+        "sectionSha256": "fec886d7886a7ed50827682c2ee965a4331714e0e954542d4a1e6b723ad2dc88",
+        "path": "data/terraform/aws_s3_bucket_public_access_block.md",
+        "headingPath": [
+          "Resource: aws_s3_bucket_public_access_block",
+          "Argument Reference"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "364881463f9a252a5b7b047712fb300a53aee3f5934e6474f4053313b7b580bc",
+            "characters": 47,
+            "sectionStart": 1,
+            "sectionEndExclusive": 48
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+            "characters": 353,
+            "sectionStart": 50,
+            "sectionEndExclusive": 403
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+            "characters": 312,
+            "sectionStart": 404,
+            "sectionEndExclusive": 716
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+            "characters": 100,
+            "sectionStart": 717,
+            "sectionEndExclusive": 817
+          },
+          {
+            "index": 5,
+            "kind": "prose",
+            "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+            "characters": 343,
+            "sectionStart": 818,
+            "sectionEndExclusive": 1161
+          },
+          {
+            "index": 6,
+            "kind": "prose",
+            "sha256": "cc51fde7f03f8fd4df58496dccf04a63745374a4ffdd7bc086dd722fb136a738",
+            "characters": 301,
+            "sectionStart": 1162,
+            "sectionEndExclusive": 1463
+          },
+          {
+            "index": 7,
+            "kind": "prose",
+            "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+            "characters": 462,
+            "sectionStart": 1464,
+            "sectionEndExclusive": 1926
+          },
+          {
+            "index": 8,
+            "kind": "prose",
+            "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+            "characters": 291,
+            "sectionStart": 1927,
+            "sectionEndExclusive": 2218
+          }
+        ]
+      },
+      {
+        "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+        "documentId": "aws-s3-versioning",
+        "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "sectionSha256": "630f2b113628b95c0a703c72ad4015bf88ffc3f92dd50be14713c6f54d892fbd",
+        "path": "data/aws/Versioning.md",
+        "headingPath": [
+          "Retaining multiple versions of objects with S3 Versioning"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d",
+            "characters": 483,
+            "sectionStart": 27,
+            "sectionEndExclusive": 510
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+            "characters": 501,
+            "sectionStart": 512,
+            "sectionEndExclusive": 1013
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "2a405d8e0c90ea552ea9d38596709fb549d4bdcb9a64beb8cb3543a78b0f8ef8",
+            "characters": 175,
+            "sectionStart": 1016,
+            "sectionEndExclusive": 1191
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+            "characters": 452,
+            "sectionStart": 1193,
+            "sectionEndExclusive": 1645
+          }
+        ]
+      },
+      {
+        "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+        "documentId": "aws-s3-versioning",
+        "documentContentHash": "3230e7606d93481c79de0102077f872a5837b4c22cdf957510b638af50176418",
+        "sectionSha256": "498ee381097a0139040e7868dcb2c5eea4bf04f79a1412f660f5dc8b3ed6918b",
+        "path": "data/aws/Versioning.md",
+        "headingPath": [
+          "Retaining multiple versions of objects with S3 Versioning",
+          "Using S3 Versioning with S3 Lifecycle"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+            "characters": 429,
+            "sectionStart": 37,
+            "sectionEndExclusive": 466
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+            "characters": 600,
+            "sectionStart": 468,
+            "sectionEndExclusive": 1068
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "a542e26a542d3adfeaac988b44e64fe0827ded28a8aeb39422c4a5df3e823b30",
+            "characters": 75,
+            "sectionStart": 1070,
+            "sectionEndExclusive": 1145
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "1e5c8a37d6d9c6ece512137b18e34a418713cbe671e4239c19b1725473980390",
+            "characters": 89,
+            "sectionStart": 1158,
+            "sectionEndExclusive": 1247
+          },
+          {
+            "index": 5,
+            "kind": "prose",
+            "sha256": "394fcd69d5dd7f89f65bd974aeb80001c3e48839644bf1d7e68812c3365f2dd7",
+            "characters": 64,
+            "sectionStart": 1248,
+            "sectionEndExclusive": 1312
+          },
+          {
+            "index": 6,
+            "kind": "prose",
+            "sha256": "f784179915296d457e592e1a289846972b4021ab15297c28511643ec371dc58a",
+            "characters": 52,
+            "sectionStart": 1313,
+            "sectionEndExclusive": 1365
+          },
+          {
+            "index": 7,
+            "kind": "prose",
+            "sha256": "48c75c80ce5797fbe21ef7af598dc45d37ad730cc086891c8d8de7ca396cc672",
+            "characters": 65,
+            "sectionStart": 1366,
+            "sectionEndExclusive": 1431
+          },
+          {
+            "index": 8,
+            "kind": "prose",
+            "sha256": "a295df676b13c375aba115f27730586aa63f30ac0035cc5535deec44f1035488",
+            "characters": 62,
+            "sectionStart": 1432,
+            "sectionEndExclusive": 1494
+          },
+          {
+            "index": 9,
+            "kind": "prose",
+            "sha256": "bfda29c5d689f1cdebad0bd8f387d5199249662a74ba42b4e7dddc4f687ec8df",
+            "characters": 91,
+            "sectionStart": 1495,
+            "sectionEndExclusive": 1586
+          },
+          {
+            "index": 10,
+            "kind": "prose",
+            "sha256": "5c125b4e43b2c3217a9ab87b34df0e6feb3f68c2e653470f36e85887659b660e",
+            "characters": 86,
+            "sectionStart": 1587,
+            "sectionEndExclusive": 1673
+          },
+          {
+            "index": 11,
+            "kind": "prose",
+            "sha256": "395e1f5b570a058ff707c87a6f48ff2effbfee20ec3a5c0548387f0994a05ecd",
+            "characters": 61,
+            "sectionStart": 1674,
+            "sectionEndExclusive": 1735
+          }
+        ]
+      },
+      {
+        "evidenceId": "AWS_S3_DURABILITY",
+        "documentId": "aws-s3-data-protection",
+        "documentContentHash": "3334580b9e4497fc1432da3fc7ebe479b85f1a3571873263169d5662254e2ff2",
+        "sectionSha256": "51c1644b9b327df9f2570a2d714e71aec35e3da7446f66501c6b55009e7c7635",
+        "path": "data/aws/DataDurability.md",
+        "headingPath": [
+          "Data protection in Amazon S3"
+        ],
+        "includeDescendants": false,
+        "startText": null,
+        "endText": null,
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+            "characters": 982,
+            "sectionStart": 31,
+            "sectionEndExclusive": 1013
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "3d6df02595b1f880d9b5a2951a8fe0aa49a64339af1b213cfa93fd5da88ab0d0",
+            "characters": 57,
+            "sectionStart": 1015,
+            "sectionEndExclusive": 1072
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "1f980a1fa430ed140eb2d5a2bd0e1a6f5ba9ba26ccaf3a407dec5d24144b9ea8",
+            "characters": 86,
+            "sectionStart": 1074,
+            "sectionEndExclusive": 1160
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "57acb5afeeb57b96e7b08d083b45530b98fb05018e9f7637fd8075361f0db98a",
+            "characters": 100,
+            "sectionStart": 1161,
+            "sectionEndExclusive": 1261
+          },
+          {
+            "index": 5,
+            "kind": "prose",
+            "sha256": "65e4c652d5e959ac015f16e81470831d389a177846db8cca35f5822e0b86f9ac",
+            "characters": 243,
+            "sectionStart": 1262,
+            "sectionEndExclusive": 1505
+          },
+          {
+            "index": 6,
+            "kind": "prose",
+            "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+            "characters": 445,
+            "sectionStart": 1507,
+            "sectionEndExclusive": 1952
+          },
+          {
+            "index": 7,
+            "kind": "prose",
+            "sha256": "0be518eec837867aded087ce6062b69e777412351cb933c5a7f3b4c7fafc3a39",
+            "characters": 183,
+            "sectionStart": 1955,
+            "sectionEndExclusive": 2138
+          },
+          {
+            "index": 8,
+            "kind": "prose",
+            "sha256": "73d7c6427ebd51d58f5de13e637f2688bdb6036d4d184d9a293033ba11da38b5",
+            "characters": 247,
+            "sectionStart": 2140,
+            "sectionEndExclusive": 2387
+          },
+          {
+            "index": 9,
+            "kind": "prose",
+            "sha256": "b2471aa2a5f225defdc11e625920686a2faf7b50917ffe2921618f8c80698a62",
+            "characters": 299,
+            "sectionStart": 2389,
+            "sectionEndExclusive": 2688
+          },
+          {
+            "index": 10,
+            "kind": "prose",
+            "sha256": "7a513844104f066232c3215ae0e7733b5c5d7bd14c8976b19ad6fa4a3bb757f1",
+            "characters": 80,
+            "sectionStart": 2690,
+            "sectionEndExclusive": 2770
+          },
+          {
+            "index": 11,
+            "kind": "prose",
+            "sha256": "8edd9b15403618a9888220f6297e05d3322b81959fa8b41281d55a7b201922dc",
+            "characters": 76,
+            "sectionStart": 2771,
+            "sectionEndExclusive": 2847
+          },
+          {
+            "index": 12,
+            "kind": "prose",
+            "sha256": "2539d0d9ad3da9db3268510e6368cf147a12be569aa535f32c477d5e9c990d24",
+            "characters": 77,
+            "sectionStart": 2848,
+            "sectionEndExclusive": 2925
+          },
+          {
+            "index": 13,
+            "kind": "prose",
+            "sha256": "71c82fd52faca028e2790d96168cd7d02658b42e38745aa8c9c4f4ee1dcc384d",
+            "characters": 73,
+            "sectionStart": 2926,
+            "sectionEndExclusive": 2999
+          },
+          {
+            "index": 14,
+            "kind": "prose",
+            "sha256": "229db1933783411c596ee739a4e8c165413060ddceb068b2033ecbc9a9bb9c85",
+            "characters": 83,
+            "sectionStart": 3000,
+            "sectionEndExclusive": 3083
+          },
+          {
+            "index": 15,
+            "kind": "prose",
+            "sha256": "3eb965faff64f44d55912fa128fdbb7981f52ca75a89c0b036cf3c004b6c8681",
+            "characters": 90,
+            "sectionStart": 3084,
+            "sectionEndExclusive": 3174
+          }
+        ]
+      },
+      {
+        "evidenceId": "AWS_S3_PUBLIC_ACCESS_GUIDANCE",
+        "documentId": "aws-s3-security",
+        "documentContentHash": "093028a9f8f3717a9728ea70b0d6c1829d7476ec6564c8357dda43e24dd3992d",
+        "sectionSha256": "7a0afc51492c239e442640f89686c5ffe916097c2785d0589cc89e074cdfc264",
+        "path": "data/aws/security-best-practices.md",
+        "headingPath": [
+          "Security best practices for Amazon S3",
+          "Amazon S3 security best practices"
+        ],
+        "includeDescendants": false,
+        "startText": "**Ensure that your Amazon S3 buckets use the correct policies and are not publicly accessible**",
+        "endText": "**Keep server-side encryption with customer-provided keys (SSE-C) disabled unless your workload requires it**",
+        "atomBoundaryConvention": "Whole markdownBlocks prose/list/fence; exclude HTML anchors/headings and prose shorter than 12 characters, matching source passage availability. One-based index is after filtering.",
+        "atoms": [
+          {
+            "index": 1,
+            "kind": "prose",
+            "sha256": "1153cbc50732995fe6f44f50ea76958d5b5ee50629c800916c3014e7074c27f0",
+            "characters": 320,
+            "sectionStart": 0,
+            "sectionEndExclusive": 320
+          },
+          {
+            "index": 2,
+            "kind": "prose",
+            "sha256": "a9c70f294b1e44d11a0cec2c1744ad96a3042e254ac89b5e2c3f9324da1409b5",
+            "characters": 481,
+            "sectionStart": 323,
+            "sectionEndExclusive": 804
+          },
+          {
+            "index": 3,
+            "kind": "prose",
+            "sha256": "4b575fbbc22e1e8d38684305e7c432b309d67a9fda296a2e2ec16359a4ff29fa",
+            "characters": 116,
+            "sectionStart": 808,
+            "sectionEndExclusive": 924
+          },
+          {
+            "index": 4,
+            "kind": "prose",
+            "sha256": "385ce8bb2e139715a3efcb61a55985391ae3634182ee8e8ea7a9298eaccf0269",
+            "characters": 271,
+            "sectionStart": 925,
+            "sectionEndExclusive": 1196
+          },
+          {
+            "index": 5,
+            "kind": "prose",
+            "sha256": "db4ffdd4a5077d8885420bbdd3dff8f095aabd18e2926ee250e34878d1861674",
+            "characters": 154,
+            "sectionStart": 1197,
+            "sectionEndExclusive": 1351
+          },
+          {
+            "index": 6,
+            "kind": "prose",
+            "sha256": "78df035beefea33a52ff9ba1f70f20eafe5d5e7ee43a4fb4bc828ff8ada4abfc",
+            "characters": 237,
+            "sectionStart": 1353,
+            "sectionEndExclusive": 1590
+          },
+          {
+            "index": 7,
+            "kind": "prose",
+            "sha256": "8046a17bdf3362afb3d960e2bd2fb63a99b3541715b187ed1b20255eb0799222",
+            "characters": 158,
+            "sectionStart": 1591,
+            "sectionEndExclusive": 1749
+          },
+          {
+            "index": 8,
+            "kind": "prose",
+            "sha256": "1ae5963e7684f1f7e7ccfc5bfa0561a9be3ac7c9fc8e91d7b3987dc6f01b0e5d",
+            "characters": 473,
+            "sectionStart": 1750,
+            "sectionEndExclusive": 2223
+          },
+          {
+            "index": 9,
+            "kind": "prose",
+            "sha256": "c930fc58d6f9cc194e9a3471784a8e4a766ad45d40a639a5ce1cf15dbb6f8885",
+            "characters": 193,
+            "sectionStart": 2226,
+            "sectionEndExclusive": 2419
+          },
+          {
+            "index": 10,
+            "kind": "prose",
+            "sha256": "a3b15b02b2374eccbd82a16aa9bad38062f13ee8f3b5ccdd2bb6cf81a23ec7e1",
+            "characters": 185,
+            "sectionStart": 2420,
+            "sectionEndExclusive": 2605
+          },
+          {
+            "index": 11,
+            "kind": "prose",
+            "sha256": "b1f768816d1fea13332cbfeace9825e8cc164ea03bf9e4d19085a5f3266d02fe",
+            "characters": 238,
+            "sectionStart": 2606,
+            "sectionEndExclusive": 2844
+          },
+          {
+            "index": 12,
+            "kind": "prose",
+            "sha256": "607eb16cc000c0676a4fb8010040f92ca960d1b6163dcc701f08beaed078a3e7",
+            "characters": 224,
+            "sectionStart": 2845,
+            "sectionEndExclusive": 3069
+          }
+        ]
+      }
+    ],
+    "allEightDocumentHashesVerified": true,
+    "allFifteenFullRegisteredSectionsReviewed": true,
+    "preparedSectionContentsAndAtomHashesVerified": true,
+    "requiredAtomsUniqueWithinSections": true,
+    "displayAndCitationDistinction": "Display prose may remove Markdown link destinations; complete citation/source atoms and original code remain literal.",
+    "maximumRequiredBlocks": 5,
+    "maximumRequiredAtomCharacters": 1843
+  },
+  "blankMetadata": {
+    "canonicalTemplateEquality": true,
+    "runLabel": null,
+    "captureSha256": null,
+    "reviewerId": null,
+    "reviewerRole": null,
+    "reviewedAt": null,
+    "relationshipToDevelopment": null,
+    "independenceAttestation": null,
+    "ownerIndependenceVerification": null,
+    "decision": "pending",
+    "allRequiredForbiddenStatusSupportProvenanceRelevanceGradeCells": "unreviewed",
+    "failureLayers": null,
+    "notes": "empty",
+    "humanReviewerCount": 0,
+    "realParticipantCount": 0
+  },
+  "noveltyVerification": {
+    "method": "Machine-only recursive extraction of question strings from committed base docs/evaluation JSON using v9DevelopmentQuestionHistory; no historical answers emitted or read as feedback. Independently compare exact, trim/whitespace/lowercase, and stronger NFKC/lowercase/non-alphanumeric normalization. Review closest question strings for substantive overlap.",
+    "historicalDistinctQuestionStrings": 212,
+    "exactDuplicates": [],
+    "normalizedDuplicates": [],
+    "strongNormalizedDuplicates": [],
+    "internalDuplicates": 0,
+    "substantiveOverlapDisclosed": true,
+    "closeCoreCombinationCases": [
+      "I04-encryption-block-reference-and-fence",
+      "I07-four-control-catalog-with-original-config",
+      "I14-cleanup-observation-with-negative-head"
+    ],
+    "limitation": "No claim that every combination or fact is new. I04/I07 reuse close prior core combinations; I14 is an intentional known routing control. H02/H03/H07 follow-up formulations change field/source combinations rather than trivially replacing names. New strings, changed formulations and a fresh agent are not statistically held-out evidence or independent human acceptance. Private/dynamically generated history cannot be exhaustively established."
+  },
+  "protocolVerification": {
+    "answerProtocolFile": "backend/src/generation/compact.js",
+    "answerContextProtocolFile": "backend/src/generation/answerContext.js",
+    "commandRequestProtocolFile": "backend/src/generation/commandRequest.js",
+    "observationRequestProtocolFile": "backend/src/generation/observationRequest.js",
+    "hostedPromptVersion": "3.3.0",
+    "localPromptVersion": "3.1.0",
+    "hostedModel": "gpt-4.1-mini-2025-04-14",
+    "method": "Static source/config inspection only; no questions passed to any request parser or runtime."
+  },
+  "boundaries": {
+    "requestOrPolicyProbesPerformed": false,
+    "readinessChecksPerformed": false,
+    "cacheAccessPerformed": false,
+    "embeddingsPerformed": false,
+    "retrievalPerformed": false,
+    "modelInferencePerformed": false,
+    "httpRequestsPerformed": false,
+    "savedCandidateAnswersInspected": false,
+    "coordinatorGradesInspected": false,
+    "credentialsRead": false,
+    "freezeCreated": false,
+    "capturePerformed": false
+  },
+  "findings": [],
+  "decisionBasis": "All 18 question scopes and all 54 required/forbidden criteria checked against full pinned registered evidence or explicit absence, with ownership, complete atoms, hashes and bounds verified. Substantive historical overlap is disclosed; no exact/normalized duplicate or blocking source impossibility found. Approval is limited to source preflight for a freeze, not semantic acceptance, runtime success or human testing."
+}
