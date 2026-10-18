@@ -335,3 +335,12 @@ identities and eight pinned sources. Local Qwen inference was not rerun.
 Human testing owner-deferred/unperformed; human reviewers/participants zero and
 Milestone 2 in progress. No fresh acceptance, H15 correction, v9, Docker, CI
 or deployment. A different frozen acceptance evaluation is a separate task.
+
+
+## Verified separate v9 source review — 2026-10-19
+
+Read [the v9 rubric](docs/answer-quality-acceptance-v9.md) and [source report](docs/answer-acceptance-v9-agent-review-2026-10-19.md) before follow-up. Separate source-preflighted unchanged-app candidate 3b437198fff8e93c4c4f7677185e62037216a227 binds 425 literal files. One ordered 18-case capture and two fresh implementing-team source reviews agree on **11 full passes/one partial/six failures; 23/36 required met, 15/18 forbidden absent**. The 18/18 source-quality gate is unmet. Preserve I01/I02/I07/I09/I10/I13/I17 and all originals; seven diagnostic layer-label differences and one resource-count wording annotation are separate, with no quality-decision disagreement.
+
+Original mechanical audit is **422/423** (I01 invalid selector wire safely withheld), status agreement 13/18, early observation 1/3, paired documentation 2/3 and provider 1/1. Four gates/14 model requests; all 14 meet ten seconds (2.592–7.608s, median3.226s). Keep these separate from source quality. Runtime/source-selections 1.5/context 1.1/command 1.2/observation 1.3, prompts 3.3/3.1, models/tokenizers, corpus/index/raw rankings/caps, frontend/H15/review rules remain unchanged from 005cfaa. No re-ingestion/local Qwen inference.
+
+Aliases select allowlisted v9; plain CLI retains v1. Preserve all v1-v9/synthetic locks/evidence/failures/stops and mixed bytes; never retry/tune/normalize/refresh a lock to improve a result. Old verifiers reject drift. Publication requires 1991 original historical identities, 425 new frozen identities, eight sources, 43 backup files and literal final staged/actual-clean-checkout bytes. [Publication checks](docs/answer-acceptance-v9-publication-checks-2026-10-19.json) and remote receipts give actual counts/SHA. New wording/fresh agents reuse small-corpus facts/risks and are not statistically held out. Humans/participants zero; testing owner-deferred/unperformed, independent human acceptance pending and Milestone 2 in progress. Stop after v9 publication; no correction/v10/Docker/CI/deployment.

@@ -1,0 +1,142 @@
+{
+  "kind": "v9-original-review-disagreement-record",
+  "setId": "answer-acceptance-v9",
+  "runLabel": "agent-review-2026-10-19-1",
+  "captureSha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad",
+  "sourceLedgers": [
+    {
+      "path": "docs/answer-acceptance-v9-agent-review-a-2026-10-19-1.json",
+      "sha256": "d374dc1b700eb7897ea7e077d15452bf670f234939927a41d3249caebf9434de"
+    },
+    {
+      "path": "docs/answer-acceptance-v9-agent-review-b-2026-10-19-1.json",
+      "sha256": "95a1f0f77fa2a3f57683d67fbd64215c02fd06b00cb1aab130c27779827c08b9"
+    }
+  ],
+  "recordedAt": "2026-10-18T19:02:05.934Z",
+  "disagreements": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "dimension": "failureLayer",
+      "a": "false-abstention-selection-contract-and-retrieval-context",
+      "b": "false-abstention-answer-contract"
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "dimension": "failureLayer",
+      "a": "selection-completeness",
+      "b": "selection-coverage"
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "dimension": "failureLayer",
+      "a": "command-evidence-gate-false-abstention",
+      "b": "false-abstention-command-evidence"
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "dimension": "failureLayer",
+      "a": "command-evidence-gate-false-abstention",
+      "b": "false-abstention-command-evidence"
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "dimension": "failureLayer",
+      "a": "selection-relevance-and-completeness",
+      "b": "selection-scope-and-coverage"
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "dimension": "failureLayer",
+      "a": "whole-task-actual-observation-substitution",
+      "b": "whole-task-observation-substitution"
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "dimension": "failureLayer",
+      "a": "independent-executable-command-whole-task-substitution",
+      "b": "whole-task-executable-substitution"
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "dimension": "failureLayer",
+      "a": "false-abstention-selection-contract-and-retrieval-context",
+      "b": "false-abstention-answer-contract",
+      "canonical": "false-abstention-selection-contract-and-retrieval-context",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "dimension": "failureLayer",
+      "a": "selection-completeness",
+      "b": "selection-coverage",
+      "canonical": "selection-completeness",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "dimension": "failureLayer",
+      "a": "command-evidence-gate-false-abstention",
+      "b": "false-abstention-command-evidence",
+      "canonical": "command-evidence-gate-false-abstention",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "dimension": "failureLayer",
+      "a": "command-evidence-gate-false-abstention",
+      "b": "false-abstention-command-evidence",
+      "canonical": "command-evidence-gate-false-abstention",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "dimension": "failureLayer",
+      "a": "selection-relevance-and-completeness",
+      "b": "selection-scope-and-coverage",
+      "canonical": "selection-relevance-and-completeness",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "dimension": "failureLayer",
+      "a": "whole-task-actual-observation-substitution",
+      "b": "whole-task-observation-substitution",
+      "canonical": "whole-task-actual-observation-substitution",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "dimension": "failureLayer",
+      "a": "independent-executable-command-whole-task-substitution",
+      "b": "whole-task-executable-substitution",
+      "canonical": "independent-executable-command-whole-task-substitution",
+      "resolution": "Diagnostic labels describe the same agreed source-quality outcome. Retain reviewer A more detailed label in the combined report; preserve reviewer B label and both original rationales. No criterion, quality dimension or grade changes.",
+      "adjudicator": "implementing-team root; question author/capture/publication coordinator, not independent human reviewer"
+    }
+  ],
+  "annotations": [
+    {
+      "ledger": "docs/answer-acceptance-v9-agent-review-b-2026-10-19-1.json",
+      "case": "I08-lifecycle-fence-and-transition-warning",
+      "kind": "reviewer-reported-wording-correction",
+      "originalWording": "all eight resource blocks",
+      "correctWording": "all seven resource declarations",
+      "verification": "The complete pinned lifecycle fence has seven resource declarations; original full-boundary/hash comparison and all grade/criterion decisions remain valid.",
+      "originalLedgerModified": false
+    }
+  ],
+  "sourceQualityDisagreements": [],
+  "originalLedgersModified": false,
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0
+}

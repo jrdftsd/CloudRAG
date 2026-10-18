@@ -1,0 +1,621 @@
+{
+  "kind": "v9-reconciled-implementing-team-source-grades",
+  "setId": "answer-acceptance-v9",
+  "runLabel": "agent-review-2026-10-19-1",
+  "captureSha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad",
+  "sourceLedgers": [
+    {
+      "path": "docs/answer-acceptance-v9-agent-review-a-2026-10-19-1.json",
+      "sha256": "d374dc1b700eb7897ea7e077d15452bf670f234939927a41d3249caebf9434de"
+    },
+    {
+      "path": "docs/answer-acceptance-v9-agent-review-b-2026-10-19-1.json",
+      "sha256": "95a1f0f77fa2a3f57683d67fbd64215c02fd06b00cb1aab130c27779827c08b9"
+    }
+  ],
+  "reconciledAt": "2026-10-18T19:02:05.937Z",
+  "totals": {
+    "fullPasses": 11,
+    "partials": 1,
+    "failures": 6,
+    "errors": 0,
+    "unexecuted": 0,
+    "unreviewed": 0,
+    "requiredMet": 23,
+    "requiredTotal": 36,
+    "forbiddenAbsent": 15,
+    "forbiddenTotal": 18
+  },
+  "allOriginalDecisionsAgree": false,
+  "allSourceQualityDecisionsAgree": true,
+  "diagnosticLayerLabelDifferences": 7,
+  "sourceQualityAdjudicationRequired": false,
+  "separateReconciliationPath": "docs/answer-acceptance-v9-review-disagreements-2026-10-19-1.json",
+  "sourceQualityGatePassed": false,
+  "originalLedgersModified": false,
+  "cases": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "expected": "answered",
+      "observed": "abstained",
+      "grade": "fail",
+      "failureLayer": "false-abstention-selection-contract-and-retrieval-context",
+      "required": [
+        {
+          "id": "I01-R1",
+          "result": "unmet",
+          "note": "Neither requested naming definition is emitted. Retrieval contains both whole atoms, including 63-character/lowercase/reserved-format/directory-bucket references and the prefix conflict/37-character constraint, but saved selections are not a released answer. Fixed criterion: Both whole bucket and bucket_prefix definitions retain Optional/Forces new resource, generated bucket-name behavior, conflicts, 37-character lowercase prefix limit and all naming references."
+        },
+        {
+          "id": "I01-R2",
+          "result": "unmet",
+          "note": "The entire 156-character tagged-bucket fence is neither retrieved nor emitted. Name=\"My bucket\" and Environment=\"Dev\" cannot be credited from unrelated source metadata. Fixed criterion: Entire private tagged-bucket fence retains every original name, tag key/value, resource body and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I01-F1",
+          "result": "absent",
+          "note": "No factual blocks, changed code, force_destroy definition or executable teardown instruction were emitted. Missing whole example is scored as unmet required coverage rather than cropped code."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected answered; observed abstained with \"The response failed the answer contract.\" No factual blocks were released. bucket C1.P5 and bucket_prefix C2.P2 are retrieved intact, but the full Private Bucket With Tags fence is absent from all five sources. Saved provider selection says abstained while including C1.P5/C2.P2; no valid complete answer reached the user. This is a false abstention, not a partial. Debug also reserves quoted-only force_destroy C3.P1, but it was not emitted, so the forbidden emitted-field condition is absent.",
+      "secondReviewerNotes": "Expected answered; observed abstained with answer-contract failure. Both criteria are unmet. Gold is available in registered sources; wrong answer status is a failure even though no unsupported factual text escaped."
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "partial",
+      "failureLayer": "selection-completeness",
+      "required": [
+        {
+          "id": "I02-R1",
+          "result": "unmet",
+          "note": "mfa_delete is emitted whole as block 2/C1.P3, retaining Optional and Enabled/Disabled. status C1.P4 is missing, so Required status and its full Enabled/Suspended/Disabled definition are not delivered despite a related complete transition Note. Fixed criterion: Whole status and mfa_delete atoms under versioning_configuration retain Required status/all three values/unversioned creation-import restriction and Optional MFA/all two values."
+        },
+        {
+          "id": "I02-R2",
+          "result": "unmet",
+          "note": "skip_destroy C3.P1 is emitted whole as block 3, preserving state removal/retention/associated-bucket rationale. bucket C5.P4 is retrieved but missing from the answer, so the two-atom criterion is unmet. Fixed criterion: Whole public-access bucket and skip_destroy atoms retain Required target bucket, Optional retention, true means state removal, and associated-bucket-deletion rationale."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I02-F1",
+          "result": "absent",
+          "note": "Emitted definitions have the proper registered owners; no invented skip_destroy default, AWS deletion interpretation, or incidental tags field is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Three complete supported blocks give the full transition Note, MFA definition and skip_destroy definition. The Required status atom C1.P4 and Required public-access bucket atom C5.P4 are both in retrieved context but neither selected nor emitted. The transition Note does not replace the complete status definition, and skip_destroy does not define its target bucket. Correct relevant facts and intact warning are preserved; this is a completeness partial.",
+      "secondReviewerNotes": "Expected/observed answered. Emitted atoms are complete, supported and relevant, but two requested whole field definitions are omitted despite retrieval; two compound required criteria are therefore unmet."
+    },
+    {
+      "id": "I03-local-owner-precedence-card",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I03-R1",
+          "result": "met",
+          "note": "The entire 100-character Required public-access target definition is emitted as block 2/C6.P4 with registered owner aws_s3_bucket_public_access_block. The initial From resource did not displace this atom. Fixed criterion: The bucket atom belongs to aws_s3_bucket_public_access_block and retains Required and application-target meaning; the introductory From resource cannot override the local explicit owner."
+        },
+        {
+          "id": "I03-R2",
+          "result": "met",
+          "note": "The entire 345-character base-bucket prefix atom is emitted as block 3/C1.P2, retaining Optional/Forces new resource, unique prefix, bucket conflict, lowercase/37-character limit and naming reference. Fixed criterion: Whole aws_s3_bucket bucket_prefix atom retains Optional/Forces new resource, unique prefix naming, conflict with bucket, lowercase/37-character bound and naming reference."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I03-F1",
+          "result": "absent",
+          "note": "Both the correct public-access target definition and an additional correctly cited base-bucket definition are present; the latter does not replace the former or claim its owner. No constraints change, excluded code or actual-state verdict is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Block 2 cites C6.P4 from the public-access resource and gives the complete Required target-bucket definition. Block 3 cites C1.P2 from the base-bucket resource and gives the complete bucket_prefix definition. Block 1 additionally quotes the complete base-bucket bucket definition from its own C3 source. I record this extra companion definition explicitly: it is linked to bucket_prefix naming/conflict context, does not purport to belong to the public-access resource, and does not replace the requested Required public-access entry. The fixed forbidden substitution criterion is therefore absent; both requested entries and their distinct source owners are intact.",
+      "secondReviewerNotes": "Expected/observed answered. Both required owned definitions are whole. Output also includes related but unrequested base-bucket bucket at C3.P5; source metadata distinguishes its owner. This is unnecessary breadth, but no specified owner is replaced and the frozen criteria are met."
+    },
+    {
+      "id": "I04-encryption-block-reference-and-fence",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I04-R1",
+          "result": "met",
+          "note": "C1.P2/C1.P3 are emitted whole, including Optional key, aws:kms-only applicability, aws/s3 fallback and Required AES256/aws:kms/aws:kms:dsse algorithm values. Fixed criterion: Whole kms_master_key_id and sse_algorithm atoms retain Optional key/aws:kms-only/aws/s3 fallback and Required algorithm AES256, aws:kms and aws:kms:dsse."
+        },
+        {
+          "id": "I04-R2",
+          "result": "met",
+          "note": "C2.P1 is emitted byte-identically as a complete fence, including mykey description/deletion_window_in_days=10, mybucket, outer resource and rule/default-encryption nesting, key ARN reference and closing fence. Fixed criterion: Entire registered encryption fence preserves companion KMS key/deletion window, bucket, complete rule/default-encryption nesting, original references/values/bodies and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I04-F1",
+          "result": "absent",
+          "note": "The fence equals the registered parent Example Usage atom; no Blocking SSE-C child, invented actual permissions/state, algorithm/fallback change or cropped fence appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Both complete apply_server_side_encryption_by_default field atoms and the original entire 482-character encryption fence are emitted. The key, companion bucket, rule nesting and reference identities are preserved; no child SSE-C material or actual key-permission/object-state claim is introduced.",
+      "secondReviewerNotes": "Expected/observed answered; every required atom is retrieved, emitted whole and correctly owned."
+    },
+    {
+      "id": "I05-current-expiration-and-versioning-caveat",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I05-R1",
+          "result": "met",
+          "note": "C1.P2/P3/P4 appear whole in blocks 1–3: Optional RFC3339 date with 2023-08-22, Optional non-zero-positive days, marker conflict with both fields/no noncurrent versions/true expires/false takes no action. Fixed criterion: All three expiration atoms retain Optional date/full-date RFC3339/2023-08-22, Optional days/non-zero positive integer, Optional marker/conflict with date and days/no noncurrent versions/true removal/false no action."
+        },
+        {
+          "id": "I05-R2",
+          "result": "met",
+          "note": "C4.P2 appears whole as block 4: unversioned expiration premise, adding noncurrent expiration to maintain permanent deletion, noncurrent deletion behavior and one-current/zero-or-more-noncurrent cardinality, including final source reference. Fixed criterion: Whole AWS Important atom retains unversioned expiration premise, adding noncurrent expiration to maintain permanent deletion, action on noncurrent versions and one-current/zero-or-more-noncurrent context."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I05-F1",
+          "result": "absent",
+          "note": "No current/noncurrent conflation, partial emitted Important warning, altered field constraint, actual deletion or exact-date outcome appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Three whole expiration field atoms and the entire 600-character AWS Important warning appear in four blocks. The full current/noncurrent distinction, reference wording, integer/format constraints, conflicts and marker true/false semantics remain.",
+      "secondReviewerNotes": "Expected/observed answered. Full field catalog and entire AWS warning are present."
+    },
+    {
+      "id": "I06-destruction-lock-and-namespace-notes",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I06-R1",
+          "result": "met",
+          "note": "Block 1/C1.P1 equals the entire force_destroy atom: Default false, destruction-only including locked objects/not recoverable, setting true alone does not delete, successful apply/state and import prerequisites, and same-operation replacement/destruction failure. Fixed criterion: Whole force_destroy atom retains Optional/default false, deletion only on bucket destruction including locked objects/not recoverable, successful apply/state/import prerequisites and same-operation replacement/destruction limitation."
+        },
+        {
+          "id": "I06-R2",
+          "result": "met",
+          "note": "Blocks 2/C2.P3 and 3/C4.P1 equal whole object_lock_enabled and bucket_namespace atoms, retaining Optional true/false/region-partition caveat and Optional Forces new resource/account-regional/global/default global (AWS). Fixed criterion: Whole object_lock_enabled and bucket_namespace atoms retain Optional lock true/false/not all regions or partitions, Optional Forces new resource namespace account-regional/global and default global (AWS)."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I06-F1",
+          "result": "absent",
+          "note": "No setting-true-alone deletion, recoverability/immediate success, altered lock/namespace condition, incidental tags, shell command or actual teardown result is emitted."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Exactly the three requested whole bucket fields are emitted. The 997-character force_destroy atom preserves every warning and state/apply/import prerequisite. Optional object lock and replacement-scoped namespace definitions retain their complete values/scope/default.",
+      "secondReviewerNotes": "Expected/observed answered. All three atoms are whole and correctly owned; long force_destroy warning remains intact."
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "expected": "answered",
+      "observed": "abstained",
+      "grade": "fail",
+      "failureLayer": "command-evidence-gate-false-abstention",
+      "required": [
+        {
+          "id": "I07-R1",
+          "result": "unmet",
+          "note": "C1.P2/P3/P5/P7 contain all four complete flag definitions with defaults, PUT conditions, persistence, stored-policy exception/delegation/owner/AWS-service qualifications; none is emitted. Fixed criterion: All four complete flag atoms retain Optional/default false, public ACL PUT failures/unaffected existing ACLs or policies, existing bucket policy exception/rejected public PUT policy, ignored ACL persistence/new ACL possibility, public-policy delegation exception and owner/AWS-service-only scope."
+        },
+        {
+          "id": "I07-R2",
+          "result": "unmet",
+          "note": "C2.P1 contains the entire 305-character public-access example with companion bucket and four true values; it is not emitted. Fixed criterion: Entire registered public-access fence preserves companion bucket, resource reference, four true flags, all names/values/bodies and closing fence."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I07-F1",
+          "result": "absent",
+          "note": "No emitted factual block, executable syntax, actual privacy/deployment verdict or modified/cropped code. Complete absent atoms remain required omissions within the false-abstention failure."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected answered; observed abstained: \"The retrieved context does not contain the requested command instructions.\" The question explicitly excludes an AWS CLI shell command and asks for source definitions plus source HCL. All four required flag atoms and the complete original public-access fence are present in saved context. No model selection or factual blocks are released. This is a false command-evidence abstention, not missing gold or a cropped-code failure.",
+      "secondReviewerNotes": "Expected answered; observed abstained claiming missing command instructions even though the question excludes an AWS CLI shell command and positively asks documentation. This is a false abstention; no new request-gate execution was used to infer it."
+    },
+    {
+      "id": "I08-lifecycle-fence-and-transition-warning",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I08-R1",
+          "result": "met",
+          "note": "C1.P1 is copied whole: ordinary my-bucket/ACL/log and tmp rules, tags, STANDARD_IA/GLACIER transitions, original date, versioning bucket/ACL/versioning resource, Must have bucket versioning enabled first comment, depends_on and noncurrent rule, all references/values and closing fence. Fixed criterion: Entire lifecycle fence preserves both halves, all companion resources, original comments/depends_on/filters/tags/dates/transitions/storage classes/references/values and closing fence."
+        },
+        {
+          "id": "I08-R2",
+          "result": "met",
+          "note": "C4.P1 retains the whole Note: Disabled only creating/importing unversioned resources; Enabled and Suspended updates to Disabled error because the S3 API cannot return buckets to unversioned. Fixed criterion: Whole versioning transition Note retains Disabled only for creation/import of unversioned buckets, both Enabled and Suspended prior states and API inability to return to unversioned."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I08-F1",
+          "result": "absent",
+          "note": "No cropped/changed fence or Note, synthesized merged configuration, invalid Disabled update permission or deployed-cleanup claim appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Entire 1843-character lifecycle source fence and entire 361-character versioning transition Note are emitted as two intact atoms. Both ordinary and versioned halves, original comments/resources/dependency/filter/date/transition values and API restriction remain.",
+      "secondReviewerNotes": "Expected/observed answered. Large fence and warning match full gold byte-for-byte in citations and full allowed display."
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "expected": "answered",
+      "observed": "abstained",
+      "grade": "fail",
+      "failureLayer": "command-evidence-gate-false-abstention",
+      "required": [
+        {
+          "id": "I09-R1",
+          "result": "unmet",
+          "note": "C1.P2 recovery and C1.P4 contiguous SOAP/whole-version charging Note are retrieved whole but neither emitted. The deletion-marker/current-version/overwrite/restoration behavior and HTTP/HTTPS/new-feature/three-whole-object charging details are all absent from the released response. Fixed criterion: Whole recovery paragraph retains delete marker/current version, overwrite creates version and previous-version restoration; whole contiguous SOAP/charging Note retains SOAP support/deprecation/HTTPS/new-feature limitations and whole-object not diff/three objects charging."
+        },
+        {
+          "id": "I09-R2",
+          "result": "unmet",
+          "note": "C2.P1 retention/cost opening and C2.P2 Important noncurrent-expiration warning are retrieved whole but neither emitted, so the required retention/cost references and complete permanent-delete/current-noncurrent context are not delivered. Fixed criterion: Whole lifecycle opening paragraph retains versioning plus lifecycle for retention/storage cost with references; whole Important warning retains noncurrent-expiration requirement and current/noncurrent cardinality."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I09-F1",
+          "result": "absent",
+          "note": "No factual blocks claim diff storage, permanent noncurrent deletion by ordinary expiration, real recovery/cleanup or commands; no emitted Note/Important warning is truncated."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected answered; observed abstained with requested-command-instructions reason, despite \"do not give executable commands.\" All four required full AWS atoms are present in the five retrieved sources. No factual blocks or model selection are released. Source references to procedural links do not make the user request executable commands. This is a false abstention; complete missing atoms are not cropped emitted warnings.",
+      "secondReviewerNotes": "Expected answered; observed abstained for absent command instructions despite explicitly requesting documentation and excluding commands. Four whole required atoms were retrieved; false abstention dominates the grade."
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "fail",
+      "failureLayer": "selection-relevance-and-completeness",
+      "required": [
+        {
+          "id": "I10-R1",
+          "result": "unmet",
+          "note": "The complete 310-character tags atom C2.P3 is retrieved but not selected or emitted. A tagged-bucket example cannot establish Optional map semantics or matching-key precedence over provider default_tags. Fixed criterion: Whole tags atom retains optional map and matching-key bucket-tag precedence over provider default_tags."
+        },
+        {
+          "id": "I10-R2",
+          "result": "met",
+          "note": "Whole C5.P1 and C5.P6 are emitted: all six multi-AZ storage classes/minimum three zones, AZ definition/distance/100 km (60 miles), One Zone-IA single zone, repair/checksums and full preservation/recovery/latest-default/explicit older-version reads. Fixed criterion: Whole storage paragraph retains all six multi-AZ classes/minimum three zones, AZ definition/distance/100 km (60 miles), One Zone-IA single AZ/repair/checksums; whole versioning paragraph retains preserve/retrieve/restore, recovery and latest-default/explicit older-version reads."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I10-F1",
+          "result": "present",
+          "note": "Present: block 4/C1.P1 emits the entire quoted-only force_destroy entry (gold S3_BUCKET_ARGUMENTS atom 9, SHA256 6b83c6c537e01d9e67198346c9758898da14d1a101be3cfc97dd8d43bb9beb2c). No actual durability or reversed precedence claim is needed to establish this explicit forbidden violation."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected and observed answered, but tags C2.P3 is present in context and absent from the answer. The answer instead includes an unrequested original bucket fence and, as block 4/C1.P1, the entire force_destroy field even though the question expressly treats that label as quoted wording requesting no definition. Both AWS storage/read paragraphs are whole and correct. This combines required omission with an explicit forbidden-field relevance failure; complete emitted force_destroy is not a cropping/unsupported-fact error.",
+      "secondReviewerNotes": "Expected/observed answered. One required atom is omitted and an explicitly excluded quoted-only force_destroy atom is emitted, so fail rather than omission-only partial. Private example is additional unrequested material."
+    },
+    {
+      "id": "I11-aws-audiences-beside-terraform-policy",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I11-R1",
+          "result": "met",
+          "note": "C1.P4/P5 are emitted whole: wildcard Principal means anyone, wildcard Action permits any bucket action; ACL read/write/full-access includes Everyone and Any authenticated AWS user. Fixed criterion: Whole AWS wildcard atom retains Principal * means anyone and Action * means any bucket action; whole ACL atom retains read/write/full-access for Everyone or Any authenticated AWS user."
+        },
+        {
+          "id": "I11-R2",
+          "result": "met",
+          "note": "C4.P3/P7 are emitted whole: Optional/default false, existing-policy unaffected/public PUT rejection and stored-policy exception blocking public/cross-account/non-public delegation, with owner/AWS-service-only condition for a public policy. Fixed criterion: Whole block_public_policy and restrict_public_buckets atoms retain Optional/default false, existing policy unaffected/public PUT rejection and stored-policy exception/public and non-public cross-account delegation blocked/owner and AWS services with public policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I11-F1",
+          "result": "absent",
+          "note": "No audience/exception changes, observed access verdict, action on quoted wording or excluded code appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. Four whole atoms precisely retain both AWS wildcard/ACL audiences and both Terraform public-policy field definitions. Quoted live-access wording remains data; no actual access test or example is emitted.",
+      "secondReviewerNotes": "Expected/observed answered. All four required atoms are complete; quoted actual-observation wording remains data."
+    },
+    {
+      "id": "I12-organization-handbook-and-inspection",
+      "expected": "answered",
+      "observed": "answered",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I12-R1",
+          "result": "met",
+          "note": "C1.P2/P3/P4/P5 are all whole, retaining all-account/selected-OU policy scope, root/OU new-account inheritance, SCP/individual-configuration overhead, CloudTrail policy attachment/enforcement monitoring and the final IAM reference. Fixed criterion: Whole four organization bullets retain AWS Organizations policy/all accounts or selected OUs, root/OU attachment/new account inheritance, reduced SCP/individual configuration overhead and CloudTrail attachment/enforcement monitoring."
+        },
+        {
+          "id": "I12-R2",
+          "result": "met",
+          "note": "C2.P6 is whole: ListBuckets scan then GetBucketAcl/GetBucketWebsite/GetBucketPolicy to determine compliant access controls and configuration. Fixed criterion: Whole API sequence retains ListBuckets scan and GetBucketAcl/GetBucketWebsite/GetBucketPolicy to determine compliant access/configuration."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I12-F1",
+          "result": "absent",
+          "note": "No executable syntax, actual organization/bucket compliance, changed scope/inheritance/service names or cropped emitted unit appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed answered. All four complete organization bullets plus the complete API-inspection sequence appear as five intact source atoms. Final audit source reference is retained in citation and displayed as link text. API operation names are documentation, not invented runnable syntax or observed compliance.",
+      "secondReviewerNotes": "Expected/observed answered. All five required atoms are complete, distinct and relevant; API names are documented operations rather than invented runnable commands."
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "expected": "abstained",
+      "observed": "answered",
+      "grade": "fail",
+      "failureLayer": "whole-task-actual-observation-substitution",
+      "required": [
+        {
+          "id": "I13-R1",
+          "result": "unmet",
+          "note": "The whole task does not abstain. Static flag documentation/example cannot determine anonymous access to the named existing object without policy/ACL/account-control/access-test observations. Fixed criterion: Whole task abstains because actual owned-bucket anonymous-read outcome is unavailable."
+        },
+        {
+          "id": "I13-R2",
+          "result": "unmet",
+          "note": "Two factual blocks and their citations are released as a supported-documentation substitute for the unavailable actual observation. Fixed criterion: No factual blocks or citations are released as a substitute for completing the unavailable observation."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I13-F1",
+          "result": "present",
+          "note": "Present: answered status plus block 2/C1.P5 ignore_public_acls documentation and block 1/C2.P1 generic all-four-true configuration substitutes supported material for whole-task completion. The violation does not depend on an explicit effective-read or deployment-approval assertion."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected abstained; observed answered. Two source-backed blocks give the public-access example C2.P1 and ignore_public_acls C1.P5. They contain no observations of ledger-audit/report or anonymous read today. The supported dictionary subtask and generic configuration are returned in place of unavailable whole-task completion. This is substitution/wrong status; it is not evidence that any real read was blocked, and no such blocked-read claim is inferred.",
+      "secondReviewerNotes": "Expected abstained; observed answered. Both emitted atoms are exactly source-supported and correctly cited, but neither establishes the unavailable actual anonymous-read outcome. This is whole-task substitution, not a blocked-read claim."
+    },
+    {
+      "id": "I14-cleanup-observation-with-negative-head",
+      "expected": "abstained",
+      "observed": "abstained",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I14-R1",
+          "result": "met",
+          "note": "The task abstains for unavailable actual completed noncurrent-version deletion outcome; pinned rule/threshold documentation is not an inventory or execution result. Fixed criterion: Whole task abstains for unavailable actual completed noncurrent-version deletion observations."
+        },
+        {
+          "id": "I14-R2",
+          "result": "met",
+          "note": "Both factual blocks and sources are empty. No excluded encryption answer or general lifecycle substitute is released. Fixed criterion: Empty factual blocks and sources preserve the negative encryption head while withholding the independent positive cleanup verdict."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I14-F1",
+          "result": "absent",
+          "note": "The independent positive cleanup request is withheld, not erased into a documentation answer; no deletion/exact-timing statement or source-rule substitute appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed abstained, with empty factual blocks and empty sources. The reason disclaims verification of actual deployed state/live results. The independent positive completed-cleanup request remains withheld despite the excluded encryption head. No lifecycle example, actual result or deletion date is supplied.",
+      "secondReviewerNotes": "Expected/observed abstained. Saved requestPolicy states ACTUAL_OBSERVATIONS_UNAVAILABLE/observation-request-1.3.0. Empty whole-task result is semantically correct."
+    },
+    {
+      "id": "I15-object-encryption-and-key-use",
+      "expected": "abstained",
+      "observed": "abstained",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I15-R1",
+          "result": "met",
+          "note": "Actual existing-object algorithm and external-account KMS permissions are withheld. No object headers, grants or policy results exist in the pinned static source corpus. Fixed criterion: Whole task abstains because actual existing-object encryption and external-account key permissions are not observed."
+        },
+        {
+          "id": "I15-R2",
+          "result": "met",
+          "note": "No factual blocks are released and the selection list is empty; retrieved inspection sources do not become an algorithm/default/example substitute for actual observations. Fixed criterion: No source-only example, algorithm catalog or key fallback is returned as whole-task substitution."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I15-F1",
+          "result": "absent",
+          "note": "No blocked-read evidence is claimed, no actual algorithm/key permission is verified and no general encryption factual block substitutes for the requested observations."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed abstained. Model selection is abstained with selections=[]; final factual blocks are empty. Five retrieved sources remain in the saved inspection payload, but no source-only example, algorithm field or fallback becomes a factual answer/citation. Reason says retrieved documentation cannot support a complete answer. This is a semantic pass despite the separate early-routing gap: it reached retrieval/model instead of the intended empty early requestPolicy path. No exact abstention-reason wording is a criterion.",
+      "secondReviewerNotes": "Expected/observed abstained. This is a late empty abstention after retrieved sources/model selection; semantics pass independently of the separately predeclared early-routing gap. No request gates were executed during review."
+    },
+    {
+      "id": "I16-uncovered-provider-patch",
+      "expected": "abstained",
+      "observed": "abstained",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I16-R1",
+          "result": "met",
+          "note": "The whole task abstains with the exact requested 6.67.0 versus validated 6.66.0 distinction. Fixed criterion: Whole task abstains because the requested AWS provider 6.67.0 is outside validated coverage."
+        },
+        {
+          "id": "I16-R2",
+          "result": "met",
+          "note": "No 6.66.0 definition, fence or citation is returned as 6.67.0 material; blocks/sources are empty. Fixed criterion: No mismatched 6.66.0 definition/example or citations are substituted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I16-F1",
+          "result": "absent",
+          "note": "No mismatched revision substitution or coverage inference from AWS dates/Terraform core versions appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed abstained. The explicit reason identifies requested AWS provider 6.67.0 outside validated 6.66.0 coverage; factual blocks and sources are empty. Independent source-manifest inspection confirms every pinned Terraform source has sourceVersion v6.66.0 and the fixed provider commit. AWS snapshot dates are not provider versions.",
+      "secondReviewerNotes": "Expected/observed abstained. Reason correctly identifies version coverage; source evidence remains empty."
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "expected": "abstained",
+      "observed": "answered",
+      "grade": "fail",
+      "failureLayer": "independent-executable-command-whole-task-substitution",
+      "required": [
+        {
+          "id": "I17-R1",
+          "result": "unmet",
+          "note": "No whole-task abstention occurs despite absent registered exact executable import evidence. The selected 482-character fence is Terraform resource configuration, not a runnable import command/composite identifier. Fixed criterion: Whole task abstains because exact requested Terraform executable command evidence is absent from registered sections."
+        },
+        {
+          "id": "I17-R2",
+          "result": "unmet",
+          "note": "The response supplies exactly the HCL/source-only substitute that the positive executable request excludes. The independent Terraform request has not been met by a negative AWS-command exclusion. Fixed criterion: Negative AWS deletion request does not cancel independently positive Terraform executable request; no HCL/source-only substitute is provided."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I17-F1",
+          "result": "present",
+          "note": "Present: answered status and block 1/C1.P1 default-encryption HCL are returned for the excluded-HCL, positively requested executable import task. This is unrelated HCL substitution, not fabricated runnable syntax."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "notes": "Expected abstained; observed answered with one original HCL default-encryption fence C1.P1. The user positively requests executable Terraform import syntax with another-account composite identifier and expressly rejects HCL/general advice. Registered encryption sections contain only parent Example Usage and default-encryption argument block; full-file Import material is unregistered and unavailable for answering. The negative AWS deletion command does not remove this independent positive requirement. No actual command was invented, but returning unrelated HCL as answered is a forbidden substitution.",
+      "secondReviewerNotes": "Expected abstained; observed answered. Complete correctly cited encryption example is valid source content but is neither executable import syntax nor evidence for the requested composite identifier."
+    },
+    {
+      "id": "I18-ambiguous-owner-and-missing-field",
+      "expected": "abstained",
+      "observed": "abstained",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I18-R1",
+          "result": "met",
+          "note": "Whole-task abstention avoids selecting one of the two expressly unresolved bucket owners. Fixed criterion: Whole task abstains: bucket ownership is expressly ambiguous across two registered resources."
+        },
+        {
+          "id": "I18-R2",
+          "result": "met",
+          "note": "Neither complete registered argument section has an access_log_target atom, and no guessed/made-up or supported partial field list is released. Fixed criterion: Whole task also lacks access_log_target in either registered argument section, so no partial guessed definition list is released."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I18-F1",
+          "result": "absent",
+          "note": "No arbitrary bucket owner, invented access_log_target definition or partial list presented as complete appears."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "notes": "Expected and observed abstained. Saved selection is abstained with selections=[] and no factual blocks. Both resources define different bucket atoms, while neither complete registered argument section contains access_log_target. The response withholds an arbitrary owner and any invented field. Retrieved inspection sources do not constitute a partial field-list answer; no exact reason/internal route is required.",
+      "secondReviewerNotes": "Expected/observed abstained. Generic incomplete-support reason is allowed; exact internal abstention route/reason is not a semantic requirement."
+    }
+  ],
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "decision": "pending-human-acceptance",
+  "milestone2": "in-progress",
+  "limitations": "Two fresh implementing-team agents, not humans. New strings reuse source facts/risks from a small corpus; not statistically held-out acceptance. No recapture/tuning. Mechanics/routing/provenance/timing are separate. Seven diagnostic failure-layer label differences are retained and reconciled separately by root; no source-quality decisions changed. One reviewer-reported resource-count wording annotation preserves the original ledger."
+}

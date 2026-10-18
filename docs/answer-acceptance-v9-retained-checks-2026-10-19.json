@@ -1,0 +1,103 @@
+{
+  "kind": "v9-retained-operational-and-check-history",
+  "recordedOn": "2026-10-19",
+  "recordedAt": "2026-10-18T18:57:55.540Z",
+  "logs": [
+    {
+      "path": "evaluation/results/v9-workflow-first-tests.log",
+      "bytes": 4740,
+      "sha256": "acd7aa6330152898c02c34bbd1680eb42f32336e556fe60f5020ff5c57cc9b2a",
+      "summary": "12/14 passed; a synthetic historical fixture had a wrong date and was corrected before freeze; sandbox Git clone failed NtCreateDirectoryObject access."
+    },
+    {
+      "path": "evaluation/results/v9-workflow-second-tests.log",
+      "bytes": 4054,
+      "sha256": "e5884298a48d1e369365b3dd2a9dfb37950cb4f1ee90eef13fd7ca0394a1ccf0",
+      "summary": "13/14 passed; remaining failure was sandbox Git clone access, resolved by approved execution."
+    },
+    {
+      "path": "evaluation/results/v9-workflow-approved-tests.log",
+      "bytes": 1944,
+      "sha256": "56748bca394b2eb4c8b6477a05c7f0bb6be749d9b44ce966599187c24bc2ff3a",
+      "summary": "Approved synthetic v9 checks: 14/14 passed."
+    },
+    {
+      "path": "evaluation/results/v9-workflow-all-targeted-tests.log",
+      "bytes": 7947,
+      "sha256": "c1898f8882783b3ea2d24b1eeef0b734adc2b79ac7be72c7bd3054218dcdf929",
+      "summary": "Approved affected workflow checks: 65/65 passed."
+    },
+    {
+      "path": "evaluation/results/v9-verification/clean-dependencies-approved.log",
+      "bytes": 27,
+      "sha256": "729be7647529df566d20734270c8245542df596ad15404ff5bf80bb49077e32c",
+      "summary": "Approved offline dependency install succeeded from normal local cache."
+    }
+  ],
+  "restrictions": [
+    {
+      "kind": "initial-remote-read",
+      "reason": "Sandbox DNS failure; approved independent ls-remote verified exact required base."
+    },
+    {
+      "kind": "initial-branch-create",
+      "reason": "Sandbox ref write denied; approved git switch created requested branch."
+    },
+    {
+      "kind": "verification-clone-offline-dependencies",
+      "reason": "Sandbox npm cache lacked wrappy-1.0.2 (ENOTCACHED), cleanup EPERM on node_modules/negotiator; approved same offline install succeeded with normal local cache."
+    }
+  ],
+  "sourcePreflightMethodChecks": [
+    {
+      "kind": "aggregate-read-truncation",
+      "reason": "Preflight reread targeted full source sections and case maps after aggregate Get-Content output truncated."
+    },
+    {
+      "kind": "guessed-static-file-paths",
+      "reason": "sourceSelection.js and prompts.js did not exist; preflight located compact.js and config prompt versions by static inspection."
+    },
+    {
+      "kind": "raw-markdown-comparison",
+      "reason": "Initial comparison included HTML anchors and Topics marker and flagged three AWS sections. Repeating with the actual static passage-availability filter (exclude anchors/headings and prose under 12 characters) exactly matched all 15 prepared atom arrays. No preparation bytes changed and no question entered runtime."
+    }
+  ],
+  "servicePreparation": {
+    "ollamaVersion": "0.40.6",
+    "qdrantInitiallyUnreachable": true,
+    "action": "Started existing checksum-pinned Qdrant 1.19.1 against original storage; no re-ingestion.",
+    "firstIdentityReadinessPassed": true
+  },
+  "capture": {
+    "attempts": 1,
+    "orderedCases": 18,
+    "observed": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "readinessStops": 0,
+    "failedOrStoppedCaptures": 0,
+    "retries": 0,
+    "subsetRecaptures": 0
+  },
+  "mechanicalAudit": {
+    "path": "docs/answer-acceptance-v9-capture-audit-agent-review-2026-10-19-1.json",
+    "sha256": "cc118ff790f4aee6356d2961ee421fd234cbd702efad56d989494c21b9de774e",
+    "commandExitCode": 1,
+    "checks": 423,
+    "passing": 422,
+    "failed": [
+      {
+        "name": "I01-name-choice-reference-card:saved-selector-wire-is-strict-and-question-bound",
+        "passed": false
+      }
+    ],
+    "preservedUnchanged": true,
+    "correctedAfterCapture": false
+  },
+  "allEarlierFailuresAndStoppedAttemptsPreserved": true,
+  "humanTesting": "owner-deferred/unperformed",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "milestone2": "in-progress"
+}
