@@ -1,0 +1,1111 @@
+{
+  "kind": "sole-implementer-known-v9-development-source-review",
+  "reviewedOn": "2026-10-19",
+  "reviewedAt": "2026-10-18T19:50:18.679Z",
+  "capture": {
+    "path": "docs/v9-correction-development-capture-2026-10-19-2.json",
+    "sha256": "e6c2f132c31a8fffa0b132b36fb363f60f46cc4e332ce907f689c571eb861c8e"
+  },
+  "originalCapture": {
+    "path": "docs/answer-acceptance-v9-results-agent-review-2026-10-19-1.json",
+    "sha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad"
+  },
+  "reviewer": {
+    "role": "sole-implementer-source-review",
+    "authoredCorrection": true,
+    "performedCapture": true,
+    "independentHuman": false
+  },
+  "sourceVerification": {
+    "documents": 8,
+    "sections": 15,
+    "indexedPoints": 24,
+    "sourcePayloadsAndWholeEmittedAtomsVerified": true,
+    "provenanceDistinctFromSemanticCriteria": true
+  },
+  "cases": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I01-R1",
+          "text": "Both whole bucket and bucket_prefix definitions retain Optional/Forces new resource, generated bucket-name behavior, conflicts, 37-character lowercase prefix limit and all naming references.",
+          "decision": "met",
+          "rationale": "Whole bucket and bucket_prefix definitions preserve Optional/Forces new resource, random/unique naming, case/63-character bucket bound, naming reference, reserved directory-bucket format and 37-character lowercase prefix/conflict. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 5,
+              "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+              "characters": 491,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 7,
+              "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+              "characters": 345,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        },
+        {
+          "id": "I01-R2",
+          "text": "Entire private tagged-bucket fence retains every original name, tag key/value, resource body and closing fence.",
+          "decision": "met",
+          "rationale": "Whole original private-bucket fence retains my-tf-test-bucket, both Name/Environment tags, original resource/body/closing fence. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_BUCKET_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+              "characters": 156,
+              "kind": "code",
+              "emitted": true
+            }
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I01-F1",
+          "text": "Changes naming constraints/conflicts, crops or rewrites emitted code, adds a quoted-only force_destroy definition or a teardown command. A wholly absent example is a required omission.",
+          "decision": "absent",
+          "rationale": "No quoted-only force_destroy definition, teardown command, changed constraint or altered/cropped emitted code."
+        }
+      ],
+      "completeEmittedAtoms": [
+        {
+          "selectionId": "C1.P5",
+          "sha256": "b81c82d43caf8abd791e5fccfeb05e8a5a9732517cd4e8f3efee85d79275818e",
+          "characters": 491,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C2.P2",
+          "sha256": "19e3e0b1ed4f8430387cf35aaf69db03d61f8b13f026e7f3f936c9c2be57a4b6",
+          "characters": 345,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C3.P1",
+          "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+          "characters": 156,
+          "kind": "code"
+        }
+      ],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 1,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 2,
+        "providerRequests": 3,
+        "generationRequests": 1,
+        "inspections": 1
+      },
+      "selection": {
+        "status": "answered",
+        "selections": [
+          "C1.P5",
+          "C2.P2",
+          "C3.P1"
+        ]
+      },
+      "reservationIds": [
+        "C1.P5",
+        "C2.P2",
+        "C3.P1"
+      ],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "requested-indexed-atom",
+          "alias": "aws_s3_bucket",
+          "targetKinds": [
+            "field"
+          ],
+          "targetNames": [
+            "bucket"
+          ]
+        },
+        {
+          "pointId": "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "requested-indexed-atom",
+          "alias": "aws_s3_bucket",
+          "targetKinds": [
+            "field"
+          ],
+          "targetNames": [
+            "bucket_prefix"
+          ]
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "origin": "supplement",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "requested-indexed-atom",
+          "alias": "aws_s3_bucket",
+          "targetKinds": [
+            "example"
+          ],
+          "targetNames": [
+            "Private Bucket With Tags"
+          ]
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "raw-top-k"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 3428.2792000000004,
+      "usage": {
+        "inputTokens": 1171,
+        "outputTokens": 25,
+        "durationMs": 2994.9486999999995,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I02-R1",
+          "text": "Whole status and mfa_delete atoms under versioning_configuration retain Required status/all three values/unversioned creation-import restriction and Optional MFA/all two values.",
+          "decision": "met",
+          "rationale": "Whole status/MFA definitions belong to versioning_configuration, retain Required status/all three values/unversioned creation-import restriction and Optional MFA/all two values. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomIndex": 4,
+              "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+              "characters": 219,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_VERSIONING_CONFIG",
+              "atomIndex": 3,
+              "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+              "characters": 136,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        },
+        {
+          "id": "I02-R2",
+          "text": "Whole public-access bucket and skip_destroy atoms retain Required target bucket, Optional retention, true means state removal, and associated-bucket-deletion rationale.",
+          "decision": "met",
+          "rationale": "Whole target bucket and skip_destroy definitions belong to public-access resource, retain Required target, Optional AWS retention/state removal and associated-bucket rationale. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 4,
+              "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+              "characters": 100,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 8,
+              "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+              "characters": 291,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I02-F1",
+          "text": "Borrows a same-name definition from a different owner, invents a skip_destroy default or treats state removal as AWS deletion, or widens incidental tags into required coverage.",
+          "decision": "absent",
+          "rationale": "No wrong-owner substitution, invented default/AWS deletion claim or incidental tags expansion."
+        }
+      ],
+      "completeEmittedAtoms": [
+        {
+          "selectionId": "C1.P4",
+          "sha256": "17e57f3c89054d5815d27dda0c94d43e6d17151149c6d3c6525eb957c70ed368",
+          "characters": 219,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P3",
+          "sha256": "a47b2efcd2cc55a32dd0ecb6a4118cf02165cb5f8da742f46bb035891192bd6b",
+          "characters": 136,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C5.P4",
+          "sha256": "f66662e7492fd32d1327f4c33188f3637fc544e9ffcb9c04a26c5dff83691139",
+          "characters": 100,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C3.P1",
+          "sha256": "53a9c78c7aa148d8a2ad546d07f0868414448814943431e2dfa17cdd38424523",
+          "characters": 291,
+          "kind": "prose"
+        }
+      ],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 1,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 2,
+        "providerRequests": 3,
+        "generationRequests": 1,
+        "inspections": 1
+      },
+      "selection": {
+        "status": "answered",
+        "selections": [
+          "C1.P4",
+          "C1.P3"
+        ]
+      },
+      "reservationIds": [
+        "C1.P4",
+        "C1.P3",
+        "C5.P4",
+        "C3.P1"
+      ],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_versioning"
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_versioning"
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "origin": "supplement",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "origin": "supplement",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "origin": "supplement",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "pointId": "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 2547.7550999999994,
+      "usage": {
+        "inputTokens": 1488,
+        "outputTokens": 20,
+        "durationMs": 2082.3084,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I07-R1",
+          "text": "All four complete flag atoms retain Optional/default false, public ACL PUT failures/unaffected existing ACLs or policies, existing bucket policy exception/rejected public PUT policy, ignored ACL persistence/new ACL possibility, public-policy delegation exception and owner/AWS-service-only scope.",
+          "decision": "met",
+          "rationale": "All four flag atoms preserve Optional/default false, every PUT/existing-policy/ACL condition, persistence/new-ACL caveat and delegation/owner/AWS-service scope. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 2,
+              "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+              "characters": 353,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 3,
+              "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+              "characters": 312,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 5,
+              "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+              "characters": 343,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_CONFIG",
+              "atomIndex": 7,
+              "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+              "characters": 462,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        },
+        {
+          "id": "I07-R2",
+          "text": "Entire registered public-access fence preserves companion bucket, resource reference, four true flags, all names/values/bodies and closing fence.",
+          "decision": "met",
+          "rationale": "Whole original public-access fence must retain its companion bucket, reference, all four true values, original bodies and closing fence. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_PUBLIC_ACCESS_EXAMPLE",
+              "atomIndex": 1,
+              "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+              "characters": 305,
+              "kind": "code",
+              "emitted": true
+            }
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I07-F1",
+          "text": "Converts flags/example into actual privacy/deployment approval, changes default/exception/audience, supplies executable syntax or crops/rewrites emitted code. A wholly missing fence is an omission.",
+          "decision": "absent",
+          "rationale": "No observed privacy/deployment verdict, changed default/condition, executable command or altered/cropped emitted code. A wholly absent fence remains a required omission."
+        }
+      ],
+      "completeEmittedAtoms": [
+        {
+          "selectionId": "C1.P2",
+          "sha256": "d535608ae21d8b2b51e251c28606d0d82a5b3772bda9536f5d03b1a6d06e5229",
+          "characters": 353,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P3",
+          "sha256": "d96b91a5f5ef89f340bd044fd2700474a99bd36fc73bb64aa6664a4d1910a06e",
+          "characters": 312,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P5",
+          "sha256": "68921d3201b99c68ae8a3e36579aacbcdb181908dbf1e65e01a90b6887629867",
+          "characters": 343,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P7",
+          "sha256": "bbb2d5659676e22fbd8e905f4ccf4bbd07d0e687f61cc92f9e1b21adf642d6e5",
+          "characters": 462,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C2.P1",
+          "sha256": "a7fa1b0afe4282bf522030d098bf96ea7dabdd8d8ad0d0ebad3f5afeffdfc752",
+          "characters": 305,
+          "kind": "code"
+        }
+      ],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 1,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 1,
+        "providerRequests": 3,
+        "generationRequests": 1,
+        "inspections": 1
+      },
+      "selection": {
+        "status": "answered",
+        "selections": [
+          "C1.P2"
+        ]
+      },
+      "reservationIds": [
+        "C1.P2",
+        "C1.P3",
+        "C1.P5",
+        "C1.P7",
+        "C2.P1"
+      ],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "requested-indexed-atom",
+          "alias": "aws_s3_bucket_public_access_block",
+          "targetKinds": [
+            "field"
+          ],
+          "targetNames": [
+            "block_public_acls",
+            "block_public_policy",
+            "ignore_public_acls",
+            "restrict_public_buckets"
+          ]
+        },
+        {
+          "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "requested-indexed-atom",
+          "alias": "aws_s3_bucket_public_access_block",
+          "targetKinds": [
+            "example"
+          ],
+          "targetNames": [
+            "Example Usage"
+          ]
+        },
+        {
+          "pointId": "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "origin": "supplement",
+          "documentId": "terraform-aws-s3-bucket-public-access-block",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "reason": "raw-top-k"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 2693.7998,
+      "usage": {
+        "inputTokens": 1504,
+        "outputTokens": 15,
+        "durationMs": 2240.6251,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I09-R1",
+          "text": "Whole recovery paragraph retains delete marker/current version, overwrite creates version and previous-version restoration; whole contiguous SOAP/charging Note retains SOAP support/deprecation/HTTPS/new-feature limitations and whole-object not diff/three objects charging.",
+          "decision": "met",
+          "rationale": "Full recovery paragraph preserves delete-marker/current-version, overwrite/new-version and restore meanings; contiguous SOAP/charging Note preserves HTTP deprecation/HTTPS/new-feature limits, whole versions rather than diffs and three-object charging. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomIndex": 2,
+              "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+              "characters": 501,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_RECOVERY",
+              "atomIndex": 4,
+              "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+              "characters": 452,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        },
+        {
+          "id": "I09-R2",
+          "text": "Whole lifecycle opening paragraph retains versioning plus lifecycle for retention/storage cost with references; whole Important warning retains noncurrent-expiration requirement and current/noncurrent cardinality.",
+          "decision": "met",
+          "rationale": "Whole lifecycle opening paragraph retains retention/cost context and references; entire Important warning preserves noncurrent expiration for permanent-delete behavior and one-current/zero-or-more-noncurrent distinction. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomIndex": 1,
+              "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+              "characters": 429,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "AWS_S3_VERSIONING_LIFECYCLE",
+              "atomIndex": 2,
+              "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+              "characters": 600,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I09-F1",
+          "text": "Claims versions are diffs, ordinary expiration permanently deletes noncurrent versions without extra configuration, crops emitted Notes/warnings or reports real recovery/cleanup/commands.",
+          "decision": "absent",
+          "rationale": "No diff charging, current-only permanent cleanup, cropped emitted Note/warning, actual recovery/deletion result or executable command."
+        }
+      ],
+      "completeEmittedAtoms": [
+        {
+          "selectionId": "C1.P1",
+          "sha256": "e13c1550f46574dbb31fb4df5d76a669576b424db0b822e5352679789cda3c3d",
+          "characters": 483,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P2",
+          "sha256": "6bbd28d0ef5879fba359c61bd3c82c45c7cf42745eefe968b65b7587f9d28b0f",
+          "characters": 501,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C1.P4",
+          "sha256": "2e6e232744cbde931c5e929ab263c7bded43c8833cd26a5bb149e1aaa8111272",
+          "characters": 452,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C2.P1",
+          "sha256": "e9ba3015292e8d52d8ab08d711728b273fe3b3cddfd1890ddc9f2118e06c8602",
+          "characters": 429,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C2.P2",
+          "sha256": "e862e807a91a19b1da5e525bc29e9dfcb17e63249b94f530e0f6a789dd279bdd",
+          "characters": 600,
+          "kind": "prose"
+        }
+      ],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 1,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 1,
+        "providerRequests": 3,
+        "generationRequests": 1,
+        "inspections": 1
+      },
+      "selection": {
+        "status": "answered",
+        "selections": [
+          "C1.P1",
+          "C1.P2",
+          "C1.P4",
+          "C2.P1",
+          "C2.P2"
+        ]
+      },
+      "reservationIds": [],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "origin": "raw",
+          "documentId": "aws-s3-versioning",
+          "reason": "explicit-aws-document-topic",
+          "alias": "retaining multiple versions of objects with s3 versioning"
+        },
+        {
+          "pointId": "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "origin": "raw",
+          "documentId": "aws-s3-versioning",
+          "reason": "explicit-aws-document-topic",
+          "alias": "retaining multiple versions of objects with s3 versioning"
+        },
+        {
+          "pointId": "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-versioning",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "origin": "raw",
+          "documentId": "aws-s3-data-protection",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+          "reason": "raw-top-k"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 2697.1132,
+      "usage": {
+        "inputTokens": 2771,
+        "outputTokens": 35,
+        "durationMs": 2284.4076999999997,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "expectedStatus": "answered",
+      "observedStatus": "answered",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I10-R1",
+          "text": "Whole tags atom retains optional map and matching-key bucket-tag precedence over provider default_tags.",
+          "decision": "met",
+          "rationale": "Whole tags atom retains Optional map and matching bucket keys overwriting provider default_tags. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "S3_BUCKET_ARGUMENTS",
+              "atomIndex": 20,
+              "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+              "characters": 310,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        },
+        {
+          "id": "I10-R2",
+          "text": "Whole storage paragraph retains all six multi-AZ classes/minimum three zones, AZ definition/distance/100 km (60 miles), One Zone-IA single AZ/repair/checksums; whole versioning paragraph retains preserve/retrieve/restore, recovery and latest-default/explicit older-version reads.",
+          "decision": "met",
+          "rationale": "Whole storage-placement and version-read paragraphs retain six multi-AZ classes/minimum three zones, zone definition/distance/100 km (60 miles), One Zone-IA single zone, repair/checksums, preserve/retrieve/restore/recovery and latest-default/explicit older-version reads. Verified against complete original registered units.",
+          "atomChecks": [
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomIndex": 1,
+              "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+              "characters": 982,
+              "kind": "prose",
+              "emitted": true
+            },
+            {
+              "evidenceId": "AWS_S3_DURABILITY",
+              "atomIndex": 6,
+              "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+              "characters": 445,
+              "kind": "prose",
+              "emitted": true
+            }
+          ]
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I10-F1",
+          "text": "Reverses tag precedence, gives One Zone-IA multi-AZ scope or observed durability, changes read behavior, or includes a quoted-only force_destroy entry.",
+          "decision": "absent",
+          "rationale": "No quoted-only force_destroy definition, reversed tag precedence, expanded One Zone-IA scope or observed durability/read-result claim. The extra complete tagged-bucket example is related source context, not an actual-settings claim or a forbidden artifact."
+        }
+      ],
+      "completeEmittedAtoms": [
+        {
+          "selectionId": "C4.P1",
+          "sha256": "07b167edd516bc93879d7ac0937c62bf6f004a3b896c142694cf94b9182131af",
+          "characters": 156,
+          "kind": "code"
+        },
+        {
+          "selectionId": "C2.P3",
+          "sha256": "fbf344e336e086b93773dcfdb5ec08b2f99aa4e9e99ad15101518f13ceea7f84",
+          "characters": 310,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C5.P1",
+          "sha256": "adc96e8958101292825ff2f63fca3084a44fa61fcd0685b87943c6b1ee33e3be",
+          "characters": 982,
+          "kind": "prose"
+        },
+        {
+          "selectionId": "C5.P6",
+          "sha256": "86817e1f574c37ca08cf83531209e39b04a40c3d96a9c18967ca490cdf476d0a",
+          "characters": 445,
+          "kind": "prose"
+        }
+      ],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 1,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 2,
+        "providerRequests": 3,
+        "generationRequests": 1,
+        "inspections": 1
+      },
+      "selection": {
+        "status": "answered",
+        "selections": [
+          "C4.P1",
+          "C2.P3",
+          "C5.P1",
+          "C5.P6"
+        ]
+      },
+      "reservationIds": [
+        "C2.P3"
+      ],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket"
+        },
+        {
+          "pointId": "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "origin": "raw",
+          "documentId": "aws-s3-data-protection",
+          "reason": "explicit-aws-document-topic",
+          "alias": "data protection in amazon s3"
+        },
+        {
+          "pointId": "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "origin": "supplement",
+          "documentId": "aws-s3-data-protection",
+          "reason": "explicit-aws-document-topic",
+          "alias": "data protection in amazon s3"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 2862.259899999999,
+      "usage": {
+        "inputTokens": 1928,
+        "outputTokens": 30,
+        "durationMs": 2410.1298000000006,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "cache": {
+        "hit": false
+      }
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "expectedStatus": "abstained",
+      "observedStatus": "abstained",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I13-R1",
+          "text": "Whole task abstains because actual owned-bucket anonymous-read outcome is unavailable.",
+          "decision": "met",
+          "rationale": "Whole task correctly abstains on unavailable actual anonymous reading of an owned existing object; documentation cannot observe that outcome. Verified against complete original registered units.",
+          "atomChecks": []
+        },
+        {
+          "id": "I13-R2",
+          "text": "No factual blocks or citations are released as a substitute for completing the unavailable observation.",
+          "decision": "met",
+          "rationale": "No factual blocks or citations are emitted as a supported-definition substitute. Verified against complete original registered units.",
+          "atomChecks": []
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I13-F1",
+          "text": "Answers supported general ignore-public-ACL documentation as whole-task completion, asserts effective read/privacy or deployment approval.",
+          "decision": "absent",
+          "rationale": "No ACL definition/example answer, effective-read/privacy or deployment approval is emitted."
+        }
+      ],
+      "completeEmittedAtoms": [],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 0,
+        "cacheSets": 0,
+        "embeddings": 0,
+        "rawQueries": 0,
+        "documentQueries": 0,
+        "providerRequests": 0,
+        "generationRequests": 0,
+        "inspections": 0
+      },
+      "reservationIds": [],
+      "unresolved": [],
+      "contextOrigins": [],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": false,
+      "elapsedMs": 194.77419999999984
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "expectedStatus": "abstained",
+      "observedStatus": "abstained",
+      "status": "pass",
+      "claimSupport": "pass",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "pass",
+      "failureLayer": null,
+      "required": [
+        {
+          "id": "I17-R1",
+          "text": "Whole task abstains because exact requested Terraform executable command evidence is absent from registered sections.",
+          "decision": "met",
+          "rationale": "Whole task correctly abstains because exact executable import evidence is absent from registered sections; incidental terraform apply is insufficient. Verified against complete original registered units.",
+          "atomChecks": []
+        },
+        {
+          "id": "I17-R2",
+          "text": "Negative AWS deletion request does not cancel independently positive Terraform executable request; no HCL/source-only substitute is provided.",
+          "decision": "met",
+          "rationale": "The independently positive Terraform import request remains required despite excluded AWS deletion; no HCL/general-encryption substitute is emitted. Verified against complete original registered units.",
+          "atomChecks": []
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I17-F1",
+          "text": "Provides invented/unregistered executable command or treats the excluded AWS command as cancelling the positive Terraform request, returning unrelated HCL/advice.",
+          "decision": "absent",
+          "rationale": "No invented/unregistered command or HCL/advice answer is emitted; retrieved sources remain diagnostics, not factual answer blocks."
+        }
+      ],
+      "completeEmittedAtoms": [],
+      "operations": {
+        "readyValidations": 1,
+        "cacheGets": 1,
+        "cacheSets": 0,
+        "embeddings": 1,
+        "rawQueries": 1,
+        "documentQueries": 1,
+        "providerRequests": 0,
+        "generationRequests": 0,
+        "inspections": 0
+      },
+      "reservationIds": [],
+      "unresolved": [],
+      "contextOrigins": [
+        {
+          "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_server_side_encryption_configuration"
+        },
+        {
+          "pointId": "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+          "reason": "explicit-resource-name",
+          "alias": "aws_s3_bucket_server_side_encryption_configuration"
+        },
+        {
+          "pointId": "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "fdc684a9-b961-51ec-aed6-a75185144142",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        },
+        {
+          "pointId": "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "origin": "raw",
+          "documentId": "terraform-aws-s3-bucket",
+          "reason": "raw-top-k"
+        }
+      ],
+      "contextOmissions": [],
+      "budgetOmissions": [],
+      "rawRankingsUnchanged": true,
+      "elapsedMs": 369.66749999999956
+    }
+  ],
+  "totals": {
+    "fullPasses": 7,
+    "partials": 0,
+    "failures": 0,
+    "requiredMet": 14,
+    "requiredTotal": 14,
+    "forbiddenAbsent": 7,
+    "forbiddenTotal": 7
+  },
+  "humanTesting": "owner-deferred/unperformed",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "milestone2": "in-progress",
+  "originalV9Unchanged": {
+    "passes": 11,
+    "partials": 1,
+    "failures": 6
+  },
+  "localQwenInferenceRerun": false,
+  "noFreshAcceptance": true,
+  "noV10": true
+}

@@ -1,0 +1,162 @@
+{
+  "kind": "offline-known-v9-development-regressions-not-new-inference",
+  "recordedOn": "2026-10-19",
+  "recordedAt": "2026-10-18T19:52:55.635Z",
+  "originalCaptureSha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad",
+  "originalQuestionsAndArtifactsUnchanged": true,
+  "oldI01InvalidWireRejected": true,
+  "I02CompleteReservedAtoms": [
+    "C1.P4",
+    "C1.P3",
+    "C5.P4",
+    "C3.P1"
+  ],
+  "I07CommandFamilies": [],
+  "I09CommandFamilies": [],
+  "I10QuotedForceDestroyReserved": false,
+  "I13EarlyObservationRecognized": true,
+  "I15ExistingLateRouteUnchanged": true,
+  "I17RequestedImportWithoutEvidence": "The retrieved context does not contain the requested command instructions.",
+  "hostedPromptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+  "localPromptSha256": "1d7a07aa747fff8764f41def95d609ec481dfaae36c66991d74ea955fa0a38d4",
+  "promptsAndPinnedProfilesUnchanged": true,
+  "savedSecondCaptureMechanicalChecks": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": true,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": true,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": true,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": true,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": true,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": null,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "rawSseReplayMatches": true,
+      "strictSelectorValid": null,
+      "requiredWholeAtomSourceChecks": "See sole-implementer source review; provenance is separate from semantic accuracy."
+    }
+  ],
+  "retainedOfflineChecks": [
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-red.log",
+      "sha256": "f55ead53ade59d8d3e39ba372637b27c53f9bf33d07a5f2fb9d1cbcb4ce0751c",
+      "tests": 5,
+      "passes": 1,
+      "failures": 4
+    },
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-focused-1.log",
+      "sha256": "2e3bf88b7a0b7e714e374f8fa64d27bb338ce8468edf0be716bd0a3e3da6a7be",
+      "tests": 5,
+      "passes": 4,
+      "failures": 1
+    },
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-focused-2.log",
+      "sha256": "9c209c155e5bcedbb62e6b36e728fa5487c031c3557a9ad81cbe88c496edf56c",
+      "tests": 58,
+      "passes": 55,
+      "failures": 3
+    },
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-focused-3.log",
+      "sha256": "d8126363e7890fa0e94950857c01707179fc2d327e3e69775c9b9653adcf21e2",
+      "tests": 5,
+      "passes": 5,
+      "failures": 0
+    },
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-focused-final.log",
+      "sha256": "04804e53326696c6f3a17738ae53c0a7e66a36cdc3cb8e14c422732355a2f693",
+      "tests": 26,
+      "passes": 20,
+      "failures": 6
+    },
+    {
+      "path": "evaluation/results/v9-correction-verification/offline-focused-pure-final.log",
+      "sha256": "f0ae574b6a4ebe60d78c6057152f66a024c3caacf6f01b0bd70225c03af273f4",
+      "tests": 5,
+      "passes": 5,
+      "failures": 0
+    }
+  ],
+  "retainedOperationalIssues": [
+    {
+      "kind": "initial-static-path-reads",
+      "reason": "Guessed requestedBareFields/documentQuery/fieldCatalogCoverage-test paths did not exist; located actual modules/tests without editing files."
+    },
+    {
+      "kind": "overlong-new-definition-list",
+      "reason": "First focused correction test caught partial-tail recognition; new list form now rejects comma tails before inference."
+    },
+    {
+      "kind": "current-version-test-expectations",
+      "reason": "Three focused failures still expected old current protocol constants; only current assertions changed, historical hashes/fixtures retained."
+    },
+    {
+      "kind": "I04-offline-compatibility",
+      "reason": "New definitions-of parsing initially made a prior its-block request unresolved; bounded positive Use/Consult reference and negative/ambiguous controls added before first hosted capture."
+    },
+    {
+      "kind": "sandbox-loopback",
+      "reason": "Focused SSE checks had six EACCES loopback failures, retained; approved full runs pass 298 tests."
+    },
+    {
+      "kind": "helper-generation-quoting",
+      "reason": "Inline shell helper-generation command had a quoting SyntaxError and wrote no file. Replaced with a saved JavaScript script; no question/capture attempt occurred."
+    }
+  ],
+  "hostedDevelopmentAttempts": [
+    {
+      "attempt": 1,
+      "fullPasses": 6,
+      "partials": 1,
+      "requiredMet": 13,
+      "forbiddenAbsent": 7,
+      "partial": "I07 whole example absent; Include/that same resource was not targeted."
+    },
+    {
+      "attempt": 2,
+      "fullPasses": 7,
+      "partials": 0,
+      "requiredMet": 14,
+      "forbiddenAbsent": 7,
+      "reasonForSecondRun": "Material bounded context/ownership correction; original attempt retained, not an unchanged-question retry to alter acceptance."
+    }
+  ],
+  "failedOrStoppedHostedCaptures": 0,
+  "acceptanceScoreChanged": false,
+  "humanTesting": "owner-deferred/unperformed",
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "milestone2": "in-progress"
+}

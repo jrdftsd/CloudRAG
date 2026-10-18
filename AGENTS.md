@@ -344,3 +344,25 @@ Read [the v9 rubric](docs/answer-quality-acceptance-v9.md) and [source report](d
 Original mechanical audit is **422/423** (I01 invalid selector wire safely withheld), status agreement 13/18, early observation 1/3, paired documentation 2/3 and provider 1/1. Four gates/14 model requests; all 14 meet ten seconds (2.592–7.608s, median3.226s). Keep these separate from source quality. Runtime/source-selections 1.5/context 1.1/command 1.2/observation 1.3, prompts 3.3/3.1, models/tokenizers, corpus/index/raw rankings/caps, frontend/H15/review rules remain unchanged from 005cfaa. No re-ingestion/local Qwen inference.
 
 Aliases select allowlisted v9; plain CLI retains v1. Preserve all v1-v9/synthetic locks/evidence/failures/stops and mixed bytes; never retry/tune/normalize/refresh a lock to improve a result. Old verifiers reject drift. Publication requires 1991 original historical identities, 425 new frozen identities, eight sources, 43 backup files and literal final staged/actual-clean-checkout bytes. [Publication checks](docs/answer-acceptance-v9-publication-checks-2026-10-19.json) and remote receipts give actual counts/SHA. New wording/fresh agents reuse small-corpus facts/risks and are not statistically held out. Humans/participants zero; testing owner-deferred/unperformed, independent human acceptance pending and Milestone 2 in progress. Stop after v9 publication; no correction/v10/Docker/CI/deployment.
+
+
+## Verified v9 development correction — 2026-10-19
+
+The authorized correction uses source-selections-1.6.0, context 1.2.0, command
+1.3.0 and observation 1.4.0. Read [the correction contract](docs/v9-request-and-selection-correction-2026-10-19.md)
+before changing these bounded request/ownership/quotation/example contracts.
+Validation, **298 tests** and build pass. Final known-case sole-implementer source
+review gives **seven development passes, 14 required met/7 forbidden absent**.
+The first six-pass/one-partial I07 attempt remains preserved; both hosted
+development captures are complete, with no failed/stopped hosted capture.
+
+Original v9 stays **11 passes/one partial/six failures** and all earlier artifacts/
+locks remain literal. All **2416 historical identities**, eight pinned sources
+and 43 backup files verify; historical verifiers reject candidate drift. No lock
+refresh or fresh acceptance ran. Aliases stay historical v9/plain CLI v1.
+Hosted/local prompts 3.3/3.1, models/tokenizers, corpus/index/raw rankings/caps,
+frontend/review rules and the separate I15/H15 late route remain unchanged.
+Local Qwen inference was not rerun. Humans/participants zero, testing owner-
+deferred/unperformed and Milestone 2 in progress. Publication requires staged
+and actual clean-checkout literal bytes and independent remote receipts.
+No v10, Docker, CI or deployment is part of this correction.

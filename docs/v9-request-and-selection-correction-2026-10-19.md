@@ -78,3 +78,64 @@ Human testing remains owner-deferred/unperformed, humans/participants zero,
 independent human acceptance pending and Milestone 2 in progress. No new frozen
 acceptance evaluation, v10, Docker, CI or deployment is part of this correction.
 Verified outcomes and actual publication counts/SHA are recorded separately.
+
+
+## Verified development outcomes
+
+Validation, **298 tests** and production build pass after the final bounded
+change. The [offline regression record](v9-correction-offline-regressions-2026-10-19.json)
+keeps parser/owner/quotation/strict-wire checks, saved SSE decoding, prompt hashes
+and all failed/blocked logs separate from new inference. No local Qwen inference
+ran. Initial red tests, a partial-list regression, outdated current-version
+assertions and six sandbox-loopback failures remain recorded alongside successful
+approved runs.
+
+The first [hosted development capture](v9-correction-development-capture-2026-10-19-1.json)
+and [source review](v9-correction-development-source-review-2026-10-19-1.json) give
+**six passes/one partial**, **13/14 required met**, **7/7 forbidden absent**. I07
+returned all four definitions but lacked the entire original example. This led
+to the tested Include/that-same-resource correction; neither the capture nor its
+partial grade was overwritten.
+
+The separately labeled final [capture](v9-correction-development-capture-2026-10-19-2.json)
+and [sole-implementer source review](v9-correction-development-source-review-2026-10-19-2.json)
+give **seven full development passes**, **14/14 required met**, **7/7 forbidden
+absent**. Each original criterion was checked against complete pinned registered
+sections, complete emitted atoms, actual source payloads and fixed question
+scope. Source metadata/citations were validated independently of relevance and
+completeness. I09 includes an additional complete relevant versioning paragraph;
+I10 retains a related original tagged-bucket example. Neither is an observed-state
+claim or prohibited force_destroy expansion.
+
+I01 now returns both complete naming definitions and its original full example;
+the original invalid selector wire still fails strict validation. I02 retains all
+four correctly owned definitions. I07 includes all four flag passages and full
+original configuration. I09 keeps complete recovery, SOAP/charging Note, lifecycle
+opening and Important warning. I10 retains tags precedence and complete storage/
+version-read paragraphs while excluding quoted force_destroy. I13 returns an
+empty observation policy result before cache/embedding/query/provider calls
+(194.774ms). I17 returns empty factual blocks at the command-evidence gate with
+zero generation (369.667ms), retaining retrieved sources as diagnostics; an
+incidental terraform apply cannot satisfy import.
+
+The final five model-backed cache misses take **2.548–3.428s**, median
+**2.697s**, all within ten seconds. Authoritative API usage is **8862 input/
+125 output tokens**, cached input **0**; application cache hits are zero.
+These known sequential development samples are not p95, browser latency, fresh
+acceptance or general quality/latency guarantees. Both full sanitized transport
+bundles and stable before/after candidate identities are retained. Two hosted
+development attempts completed; zero failed/stopped hosted captures.
+
+Original v9 remains **11 passes/one partial/six failures**, **23/36 required met**,
+**15/18 forbidden absent**, with its original 422/423 mechanical result and every
+older failure intact. All **2416** original frozen identities and **43** backup
+files verify; historical v1-v9/synthetic candidate verifiers reject this changed
+app. All eight pinned source hashes, corpus/index and raw-ranking/cap contracts
+remain. Aliases stay historical v9, plain CLI v1; no lock is refreshed.
+
+The implementer authored, captured and source-reviewed these known regressions;
+this is not independent agent or human acceptance. Human testing remains owner-
+deferred/unperformed, humans/participants zero, Milestone 2 in progress. A different
+frozen evaluation is a separate task. Publication staged/clean-checkout checks
+and actual final SHA/remote receipts are recorded separately. No v10, Docker, CI
+or deployment occurs here.
