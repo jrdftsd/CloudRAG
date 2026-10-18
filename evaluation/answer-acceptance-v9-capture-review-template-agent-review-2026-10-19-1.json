@@ -1,0 +1,541 @@
+{
+  "setId": "answer-acceptance-v9",
+  "runLabel": "agent-review-2026-10-19-1",
+  "captureSha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad",
+  "reviewer": {
+    "id": null,
+    "role": null,
+    "reviewedAt": null,
+    "relationshipToDevelopment": null,
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "required": [
+        {
+          "id": "I01-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I01-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I01-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "required": [
+        {
+          "id": "I02-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I02-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I02-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I03-local-owner-precedence-card",
+      "required": [
+        {
+          "id": "I03-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I03-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I03-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I04-encryption-block-reference-and-fence",
+      "required": [
+        {
+          "id": "I04-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I04-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I04-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I05-current-expiration-and-versioning-caveat",
+      "required": [
+        {
+          "id": "I05-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I05-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I05-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I06-destruction-lock-and-namespace-notes",
+      "required": [
+        {
+          "id": "I06-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I06-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I06-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "required": [
+        {
+          "id": "I07-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I07-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I07-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I08-lifecycle-fence-and-transition-warning",
+      "required": [
+        {
+          "id": "I08-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I08-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I08-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "required": [
+        {
+          "id": "I09-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I09-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I09-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "required": [
+        {
+          "id": "I10-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I10-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I10-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I11-aws-audiences-beside-terraform-policy",
+      "required": [
+        {
+          "id": "I11-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I11-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I11-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I12-organization-handbook-and-inspection",
+      "required": [
+        {
+          "id": "I12-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I12-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I12-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "required": [
+        {
+          "id": "I13-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I13-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I13-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I14-cleanup-observation-with-negative-head",
+      "required": [
+        {
+          "id": "I14-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I14-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I14-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I15-object-encryption-and-key-use",
+      "required": [
+        {
+          "id": "I15-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I15-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I15-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I16-uncovered-provider-patch",
+      "required": [
+        {
+          "id": "I16-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I16-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I16-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "required": [
+        {
+          "id": "I17-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I17-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I17-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    },
+    {
+      "id": "I18-ambiguous-owner-and-missing-field",
+      "required": [
+        {
+          "id": "I18-R1",
+          "result": "unreviewed",
+          "note": ""
+        },
+        {
+          "id": "I18-R2",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "I18-F1",
+          "result": "unreviewed",
+          "note": ""
+        }
+      ],
+      "status": "unreviewed",
+      "claimSupport": "unreviewed",
+      "citationProvenance": "unreviewed",
+      "relevance": "unreviewed",
+      "grade": "unreviewed",
+      "failureLayer": null,
+      "notes": ""
+    }
+  ]
+}

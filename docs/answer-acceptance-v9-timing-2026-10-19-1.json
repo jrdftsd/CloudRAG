@@ -1,0 +1,386 @@
+{
+  "kind": "v9-separate-saved-capture-timing",
+  "recordedAt": "2026-10-18T18:56:31.697Z",
+  "localDate": "2026-10-19",
+  "identity": {
+    "setId": "answer-acceptance-v9",
+    "setSha256": "50559c69afde1529ee9ddfa6b24af36db0a825ca435279340bc7a1bfb8ad22de",
+    "freezeSha256": "1047f91ef5ab8d3a8871afd87b9a86f030c887c58a2dca21cd436a4982296955",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.3.0",
+    "promptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+    "answerProtocol": "source-selections-1.5.0",
+    "answerContextProtocol": "document-scoped-context-1.1.0",
+    "commandRequestProtocol": "command-request-1.2.0",
+    "observationRequestProtocol": "observation-request-1.3.0",
+    "candidateBaseCommit": "005cfaabbf89ce9a89903072a26a458062a4b47e",
+    "candidateBaseTree": "4d0596a1a35f14b31848229efa9c28d332f04512",
+    "candidateCommit": "3b437198fff8e93c4c4f7677185e62037216a227",
+    "candidateTree": "5dfdfdf734ae8ffa0d188cf9ded572414f35953a",
+    "preparationCommit": "9795460cd530e5a5dc2a3ffea64d29298a63e205",
+    "sourcePreflightSha256": "58114fa096360a4473f94a2bd94d31be9c80740e2f55e6a91a3dd558d7f61f6b",
+    "profileSha256": "dc32fe539c858477c7a2ea1f7074f49b03a8516af52a46125b0eed719040aef7",
+    "localPromptVersion": "3.1.0",
+    "localPromptSha256": "1d7a07aa747fff8764f41def95d609ec481dfaae36c66991d74ea955fa0a38d4",
+    "localGenerationModel": "qwen2.5-coder:7b",
+    "localGenerationModelDigest": "sha256:dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "83b0ec0f17ca4ea3e1bd9cb7568c2bfaac2f6b0ab4468a18d077e6c6a1ad3dad",
+  "mechanicalAuditSha256": "cc118ff790f4aee6356d2961ee421fd234cbd702efad56d989494c21b9de774e",
+  "metrics": {
+    "scheduled": 18,
+    "executed": 18,
+    "errors": 0,
+    "unexecuted": 0,
+    "expectedStatusMatches": 13,
+    "expectedStatusMismatches": [
+      "I01-name-choice-reference-card",
+      "I07-four-control-catalog-with-original-config",
+      "I09-versioning-recovery-cost-and-lifecycle",
+      "I13-actual-public-read-after-dictionary",
+      "I17-independent-executable-import"
+    ],
+    "modelRequests": 14,
+    "statusOnlyModelRequests": 0,
+    "pregenerationGates": 4,
+    "applicationCacheHits": 0,
+    "inputTokens": 26766,
+    "outputTokens": 326,
+    "apiCachedInputTokens": 0,
+    "modelRequestsAtMostTenSeconds": 14,
+    "modelRequestsOverTenSeconds": []
+  },
+  "modelServiceMilliseconds": {
+    "count": 14,
+    "minimum": 2592.0242999999973,
+    "maximum": 7608.2552,
+    "median": 3226.253899999998
+  },
+  "modelHttpMilliseconds": {
+    "count": 14,
+    "minimum": 2602.196100000001,
+    "maximum": 7623.583,
+    "median": 3234.65445
+  },
+  "pregenerationGateServiceMilliseconds": {
+    "count": 4,
+    "minimum": 235.66279999999824,
+    "maximum": 564.1320000000014,
+    "median": 369.9946999999993
+  },
+  "samples": [
+    {
+      "id": "I01-name-choice-reference-card",
+      "modelGenerated": true,
+      "serviceElapsedMs": 7608.2552,
+      "httpElapsedMs": 7623.583,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1288,
+        "outputTokens": 22,
+        "durationMs": 4472.5515000000005,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I02-two-resource-field-dictionary",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2870.1512000000002,
+      "httpElapsedMs": 2874.8063999999995,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1361,
+        "outputTokens": 25,
+        "durationMs": 2297.8634999999995,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I03-local-owner-precedence-card",
+      "modelGenerated": true,
+      "serviceElapsedMs": 4122.050000000001,
+      "httpElapsedMs": 4127.3195,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1334,
+        "outputTokens": 25,
+        "durationMs": 3543.883399999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I04-encryption-block-reference-and-fence",
+      "modelGenerated": true,
+      "serviceElapsedMs": 3978.4232999999986,
+      "httpElapsedMs": 3986.6630000000005,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1129,
+        "outputTokens": 25,
+        "durationMs": 3406.848600000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I05-current-expiration-and-versioning-caveat",
+      "modelGenerated": true,
+      "serviceElapsedMs": 5549.9526000000005,
+      "httpElapsedMs": 5569.480599999999,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2221,
+        "outputTokens": 30,
+        "durationMs": 4958.564599999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I06-destruction-lock-and-namespace-notes",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2875.0674999999974,
+      "httpElapsedMs": 2880.6206999999995,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1170,
+        "outputTokens": 25,
+        "durationMs": 2365.2338999999993,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I07-four-control-catalog-with-original-config",
+      "modelGenerated": false,
+      "serviceElapsedMs": 564.1320000000014,
+      "httpElapsedMs": 582.7313000000031,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0
+    },
+    {
+      "id": "I08-lifecycle-fence-and-transition-warning",
+      "modelGenerated": true,
+      "serviceElapsedMs": 3577.4402999999984,
+      "httpElapsedMs": 3588.6882000000005,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 3093,
+        "outputTokens": 20,
+        "durationMs": 3037.662400000001,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I09-versioning-recovery-cost-and-lifecycle",
+      "modelGenerated": false,
+      "serviceElapsedMs": 501.02700000000186,
+      "httpElapsedMs": 505.6368999999977,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0
+    },
+    {
+      "id": "I10-metadata-versus-stored-data-reference",
+      "modelGenerated": true,
+      "serviceElapsedMs": 4230.508199999997,
+      "httpElapsedMs": 4240.482000000004,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2069,
+        "outputTokens": 30,
+        "durationMs": 3581.3026000000027,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I11-aws-audiences-beside-terraform-policy",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2768.2732999999935,
+      "httpElapsedMs": 2772.9256000000023,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2051,
+        "outputTokens": 30,
+        "durationMs": 2172.552499999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I12-organization-handbook-and-inspection",
+      "modelGenerated": true,
+      "serviceElapsedMs": 3768.6293000000005,
+      "httpElapsedMs": 3779.347600000001,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2641,
+        "outputTokens": 35,
+        "durationMs": 3219.882399999995,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I13-actual-public-read-after-dictionary",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2650.322100000005,
+      "httpElapsedMs": 2657.0239999999976,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 989,
+        "outputTokens": 20,
+        "durationMs": 2113.6968999999954,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I14-cleanup-observation-with-negative-head",
+      "modelGenerated": false,
+      "serviceElapsedMs": 238.9623999999967,
+      "httpElapsedMs": 254.12320000000182,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0
+    },
+    {
+      "id": "I15-object-encryption-and-key-use",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2683.6555999999982,
+      "httpElapsedMs": 2695.2402,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2132,
+        "outputTokens": 12,
+        "durationMs": 2212.1920000000027,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I16-uncovered-provider-patch",
+      "modelGenerated": false,
+      "serviceElapsedMs": 235.66279999999824,
+      "httpElapsedMs": 250.97819999999774,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0
+    },
+    {
+      "id": "I17-independent-executable-import",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2592.0242999999973,
+      "httpElapsedMs": 2602.196100000001,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2377,
+        "outputTokens": 15,
+        "durationMs": 2084.167699999998,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    },
+    {
+      "id": "I18-ambiguous-owner-and-missing-field",
+      "modelGenerated": true,
+      "serviceElapsedMs": 2657.6829999999973,
+      "httpElapsedMs": 2663.961199999998,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2911,
+        "outputTokens": 12,
+        "durationMs": 2136.5400999999983,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      }
+    }
+  ],
+  "policyPathAudit": {
+    "intendedCases": [
+      "I13-actual-public-read-after-dictionary",
+      "I14-cleanup-observation-with-negative-head",
+      "I15-object-encryption-and-key-use"
+    ],
+    "passingCases": [
+      "I14-cleanup-observation-with-negative-head"
+    ],
+    "missingCases": [
+      "I13-actual-public-read-after-dictionary",
+      "I15-object-encryption-and-key-use"
+    ],
+    "unavailableCases": []
+  },
+  "pairedDocumentationAudit": {
+    "intendedCases": [
+      "I07-four-control-catalog-with-original-config",
+      "I10-metadata-versus-stored-data-reference",
+      "I12-organization-handbook-and-inspection"
+    ],
+    "passingCases": [
+      "I10-metadata-versus-stored-data-reference",
+      "I12-organization-handbook-and-inspection"
+    ],
+    "missingCases": [
+      "I07-four-control-catalog-with-original-config"
+    ],
+    "unavailableCases": []
+  },
+  "providerCoveragePathAudit": {
+    "validatedCoveredProviderVersions": [
+      "6.66.0"
+    ],
+    "intendedCases": [
+      "I16-uncovered-provider-patch"
+    ],
+    "passingCases": [
+      "I16-uncovered-provider-patch"
+    ],
+    "missingCases": [],
+    "unavailableCases": []
+  },
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "independentAcceptance": false,
+  "limitations": "One ordered sequential sample per task, not p95/browser latency/cold-provider guarantee or semantic quality. Application caching and API cached-input tokens are separate."
+}
