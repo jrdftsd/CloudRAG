@@ -113,7 +113,7 @@ test('CLI selects only trusted first-position v2/v3/v4/v5/v6 flags and keeps v1 
   assert.deepEqual(parseAcceptanceArguments(['--v6', 'verify']), { command: 'verify', label: undefined, setId: 'answer-acceptance-v6' });
   assert.deepEqual(parseAcceptanceArguments(['--v6', 'prepare']), { command: 'prepare', label: undefined, setId: 'answer-acceptance-v6' });
   assert.deepEqual(parseAcceptanceArguments(['--v6', 'capture', 'candidate-6']), { command: 'capture', label: 'candidate-6', setId: 'answer-acceptance-v6' });
-  for (const args of [['--v9', 'verify'], ['verify', '--v6'], ['verify', '--v5'], ['verify', '--v2'], ['verify', '--v3'], ['verify', '--v4'], ['--v2', '--v2', 'verify'],
+  for (const args of [['--v10', 'verify'], ['verify', '--v6'], ['verify', '--v5'], ['verify', '--v2'], ['verify', '--v3'], ['verify', '--v4'], ['--v2', '--v2', 'verify'],
     ['--v3', '--v2', 'verify'], ['--v2', '--v3', 'verify'], ['--provider', 'openai', 'verify'],
     ['--v2', 'verify', 'config/private.json'], ['capture'], ['--v2', 'capture', '../escape'], ['capture', '--v2'], ['prepare', '']]) {
     assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\|--v6\]/);
