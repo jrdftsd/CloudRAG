@@ -17,7 +17,7 @@ export function requestedExampleCoverage(question, sources, choices) {
       || !/^(?:[A-Za-z][A-Za-z0-9'-]*\s+){0,12}(?:example|code|fence|configuration)\b/i.test(body)
       || /\b(?:not|no|without|except|rather than|instead of)\b/i.test(request)) continue;
     const owners = mentions.filter(mention => mention.position >= match.index && mention.position < match.index + match[0].length).map(mention => mention.alias);
-    if (!owners.length && /\bfor\s+(?:this|that)\s+(?:terraform\s+)?resource\b/i.test(request)) {
+    if (!owners.length && /\bfor\s+(?:this|that)\s+(?:same\s+)?(?:terraform\s+)?resource\b/i.test(request)) {
       const previous = mentions.filter(mention => mention.position < match.index).at(-1);
       if (previous) owners.push(previous.alias);
     }

@@ -41,8 +41,9 @@ Independent positive definitions remain effective. The model's abstention and
 strict wire validation are preserved: invalid abstained-with-selections drafts
 are never repaired into answers.
 
-Document-scoped-context 1.2.0 and complete-example reservation recognize Add as
-a positive complete example request. A named example is matched against actual
+Document-scoped-context 1.2.0 and complete-example reservation recognize Add and
+Include as positive complete example requests, including that same resource
+references. A named example is matched against actual
 validated registered heading metadata, with explicit named-resource ownership
 or a bounded this/that-resource reference; unknown/ambiguous titles do not
 silently choose an available example. Quoted/excluded/incidental controls,

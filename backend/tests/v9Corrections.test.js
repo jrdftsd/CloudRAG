@@ -133,4 +133,15 @@ test('Add a complete titled example targets validated indexed metadata and prese
   const requests = requestedContextAtoms(unknown, chunks, docs);
   assert.ok(requests.some(x => x.kind === 'example' && x.pointIds.length === 0));
   assert.equal(selectionPlan(sources, unknown).required.some(x => x.kind === 'code'), false);
+  const publicDoc = [{ documentId: 'terraform-aws-s3-bucket-public-access-block', alias: 'aws_s3_bucket_public_access_block', selected: true }];
+  const request = known('I07-').question;
+  const publicTarget = requestedContextAtoms(request, chunks, publicDoc).find(x => x.kind === 'example');
+  assert.ok(publicTarget?.pointIds.length);
+  const publicExample = chunks.find(x => x.pointId === publicTarget.pointIds[0]);
+  const publicSources = [...known('I07-').result.sources, { ...publicExample, sourceId: 'C99' }];
+  assert.ok(selectionPlan(publicSources, request).required.some(x => x.kind === 'code' && x.sourceId === 'C99'));
+  for (const verb of ['Add', 'Include']) {
+    const q = `For ${owner}, do not ${verb.toLowerCase()} the complete original Private Bucket With Tags example.`;
+    assert.equal(requestedContextAtoms(q, chunks, docs).some(x => x.kind === 'example'), false);
+  }
 });
