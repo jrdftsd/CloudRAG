@@ -1,10 +1,10 @@
-export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.2.0';
+export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.3.0';
 
 // This is bounded request syntax, not a semantic classifier. An unexcluded
 // command/CLI/shell mention remains a conservative request. Only an immediate
 // exclusion phrase (or its bounded, uninterrupted coordinated noun list) removes
 // that mention. Unsupported/ambiguous syntax remains a conservative request.
-const excludedLead = String.raw`\b(?:not|no|without|instead of|rather than|(?:do not|don't|don’t)\s+(?:want|need|request|ask for|show|give|provide|include)(?:\s+me)?|not\s+(?:asking|looking)\s+for|(?:omit|exclude))\s+(?:(?:an?|any|the)\s+)?`;
+const excludedLead = String.raw`\b(?:not|no|without|instead of|rather than|(?:do not|don't|don’t)\s+(?:want|need|request|ask for|show|give|provide|supply|include)(?:\s+me)?|not\s+(?:asking|looking)\s+for|(?:omit|exclude))\s+(?:(?:an?|any|the)\s+)?(?:(?:executable|runnable)\s+)?`;
 const excludedPrefix = new RegExp(`${excludedLead}$`, 'i');
 const listContinuation = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+)(?:(?:an?|any|the)\s+)?$/i;
 const coordinatedEnd = /(?:,\s*)?\b(?:and|or)\s+(?:(?:an?|any|the)\s+)?$/i;
@@ -25,12 +25,12 @@ function coordinatedExclusion(before) {
   return false;
 }
 
-export function requestedCommandFamilies(question) {
-  const requested = new Set();
+export function requestedCommandRequirements(question) {
+  const requested = new Map();
   // A negative clause never cancels an independent positive clause. Decimal
   // versions may split too; no numeric version recognition is performed here.
   for (const clause of question.split(/[.;!?\n]/)) {
-    const mentions = [...clause.matchAll(/\b(?:(aws|terraform)(?:\s+(and|or)\s+(aws|terraform))?\s+)?(?:cli(?:\s+shell)?(?:\s+commands?)?|shell(?:\s+commands?)?|commands?)\b/gi)];
+    const mentions = [...clause.matchAll(/\b(?:(aws|terraform)(?:\s+(and|or)\s+(aws|terraform))?\s+(?:((?!cli\b|shell\b|executable\b|runnable\b)[a-z][a-z0-9_-]*)\s+(?=commands?\b))?)?(?:cli(?:\s+shell)?(?:\s+(?:(?!(?:and|or|but|then|show|give|provide|supply|include|run|execute|use|write|return|print|display|generate)\b)[a-z][a-z0-9_-]*\s+)?commands?)?|shell(?:\s+commands?)?|commands?)\b/gi)];
     let previous;
     for (const mention of mentions) {
       const before = clause.slice(0, mention.index);
@@ -45,12 +45,18 @@ export function requestedCommandFamilies(question) {
     const contextualFamilies = [...new Set([...familyContext.matchAll(/\b(aws|terraform)\b/gi)].map((match) => match[1].toLowerCase()))];
     for (const mention of mentions) {
       if (mention.excluded) continue;
-      if (mention[2]?.toLowerCase() === 'or') requested.add('either');
+      const add = (family, operation) => requested.set(`${family}:${operation ?? ''}`, { family, ...(operation ? { operation } : {}) });
+      if (mention[2]?.toLowerCase() === 'or') add('either');
       else if (mention[1]) {
-        requested.add(mention[1].toLowerCase());
-        if (mention[3]) requested.add(mention[3].toLowerCase());
-      } else requested.add(contextualFamilies.length === 1 ? contextualFamilies[0] : 'either');
+        const operation = mention[4]?.toLowerCase();
+        add(mention[1].toLowerCase(), operation);
+        if (mention[3]) add(mention[3].toLowerCase(), operation);
+      } else add(contextualFamilies.length === 1 ? contextualFamilies[0] : 'either');
     }
   }
-  return [...requested];
+  return [...requested.values()];
+}
+
+export function requestedCommandFamilies(question) {
+  return [...new Set(requestedCommandRequirements(question).map(request => request.family))];
 }

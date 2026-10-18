@@ -4,7 +4,7 @@ import { requestedBareFields } from './compact.js';
 const argumentName = (block) => block.kind === 'prose' ? block.text.match(/^[*+-]\s+`([A-Za-z_]\w*)`\s*-/)?.[1] : undefined;
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
-const requestHead = /\b(?:explain|describe|define|compare|list|state|clarify|show|copy|reproduce|give|provide|tell\s+me)\b/gi;
+const requestHead = /\b(?:explain|describe|define|compare|list|state|clarify|show|copy|reproduce|give|provide|add|tell\s+me)\b/gi;
 const fieldLead = /^(?:explain|describe|define|compare|list|state|clarify)\s+(?:the\s+)?(?:(?:fields?|arguments?|parameters?)\s*:?\s*|(?:requiredness|optionality|valid\s+values?|meanings?|definitions?|constraints?)\s+(?:of|for)\s+(?:the\s+)?)?$|^(?:state|show|tell\s+me)\s+(?:whether|what)\s+$/i;
 const continuation = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or|versus|vs\.?)\s+)$/i;
 const maskQuoted = (question) => question.replace(/"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<![A-Za-z0-9])'[^'\n]*'/g, (quote) => ' '.repeat(quote.length)).replace(/^\s*>.*$/gm, (quote) => ' '.repeat(quote.length));
@@ -122,7 +122,7 @@ export function requestedContextAtoms(question, chunks, requestedDocuments) {
     if (words(example.name).split(' ').length < 2) return false;
     const title = example.name.split(/[^A-Za-z0-9]+/).filter(Boolean).map(escapePattern).join('[^A-Za-z0-9]+');
     const match = new RegExp(`(?<![A-Za-z0-9])${title}(?![A-Za-z0-9])`, 'i').exec(segment);
-    return match && /^(?:show|copy|reproduce|give|provide)\s+(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*$/i.test(segment.slice(0, match.index)) && /\b(?:example|code|fence)\b/i.test(segment);
+    return match && /^(?:show|copy|reproduce|give|provide|add)\s+(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*$/i.test(segment.slice(0, match.index)) && /\b(?:example|code|fence)\b/i.test(segment);
   }));
   const result = [];
   for (const request of requestedDocuments) {
@@ -130,14 +130,14 @@ export function requestedContextAtoms(question, chunks, requestedDocuments) {
       if (!entry.documentIds.includes(request.documentId)) return false;
       const segment = entry.original;
       const scopedSegment = segment.replace(new RegExp('(?:Terraform\\s+)?`?' + escapePattern(request.alias) + '`?(?![A-Za-z0-9_])', 'gi'), '').replace(/\s+/g, ' ').trim();
-      const match = /^(?:show|copy|reproduce|give|provide)\s+(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*(?:example|code|fence)\b/i.exec(scopedSegment);
+      const match = /^(?:show|copy|reproduce|give|provide|add)\s+(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*(?:example|code|fence)\b/i.exec(scopedSegment);
       return match && /\b(?:entire|complete|original|registered|source)\b/i.test(match[0]) && !/^\s+(?:named|called|titled|with)\b/i.test(scopedSegment.slice(match[0].length));
     });
     const documentExamples = entries.examples.filter((entry) => entry.documentId === request.documentId);
     const uniqueExamples = [...new Map(documentExamples.map((entry) => [entry.text, entry])).values()];
     if (genericExample && uniqueExamples.length === 1) requestedExamples.push(...documentExamples);
     else if (genericExample && uniqueExamples.length > 1) result.push({ documentId: request.documentId, kind: 'example', name: 'registered example', pointIds: [], reason: 'ambiguous-registered-example' });
-    else if (!requestedExamples.some((entry) => entry.documentId === request.documentId) && segments.some((entry) => entry.documentIds.includes(request.documentId) && /^(?:show|copy|reproduce|give|provide)\b/i.test(entry.text) && /\b(?:entire|complete|original|registered|source)\b/i.test(entry.text) && /\b(?:example|code|fence)\b/i.test(entry.text))) result.push({ documentId: request.documentId, kind: 'example', name: 'requested registered example', pointIds: [], reason: 'unmatched-indexed-example-request' });
+    else if (!requestedExamples.some((entry) => entry.documentId === request.documentId) && segments.some((entry) => entry.documentIds.includes(request.documentId) && /^(?:show|copy|reproduce|give|provide|add)\b/i.test(entry.text) && /\b(?:entire|complete|original|registered|source)\b/i.test(entry.text) && /\b(?:example|code|fence)\b/i.test(entry.text))) result.push({ documentId: request.documentId, kind: 'example', name: 'requested registered example', pointIds: [], reason: 'unmatched-indexed-example-request' });
     const selectedFields = [...requestedFields.get(request.documentId)].flatMap((name) => {
       const matches = entries.fields.filter((entry) => entry.documentId === request.documentId && entry.name === name);
       return matches.some((entry) => !entry.deprecated) ? matches.filter((entry) => !entry.deprecated) : matches;

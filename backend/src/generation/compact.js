@@ -3,7 +3,7 @@ import { requestedExampleCoverage } from './exampleCoverage.js';
 import { requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.5.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.6.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -45,8 +45,10 @@ function displayProse(text) {
 
 const argumentName = (choice) => choice.kind === 'prose' ? choice.text.match(/^[*+-]\s+`([A-Za-z_][A-Za-z0-9_]*)`\s*-/)?.[1] : undefined;
 const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const maskQuotedFields = text => text.replace(/"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<![A-Za-z0-9])'[^'\n]*'/g, quote => ' '.repeat(quote.length));
 
 export function requestedBareFields(question, definitions) {
+  question = maskQuotedFields(question);
   const names = new Map([...definitions.keys()].map((name) => [name.toLowerCase(), name]));
   const references = [...question.matchAll(/`([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)`|(?<![A-Za-z0-9_`])([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)(?![A-Za-z0-9_`])/g)].flatMap((match) => {
     const written = match[1] ?? match[2];
@@ -72,6 +74,7 @@ export function requestedBareFields(question, definitions) {
 }
 
 function coverNamedFields(selected, available, sources, question, catalog = requestedFieldCatalogCoverage(question, sources, available)) {
+  question = maskQuotedFields(question);
   const sourceMap = new Map(sources.map((source) => [source.sourceId, source]));
   const definitions = new Map();
   for (const choice of available) {

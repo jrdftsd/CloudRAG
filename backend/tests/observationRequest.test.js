@@ -26,7 +26,7 @@ test('the saved Q14 failure remains literal historical evidence and its question
   assert.equal(block.text, block.citations[0].quote);
   assert.ok(original.result.sources.find(source => source.sourceId === block.citations[0].sourceId).content.includes(block.text));
   assert.equal((block.text.match(/```/g) ?? []).length, 2);
-  assert.equal(OBSERVATION_REQUEST_PROTOCOL, 'observation-request-1.3.0');
+  assert.equal(OBSERVATION_REQUEST_PROTOCOL, 'observation-request-1.4.0');
   assert.match(observationRequestReason(original.input.question), /cannot verify actual deployed state/);
 });
 

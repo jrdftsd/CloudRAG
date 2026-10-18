@@ -1,0 +1,79 @@
+# V9 request and selection development correction — 2026-10-19
+
+The user authorized correcting the seven preserved v9 nonpasses, development
+verification/source review and publication. Base main is
+7073ed5b3b5d346f361ac83f1c5b5e8b7ebf8439, independently verified remotely;
+the existing checkout uses codex/v9-development-correction. All 451 public
+baseline bytes and vault prefixes were hashed before edits. V9 remains
+11 passes/one partial/six failures, 23/36 required met, 15/18 forbidden absent;
+its capture, both original ledgers, lock and all earlier evidence remain literal.
+
+## Bounded change contract
+
+Command-request 1.3.0 extends immediate negative heads to supply and bounded
+executable/runnable modifiers. A CLI plus one operation adjective and command
+is one mention, so negation cannot leave a stray positive command behind.
+An explicit family/subcommand request such as Terraform import command requires
+that subcommand in the validated retrieved executable evidence. Another command
+from that family cannot satisfy it. Generic/family-only requests retain their
+conservative gate. Independent positive requests, not-only/ambiguous controls
+and command-family distinctions remain. No command is manufactured from HCL.
+
+Observation-request 1.4.0 recognizes a single coordinated Independently marker
+before supported verification verbs and direct can-read/write/access predicates
+within an explicit owned/named asset verification. Documentation conditions,
+quoted wording, local negative heads and independent positive requests remain
+distinct. Whole actual tasks abstain after ready corpus/provider checks and
+before cache, embedding, retrieval or generation, with empty requestPolicy
+results. This does not broaden arbitrary prose or repeated markers, and does
+not target I15/H15's separate decryption-routing limitation.
+
+Source-selections 1.6.0 adds bounded positive give/provide complete/entire
+definitions of/for identifier lists, including explicit block-of-resource scope.
+The same unique retrieved ownership, complete boundaries, one-to-six names,
+missing/ambiguous abstention, complete warnings/code and six final blocks remain.
+An explicit its-block request may use a preceding positive Use/Consult resource
+request with exactly one alias; ordinary, quoted, negative and conflicting
+resource mentions cannot supply this owner. This preserves the prior I04 answer
+when its complete-definitions form becomes recognized.
+Quoted identifiers do not activate legacy explicit-name/bare-field coverage.
+Independent positive definitions remain effective. The model's abstention and
+strict wire validation are preserved: invalid abstained-with-selections drafts
+are never repaired into answers.
+
+Document-scoped-context 1.2.0 and complete-example reservation recognize Add as
+a positive complete example request. A named example is matched against actual
+validated registered heading metadata, with explicit named-resource ownership
+or a bounded this/that-resource reference; unknown/ambiguous titles do not
+silently choose an available example. Quoted/excluded/incidental controls,
+trusted point filters, exact payloads, real scores, raw top-five rankings,
+two-document/three-per-document/four-new-point caps, cancellation and cap/budget
+diagnostics remain. No gold or expected facts enter inference.
+
+Hosted/local prompt content and versions 3.3/3.1, pinned models/tokenizers,
+corpus/index/chunker, frontend and deterministic review rules remain unchanged.
+HTTP remains question-only; profiles/paths/providers/test runtimes remain trusted
+startup/CLI inputs. Credentials stay ignored/server-only. No re-ingestion or
+local Qwen inference is planned.
+
+## Verification boundaries
+
+The seven exact historical questions are known development regressions, not a
+fresh acceptance set. Offline tests/replay use saved source payloads and pinned
+registered atoms, separately from a new hosted development capture. Invalid old
+wire remains invalid. The original V9 score and failed mechanical check cannot
+be improved by replay, current-code status/provenance checks or fresh responses.
+All failed/blocked checks and development attempts are preserved.
+
+Run validation, full tests and build after implementation; check source support,
+whole-task status, every fixed required/forbidden criterion and complete atom
+boundaries for the new development capture. Publication requires literal staged
+and actual clean-checkout public bytes, eight pinned sources, all 2416 original
+v1-v9/synthetic frozen identities, the 43-file backup and preparation ancestry.
+All historical candidate verifiers, including v9, must reject this changed app;
+aliases stay historical v9 and plain CLI v1. Never refresh any lock.
+
+Human testing remains owner-deferred/unperformed, humans/participants zero,
+independent human acceptance pending and Milestone 2 in progress. No new frozen
+acceptance evaluation, v10, Docker, CI or deployment is part of this correction.
+Verified outcomes and actual publication counts/SHA are recorded separately.

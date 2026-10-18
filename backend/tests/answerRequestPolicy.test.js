@@ -58,9 +58,10 @@ async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, s
     store: { async query(_vector, profile, topK, { signal }) {
       calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, 5);
       return rawPoints ?? [{ id: recovery.pointId, score: 0.75, payload: recovery }];
-    }, async queryDocument(_vector, _profile, documentId) {
+    }, async queryDocument(_vector, _profile, documentId, limit = 3, { pointIds, signal } = {}) {
       calls.documentQueries++;
-      return chunks.filter(chunk => chunk.documentId === documentId).slice(0, 3).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk }));
+      signal?.throwIfAborted();
+      return chunks.filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk }));
     } } };
   const runtime = {
     async context() { calls.order.push('context'); return ctx; },
@@ -93,6 +94,55 @@ test('actual-observation abstention validates the ready corpus first and never e
   assert.equal(calls.embeddings + calls.queries + calls.provider + calls.inspections, 0);
   assert.deepEqual(events.map(entry => entry.event), ['status', 'done']);
   assert.deepEqual(events.at(-1).data, result);
+});
+
+const originalV9 = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v9-results-agent-review-2026-10-19-1.json')));
+const v9Case = prefix => originalV9.cases.find(entry => entry.id.startsWith(prefix));
+
+test('I13 owned read verification precedes cache and every downstream call, retaining ready/provider/cancellation precedence', async t => {
+  const entry = v9Case('I13-'), { service, calls } = await fixture(t);
+  for (let n = 0; n < 2; n++) {
+    const events = [], result = await service.answer(entry.question, { emit: async (event, data) => events.push({ event, data }) });
+    assert.equal(result.status, 'abstained'); assert.deepEqual(result.blocks, []); assert.deepEqual(result.sources, []);
+    assert.equal(result.requestPolicy.protocol, OBSERVATION_REQUEST_PROTOCOL);
+    assert.equal(result.requestPolicy.code, 'ACTUAL_OBSERVATIONS_UNAVAILABLE');
+    for (const key of ['debug', 'cache', 'usage']) assert.equal(result[key], undefined);
+    assert.deepEqual(events.map(x => x.event), ['status', 'done']);
+  }
+  for (const key of ['cacheGets', 'cacheSets', 'embeddings', 'queries', 'documentQueries', 'provider', 'generations', 'inspections']) assert.equal(calls[key], 0, key);
+  const unsupported = await service.answer('Using AWS provider 6.67.0, ' + entry.question);
+  assert.match(unsupported.reason, /outside the validated corpus coverage/); assert.equal(unsupported.requestPolicy, undefined);
+  const controller = new AbortController(); controller.abort();
+  await assert.rejects(service.answer(entry.question, { signal: controller.signal }), { name: 'AbortError' });
+});
+
+test('I17 incidental terraform apply cannot satisfy an explicitly requested import subcommand', async t => {
+  const entry = v9Case('I17-');
+  const { service, calls } = await fixture(t, { rawPoints: entry.result.debug.rankings.map(point => ({ id: point.pointId, score: point.score, payload: chunks.find(chunk => chunk.pointId === point.pointId) })) });
+  const result = await service.answer(entry.question);
+  assert.equal(result.status, 'abstained'); assert.match(result.reason, /requested command instructions/);
+  assert.deepEqual(result.blocks, []); assert.ok(result.sources.some(source => source.content.includes('terraform apply')));
+  assert.equal(result.debug.commandRequestProtocol, COMMAND_REQUEST_PROTOCOL);
+  assert.equal(calls.embeddings, 1); assert.equal(calls.queries, 1); assert.equal(calls.generations, 0); assert.equal(calls.inspections, 0);
+  assert.equal(result.usage, undefined);
+});
+
+test('I01 strict SSE release rejects the old invalid selector draft after context and quotation correction', async t => {
+  const entry = v9Case('I01-');
+  const { service } = await fixture(t, {
+    rawPoints: entry.result.debug.rankings.map(point => ({ id: point.pointId, score: point.score, payload: chunks.find(chunk => chunk.pointId === point.pointId) })),
+    selectorValue: () => entry.selection,
+  });
+  const server = createApp(service).listen(0, '127.0.0.1'); await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const response = await nativeFetch(`http://127.0.0.1:${server.address().port}/api/chat`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: entry.question }) });
+  const events = []; for await (const frame of readSse(response.body)) events.push(frame);
+  const result = events.at(-1).data;
+  assert.equal(result.status, 'abstained'); assert.equal(result.reason, 'The response failed the answer contract.');
+  assert.deepEqual(result.blocks, []); assert.equal(events.some(frame => frame.event === 'delta'), false);
+  assert.equal(result.debug.serverIncludedPassageIds.length, 3);
+  assert.ok(result.sources.some(source => source.evidenceId === 'S3_BUCKET_EXAMPLE'));
 });
 
 test('explicit unsupported provider coverage keeps precedence over the actual-observation policy', async t => {
@@ -387,7 +437,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const events = []; for await (const frame of readSse(response.body)) events.push(frame);
   const result = events.at(-1).data;
   assert.equal(result.status, 'answered'); assert.equal(result.blocks.length, 5);
-  assert.equal(result.debug.answerProtocol, 'source-selections-1.5.0');
+  assert.equal(result.debug.answerProtocol, 'source-selections-1.6.0');
   assert.equal(events.filter(frame => frame.event === 'delta').length, 5);
   assert.ok(events.findIndex(frame => frame.event === 'sources') < events.findIndex(frame => frame.event === 'delta'));
   const config = JSON.parse(await readFile(resolve(root, 'config/generation.openai.json')));
@@ -399,7 +449,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
     observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
-  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.5.0' })));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.6.0', answerContextProtocol: 'document-scoped-context-1.2.0' })));
   assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
   modelStatus = 'abstained';
   const no = await service.answer(entry.question + ' Explain only the source.');

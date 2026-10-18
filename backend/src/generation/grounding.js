@@ -1,5 +1,5 @@
 import { selectionPlan } from './compact.js';
-import { requestedCommandFamilies } from './commandRequest.js';
+import { requestedCommandRequirements } from './commandRequest.js';
 
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 
@@ -86,10 +86,11 @@ export function selectSources(points, question, config, countTokens, buildPrompt
 }
 
 export function requiredSourceReason(question, sources) {
-  for (const family of requestedCommandFamilies(question)) {
+  for (const { family, operation } of requestedCommandRequirements(question)) {
     // A Terraform apply mention cannot satisfy an AWS CLI request, or vice versa.
     const executable = family === 'either' ? '(?:aws|terraform)' : family;
-    const command = new RegExp('(?:^|\\n|`)(?:\\$[ \\t]*)?' + executable + '[ \\t]+[a-z]');
+    const command = new RegExp('(?:^|\\n|`)(?:\\$[ \\t]*)?' + executable + '[ \\t]+'
+      + (operation ? operation.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[ \\t`]|$)' : '[a-z]'));
     if (!sources.some((s) => command.test(s.content))) return 'The retrieved context does not contain the requested command instructions.';
   }
   const wantsAwsGuidance = /\bAWS\b/i.test(question) && /recommend|best practice|guidance/i.test(question);

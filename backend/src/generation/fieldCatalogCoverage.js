@@ -9,6 +9,7 @@ const forms = [
   new RegExp(`^(?:the\\s+)?(${field})\\s+block\\s+(?:fields|arguments|parameters)\\s+(${list})${boundary}`, 'i'),
   new RegExp(`^(?:the\\s+)?(?:complete|entire)\\s+(${list})\\s+(?:(?:field|argument|parameter)\\s+)?definitions?${boundary}`, 'i'),
   new RegExp(`^(?:the\\s+)?(${list})\\s+in\\s+its\\s+(${field})\\s+block${boundary}`, 'i'),
+  new RegExp(`^(?:the\\s+)?(?:complete|entire)\\s+(?:(?:field|argument|parameter)\\s+)?definitions?\\s+(?:of|for)\\s+(${list})${boundary}`, 'i'),
 ];
 const clean = name => name.replace(/`/g, '').toLowerCase();
 
@@ -16,24 +17,35 @@ const clean = name => name.replace(/`/g, '').toLowerCase();
 // explicit "its ... block" may refer to a preceding unambiguous request.
 export function fieldCatalogRequests(question) {
   const text = maskQuoted(question), requests = [];
-  const heads = /(?:^|[;!?\n,:]|\.(?!\w)|\b(?:also|then|and|separately))\s*(?:please\s+)?(?:explain|describe|define|compare|list|state|clarify)\s+/gi;
+  const heads = /(?:^|[;!?\n,:]|\.(?!\w)|\b(?:also|then|and|separately))\s*(?:please\s+)?(?:explain|describe|define|compare|list|state|clarify|give|provide)\s+/gi;
   let antecedent;
   const parse = (start, headStart, continuation = false) => {
     const tail = text.slice(start);
     const index = continuation ? 2 : forms.findIndex(form => form.test(tail));
     const match = forms[index]?.exec(tail);
     if (!match) return;
-    const block = index === 1 ? clean(match[1]) : index === 3 ? clean(match[2]) : undefined;
+    let block = index === 1 ? clean(match[1]) : index === 3 ? clean(match[2]) : undefined;
     const written = (index === 1 ? match[2] : match[1]).split(/\s*(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)\s*/i).map(clean);
     const end = start + match[0].length;
-    if (index === 1 && /^\s*,/.test(text.slice(end))) return;
+    if ((index === 1 || index === 4) && /^\s*,/.test(text.slice(end))) return;
     const suffix = text.slice(end);
-    const local = suffix.match(new RegExp(`^\\s+(?:for|in|of)\\s+(?:Terraform\\s+)?${resource}(?![\\w\`])`, 'i'));
+    const itsBlock = index === 4 ? suffix.match(new RegExp(`^\\s+in\\s+its\\s+(${field})\\s+block${boundary}`, 'i')) : null;
+    const blockScope = suffix.match(new RegExp(`^\\s+(?:for|in)\\s+(?:the\\s+)?(${field})\\s+block\\s+(?:of|for|in)\\s+(?:Terraform\\s+)?${resource}(?![\\w\`])`, 'i'));
+    const localSuffix = itsBlock ? suffix.slice(itsBlock[0].length) : suffix;
+    const local = localSuffix.match(new RegExp(`^\\s+(?:for|in|of)\\s+(?:Terraform\\s+)?${resource}(?![\\w\`])`, 'i'))
+      ?? (blockScope ? [blockScope[0], blockScope[2]] : null);
+    if (blockScope) block = clean(blockScope[1]);
+    if (itsBlock) block = clean(itsBlock[1]);
     const prefix = text.slice(0, headStart).match(new RegExp(`(?:^|[.!?;\\n])\\s*(?:From|For|In)\\s+(?:Terraform\\s+)?${resource}\\s*[,]?\\s*$`, 'i'));
     const explicit = local?.[1] ?? prefix?.[1];
-    const conflicting = local && new RegExp(`^\\s+(?:and|or)\\s+(?:Terraform\\s+)?${resource}(?![\\w\`])`, 'i').test(suffix.slice(local[0].length));
-    const owner = explicit?.toLowerCase() ?? (index === 3 ? antecedent : undefined);
-    const unresolvedOwner = Boolean(conflicting || (index === 3 && !owner) || ((index === 1 || index === 2) && !owner));
+    const conflicting = local && new RegExp(`^\\s+(?:and|or)\\s+(?:Terraform\\s+)?${resource}(?![\\w\`])`, 'i').test(localSuffix.slice(local[0].length));
+    // A preceding positive Use/Consult request may establish a resource for an
+    // explicit its-block reference only. Ordinary mentions and conflicting
+    // aliases cannot supply ownership for a subsequent definition list.
+    const priorUse = text.slice(0, headStart).match(new RegExp(`(?:^|[.!?;\\n])\\s*(?:please\\s+)?(?:use|consult)\\s+(?:Terraform\\s+)?${resource}([^.!?;\\n]*)[.!?;]?\\s*$`, 'i'));
+    const useOwner = priorUse && !/\baws_s3_[a-z_]+\b/i.test(priorUse[2]) ? priorUse[1].toLowerCase() : undefined;
+    const owner = explicit?.toLowerCase() ?? (index === 3 || itsBlock ? antecedent ?? useOwner : undefined);
+    const unresolvedOwner = Boolean(conflicting || (index === 3 && !owner) || ((index === 1 || index === 2 || index === 4) && !owner));
     requests.push({ names: written.map(name => name.split('.').at(-1)), paths: written, owner, ...(block ? { block } : {}), ...(unresolvedOwner ? { unresolvedOwner: true } : {}) });
     if (explicit || conflicting) antecedent = conflicting ? undefined : owner;
     if (index === 2 && local) {

@@ -1,0 +1,27 @@
+{
+  "kind": "v9-known-development-readiness",
+  "checkedAt": "2026-10-18T19:43:35.207Z",
+  "localDate": "2026-10-19",
+  "base": "7073ed5b3b5d346f361ac83f1c5b5e8b7ebf8439",
+  "credentialsReadPrintedCopied": false,
+  "serverOnlyEnvLoad": true,
+  "candidateQuestionsExecuted": 0,
+  "reingestion": false,
+  "coveredProviderVersions": [
+    "6.66.0"
+  ],
+  "readiness": {
+    "ready": true,
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "collection": "cloudrag-local"
+  },
+  "ready": true,
+  "index": {
+    "metadataSha256": "4c171be040d8009e09d4c720183c4c83c3bae0f8a687722065a7ab18f19bbc62",
+    "status": "ready",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "points": 24
+  }
+}
