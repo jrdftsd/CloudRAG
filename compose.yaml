@@ -1,17 +1,30 @@
-# Local Qdrant for CloudRAG. See docs/docker-qdrant.md before first use.
+# CloudRAG app and Qdrant. Ollama stays on the host. See docs/docker-app.md.
 name: cloudrag
 
 services:
   qdrant:
-    # v1.19.1, matching config/qdrant-install.json; the digest pins the exact image.
-    image: qdrant/qdrant:v1.19.1@sha256:12364fe851b9f17356fc88189fc06d1b521262e04659ec7345975b00c9246a10
-    environment:
-      QDRANT__TELEMETRY_DISABLED: "true"
+    extends:
+      file: compose.db.yaml
+      service: qdrant
     ports:
-      # Loopback only: the database has no authentication.
-      - "127.0.0.1:6333:6333"
+      # The app shares this container's network, so its port is published here.
+      - "127.0.0.1:3001:3001"
+
+  app:
+    build: .
+    image: cloudrag-app
+    init: true
+    depends_on:
+      - qdrant
+    # The stored index profile records Qdrant at 127.0.0.1:6333. Sharing the
+    # network keeps that address valid here and for npm start on the host.
+    network_mode: "service:qdrant"
+    env_file: .env.local
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
     volumes:
-      - qdrant-storage:/qdrant/storage
+      # Index profile and operation lock, shared with commands run on the host.
+      - ./data/generated:/app/data/generated
 
 volumes:
   qdrant-storage:

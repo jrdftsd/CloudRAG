@@ -1,0 +1,14 @@
+# Allow list: anything not named here, including .env.local, never reaches a build.
+*
+!package.json
+!package-lock.json
+!backend
+backend/tests
+!config
+!data
+data/generated
+!evaluation
+evaluation/*
+!evaluation/s3-retrieval.json
+!frontend
+frontend/dist
