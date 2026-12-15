@@ -50,7 +50,8 @@ Stop it with `docker compose -f compose.db.yaml down` before going back to the f
 ## Checked on 2026-12-16
 
 - Built from scratch. The app reported ready, and all 240 synthetic review checks passed against the container.
-- A question about AWS provider 5.86.0 was declined as expected. No live answer was generated.
+- A question about AWS provider 5.86.0 was declined as expected.
+- The owner asked one live question in the browser, "How do I enable S3 versioning in Terraform?". It was answered in 4.2 seconds with the documented `aws_s3_bucket_versioning` example and citations.
 - Stopping, starting and switching to `npm start` and back all kept the index and left no operation lock.
 - The OpenAI key was not found in the image's files, settings or history.
 - Validation and all 300 tests passed on the host.
