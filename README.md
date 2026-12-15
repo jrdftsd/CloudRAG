@@ -2,6 +2,8 @@
 
 An AWS and Terraform retrieval assistant under development. The current scope
 is **Milestone 2: Local RAG Application**, building on the reviewed retrieval baseline.
+The owner accepted Milestone 2 as a bounded prototype on 2026-12-16; general S3
+Q&A remains experimental. See the [acceptance record](docs/milestone-2-acceptance-2026-12-16.md).
 
 The first bounded change-review prototype is implemented: enter the provider
 version, observed current versioning state, and proposed state to check the
@@ -488,3 +490,18 @@ Local Qwen inference was not rerun. Humans/participants zero, testing owner-
 deferred/unperformed and Milestone 2 in progress. Publication requires staged
 and actual clean-checkout literal bytes and independent remote receipts.
 No v10, Docker, CI or deployment is part of this correction.
+
+
+## Milestone 2 accepted — 2026-12-16
+
+The owner accepted Milestone 2 as a bounded prototype. Read
+[the acceptance record](docs/milestone-2-acceptance-2026-12-16.md) and
+[the cancellation check](docs/milestone-2-cancellation-check-2026-12-16.md).
+This supersedes earlier "Milestone 2 in progress" status text, which is kept as history.
+The three review tools are complete within their documented limits. General S3 Q&A
+stays experimental: broad answer quality is unmet and original v9 stays
+11 passes/one partial/six failures. Human reviewers/participants remain zero and
+independent human acceptance is unperformed. Known issues: the provider-version
+check misses partial versions such as "5.0", and Smart App Control blocks the native
+Qdrant program on the owner's computer.
+Milestone 3 (Docker and CI) is next and has not started. Deployment remains later work.
