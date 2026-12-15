@@ -103,6 +103,7 @@ frontend/          React app, POST SSE parser, and Vite configuration
 - [Benchmark and metric definitions](docs/retrieval-evaluation.md)
 - [Local Qdrant setup](docs/qdrant.md)
 - [Qdrant in Docker](docs/docker-qdrant.md)
+- [App and Qdrant in Docker](docs/docker-app.md)
 - [Measured retrieval results](docs/retrieval-results.md)
 - [Phase 1 acceptance and gap review](docs/phase-1-review.md)
 - [Local RAG app and answer contract](docs/local-rag.md)
@@ -121,7 +122,8 @@ frontend/          React app, POST SSE parser, and Vite configuration
 Requires Node.js 22.8+, Windows PowerShell, and Ollama with
 the pinned model. Qdrant 1.19.1 runs natively; Docker is not required.
 If Windows Smart App Control blocks it, use [Qdrant in Docker](docs/docker-qdrant.md):
-run `docker compose up -d` instead of the two `qdrant` commands here and below.
+run `docker compose -f compose.db.yaml up -d` instead of the two `qdrant` commands here and below.
+To run the app and Qdrant together in Docker, see [CloudRAG in Docker](docs/docker-app.md).
 
 ```powershell
 npm run qdrant:install
@@ -507,5 +509,5 @@ stays experimental: broad answer quality is unmet and original v9 stays
 independent human acceptance is unperformed. Known issues: the provider-version
 check misses partial versions such as "5.0", and Smart App Control blocks the native
 Qdrant program on the owner's computer.
-Milestone 3 (Docker and CI) started on 2026-12-16 with [Qdrant in Docker](docs/docker-qdrant.md).
-App packaging and CI remain to be done. Deployment remains later work.
+Milestone 3 (Docker and CI) started on 2026-12-16. [The app and Qdrant](docs/docker-app.md)
+run in Docker. CI remains to be done. Deployment remains later work.

@@ -383,6 +383,8 @@ Qdrant program on the owner's computer.
 Never disable or bypass Smart App Control. All frozen-evidence and literal-byte rules
 still apply; `docs/architecture.md` and `docs/product-direction.md` are lock-bound.
 The user authorized Milestone 3 on 2026-12-16, starting with Qdrant in Docker. Read
-docs/docker-qdrant.md before changing `compose.yaml`. Keep the image digest pinned and
-the port on loopback. Never run `docker compose down -v`; it deletes the stored index.
-App packaging and CI are separate later steps. Deployment remains later work.
+docs/docker-qdrant.md and docs/docker-app.md before changing the Docker files. Keep image
+digests pinned and published ports on loopback. Keep `.dockerignore` an allow list and
+`.env.local` out of the image. Never run `docker compose down -v`; it deletes the stored index.
+The `review:*verify` commands overwrite recorded results in docs; restore those files
+after routine checks. CI is a separate later step. Deployment remains later work.
