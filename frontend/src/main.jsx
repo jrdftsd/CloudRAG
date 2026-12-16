@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { readSse } from './sse.js';
+import { answerTokens } from './answerText.js';
 import { VersioningReview } from './VersioningReview.jsx';
 import { PublicAccessReview } from './PublicAccessReview.jsx';
 import { RetentionReview } from './RetentionReview.jsx';
@@ -14,10 +15,19 @@ const reviewTools = {
   retention: { label: 'Retention review', title: 'Review old-version retention.', description: 'Distinguish current-object expiration from noncurrent-version cleanup and compare your supplied age threshold.', Component: RetentionReview },
 };
 
+function InlineText({ tokens, onCitation }) {
+  return tokens.map((token, index) => {
+    if (token.type === 'code') return <code key={index}>{token.value}</code>;
+    if (token.type === 'bold') return <strong key={index}><InlineText tokens={token.children} onCitation={onCitation}/></strong>;
+    if (token.type === 'citation') return <button className="citation" key={index} onClick={() => onCitation(token.value)}>[{token.value}]</button>;
+    return token.value;
+  });
+}
+
 function AnswerText({ text, onCitation }) {
   return text.split(/(```[\s\S]*?```)/g).map((part, index) => part.startsWith('```')
     ? <pre key={index}><code>{part.replace(/^```[^\n]*\n?/, '').replace(/```$/, '').trimEnd()}</code></pre>
-    : <div className="answer-prose" key={index}>{part.split(/(\[C\d+\])/g).map((piece, i) => /^\[C\d+\]$/.test(piece) ? <button className="citation" key={i} onClick={() => onCitation(piece.slice(1, -1))}>{piece}</button> : piece)}</div>);
+    : <div className="answer-prose" key={index}><InlineText tokens={answerTokens(part)} onCitation={onCitation}/></div>);
 }
 
 function Message({ message }) {
