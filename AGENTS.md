@@ -387,4 +387,5 @@ docs/docker-qdrant.md and docs/docker-app.md before changing the Docker files. K
 digests pinned and published ports on loopback. Keep `.dockerignore` an allow list and
 `.env.local` out of the image. Never run `docker compose down -v`; it deletes the stored index.
 The `review:*verify` commands overwrite recorded results in docs; restore those files
-after routine checks. CI is a separate later step. Deployment remains later work.
+after routine checks. Read docs/ci.md before changing CI: keep it
+offline and free of secrets, with actions pinned by commit. Deployment remains later work.

@@ -104,6 +104,7 @@ frontend/          React app, POST SSE parser, and Vite configuration
 - [Local Qdrant setup](docs/qdrant.md)
 - [Qdrant in Docker](docs/docker-qdrant.md)
 - [App and Qdrant in Docker](docs/docker-app.md)
+- [CI checks](docs/ci.md)
 - [Measured retrieval results](docs/retrieval-results.md)
 - [Phase 1 acceptance and gap review](docs/phase-1-review.md)
 - [Local RAG app and answer contract](docs/local-rag.md)
@@ -510,4 +511,4 @@ independent human acceptance is unperformed. Known issues: the provider-version
 check misses partial versions such as "5.0", and Smart App Control blocks the native
 Qdrant program on the owner's computer.
 Milestone 3 (Docker and CI) started on 2026-12-16. [The app and Qdrant](docs/docker-app.md)
-run in Docker. CI remains to be done. Deployment remains later work.
+run in Docker, and [CI](docs/ci.md) checks every pull request. Deployment remains later work.
