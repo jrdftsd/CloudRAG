@@ -1,6 +1,8 @@
 import { selectionPlan } from './compact.js';
 import { requestedCommandRequirements } from './commandRequest.js';
 
+export { providerVersionReason } from './providerVersion.js';
+
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 
 function resourceBlocks(code) {
@@ -61,16 +63,6 @@ export function scopeReason(question) {
   if (/\b(rds|eks|azure|ec2|dynamodb|cloudfront|lambda|gcp|kubernetes)\b/i.test(question)) return 'This local corpus covers S3 documentation; the requested service is outside its scope.';
   if (!/\b(s3|bucket|buckets|noncurrent)\b|aws_s3_|object versions?/i.test(question)) return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
   return null;
-}
-
-export function providerVersionReason(question, documents) {
-  // Bounded recognition of explicit AWS-provider numeric versions, not general
-  // dependency/version detection. Terraform core versions are separate.
-  const versions = [...question.matchAll(/\b(?:AWS\s+provider|provider\s+(?:["']?aws["']?))(?:\s+version)?\s*(?:[=:]\s*)?v?(\d+\.\d+\.\d+)(?:\b|$)/gi)].map((match) => match[1]);
-  if (!versions.length) return null;
-  const covered = new Set(documents.filter((document) => document.sourceType === 'terraform').map((document) => document.sourceVersion.replace(/^v/, '')));
-  const missing = [...new Set(versions.filter((version) => !covered.has(version)))];
-  return missing.length ? `The requested AWS provider version ${missing.join(', ')} is outside the validated corpus coverage (${[...covered].join(', ') || 'none'}). No version-matched answer can be provided.` : null;
 }
 
 export function selectSources(points, question, config, countTokens, buildPrompt = makePrompt) {
