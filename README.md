@@ -510,5 +510,10 @@ stays experimental: broad answer quality is unmet and original v9 stays
 independent human acceptance is unperformed. The provider-version
 check now also reads [partial versions and constraints](docs/provider-version-coverage-2026-12-16.md).
 Known issue: Smart App Control blocks the native Qdrant program on the owner's computer.
-Milestone 3 (Docker and CI) started on 2026-12-16. [The app and Qdrant](docs/docker-app.md)
-run in Docker, and [CI](docs/ci.md) checks every pull request. Deployment remains later work.
+
+## Milestone 3 complete — 2026-12-20
+
+Milestone 3 (Docker and CI) ran from 2026-12-16 to 2026-12-20. [The app and Qdrant](docs/docker-app.md)
+run in Docker, and [CI](docs/ci.md) checks every pull request and every push to `main`.
+This changes how the project runs and is tested, not its answer quality: the Milestone 2
+limits above still apply. Deployment remains later work.
