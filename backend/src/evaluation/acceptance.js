@@ -20,6 +20,9 @@ import { V9_BASE_COMMIT, V9_PREPARED_ON, V9_PROTOCOLS, V9_PREPARATION_PATHS, V9_
   v9RequiredPaths, v9DevelopmentQuestionHistory, validateV9Composition, validateV9Preflight, verifyV9CandidateFiles,
   verifyV9Preparation, reserveV9Capture, v9SourceEvidence, verifyV9OfflineVerification } from './acceptanceV9.js';
 
+import { V10_SET_ID, V10_SET_PATH, V10_LOCK_PATH, V10_RUBRIC_PATH, V10_PREPARED_ON, V10_PROTOCOLS, v10RequiredPaths,
+  v10DevelopmentQuestionHistory, validateV10Composition, verifyV10Binding, reserveV10Capture } from './acceptanceV10.js';
+
 export const ACCEPTANCE_SET_PATH = 'evaluation/answer-acceptance-v1.json';
 export const ACCEPTANCE_LOCK_PATH = 'evaluation/answer-acceptance-v1.lock.json';
 export const ACCEPTANCE_PROFILE_PATH = 'config/generation.openai.json';
@@ -171,8 +174,11 @@ const V6_FROZEN_PATHS = [...V5_FROZEN_PATHS,
   'docs/requested-document-context-regression-2026-10-08-1.json',
   'docs/requested-document-context-regression-grades-2026-10-08.json',
 ];
-const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6', 'answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9']);
+const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6', 'answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID]);
 const ACCEPTANCE_SETS = Object.freeze({
+  [V10_SET_ID]: Object.freeze({ setPath: V10_SET_PATH, lockPath: V10_LOCK_PATH,
+    rubricPath: V10_RUBRIC_PATH, preparationLabel: 'preparation-v10', preparedOn: V10_PREPARED_ON,
+    ...V10_PROTOCOLS, priorSetPaths: Array.from({ length: 9 }, (_, index) => `evaluation/answer-acceptance-v${index + 1}.json`), historicalPaths: [] }),
   'answer-acceptance-v9': Object.freeze({ setPath: 'evaluation/answer-acceptance-v9.json', lockPath: 'evaluation/answer-acceptance-v9.lock.json',
     rubricPath: 'docs/answer-quality-acceptance-v9.md', preparationLabel: 'preparation-v9', preparedOn: V9_PREPARED_ON,
     ...V9_PROTOCOLS, priorSetPaths: Array.from({ length: 8 }, (_, index) => `evaluation/answer-acceptance-v${index + 1}.json`), historicalPaths: [] }),
@@ -213,7 +219,7 @@ const ACCEPTANCE_SETS = Object.freeze({
     historicalPaths: [...HISTORICAL_ACCEPTANCE_PATHS, ...HISTORICAL_V2_PATHS, ...HISTORICAL_V3_PATHS, ...HISTORICAL_SYNTHETIC_PATHS, ...HISTORICAL_V4_PATHS, ...HISTORICAL_V5_PATHS] }),
 });
 function acceptanceSet(setId) {
-  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5, v6, v7, v8 or v9 set.');
+  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5, v6, v7, v8, v9 or v10 set.');
   return ACCEPTANCE_SETS[setId];
 }
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -259,6 +265,10 @@ export async function acceptanceQuestionHistory(setId, baseline) {
     const normalizedPrior = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
     developmentQuestions.push(...(await v9DevelopmentQuestionHistory()).filter(question => !normalizedPrior.has(normalizedQuestion(question))));
   }
+  if (setId === V10_SET_ID) {
+    const normalizedPrior = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
+    developmentQuestions.push(...(await v10DevelopmentQuestionHistory()).filter(question => !normalizedPrior.has(normalizedQuestion(question))));
+  }
   return { developmentQuestions, priorAcceptanceQuestions };
 }
 
@@ -292,19 +302,20 @@ export function validateAcceptanceSpec(spec, { evidenceIds = [], developmentQues
   if (setId === 'answer-acceptance-v7') validateV7Composition(spec);
   if (setId === 'answer-acceptance-v8') validateV8Composition(spec);
   if (setId === 'answer-acceptance-v9') validateV9Composition(spec);
+  if (setId === V10_SET_ID) validateV10Composition(spec);
   return { cases: ids.size, criteria: criteria.size };
 }
 
 function frozenPath(rootDirectory, path, lockPath) {
   const privateDirectories = new Set(['node_modules', '.local', '.git', '.aws', '.codex', '.agents', '.scratch', 'secrets', 'credentials']);
   const parts = typeof path === 'string' ? path.toLowerCase().split('/') : [];
-  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json', 'evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json'].includes(lockPath);
+  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json', 'evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH].includes(lockPath);
   const attributes = v4 && ['.gitattributes', 'frontend/.gitattributes'].includes(path);
   const publicRoot = parts.length > 1 && ['config', 'data', 'docs', 'evaluation', 'backend',
     ...(v4 ? ['frontend'] : [])].includes(parts[0]);
-  const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '');
+  const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '') || (lockPath === V10_LOCK_PATH && path === 'compose.db.yaml');
   const extension = /\.(?:json|js|md|yaml|yml|txt|hcl)$/i.test(path ?? '') ||
-    (['evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json'].includes(lockPath) && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
+    (['evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH].includes(lockPath) && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
     (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? ''));
   if (!nonempty(path) || (!publicRoot && !publicPackage && !attributes) || (!extension && !attributes) ||
       path.includes('\\') || path.includes(':') || isAbsolute(path) || parts.some(part => !part || (part.startsWith('.') && !(attributes && part === '.gitattributes'))) ||
@@ -342,6 +353,7 @@ export async function acceptanceRequiredPaths(setId = 'answer-acceptance-v1', { 
   if (setId === 'answer-acceptance-v7') return v7RequiredPaths({ candidateCommit });
   if (setId === 'answer-acceptance-v8') return v8RequiredPaths({ candidateCommit });
   if (setId === 'answer-acceptance-v9') return v9RequiredPaths({ candidateCommit });
+  if (setId === V10_SET_ID) return v10RequiredPaths({ candidateCommit });
   const requiredPaths = [selected.setPath, selected.rubricPath, ...SHARED_FROZEN_PATHS,
     ...(setId !== 'answer-acceptance-v1' ? [`evaluation/${setId}-review-template.json`, ...selected.historicalPaths] : []),
     ...(setId === 'answer-acceptance-v3' ? ['backend/src/generation/answerContext.js',
@@ -376,7 +388,7 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   const summary = validateAcceptanceSpec(spec, { evidenceIds: baseline.registry.evidence.map(entry => entry.evidenceId),
     developmentQuestions, priorAcceptanceQuestions, setId });
   const profile = await readJson(resolve(root, ACCEPTANCE_PROFILE_PATH));
-  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== (['answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9'].includes(setId) ? '3.3.0' : '3.1.0') || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
+  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== (['answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID].includes(setId) ? '3.3.0' : '3.1.0') || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
   const protocolIdentity = acceptanceProtocolIdentity(setId);
   let v7Identity = {};
   if (setId === 'answer-acceptance-v7') {
@@ -453,6 +465,8 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
       localPromptVersion: localProfile.promptVersion, localPromptSha256: hash(SYSTEM),
       localGenerationModel: localProfile.model, localGenerationModelDigest: localProfile.modelDigest };
   }
+  if (setId === V10_SET_ID) v7Identity = { ...await verifyV10Binding(lock, spec, protocolIdentity),
+    profileSha256: hash(await readFile(resolve(root, ACCEPTANCE_PROFILE_PATH))) };
   const labels = new Set(spec.cases.flatMap(entry => entry.requiredEvidence));
   const goldEvidence = [];
   for (const evidence of baseline.registry.evidence.filter(entry => labels.has(entry.evidenceId))) {
@@ -619,6 +633,7 @@ async function captureAcceptanceHttp(label, setId) {
   if (setId === 'answer-acceptance-v7') await reserveV7Capture(verified.identity, label);
   if (setId === 'answer-acceptance-v8') await reserveV8Capture(verified.identity, label);
   if (setId === 'answer-acceptance-v9') await reserveV9Capture(verified.identity, label);
+  if (setId === V10_SET_ID) await reserveV10Capture(verified.identity, label);
   const directory = await reserveAcceptanceRun(label), caseDirectory = resolve(directory, 'cases');
   await mkdir(caseDirectory);
   await writeNewJson(resolve(directory, 'packet.json'), packet(verified));
@@ -718,12 +733,12 @@ export async function captureAcceptance(label, setId = 'answer-acceptance-v1') {
 
 export function parseAcceptanceArguments(arguments_) {
   const args = [...arguments_];
-  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6', '--v7': 'answer-acceptance-v7', '--v8': 'answer-acceptance-v8', '--v9': 'answer-acceptance-v9' };
+  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6', '--v7': 'answer-acceptance-v7', '--v8': 'answer-acceptance-v8', '--v9': 'answer-acceptance-v9', '--v10': V10_SET_ID };
   const setId = Object.hasOwn(flagSets, args[0]) ? flagSets[args.shift()] : 'answer-acceptance-v1';
   const [command, label, ...extra] = args;
   if (extra.length || !['verify', 'prepare', 'capture'].includes(command) || (command !== 'capture' && label !== undefined) ||
       (command === 'capture' && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(label ?? ''))) {
-    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] or --v7 or --v8 or --v9 before verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
+    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] or --v7 or --v8 or --v9 or --v10 before verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
   }
   return { command, label, setId };
 }
