@@ -1,0 +1,57 @@
+# Offline checks only: no secrets, OpenAI requests, Ollama or Qdrant. See docs/ci.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Validate, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # Evaluation tests read older commits and clone from a local branch.
+      - run: git switch --create ci-checkout
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+
+  image:
+    name: Build and start the Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag cloudrag-app .
+      - name: Check that the app starts and the review tools are ready
+        run: |
+          # Startup needs a key to be set. This placeholder is never sent anywhere.
+          docker run --detach --name app --publish 127.0.0.1:3001:3001 --env OPENAI_API_KEY=ci-placeholder cloudrag-app
+          for tool in versioning public-access retention; do
+            curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-all-errors \
+              "http://127.0.0.1:3001/api/reviews/$tool/ready"
+            echo
+          done
+      - name: Show app logs
+        if: failure()
+        run: docker logs app
