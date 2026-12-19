@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudRAG skill map</title>
+<meta name="claude:search" content="A map of which Claude Code skills to run on each CloudRAG branch, from creating the branch to the merged pull request. Stages are columns, ten kinds of work are rows, and skill cards are joined by arrows, with optional cards dashed. Pick a lane to highlight it, or select a card to copy its command. Deep green and lime, like a swimlane or workflow diagram.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f3,#0b1f1b);--ink:light-dark(#17302a,#e6efe8);--mute:light-dark(#55675d,#a3b9ad);--card:light-dark(#fff,#15332c);--line:light-dark(#8ca394,#55756a);--rule:light-dark(#d5ddd1,#25463d);--deep:#102d28;--lime:#b6d787;--acc:light-dark(#2f6d4f,#b6d787);--warn:light-dark(#a8391f,#ff9c80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.02em}h2{font-size:26px}h3{font-size:17px}
+p{margin:0;max-width:68ch}code{font:500 .9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(26px,4vw,48px) max(3vw,16px)}.in{max-width:1300px;margin:auto}
+.top{background:var(--deep);color:#eaf3ec}.top p{margin-top:12px;color:#c6d8cd}
+.draft{color:var(--lime)!important;font-weight:600}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+button{font:inherit;color:inherit;cursor:pointer}
+#pick button{min-height:44px;padding:0 15px;border:1px solid #4d7265;border-radius:6px;background:none;font-weight:600;font-size:15px}
+#pick button[aria-pressed=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+button:focus-visible{outline:3px solid #79b79a;outline-offset:2px}
+.board{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+#map{position:relative;display:grid;gap:0 28px;min-width:1230px;padding:18px;grid-template-columns:132px 146px repeat(3,minmax(0,1fr)) 238px}
+#wires{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;color:var(--line)}
+.head{font:700 17px Manrope,sans-serif;color:var(--acc);padding-bottom:14px}.head small{display:block;font:400 13px "DM Sans",sans-serif;color:var(--mute);margin-top:3px}
+.lane{display:contents}
+.name{padding:20px 0}.name p{font-size:14px;color:var(--mute);margin-top:5px}
+.name b{display:block;font-size:13px;line-height:1.35;color:var(--warn);margin-top:8px}
+.st{padding:20px 0;display:flex;flex-direction:column;gap:22px}
+.c{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--acc);border-radius:7px;padding:9px 11px;line-height:1.35}
+button.c:hover{background:light-dark(#eaf2df,#1e463b)}
+.c strong{display:block;font-size:14.5px;overflow-wrap:break-word}.c span{display:block;font-size:13px;color:var(--mute)}
+.tag{position:absolute;top:-9px;right:9px;background:var(--acc);color:var(--bg);border-radius:4px;padding:0 6px;font-size:11px;font-weight:700;line-height:17px}
+.c.o{border-style:dashed;border-color:var(--line)}.c.m{background:none;border-color:var(--rule)}
+.end{position:relative;z-index:1;background:var(--deep);color:#eaf3ec;border-radius:9px;padding:18px 14px;display:flex;flex-direction:column;gap:22px}
+#start{text-align:center;gap:12px}.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.end code{font-size:13px;display:block}.end p{font-size:14px;color:#c6d8cd}
+.end .c{background:#1b423a;border-color:#8fb58a;color:#eaf3ec}.end .c span{color:#b9cfc2}.end .c.o{border-color:#7d9c8e}.end .c.m{background:none;border-color:#42665a}
+.end button.c:hover{background:#28584d}
+.h3{font:700 17px Manrope,sans-serif;color:var(--lime)}
+.dim{opacity:.22}
+#say{min-height:24px;margin-top:12px;font-size:15px;color:var(--lime)}
+.lower{border-top:1px solid var(--rule)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 44px;margin-top:24px}
+.g ul{margin:10px 0 0;padding:0;list-style:none}.g li{padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+#start{grid-column:2;grid-row:2/span 10}#finish{grid-column:6;grid-row:2/span 10}
+.rule{grid-column:1/-1;height:1px;background:var(--rule);align-self:start}
+</style>
+</head>
+<body>
+<section class="band top"><div class="in">
+<h1>CloudRAG skill map</h1>
+<p>Find your kind of work, then follow its cards. Every lane shares the same start. All but small fixes and spikes share the same finish. START marks each lane’s first card. Dashed cards run only when their condition applies.</p>
+<p class="draft">Details and exceptions are in <a href="development-skill-flow.md" style="color:inherit">the written guide</a>.</p>
+<div id="pick" role="group" aria-label="Highlight a lane"></div>
+<div id="say" role="status">Select a skill card to copy its command.</div>
+</div></section>
+
+<section class="band"><div class="in"><div class="board" id="board" tabindex="0" role="region" aria-label="Skill map, scrolls sideways"><div id="map"></div></div><p class="hint">On a narrow window, scroll the map sideways to reach the finish.</p></div></section>
+
+<section class="band lower"><div class="in">
+<h2>Rules that apply to every lane</h2>
+<div class="g">
+<div><h3>One branch, one PR, one review</h3><ul>
+<li>One agent writes all the code. Subagents only read and report back.</li>
+<li>Claude asks before pushing or opening a PR. The owner merges.</li>
+<li>CI can't block a merge on this repository, so check that it passed.</li>
+<li>Merge with a merge commit, never squash: frozen evaluations point to exact commits.</li>
+<li>Delete new branches after they merge.</li>
+<li>Specs and plans go in <code>.scratch/plans/</code>. Lasting decisions go in <code>docs/</code>.</li></ul></div>
+<div><h3>Where the map overrides a skill</h3><ul>
+<li><code>executing-plans</code> asks for strict test-first work and its own final review. Use the lane's TDD skill and the one review in the finish.</li>
+<li><code>research</code> has a subagent write a file. Here it reports back and the main session writes.</li>
+<li><code>pr</code> has its own template. Keep the current format: what changed, Tested, Not included. Add Merge Danger for risky changes.</li>
+<li><code>humanizer</code> removes AI phrasing only. It adds no personality.</li></ul></div>
+<div><h3>Handle with care</h3><ul>
+<li>Never refresh a frozen evaluation lock or edit a file it covers to hide a change.</li>
+<li>Ten commands overwrite recorded results: the three <code>review:*verify</code> commands; <code>embeddings:</code>, <code>ingestion:</code>, <code>generation:</code> and <code>chat:verify</code>; and <code>evaluate:retrieval</code>, <code>evaluate:answers</code> and <code>evaluate:speed</code>. Restore the files after routine checks.</li>
+<li><code>embeddings:verify</code> also rewrites <code>config/embedding.local.json</code>.</li>
+<li>Live OpenAI questions cost money. Ask each time. <code>chat:verify</code> can also cost money, because it uses the running app.</li>
+<li>Passing checks don’t prove answer quality. Human testing has not been done.</li>
+<li>Never turn off Windows Smart App Control.</li>
+<li>Never run <code>docker compose down -v</code>. It deletes the stored index.</li></ul></div>
+<div><h3>Any time</h3><ul>
+<li><code>/pstack:how</code> explains how code works.</li>
+<li><code>/pstack:why</code> explains why it was built that way.</li>
+<li><code>/mattpocock-skills:grilling</code> questions a plan before you build it.</li></ul></div>
+<div><h3>Skip</h3><ul>
+<li><b>Duplicates:</b> superpowers test-driven-development, mattpocock diagnosing-bugs and code-review.</li>
+<li><b>Wrong fit:</b> typescript-best-practices, because there is no TypeScript. frontend-design and design-taste-frontend, because this is a tool, not a marketing site.</li>
+<li><b>Too heavy:</b> multi-agent skills, full security audits, code-review at max or ultra, <code>/ship</code> and <code>/steward</code>.</li></ul></div>
+<div><h3>Where the skills come from</h3><ul>
+<li><b>superpowers:</b> Anthropic plugin directory</li>
+<li><b>pstack:</b> <code>michael-denyer/pstack-claude</code></li>
+<li><b>mattpocock-skills:</b> <code>mattpocock/skills</code></li>
+<li><b>impeccable, security-audit:</b> user skills folder</li>
+<li><b>humanizer:</b> synced from the Claude account</li>
+<li><b>code-review, simplify:</b> built into Claude Code</li></ul></div>
+</div></div></section>
+
+<script>
+{
+const S='superpowers',P='pstack',M='mattpocock-skills',B='built-in',H='by hand';
+// card: [name, pack, what it does here, optional?, command arguments]
+const plan=w=>['writing-plans',S,w||'if it takes several steps',1],run=['executing-plans',S,'if there is a plan',1];
+const lanes=[
+['Small fix','One file, obvious cause','Never for answers, security or frozen files. Skips the finish column.',
+ [['Check it fits',H,'if not, use another lane']],[],
+ [['Make the fix',H,'one file only'],['Run the checks',H,'validate, test, build'],['Read the diff',H,'nothing unrelated'],['Open the PR',H,'after the owner says yes']]],
+['New feature','Something the app can’t do yet','',
+ [['brainstorming',S,'settle what it should do'],plan()],
+ [['codebase-design',M,'for new modules',1],['domain-modeling',M,'for new terms',1]],
+ [run,['tdd',M,'always for backend logic'],['impeccable','',' for new screens',1]]],
+['Bug','Broken or wrong','',
+ [['systematic-debugging',S,'find the cause first']],
+ [['why',P,'if odd code may be deliberate',1]],
+ [['tdd',P,'failing test, then the fix']]],
+['Answer change','Retrieval, prompts, request rules, source documents','Stops at development checks. A new frozen evaluation gets its own branch.',
+ [['why',P,'read past decisions and contracts'],['brainstorming',S,'if the behavior is unclear',1],plan('list what must not change').slice(0,3)],[],
+ [['executing-plans',S,'one step at a time'],['tdd',M,'inside each step'],['Check the chunks',H,'after chunker or source changes: npm run chunks:preview',1],['Live question',H,'paid, ask each time',1]]],
+['Security and setup','Key, server access, Docker, CI, packages','security-audit is required in the finish.',
+ [plan()],[],
+ [run,['tdd',M,'required when server code changes'],['Make the change',H,'keep the key on the server']]],
+['Evaluation','Freeze, capture and grade a new question set','No app changes. One capture, no retries. Every failure is kept.',
+ [['why',P,'read AGENTS.md and the last acceptance report'],plan('fix the scope and pass mark first').slice(0,3)],
+ [['Write the set',H,'questions, rubric, blank ledger; commit before any app run'],['Check the sources',H,'a separate read-only agent']],
+ [['tdd',M,'evaluation tools only'],['Freeze once',H,'on a clean commit, after all checks'],['Ask the owner',H,'before any paid request'],['Capture once',H,'all cases, in order; a stopped run counts'],['Grade',H,'two read-only agents, working separately'],['Report',H,'every partial, failure and stop']]],
+['Refactor','Same behavior, better code','',
+ [['how',P,'map how it works today'],plan()],
+ [['codebase-design',M,'if modules change shape',1]],
+ [['tdd',M,'first, if it has no tests',1],run,['simplify',B,'remove what is left over']]],
+['UI polish','Only how a screen looks','',
+ [['impeccable','','critique the screen',0,'critique']],[],
+ [['impeccable','','fix what it found',0,'polish'],['Screenshots',H,'before and after, for the PR']]],
+['Docs only','Markdown files','Skips code review in the finish.',[],[],
+ [['Edit the docs',H,'first check the file isn’t frozen'],['writing-for-agents',M,'for AGENTS.md or skills',1],['Check commands',H,'compare with package.json']]],
+['Spike','Try an idea, maybe drop it','Local spike/ branch. No PR.',
+ [['research',M,'read primary sources',1]],[],
+ [['prototype',M,'answer one question'],['Keep it?',H,'restart as a new feature']]]
+];
+lanes.forEach(l=>l.solo=['Small fix','Spike'].includes(l[0]));
+const finish=[
+['verification-before-completion',S,'validate, test, build'],
+['Byte check',H,'if frozen or byte-exact files were added',1],
+['code-review',B,'one pass; not for docs only',0,'medium'],
+['security-audit','','if a risky area changed',1,'review this branch’s changes only'],
+['pr',M,'write the PR description'],
+['humanizer','humanizer','plain wording'],
+['Push and open the PR',H,'after the owner says yes'],
+['CI passes, owner merges',H,'then delete the branch'],
+['receiving-code-review',S,'if changes are needed, then back to Build',1]
+];
+const $=i=>document.getElementById(i),map=$('map');
+const card=([n,p,d,o,a],first)=>{
+  const t=`${first===true?'<b class="tag">START</b>':''}<strong>${n}</strong><span>${p&&p!==n?p+'<br>':''}${o?'Optional: ':''}${d.trim()}</span>`;
+  if(p===H)return`<div class="c m${o?' o':''}">${t}</div>`;
+  const cmd='/'+(p&&p!==B?p+':':'')+n+(a?' '+a:'');
+  return`<button type="button" class="c${o?' o':''}" data-cmd="${cmd}" title="Copy ${cmd}">${t}</button>`};
+map.innerHTML=[['Kind of work','pick one row'],['Start','every branch'],['Plan','Stage 1'],['Design','Stage 2'],['Build','Stage 3'],['Finish','test · review · ship']].map(([x,y])=>`<div class="head">${x}<small>${y}</small></div>`).join('')
++`<div class="end" id="start"><div class="h3">Every branch</div><p>New clone? First set core.autocrlf to false and core.eol to lf.</p><code>git switch main</code><code>git pull</code><code>git switch -c feat/name</code><p>Or fix/, docs/, chore/</p><p>Run /pstack:how first if the code is unfamiliar.</p></div>`
++lanes.map(([t,w,b,...s],i)=>`<div class="lane" data-l="${i}">${i?`<div class="rule" style="grid-row:${i+2}"></div>`:''}<div class="name" data-c="1"><h3>${t}</h3><p>${w}</p>${b?`<b>${b}</b>`:''}</div>${s.map((x,j)=>`<div class="st" data-c="${j+3}">${x.map((k,n)=>card(k,!n&&!s.slice(0,j).some(q=>q.length))).join('')}</div>`).join('')}</div>`).join('')
++`<div class="end" id="finish"><div class="h3">Every branch except small fixes and spikes</div>${finish.map(k=>card(k)).join('')}</div><svg id="wires" aria-hidden="true"></svg>`;
+const place=()=>map.querySelectorAll('[data-c]').forEach(e=>{e.style.gridColumn=e.dataset.c;e.style.gridRow=+e.parentNode.dataset.l+2});
+let on=-1;
+const draw=()=>{
+  place();
+  const o=map.getBoundingClientRect(),r=e=>{const b=e.getBoundingClientRect();return{l:b.left-o.left,r:b.right-o.left,t:b.top-o.top,b:b.bottom-o.top,x:(b.left+b.right)/2-o.left,y:(b.top+b.bottom)/2-o.top}};
+  let d='';
+  const line=(p,dim)=>d+=`<path d="${p}" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a)"${dim?' opacity=".2"':''}/>`;
+  const link=(a,b,dim)=>{
+    if(Math.abs(a.x-b.x)<4)line(`M${a.x} ${a.b}V${b.t-1}`,dim);
+    else line(Math.abs(a.y-b.y)<2?`M${a.r} ${a.y}H${b.l-1}`:`M${a.r} ${a.y}H${b.l-14}V${b.y}H${b.l-1}`,dim)};
+  map.querySelectorAll('.lane').forEach((L,i)=>{
+    const c=[...L.querySelectorAll('.c')].map(r),dim=on>=0&&on!==i;
+    c.forEach((x,j)=>j&&link(c[j-1],x,dim));
+    {
+      const s=r($('start')),f=r($('finish')),z=c[c.length-1];
+      line(`M${s.r} ${c[0].y}H${c[0].l-1}`,dim);
+      if(!lanes[i].solo)line(`M${z.r} ${z.y}H${f.l-1}`,dim)}
+  });
+  {const f=[...$('finish').querySelectorAll('.c')].map(r);d+='<g color="#b6d787">';f.forEach((x,j)=>j&&link(f[j-1],x));d+='</g>'}
+  $('wires').innerHTML='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>'+d};
+$('pick').innerHTML=['All lanes',...lanes.map(l=>l[0])].map((t,i)=>`<button type="button" id="p${i}" data-i="${i-1}" aria-pressed="${!i}">${t}</button>`).join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on=+b.dataset.i;
+  $('pick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  map.querySelectorAll('.lane').forEach((L,i)=>L.querySelectorAll('.name,.c').forEach(x=>x.classList.toggle('dim',on>=0&&on!==i)));draw()});
+map.addEventListener('click',async e=>{const b=e.target.closest('[data-cmd]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.cmd);$('say').textContent='Copied '+b.dataset.cmd}catch{$('say').textContent='Command: '+b.dataset.cmd}});
+const ro=new ResizeObserver(draw);ro.observe(map);document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>
