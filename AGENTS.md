@@ -391,3 +391,11 @@ after routine checks. Read docs/ci.md before changing CI: keep it
 offline and free of secrets, with actions pinned by commit. Milestone 3 was completed on
 2026-12-20. It does not change the answer-quality or human-testing status above.
 Deployment remains later work.
+
+
+## Starting a task
+
+Use the `start-task` skill (`.claude/skills/start-task/SKILL.md`) before writing code
+for a new task. It picks the branch, lane and skills from
+[the development skill flow](docs/development-skill-flow.md) and waits for a yes.
+If you can't run the skill, follow that guide by hand. Ask before pushing or opening a PR.
