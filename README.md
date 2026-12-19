@@ -1,9 +1,9 @@
 # CloudRAG
 
-An AWS and Terraform retrieval assistant under development. The current scope
-is **Milestone 2: Local RAG Application**, building on the reviewed retrieval baseline.
-The owner accepted Milestone 2 as a bounded prototype on 2026-12-16; general S3
+An AWS and Terraform retrieval assistant under development. **Milestone 2: Local RAG
+Application** was accepted by the owner as a bounded prototype on 2026-12-16; general S3
 Q&A remains experimental. See the [acceptance record](docs/milestone-2-acceptance-2026-12-16.md).
+**Milestone 3: Docker and CI** was completed on 2026-12-20. Deployment has not started.
 
 The first bounded change-review prototype is implemented: enter the provider
 version, observed current versioning state, and proposed state to check the
@@ -510,5 +510,10 @@ stays experimental: broad answer quality is unmet and original v9 stays
 independent human acceptance is unperformed. The provider-version
 check now also reads [partial versions and constraints](docs/provider-version-coverage-2026-12-16.md).
 Known issue: Smart App Control blocks the native Qdrant program on the owner's computer.
-Milestone 3 (Docker and CI) started on 2026-12-16. [The app and Qdrant](docs/docker-app.md)
-run in Docker, and [CI](docs/ci.md) checks every pull request. Deployment remains later work.
+
+## Milestone 3 complete — 2026-12-20
+
+Milestone 3 (Docker and CI) ran from 2026-12-16 to 2026-12-20. [The app and Qdrant](docs/docker-app.md)
+run in Docker, and [CI](docs/ci.md) checks every pull request and every push to `main`.
+This changes how the project runs and is tested, not its answer quality: the Milestone 2
+limits above still apply. Deployment remains later work.

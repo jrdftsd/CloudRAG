@@ -388,4 +388,6 @@ digests pinned and published ports on loopback. Keep `.dockerignore` an allow li
 `.env.local` out of the image. Never run `docker compose down -v`; it deletes the stored index.
 The `review:*verify` commands overwrite recorded results in docs; restore those files
 after routine checks. Read docs/ci.md before changing CI: keep it
-offline and free of secrets, with actions pinned by commit. Deployment remains later work.
+offline and free of secrets, with actions pinned by commit. Milestone 3 was completed on
+2026-12-20. It does not change the answer-quality or human-testing status above.
+Deployment remains later work.
