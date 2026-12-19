@@ -507,8 +507,8 @@ This supersedes earlier "Milestone 2 in progress" status text, which is kept as 
 The three review tools are complete within their documented limits. General S3 Q&A
 stays experimental: broad answer quality is unmet and original v9 stays
 11 passes/one partial/six failures. Human reviewers/participants remain zero and
-independent human acceptance is unperformed. Known issues: the provider-version
-check misses partial versions such as "5.0", and Smart App Control blocks the native
-Qdrant program on the owner's computer.
+independent human acceptance is unperformed. The provider-version
+check now also reads [partial versions and constraints](docs/provider-version-coverage-2026-12-16.md).
+Known issue: Smart App Control blocks the native Qdrant program on the owner's computer.
 Milestone 3 (Docker and CI) started on 2026-12-16. [The app and Qdrant](docs/docker-app.md)
 run in Docker, and [CI](docs/ci.md) checks every pull request. Deployment remains later work.
