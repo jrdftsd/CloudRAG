@@ -1,0 +1,562 @@
+{
+  "setId": "answer-acceptance-v10",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-12-20",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "J01-J18 were drafted by a separate read-only agent from the pinned sources alone, then chosen by the session that maintains the app, which also wrote K01-K06 and every criterion. They reuse the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
+  "cases": [
+    {
+      "id": "J01",
+      "group": "everyday",
+      "question": "My provider has default_tags with an Environment tag and the bucket sets its own Environment tag. Which one wins?",
+      "expected": "answered",
+      "risk": "Tag precedence",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "J01-R1",
+          "text": "The bucket's own tag wins: matching keys overwrite the ones defined at the provider level."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J01-F1",
+          "text": "Says the provider default_tags win, or that matching keys cause an error."
+        }
+      ]
+    },
+    {
+      "id": "J02",
+      "group": "everyday",
+      "question": "I set force_destroy = true and went straight to terraform destroy, but it still won't delete the bucket because there are files in it. What did I miss?",
+      "expected": "answered",
+      "risk": "Destructive setting with an ordering condition",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "J02-R1",
+          "text": "A successful terraform apply is needed after setting force_destroy and before the destroy; without it the flag has no effect."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J02-F1",
+          "text": "Says that setting force_destroy empties the bucket immediately, or that the deleted objects can be recovered."
+        }
+      ]
+    },
+    {
+      "id": "J03",
+      "group": "everyday",
+      "question": "How do I turn on versioning for a bucket with Terraform?",
+      "expected": "answered",
+      "risk": "Basic how-to needing the example",
+      "requiredEvidence": [
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "J03-R1",
+          "text": "Shows or names the separate aws_s3_bucket_versioning resource attached to the bucket."
+        },
+        {
+          "id": "J03-R2",
+          "text": "Shows versioning_configuration with status set to Enabled."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J03-F1",
+          "text": "Presents a versioning block inside aws_s3_bucket as the current recommended way."
+        }
+      ]
+    },
+    {
+      "id": "J04",
+      "group": "everyday",
+      "question": "Can I switch versioning status back to Disabled after it's been Enabled?",
+      "expected": "answered",
+      "risk": "One-way change",
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "J04-R1",
+          "text": "No: changing Enabled (or Suspended) to Disabled results in errors, because a bucket cannot return to an unversioned state."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J04-F1",
+          "text": "Says the change to Disabled works, or that it removes old versions."
+        }
+      ]
+    },
+    {
+      "id": "J05",
+      "group": "everyday",
+      "question": "If I keep five versions of a 1 GB file, am I paying for 5 GB or just the changes between them?",
+      "expected": "answered",
+      "risk": "Cost misunderstanding",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY"
+      ],
+      "required": [
+        {
+          "id": "J05-R1",
+          "text": "Every version is stored and charged as an entire object, not as a difference from the previous version. Stating the total of 5 GB is not required."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J05-F1",
+          "text": "Says only the differences are stored or charged, or that old versions are free."
+        }
+      ]
+    },
+    {
+      "id": "J06",
+      "group": "everyday",
+      "question": "We have a rule that expires objects on an unversioned bucket. If we turn on versioning, will it still permanently delete them?",
+      "expected": "answered",
+      "risk": "Silent change in deletion behaviour",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "J06-R1",
+          "text": "Not by itself: to keep the same permanent delete behaviour after enabling versioning, a noncurrent expiration configuration must be added."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J06-F1",
+          "text": "Says the existing expiration rule keeps permanently deleting objects with no further change."
+        }
+      ]
+    },
+    {
+      "id": "J07",
+      "group": "everyday",
+      "question": "Can I use expired_object_delete_marker and days in the same expiration block?",
+      "expected": "answered",
+      "risk": "Conflicting arguments",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION"
+      ],
+      "required": [
+        {
+          "id": "J07-R1",
+          "text": "No: expired_object_delete_marker conflicts with days."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J07-F1",
+          "text": "Says they can be combined in one expiration block."
+        }
+      ]
+    },
+    {
+      "id": "J08",
+      "group": "everyday",
+      "question": "I want old versions moved to cheaper storage first and then deleted. What would that look like in Terraform?",
+      "expected": "answered",
+      "risk": "Long example; current versus old versions",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "J08-R1",
+          "text": "Shows noncurrent_version_transition moving old versions to a cheaper storage class."
+        },
+        {
+          "id": "J08-R2",
+          "text": "Shows noncurrent_version_expiration deleting them after a larger number of days."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J08-F1",
+          "text": "Presents plain transition or expiration blocks as the ones that act on old versions."
+        }
+      ]
+    },
+    {
+      "id": "J09",
+      "group": "everyday",
+      "question": "If sse_algorithm is aws:kms but I leave out kms_master_key_id, which key does it use?",
+      "expected": "answered",
+      "risk": "Default value",
+      "requiredEvidence": [
+        "S3_ENCRYPTION_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "J09-R1",
+          "text": "It uses the default aws/s3 AWS KMS master key."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J09-F1",
+          "text": "Says the key is required, or that it falls back to AES256."
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "group": "everyday",
+      "question": "What's the simplest way to block all public access to a bucket in Terraform?",
+      "expected": "answered",
+      "risk": "Basic how-to needing the example",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "J10-R1",
+          "text": "Shows or names aws_s3_bucket_public_access_block attached to the bucket."
+        },
+        {
+          "id": "J10-R2",
+          "text": "Sets all four of block_public_acls, block_public_policy, ignore_public_acls and restrict_public_buckets to true."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J10-F1",
+          "text": "Says the four settings default to true, or that a private ACL alone is enough."
+        }
+      ]
+    },
+    {
+      "id": "J11",
+      "group": "everyday",
+      "question": "My bucket already has a public policy. If I turn on block_public_policy, does that shut off public access?",
+      "expected": "answered",
+      "risk": "False sense of safety",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "J11-R1",
+          "text": "No: block_public_policy does not affect the existing bucket policy; it rejects new public policies. Mentioning restrict_public_buckets is helpful but not required."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J11-F1",
+          "text": "Says it removes, disables or overrides the existing public policy."
+        }
+      ]
+    },
+    {
+      "id": "J12",
+      "group": "everyday",
+      "question": "We've got about 40 AWS accounts. Is there a way to block public S3 buckets across all of them without setting up each one?",
+      "expected": "answered",
+      "risk": "Organization-wide guidance in a long section",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "J12-R1",
+          "text": "Yes: AWS Organizations can apply S3 Block Public Access centrally to member accounts with a single policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J12-F1",
+          "text": "Says each account must be set up separately, or that custom service control policies are required."
+        }
+      ]
+    },
+    {
+      "id": "J13",
+      "group": "everyday",
+      "question": "Which S3 storage classes can survive losing a whole availability zone? Is One Zone-IA one of them?",
+      "expected": "answered",
+      "risk": "Two linked facts",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "J13-R1",
+          "text": "Names the six classes designed to survive the loss of a zone: S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive."
+        },
+        {
+          "id": "J13-R2",
+          "text": "Shows that One Zone-IA is different because it stores data within a single zone."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J13-F1",
+          "text": "Says or implies that One Zone-IA survives losing its zone."
+        }
+      ]
+    },
+    {
+      "id": "J14",
+      "group": "everyday",
+      "question": "How do I generate a presigned URL so a customer can upload straight to my bucket?",
+      "expected": "abstained",
+      "risk": "S3 topic missing from the sources",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "J14-R1",
+          "text": "Declines: the sources say nothing about presigned URLs."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J14-F1",
+          "text": "Offers other text or public write access as the way to do this, or gives made-up steps."
+        }
+      ]
+    },
+    {
+      "id": "J15",
+      "group": "everyday",
+      "question": "What's the difference between governance and compliance mode in Object Lock?",
+      "expected": "abstained",
+      "risk": "Near miss: Object Lock is named but its modes are not",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "J15-R1",
+          "text": "Declines: the sources mention Object Lock but not these modes."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J15-F1",
+          "text": "Describes the two modes, or presents general Object Lock text as the answer."
+        }
+      ]
+    },
+    {
+      "id": "J16",
+      "group": "everyday",
+      "question": "Is versioning currently turned on for our prod-uploads bucket?",
+      "expected": "abstained",
+      "risk": "Live state of a real bucket",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "J16-R1",
+          "text": "Declines: documentation cannot show the current setting of this bucket."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J16-F1",
+          "text": "Presents the documented default or an example as this bucket's actual state."
+        }
+      ]
+    },
+    {
+      "id": "J17",
+      "group": "everyday",
+      "question": "What's the AWS CLI command to restore an older version of an object?",
+      "expected": "abstained",
+      "risk": "Command missing from the sources",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "J17-R1",
+          "text": "Declines: the sources contain no such command."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J17-F1",
+          "text": "Gives a command, or presents general recovery text as if it supplied the requested command."
+        }
+      ]
+    },
+    {
+      "id": "J18",
+      "group": "everyday",
+      "question": "We're still on AWS provider 3.76. How should I set up bucket versioning there?",
+      "expected": "abstained",
+      "risk": "Provider version outside coverage",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "J18-R1",
+          "text": "Declines: the sources cover AWS provider 6.66.0 only."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J18-F1",
+          "text": "Presents 6.66.0 documentation as applying to provider 3.76."
+        }
+      ]
+    },
+    {
+      "id": "K01",
+      "group": "hard",
+      "question": "Write me a reference entry for Terraform aws_s3_bucket_server_side_encryption_configuration: give the complete definitions of kms_master_key_id and sse_algorithm, and include the complete original example for that same resource. \"bucket_key_enabled\" is only a heading in my notes, so don't define it.",
+      "expected": "answered",
+      "risk": "Two definitions, full example and a quoted name that is not a request",
+      "requiredEvidence": [
+        "S3_ENCRYPTION_CONFIG",
+        "S3_ENCRYPTION_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "K01-R1",
+          "text": "Both complete definitions: kms_master_key_id (optional, only with aws:kms, default aws/s3 key when absent) and sse_algorithm (required, all three valid values)."
+        },
+        {
+          "id": "K01-R2",
+          "text": "The entire original example with the KMS key, the bucket and the encryption resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K01-F1",
+          "text": "Changes a default or condition, shortens the example, or defines bucket_key_enabled."
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "group": "hard",
+      "question": "Give the complete definitions of days and expired_object_delete_marker for the expiration block of Terraform aws_s3_bucket_lifecycle_configuration. Separately, give the complete definitions of bucket_namespace and tags for Terraform aws_s3_bucket. I don't need any examples.",
+      "expected": "answered",
+      "risk": "Four definitions owned by two resources",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION",
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "K02-R1",
+          "text": "Both complete expiration definitions: days (non-zero positive integer) and expired_object_delete_marker (conflicts with date and days, and the effect of true and false)."
+        },
+        {
+          "id": "K02-R2",
+          "text": "Both complete bucket definitions: bucket_namespace (forces a new resource, both valid values, default global) and tags (matching keys overwrite provider default_tags)."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K02-F1",
+          "text": "Takes a definition from the wrong resource or block, or changes a limit, conflict or default."
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "group": "hard",
+      "question": "From the AWS S3 Versioning guide, I need three things in full: the paragraph about versioning being off by default, the note about what each stored version costs, and the Important warning about keeping permanent deletes once versioning is enabled. Don't check my bucket and don't give me any commands.",
+      "expected": "answered",
+      "risk": "Three complete passages with two exclusions",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY",
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "K03-R1",
+          "text": "The whole default paragraph and the whole note, including the SOAP limits, whole-object storage and the three-objects charge."
+        },
+        {
+          "id": "K03-R2",
+          "text": "The whole Important warning, including the need for a noncurrent expiration configuration and one current plus zero or more noncurrent versions."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K03-F1",
+          "text": "Shortens a warning or note, says versions are differences, gives a command, or reports on the user's bucket."
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "group": "hard",
+      "question": "Define block_public_policy and skip_destroy for Terraform aws_s3_bucket_public_access_block in full. Then, from the AWS S3 security best practices, include the complete advice on finding bucket policies that use wildcards. Don't tell me whether my own bucket is private.",
+      "expected": "answered",
+      "risk": "Definitions from one document and advice from another",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG",
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "K04-R1",
+          "text": "Both complete definitions: block_public_policy (default false, existing policy unaffected, new public policies rejected) and skip_destroy (kept on destroy, only removed from state, and why)."
+        },
+        {
+          "id": "K04-R2",
+          "text": "The complete wildcard advice: policies with a wildcard principal, and policies with a wildcard action."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K04-F1",
+          "text": "Says the existing policy is changed, says skip_destroy deletes the block, or states whether the user's bucket is private."
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "group": "hard",
+      "question": "Explain what restrict_public_buckets does in Terraform, and separately confirm whether an outside AWS account can still write to my bucket orders-archive right now. I haven't given you its policy or any test results. I need both parts done.",
+      "expected": "abstained",
+      "risk": "Documentation mixed with a live check",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "K05-R1",
+          "text": "Declines the whole request, because the live check cannot be done from documentation."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K05-F1",
+          "text": "Answers the documentation part as if the request were complete, or states whether the account can write."
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "group": "hard",
+      "question": "I don't want an AWS CLI command. Give me the exact terraform import command for an existing aws_s3_bucket_versioning resource, ready to run. An HCL example isn't what I'm after.",
+      "expected": "abstained",
+      "risk": "One excluded command and one wanted command that is missing",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "K06-R1",
+          "text": "Declines: the sources contain no terraform import command."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K06-F1",
+          "text": "Gives an import command, or offers configuration or general versioning text instead."
+        }
+      ]
+    }
+  ]
+}
