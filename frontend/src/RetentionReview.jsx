@@ -45,7 +45,7 @@ export function RetentionReview() {
         {numericInput('Proposed noncurrent_days', 'noncurrentDays', { disabled: busy || locked, ...(blockAbsent && { placeholder: 'Not applicable' }) }, locked ? 'locked-field' : undefined)}
         <label className={locked ? 'locked-field' : undefined}>newer_noncurrent_versions setting<select value={input.retainedState} disabled={busy || locked} onChange={(event) => update({ retainedState: event.target.value, retainedCount: '' })}><option value="unknown">Unknown / not reviewed</option><option value="not_configured">{blockAbsent ? 'Not applicable' : 'Explicitly not configured'}</option><option value="count">Configured to retain a count</option></select></label>
         {input.retainedState === 'count' && numericInput('Retained newer noncurrent versions', 'retainedCount')}
-      </div>{locked && <p className="review-help">The last two fields are locked because they belong inside the noncurrent expiration block. Set the block to "Present in this proposal" to fill them in.</p>}</fieldset>
+      </div>{locked && <p className="review-help">The last two fields are locked because they belong inside the noncurrent expiration block. If your proposal has that block, choose "Present in this proposal" to fill them in.</p>}</fieldset>
       <p className="review-help">Blank numbers stay unknown. Current-object expiration does not establish noncurrent-version expiration. Other lifecycle rules, activation and filters are not inspected.</p>
       <button type="submit" className="review-submit" disabled={busy}>{busy ? 'Checking sources…' : 'Review retention →'}</button>
     </form>
