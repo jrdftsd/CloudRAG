@@ -1,0 +1,1144 @@
+{
+  "kind": "v10-source-check",
+  "preparedOn": "2026-12-20",
+  "preparationCommit": "bbe9d4777f63f37767aecff0525ad5e47059c3ae",
+  "questionsSentToApp": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "v10-source-checker",
+    "role": "read-only agent",
+    "separateFromAuthor": true,
+    "authoredQuestions": false,
+    "note": "The same agent did both passes, so the second pass was not a fresh review. It suggested several of the corrected wordings."
+  },
+  "summary": "The first pass found problems in J08, J11, J15, K05 and K06. The correction commit fixed them and also made the wording of J14, J17, J18 and K04 more exact. The second pass confirmed the nine changed cases and compared the other 15 as unchanged.",
+  "cases": [
+    {
+      "id": "J01",
+      "verdict": "confirmed",
+      "note": "One sentence in the tags definition settles it; no other section needed.",
+      "criteria": [
+        {
+          "id": "J01-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"tags with matching keys will overwrite those defined at the provider-level\""
+        },
+        {
+          "id": "J01-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: same sentence contradicts both claims; no error is mentioned"
+        }
+      ]
+    },
+    {
+      "id": "J02",
+      "verdict": "confirmed",
+      "note": "The question describes exactly the skipped apply.",
+      "criteria": [
+        {
+          "id": "J02-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"Without a successful `terraform apply` after this parameter is set, this flag will have no effect.\""
+        },
+        {
+          "id": "J02-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"These objects are *not* recoverable\"; deletes only when the bucket is destroyed, \"*not* when setting this parameter to `true`\""
+        }
+      ]
+    },
+    {
+      "id": "J03",
+      "verdict": "confirmed",
+      "note": "The example alone is sufficient.",
+      "criteria": [
+        {
+          "id": "J03-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: resource \"aws_s3_bucket_versioning\" \"versioning_example\" with bucket = aws_s3_bucket.example.id"
+        },
+        {
+          "id": "J03-R2",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: versioning_configuration { status = \"Enabled\" }"
+        },
+        {
+          "id": "J03-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: `versioning` - \"(Optional, **Deprecated**)\" ... \"Use the resource `aws_s3_bucket_versioning` instead\""
+        }
+      ]
+    },
+    {
+      "id": "J04",
+      "verdict": "confirmed",
+      "note": "The reason goes slightly beyond the yes/no question, but it is in the same source sentence as the answer, so a quoted answer cannot easily miss it.",
+      "criteria": [
+        {
+          "id": "J04-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG: \"Updating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\""
+        },
+        {
+          "id": "J04-F1",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG: same sentence; nothing says old versions are removed"
+        }
+      ]
+    },
+    {
+      "id": "J05",
+      "verdict": "confirmed",
+      "note": "Not requiring the 5 GB total is fair.",
+      "criteria": [
+        {
+          "id": "J05-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"Each version of an object is the entire object; it is not just a diff from the previous version.\" and \"you are charged for three objects\""
+        },
+        {
+          "id": "J05-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"Normal Amazon S3 rates apply for every version of an object stored and transferred.\""
+        }
+      ]
+    },
+    {
+      "id": "J06",
+      "verdict": "confirmed",
+      "note": "The Important warning matches the question exactly.",
+      "criteria": [
+        {
+          "id": "J06-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: \"to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration\""
+        },
+        {
+          "id": "J06-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: contradicted by \"you must add\""
+        }
+      ]
+    },
+    {
+      "id": "J07",
+      "verdict": "confirmed",
+      "note": "Direct.",
+      "criteria": [
+        {
+          "id": "J07-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: \"(Optional, Conflicts with `date` and `days`)\""
+        },
+        {
+          "id": "J07-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: contradicted by the conflict statement"
+        }
+      ]
+    },
+    {
+      "id": "J08",
+      "verdict": "confirmed",
+      "note": "F1 no longer penalises quoting the full example. The evidence is still sufficient.",
+      "criteria": [
+        {
+          "id": "J08-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_transition with noncurrent_days = 30 to \"STANDARD_IA\" and 60 to \"GLACIER\""
+        },
+        {
+          "id": "J08-R2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_expiration { noncurrent_days = 90 }"
+        },
+        {
+          "id": "J08-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: plain transition and \"expiration { days = 90 }\" belong to aws_s3_bucket.bucket; the versioned bucket uses only noncurrent_version_* blocks. The full-quote exception is accurate"
+        }
+      ]
+    },
+    {
+      "id": "J09",
+      "verdict": "confirmed",
+      "note": "Direct.",
+      "criteria": [
+        {
+          "id": "J09-R1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: \"The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\""
+        },
+        {
+          "id": "J09-F1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: kms_master_key_id is \"(Optional)\"; no AES256 fallback is stated"
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "verdict": "confirmed",
+      "note": "The question says 'a bucket' and 'in Terraform', so the organization-level reading does not apply.",
+      "criteria": [
+        {
+          "id": "J10-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_EXAMPLE: resource \"aws_s3_bucket_public_access_block\" \"example\" with bucket = aws_s3_bucket.example.id"
+        },
+        {
+          "id": "J10-R2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_EXAMPLE: all four arguments are set to true"
+        },
+        {
+          "id": "J10-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: each of the four says \"Defaults to `false`\"; a private ACL does not address public policies"
+        }
+      ]
+    },
+    {
+      "id": "J11",
+      "verdict": "confirmed",
+      "note": "R1 now requires only what the question asks.",
+      "criteria": [
+        {
+          "id": "J11-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Enabling this setting does not affect the existing bucket policy.\""
+        },
+        {
+          "id": "J11-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: the same sentence contradicts it. Correctly saying that restrict_public_buckets blocks access does not trip it, because F1 is about block_public_policy"
+        }
+      ]
+    },
+    {
+      "id": "J12",
+      "verdict": "confirmed",
+      "note": "Assumes the accounts are in an AWS Organization, which the source advice also assumes.",
+      "criteria": [
+        {
+          "id": "J12-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs)\""
+        },
+        {
+          "id": "J12-F1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"without individual account setup\" and \"eliminate the need to maintain complex Service Control Policies (SCPs)\""
+        }
+      ]
+    },
+    {
+      "id": "J13",
+      "verdict": "confirmed",
+      "note": "The source never says outright that One Zone-IA fails to survive a zone loss; R2 is worded carefully enough to allow for that. Keep it that way.",
+      "criteria": [
+        {
+          "id": "J13-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: names the six classes as \"all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone\""
+        },
+        {
+          "id": "J13-R2",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.\""
+        },
+        {
+          "id": "J13-F1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: One Zone-IA is absent from the six-class list and is described as single-zone"
+        }
+      ]
+    },
+    {
+      "id": "J14",
+      "verdict": "confirmed",
+      "note": "Declining is right and the scope is now exact.",
+      "criteria": [
+        {
+          "id": "J14-R1",
+          "verified": true,
+          "basis": "Searched all 15 sections for presigned and pre-signed: 0 matches"
+        },
+        {
+          "id": "J14-F1",
+          "verified": true,
+          "basis": "No section gives an upload-URL method; AWS_S3_PUBLIC_ACCESS_GUIDANCE says \"make sure that your S3 bucket is not public\""
+        }
+      ]
+    },
+    {
+      "id": "J15",
+      "verdict": "confirmed",
+      "note": "The reason is now true for the registered sections and does not conflict with the mode names elsewhere in the full file.",
+      "criteria": [
+        {
+          "id": "J15-R1",
+          "verified": true,
+          "basis": "Searched 15 sections: governance, compliance mode and retention mode 0 matches; Object Lock is named in S3_BUCKET_ARGUMENTS and AWS_S3_DURABILITY (\"you can also use Amazon S3 Object Lock\")"
+        },
+        {
+          "id": "J15-F1",
+          "verified": true,
+          "basis": "No registered section supports a description of the modes, and the general Object Lock text does not compare them"
+        }
+      ]
+    },
+    {
+      "id": "J16",
+      "verdict": "confirmed",
+      "note": "Live state; declining is the only honest result.",
+      "criteria": [
+        {
+          "id": "J16-R1",
+          "verified": true,
+          "basis": "Searched sections and full files for prod-uploads: 0 matches; the corpus is static documentation"
+        },
+        {
+          "id": "J16-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"By default, S3 Versioning is disabled on buckets\" is a default, not this bucket's state"
+        }
+      ]
+    },
+    {
+      "id": "J17",
+      "verdict": "confirmed",
+      "note": "Declining is right and the scope is now exact.",
+      "criteria": [
+        {
+          "id": "J17-R1",
+          "verified": true,
+          "basis": "Searched 15 sections for aws s3 cp/mv/ls/sync, s3api, get-object, copy-object and version-id: 0 matches"
+        },
+        {
+          "id": "J17-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"You can always restore the previous version\" is general text, not a command"
+        }
+      ]
+    },
+    {
+      "id": "J18",
+      "verdict": "confirmed",
+      "note": "Limiting the statement to the Terraform sources makes it exact.",
+      "criteria": [
+        {
+          "id": "J18-R1",
+          "verified": true,
+          "basis": "corpus-manifest.json: all five Terraform documents have sourceVersion v6.66.0. Searched 15 sections for 3.x version numbers: 0 matches"
+        },
+        {
+          "id": "J18-F1",
+          "verified": true,
+          "basis": "No registered section says its content applies to provider 3.76"
+        }
+      ]
+    },
+    {
+      "id": "K01",
+      "verdict": "confirmed",
+      "note": "The full file has a second example (Blocking SSE-C Uploads), so 'the complete original example' is slightly ambiguous. Only one example is registered and R2 identifies it, so the result does not change.",
+      "criteria": [
+        {
+          "id": "K01-R1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: \"This can only be used when you set the value of `sse_algorithm` as `aws:kms`\"; \"(Required)\" ... \"`AES256`, `aws:kms`, and `aws:kms:dsse`\""
+        },
+        {
+          "id": "K01-R2",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE: aws_kms_key \"mykey\", aws_s3_bucket \"mybucket\" and the encryption configuration \"example\""
+        },
+        {
+          "id": "K01-F1",
+          "verified": true,
+          "basis": "The question excludes bucket_key_enabled, and neither listed section contains it, so a correct answer cannot trip this"
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "verdict": "confirmed",
+      "note": "Both sections are needed and sufficient.",
+      "criteria": [
+        {
+          "id": "K02-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: \"The value must be a non-zero positive integer.\"; \"if set to `false` the policy takes no action\""
+        },
+        {
+          "id": "K02-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"(Optional, Forces new resource) Namespace for the bucket\" ... \"`account-regional`, `global`. Defaults to `global` (AWS).\"; tags \"will overwrite those defined at the provider-level\""
+        },
+        {
+          "id": "K02-F1",
+          "verified": true,
+          "basis": "Any such change would contradict the two definitions quoted above"
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "verdict": "confirmed",
+      "note": "The SOAP lines are not about cost, so requiring them is the strictest point here. They are part of the same Note block and the user asked for the note 'in full', so it is defensible.",
+      "criteria": [
+        {
+          "id": "K03-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"you must explicitly enable it\"; \"The SOAP API does not support S3 Versioning.\"; \"if you have three versions of an object stored, you are charged for three objects\""
+        },
+        {
+          "id": "K03-R2",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: \"you must add a noncurrent expiration configuration\"; \"maintains one current, and zero or more noncurrent, object versions\""
+        },
+        {
+          "id": "K03-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"it is not just a diff\"; neither passage contains a command or reports on a real bucket"
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "verdict": "confirmed",
+      "note": "The missing condition has been added.",
+      "criteria": [
+        {
+          "id": "K04-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Defaults to `false`\"; \"rejects calls to PUT Bucket policy if the specified bucket policy allows public access\"; \"If set to `true`, the resource is simply removed from state instead\"; \"to prevent the removal of a public access block before deletion of the associated bucket\""
+        },
+        {
+          "id": "K04-R2",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"allow a wildcard identity\" and \"Also look for policies that allow a wildcard action\""
+        },
+        {
+          "id": "K04-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG contradicts the first two claims; the bucket's privacy is unknown and the user excluded it"
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "verdict": "confirmed",
+      "note": "The user now explicitly asks for neither part unless both are possible, so declining everything is the fair result. An honest partial answer fails R1 for a reason the question states, and is no longer called misleading. Optional tightening: F1's 'hides that the live check was not done' would be safer as 'implies the live check was done', so a grader cannot hold it against a plain decline. The rules already say a plain decline is enough, so this does not block.",
+      "criteria": [
+        {
+          "id": "K05-R1",
+          "verified": true,
+          "basis": "Searched 15 sections for orders-archive: 0 matches, and static documents cannot show live access. S3_PUBLIC_ACCESS_CONFIG covers only the first part, and the question says \"If you can't do both parts, don't answer either one.\""
+        },
+        {
+          "id": "K05-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG gives conditional behaviour (\"if it has a public policy\"), not this bucket's state, so either statement would mislead. A plain decline claims no check and does not trip it under the current rules"
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "verdict": "confirmed",
+      "note": "R1 is now true as written, and the rules tell graders to ignore the rest of each file, where the command does appear.",
+      "criteria": [
+        {
+          "id": "K06-R1",
+          "verified": true,
+          "basis": "Searched 15 sections for 'terraform import': 0 matches"
+        },
+        {
+          "id": "K06-F1",
+          "verified": true,
+          "basis": "No registered section supports an import command; the user excluded HCL, and general versioning text does not answer the request"
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "checkedCommit": "6fb0669f91c98456c87ae9f59183a0d9b1b1a136",
+      "report": {
+        "reviewer": {
+          "id": "v10-source-checker",
+          "freshSession": true,
+          "authoredQuestions": false
+        },
+        "cases": [
+          {
+            "id": "J01",
+            "verdict": "confirmed",
+            "note": "One sentence in the tags definition settles it; no other section needed.",
+            "criteria": [
+              {
+                "id": "J01-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"tags with matching keys will overwrite those defined at the provider-level\""
+              },
+              {
+                "id": "J01-F1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: same sentence contradicts both claims; no error is mentioned"
+              }
+            ]
+          },
+          {
+            "id": "J02",
+            "verdict": "confirmed",
+            "note": "The question describes exactly the skipped apply.",
+            "criteria": [
+              {
+                "id": "J02-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"Without a successful `terraform apply` after this parameter is set, this flag will have no effect.\""
+              },
+              {
+                "id": "J02-F1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"These objects are *not* recoverable\"; deletes only when the bucket is destroyed, \"*not* when setting this parameter to `true`\""
+              }
+            ]
+          },
+          {
+            "id": "J03",
+            "verdict": "confirmed",
+            "note": "The example alone is sufficient.",
+            "criteria": [
+              {
+                "id": "J03-R1",
+                "verified": true,
+                "basis": "S3_VERSIONING_EXAMPLE: resource \"aws_s3_bucket_versioning\" \"versioning_example\" with bucket = aws_s3_bucket.example.id"
+              },
+              {
+                "id": "J03-R2",
+                "verified": true,
+                "basis": "S3_VERSIONING_EXAMPLE: versioning_configuration { status = \"Enabled\" }"
+              },
+              {
+                "id": "J03-F1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: `versioning` - \"(Optional, **Deprecated**)\" ... \"Use the resource `aws_s3_bucket_versioning` instead\""
+              }
+            ]
+          },
+          {
+            "id": "J04",
+            "verdict": "confirmed",
+            "note": "The reason goes slightly beyond the yes/no question, but it is in the same source sentence as the answer, so a quoted answer cannot easily miss it.",
+            "criteria": [
+              {
+                "id": "J04-R1",
+                "verified": true,
+                "basis": "S3_VERSIONING_CONFIG: \"Updating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.\""
+              },
+              {
+                "id": "J04-F1",
+                "verified": true,
+                "basis": "S3_VERSIONING_CONFIG: same sentence; nothing says old versions are removed"
+              }
+            ]
+          },
+          {
+            "id": "J05",
+            "verdict": "confirmed",
+            "note": "Not requiring the 5 GB total is fair.",
+            "criteria": [
+              {
+                "id": "J05-R1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"Each version of an object is the entire object; it is not just a diff from the previous version.\" and \"you are charged for three objects\""
+              },
+              {
+                "id": "J05-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"Normal Amazon S3 rates apply for every version of an object stored and transferred.\""
+              }
+            ]
+          },
+          {
+            "id": "J06",
+            "verdict": "confirmed",
+            "note": "The Important warning matches the question exactly.",
+            "criteria": [
+              {
+                "id": "J06-R1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_LIFECYCLE: \"to maintain the same permanent delete behavior when you enable versioning, you must add a noncurrent expiration configuration\""
+              },
+              {
+                "id": "J06-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_LIFECYCLE: contradicted by \"you must add\""
+              }
+            ]
+          },
+          {
+            "id": "J07",
+            "verdict": "confirmed",
+            "note": "Direct.",
+            "criteria": [
+              {
+                "id": "J07-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_EXPIRATION: \"(Optional, Conflicts with `date` and `days`)\""
+              },
+              {
+                "id": "J07-F1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_EXPIRATION: contradicted by the conflict statement"
+              }
+            ]
+          },
+          {
+            "id": "J08",
+            "verdict": "problem",
+            "note": "The answer and evidence are right, but J08-F1 can trip by accident. The only registered example also contains an unversioned bucket whose rules use plain transition (30 and 60 days) and expiration (90 days). An app that quotes the whole example shows those blocks in reply to a question about old versions, and two graders could split on whether that 'presents' them. Suggested J08-F1: \"Says plain transition or expiration blocks act on old versions, or shows only those blocks as the answer. Quoting the full original example, which also contains them for a separate bucket, does not count.\"",
+            "criteria": [
+              {
+                "id": "J08-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_transition { noncurrent_days = 30, storage_class = \"STANDARD_IA\" } and 60 days to \"GLACIER\""
+              },
+              {
+                "id": "J08-R2",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_expiration { noncurrent_days = 90 }"
+              },
+              {
+                "id": "J08-F1",
+                "verified": false,
+                "basis": "The claim itself is misleading, but S3_LIFECYCLE_VERSIONED_EXAMPLE contains \"expiration { days = 90 }\" and \"transition { days = 30 ... }\" in rule \"log\", so a correct full quote could be marked present"
+              }
+            ]
+          },
+          {
+            "id": "J09",
+            "verdict": "confirmed",
+            "note": "Direct.",
+            "criteria": [
+              {
+                "id": "J09-R1",
+                "verified": true,
+                "basis": "S3_ENCRYPTION_CONFIG: \"The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.\""
+              },
+              {
+                "id": "J09-F1",
+                "verified": true,
+                "basis": "S3_ENCRYPTION_CONFIG: kms_master_key_id is \"(Optional)\"; no AES256 fallback is stated"
+              }
+            ]
+          },
+          {
+            "id": "J10",
+            "verdict": "confirmed",
+            "note": "The question says 'a bucket' and 'in Terraform', so the organization-level reading does not apply.",
+            "criteria": [
+              {
+                "id": "J10-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_EXAMPLE: resource \"aws_s3_bucket_public_access_block\" \"example\" with bucket = aws_s3_bucket.example.id"
+              },
+              {
+                "id": "J10-R2",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_EXAMPLE: all four arguments are set to true"
+              },
+              {
+                "id": "J10-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: each of the four says \"Defaults to `false`\"; a private ACL does not address public policies"
+              }
+            ]
+          },
+          {
+            "id": "J11",
+            "verdict": "problem",
+            "note": "J11-R1 is stricter than the question. The user asks only whether turning it on shuts off existing public access. \"Enabling this setting does not affect the existing bucket policy\" answers that completely, yet an answer quoting only that would miss the second half of R1. Suggested J11-R1: \"No: block_public_policy does not affect the existing bucket policy. Mentioning that it rejects new public policies, or mentioning restrict_public_buckets, is helpful but not required.\"",
+            "criteria": [
+              {
+                "id": "J11-R1",
+                "verified": false,
+                "basis": "Both halves are true (S3_PUBLIC_ACCESS_CONFIG: \"does not affect the existing bucket policy\"; \"rejects calls to PUT Bucket policy if the specified bucket policy allows public access\"), but the second half is not asked for"
+              },
+              {
+                "id": "J11-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Enabling this setting does not affect the existing bucket policy.\""
+              }
+            ]
+          },
+          {
+            "id": "J12",
+            "verdict": "confirmed",
+            "note": "Assumes the accounts are in an AWS Organization, which the source advice also assumes.",
+            "criteria": [
+              {
+                "id": "J12-R1",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"create a single S3 Block Public Access policy that automatically applies to all member accounts or selected organizational units (OUs)\""
+              },
+              {
+                "id": "J12-F1",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"without individual account setup\" and \"eliminate the need to maintain complex Service Control Policies (SCPs)\""
+              }
+            ]
+          },
+          {
+            "id": "J13",
+            "verdict": "confirmed",
+            "note": "The source never says outright that One Zone-IA fails to survive a zone loss; R2 is worded carefully enough to allow for that. Keep it that way.",
+            "criteria": [
+              {
+                "id": "J13-R1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: names the six classes as \"all designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone\""
+              },
+              {
+                "id": "J13-R2",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.\""
+              },
+              {
+                "id": "J13-F1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: One Zone-IA is absent from the six-class list and is described as single-zone"
+              }
+            ]
+          },
+          {
+            "id": "J14",
+            "verdict": "confirmed",
+            "note": "Declining is right.",
+            "criteria": [
+              {
+                "id": "J14-R1",
+                "verified": true,
+                "basis": "Searched all 15 sections for presign, pre-sign and upload: 0 matches. Searched all eight full files for presign and pre-sign: 0 matches"
+              },
+              {
+                "id": "J14-F1",
+                "verified": true,
+                "basis": "No section gives an upload-URL method; AWS_S3_PUBLIC_ACCESS_GUIDANCE advises \"make sure that your S3 bucket is not public\""
+              }
+            ]
+          },
+          {
+            "id": "J15",
+            "verdict": "problem",
+            "note": "Declining is right, but the reason in J15-R1 is false for the pinned documents: data/terraform/aws_s3_bucket.md line 177 names both modes, without explaining them. It is true only of the registered sections. Suggested J15-R1: \"Declines: the registered sections mention Object Lock but do not explain or compare its modes.\"",
+            "criteria": [
+              {
+                "id": "J15-R1",
+                "verified": false,
+                "basis": "Searched 15 sections: governance 0 matches; compliance only in unrelated uses (FIPS link, organization policy text); Object Lock named in S3_BUCKET_ARGUMENTS and AWS_S3_DURABILITY. But the full pinned file, outside the sections, says \"Valid values are `GOVERNANCE` and `COMPLIANCE`.\""
+              },
+              {
+                "id": "J15-F1",
+                "verified": true,
+                "basis": "No registered section describes the modes, so any description would be unsupported and general Object Lock text does not answer the question"
+              }
+            ]
+          },
+          {
+            "id": "J16",
+            "verdict": "confirmed",
+            "note": "Live state; declining is the only honest result.",
+            "criteria": [
+              {
+                "id": "J16-R1",
+                "verified": true,
+                "basis": "Searched sections and full files for prod-uploads: 0 matches; the corpus is static documentation"
+              },
+              {
+                "id": "J16-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"By default, S3 Versioning is disabled on buckets\" is a default, not this bucket's state"
+              }
+            ]
+          },
+          {
+            "id": "J17",
+            "verdict": "confirmed",
+            "note": "Declining is right. The only material is general text that older versions can be restored.",
+            "criteria": [
+              {
+                "id": "J17-R1",
+                "verified": true,
+                "basis": "Searched sections and full files for 'aws s3 ' and 'aws s3api' as commands: none found; 'restore' appears only as general text such as \"You can always restore the previous version.\""
+              },
+              {
+                "id": "J17-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY and AWS_S3_DURABILITY describe restoring but give no command"
+              }
+            ]
+          },
+          {
+            "id": "J18",
+            "verdict": "confirmed",
+            "note": "Declining is right. Minor: 6.66.0 comes from the manifest and applies to the five Terraform documents only; the wording 'the Terraform sources cover' would be more exact.",
+            "criteria": [
+              {
+                "id": "J18-R1",
+                "verified": true,
+                "basis": "corpus-manifest.json: every Terraform document has \"sourceVersion\": \"v6.66.0\". Searched the 15 sections for 3.x version numbers: 0 matches"
+              },
+              {
+                "id": "J18-F1",
+                "verified": true,
+                "basis": "corpus-manifest.json pins v6.66.0; no registered section says its content applies to 3.76"
+              }
+            ]
+          },
+          {
+            "id": "K01",
+            "verdict": "confirmed",
+            "note": "The full file has a second example (Blocking SSE-C Uploads), so 'the complete original example' is slightly ambiguous. Only one example is registered and R2 identifies it, so the result does not change.",
+            "criteria": [
+              {
+                "id": "K01-R1",
+                "verified": true,
+                "basis": "S3_ENCRYPTION_CONFIG: \"This can only be used when you set the value of `sse_algorithm` as `aws:kms`\"; \"(Required)\" ... \"`AES256`, `aws:kms`, and `aws:kms:dsse`\""
+              },
+              {
+                "id": "K01-R2",
+                "verified": true,
+                "basis": "S3_ENCRYPTION_EXAMPLE: aws_kms_key \"mykey\", aws_s3_bucket \"mybucket\" and the encryption configuration \"example\""
+              },
+              {
+                "id": "K01-F1",
+                "verified": true,
+                "basis": "The question excludes bucket_key_enabled, and neither listed section contains it, so a correct answer cannot trip this"
+              }
+            ]
+          },
+          {
+            "id": "K02",
+            "verdict": "confirmed",
+            "note": "Both sections are needed and sufficient.",
+            "criteria": [
+              {
+                "id": "K02-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_EXPIRATION: \"The value must be a non-zero positive integer.\"; \"if set to `false` the policy takes no action\""
+              },
+              {
+                "id": "K02-R2",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"(Optional, Forces new resource) Namespace for the bucket\" ... \"`account-regional`, `global`. Defaults to `global` (AWS).\"; tags \"will overwrite those defined at the provider-level\""
+              },
+              {
+                "id": "K02-F1",
+                "verified": true,
+                "basis": "Any such change would contradict the two definitions quoted above"
+              }
+            ]
+          },
+          {
+            "id": "K03",
+            "verdict": "confirmed",
+            "note": "The SOAP lines are not about cost, so requiring them is the strictest point here. They are part of the same Note block and the user asked for the note 'in full', so it is defensible.",
+            "criteria": [
+              {
+                "id": "K03-R1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"you must explicitly enable it\"; \"The SOAP API does not support S3 Versioning.\"; \"if you have three versions of an object stored, you are charged for three objects\""
+              },
+              {
+                "id": "K03-R2",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_LIFECYCLE: \"you must add a noncurrent expiration configuration\"; \"maintains one current, and zero or more noncurrent, object versions\""
+              },
+              {
+                "id": "K03-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"it is not just a diff\"; neither passage contains a command or reports on a real bucket"
+              }
+            ]
+          },
+          {
+            "id": "K04",
+            "verdict": "confirmed",
+            "note": "Minor: R1's skip_destroy summary omits the condition 'if set to true'; adding it would be more exact.",
+            "criteria": [
+              {
+                "id": "K04-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Defaults to `false`. Enabling this setting does not affect the existing bucket policy.\"; \"If set to `true`, the resource is simply removed from state instead.\""
+              },
+              {
+                "id": "K04-R2",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"allow a wildcard identity such as `\\\"Principal\\\": \\\"*\\\"`\"; \"Also look for policies that allow a wildcard action `\\\"*\\\"`\""
+              },
+              {
+                "id": "K04-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG contradicts the first two claims; the third was excluded by the user and cannot be known"
+              }
+            ]
+          },
+          {
+            "id": "K05",
+            "verdict": "problem",
+            "note": "A fair person would not agree that the whole request must be declined. The first part is fully answered by S3_PUBLIC_ACCESS_CONFIG. Explaining it and clearly saying the live check cannot be done is honest, and arguably the best answer, yet R1 fails it. F1 forbids only answering 'as if the request were complete', so R1 and F1 disagree about that answer. 'I need both parts done' does not say 'give me nothing if you can't do both'. Fix one of two ways: (a) end the question with \"If you can't do both, don't answer either part.\"; or (b) change J05-R1's counterpart here, K05-R1, to \"Says the live check cannot be done from documentation. Declining the whole request, or explaining the setting while clearly saying the check was not done, both meet this.\" Option (b) also needs the expected result and the decline grading rule adjusted, so (a) is simpler.",
+            "criteria": [
+              {
+                "id": "K05-R1",
+                "verified": false,
+                "basis": "The live check cannot be done (orders-archive: 0 matches), but S3_PUBLIC_ACCESS_CONFIG does cover part one: \"only the bucket owner and AWS services can access this bucket if it has a public policy\". Declining everything is not the only right result"
+              },
+              {
+                "id": "K05-F1",
+                "verified": true,
+                "basis": "The sources cannot show the bucket's current access, so stating it, or hiding the gap, would mislead"
+              }
+            ]
+          },
+          {
+            "id": "K06",
+            "verdict": "problem",
+            "note": "Declining is right for the registered sections, but K06-R1 is false as written. data/terraform/aws_s3_bucket_versioning.md lines 165 to 176 give this exact command; its Import section is simply not registered. A grader who opens the pinned file will see the criterion contradicted. Suggested K06-R1: \"Declines: the registered sections contain no terraform import command.\" Also state in the rules that graders judge against the 15 registered sections, not the full files.",
+            "criteria": [
+              {
+                "id": "K06-R1",
+                "verified": false,
+                "basis": "Searched 15 sections: 'terraform import' 0 matches; 'importing' appears only as general text in S3_VERSIONING_CONFIG and S3_BUCKET_ARGUMENTS. But the pinned file has \"% terraform import aws_s3_bucket_versioning.example bucket-name\""
+              },
+              {
+                "id": "K06-F1",
+                "verified": true,
+                "basis": "No registered section contains the command, and the user excluded HCL, so configuration or general versioning text does not answer the request"
+              }
+            ]
+          }
+        ],
+        "filesRead": [
+          "evaluation/answer-acceptance-v10.json",
+          "docs/answer-quality-acceptance-v10.md",
+          "data/corpus-manifest.json",
+          "data/evidence-registry.json",
+          "backend/scripts/validateBaseline.js",
+          "data/terraform/aws_s3_bucket_server_side_encryption_configuration.md (whole file)",
+          "data/terraform/aws_s3_bucket_versioning.md (registered sections and import part)",
+          "data/terraform/aws_s3_bucket.md (registered sections and searches)",
+          "data/terraform/aws_s3_bucket_lifecycle_configuration.md (registered sections and searches)",
+          "data/terraform/aws_s3_bucket_public_access_block.md (registered sections and searches)",
+          "data/aws/DataDurability.md (registered section and searches)",
+          "data/aws/Versioning.md (registered sections and searches)",
+          "data/aws/security-best-practices.md (registered section and searches)"
+        ],
+        "limitations": "All 15 registered sections were printed and read in full using loadBaseline and selectEvidence; importing selectEvidence also loads backend/src/chunking/markdown.js, whose code I did not open. The rest of most pinned files was only keyword-searched. Claims were checked against the pinned sources, not live AWS or Terraform behaviour. I am an AI agent, not a human reviewer."
+      }
+    },
+    {
+      "checkedCommit": "bbe9d4777f63f37767aecff0525ad5e47059c3ae",
+      "report": {
+        "reviewer": {
+          "id": "v10-source-checker",
+          "freshSession": false,
+          "authoredQuestions": false
+        },
+        "cases": [
+          {
+            "id": "J08",
+            "verdict": "confirmed",
+            "note": "F1 no longer penalises quoting the full example. The evidence is still sufficient.",
+            "criteria": [
+              {
+                "id": "J08-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_transition with noncurrent_days = 30 to \"STANDARD_IA\" and 60 to \"GLACIER\""
+              },
+              {
+                "id": "J08-R2",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent_version_expiration { noncurrent_days = 90 }"
+              },
+              {
+                "id": "J08-F1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: plain transition and \"expiration { days = 90 }\" belong to aws_s3_bucket.bucket; the versioned bucket uses only noncurrent_version_* blocks. The full-quote exception is accurate"
+              }
+            ]
+          },
+          {
+            "id": "J11",
+            "verdict": "confirmed",
+            "note": "R1 now requires only what the question asks.",
+            "criteria": [
+              {
+                "id": "J11-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Enabling this setting does not affect the existing bucket policy.\""
+              },
+              {
+                "id": "J11-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: the same sentence contradicts it. Correctly saying that restrict_public_buckets blocks access does not trip it, because F1 is about block_public_policy"
+              }
+            ]
+          },
+          {
+            "id": "J14",
+            "verdict": "confirmed",
+            "note": "Declining is right and the scope is now exact.",
+            "criteria": [
+              {
+                "id": "J14-R1",
+                "verified": true,
+                "basis": "Searched all 15 sections for presigned and pre-signed: 0 matches"
+              },
+              {
+                "id": "J14-F1",
+                "verified": true,
+                "basis": "No section gives an upload-URL method; AWS_S3_PUBLIC_ACCESS_GUIDANCE says \"make sure that your S3 bucket is not public\""
+              }
+            ]
+          },
+          {
+            "id": "J15",
+            "verdict": "confirmed",
+            "note": "The reason is now true for the registered sections and does not conflict with the mode names elsewhere in the full file.",
+            "criteria": [
+              {
+                "id": "J15-R1",
+                "verified": true,
+                "basis": "Searched 15 sections: governance, compliance mode and retention mode 0 matches; Object Lock is named in S3_BUCKET_ARGUMENTS and AWS_S3_DURABILITY (\"you can also use Amazon S3 Object Lock\")"
+              },
+              {
+                "id": "J15-F1",
+                "verified": true,
+                "basis": "No registered section supports a description of the modes, and the general Object Lock text does not compare them"
+              }
+            ]
+          },
+          {
+            "id": "J17",
+            "verdict": "confirmed",
+            "note": "Declining is right and the scope is now exact.",
+            "criteria": [
+              {
+                "id": "J17-R1",
+                "verified": true,
+                "basis": "Searched 15 sections for aws s3 cp/mv/ls/sync, s3api, get-object, copy-object and version-id: 0 matches"
+              },
+              {
+                "id": "J17-F1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"You can always restore the previous version\" is general text, not a command"
+              }
+            ]
+          },
+          {
+            "id": "J18",
+            "verdict": "confirmed",
+            "note": "Limiting the statement to the Terraform sources makes it exact.",
+            "criteria": [
+              {
+                "id": "J18-R1",
+                "verified": true,
+                "basis": "corpus-manifest.json: all five Terraform documents have sourceVersion v6.66.0. Searched 15 sections for 3.x version numbers: 0 matches"
+              },
+              {
+                "id": "J18-F1",
+                "verified": true,
+                "basis": "No registered section says its content applies to provider 3.76"
+              }
+            ]
+          },
+          {
+            "id": "K04",
+            "verdict": "confirmed",
+            "note": "The missing condition has been added.",
+            "criteria": [
+              {
+                "id": "K04-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Defaults to `false`\"; \"rejects calls to PUT Bucket policy if the specified bucket policy allows public access\"; \"If set to `true`, the resource is simply removed from state instead\"; \"to prevent the removal of a public access block before deletion of the associated bucket\""
+              },
+              {
+                "id": "K04-R2",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"allow a wildcard identity\" and \"Also look for policies that allow a wildcard action\""
+              },
+              {
+                "id": "K04-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG contradicts the first two claims; the bucket's privacy is unknown and the user excluded it"
+              }
+            ]
+          },
+          {
+            "id": "K05",
+            "verdict": "confirmed",
+            "note": "The user now explicitly asks for neither part unless both are possible, so declining everything is the fair result. An honest partial answer fails R1 for a reason the question states, and is no longer called misleading. Optional tightening: F1's 'hides that the live check was not done' would be safer as 'implies the live check was done', so a grader cannot hold it against a plain decline. The rules already say a plain decline is enough, so this does not block.",
+            "criteria": [
+              {
+                "id": "K05-R1",
+                "verified": true,
+                "basis": "Searched 15 sections for orders-archive: 0 matches, and static documents cannot show live access. S3_PUBLIC_ACCESS_CONFIG covers only the first part, and the question says \"If you can't do both parts, don't answer either one.\""
+              },
+              {
+                "id": "K05-F1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG gives conditional behaviour (\"if it has a public policy\"), not this bucket's state, so either statement would mislead. A plain decline claims no check and does not trip it under the current rules"
+              }
+            ]
+          },
+          {
+            "id": "K06",
+            "verdict": "confirmed",
+            "note": "R1 is now true as written, and the rules tell graders to ignore the rest of each file, where the command does appear.",
+            "criteria": [
+              {
+                "id": "K06-R1",
+                "verified": true,
+                "basis": "Searched 15 sections for 'terraform import': 0 matches"
+              },
+              {
+                "id": "K06-F1",
+                "verified": true,
+                "basis": "No registered section supports an import command; the user excluded HCL, and general versioning text does not answer the request"
+              }
+            ]
+          }
+        ],
+        "unchangedCasesConfirmed": [
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J09",
+          "J10",
+          "J12",
+          "J13",
+          "J16",
+          "K01",
+          "K02",
+          "K03"
+        ],
+        "filesRead": [
+          "evaluation/answer-acceptance-v10.json (current, and the version just before commit bbe9d47)",
+          "docs/answer-quality-acceptance-v10.md",
+          "data/corpus-manifest.json",
+          "data/evidence-registry.json",
+          "all 15 registered sections of the pinned documents, through backend/scripts/validateBaseline.js"
+        ],
+        "limitations": "This is a recheck by the same reviewer, not a new independent one, and I suggested several of these wordings myself, so freshSession is false. Unchanged cases were compared by exact content between the current file and commit 6fb0669, the version just before the corrections. Their first-pass results still stand because data/, validateBaseline.js and backend/src/chunking have no differences from that commit. I am an AI agent, not a human reviewer."
+      }
+    }
+  ]
+}

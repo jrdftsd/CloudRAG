@@ -115,13 +115,13 @@ test('v10 locks the app, settings, sources, old evaluations and the database ima
 test('v10 needs a complete source check by someone who did not write the questions', () => {
   const spec = fixture();
   const record = { kind: 'v10-source-check', preparedOn: V10_PREPARED_ON, preparationCommit: 'b'.repeat(40), questionsSentToApp: false,
-    reviewer: { id: 'checker', freshSession: true, authoredQuestions: false }, humanReviewerCount: 0,
+    reviewer: { id: 'checker', separateFromAuthor: true, authoredQuestions: false }, humanReviewerCount: 0,
     cases: spec.cases.map(entry => ({ id: entry.id, verdict: 'confirmed',
       criteria: [...entry.required, ...entry.forbidden].map(item => ({ id: item.id, verified: true, basis: 'quoted source' })) })) };
   validateV10SourceCheck(record, spec);
   for (const change of [value => { value.cases.pop(); }, value => { value.cases[0].verdict = 'problem'; },
     value => { value.cases[0].criteria[0].basis = ''; }, value => { value.cases[0].criteria.pop(); },
-    value => { value.reviewer.authoredQuestions = true; }, value => { value.questionsSentToApp = true; }]) {
+    value => { value.reviewer.authoredQuestions = true; }, value => { value.reviewer.separateFromAuthor = false; }, value => { value.questionsSentToApp = true; }]) {
     const changed = structuredClone(record); change(changed);
     assert.throws(() => validateV10SourceCheck(changed, spec), /source check/);
   }

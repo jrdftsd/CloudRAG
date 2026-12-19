@@ -74,7 +74,7 @@ export async function v10DevelopmentQuestionHistory() {
 export function validateV10SourceCheck(record, spec) {
   if (record?.kind !== 'v10-source-check' || record.preparedOn !== V10_PREPARED_ON || !COMMIT.test(record.preparationCommit ?? '')
       || record.questionsSentToApp !== false || record.humanReviewerCount !== 0 || !nonempty(record.reviewer?.id)
-      || record.reviewer.freshSession !== true || record.reviewer.authoredQuestions !== false
+      || record.reviewer.separateFromAuthor !== true || record.reviewer.authoredQuestions !== false
       || !same(record.cases?.map(entry => entry.id), spec.cases.map(entry => entry.id))
       || !record.cases.every((entry, index) => entry.verdict === 'confirmed'
         && same(entry.criteria?.map(item => item.id), [...spec.cases[index].required, ...spec.cases[index].forbidden].map(item => item.id))
