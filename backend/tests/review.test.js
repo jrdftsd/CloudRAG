@@ -16,6 +16,7 @@ test('versioning review detects the two documented transitions with exact pinned
     const request = { ...input(state), inputLocation: 'infra/storage.tf' };
     const result = await service.review(request);
     assert.equal(result.status, 'restriction_detected'); assert.deepEqual(result.input, request);
+    assert.equal(result.summary, "Don't make this change: the documentation says it will fail.");
     assert.equal(result.method, 'documented_rule'); assert.equal(result.sources[0].documentContentHash, RULE_DOCUMENT_HASH);
     assert.equal(result.sources[0].evidenceId, 'S3_VERSIONING_CONFIG');
     assert.ok(result.sources[0].content.includes(result.sources[0].quote));

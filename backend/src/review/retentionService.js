@@ -26,7 +26,7 @@ function finding(input) {
     explanation: 'Enter the noncurrent age threshold your project requires. Current-object expiration and a noncurrent threshold are different settings; this check does not infer a project requirement from documentation.', issues: [], missingInformation,
   };
   if (input.noncurrentExpirationState === 'absent') return {
-    status: 'requirement_gap', summary: 'The supplied proposal does not establish old-version expiration.',
+    status: 'requirement_gap', summary: 'This proposal has no rule to expire old versions.',
     explanation: `${input.currentExpirationDays === null ? 'Current-object expiration, if present,' : `The supplied current-object expiration of ${input.currentExpirationDays} days`} does not establish a noncurrent-version expiration rule. You marked the noncurrent block absent in this reviewed proposal. The pinned AWS guidance calls for noncurrent expiration to manage deletion of noncurrent versions in a versioning-enabled bucket.${input.versioningState === 'Unknown' ? ' Bucket state still needs confirmation.' : ''} Other rules or files have not been inspected.`,
     issues: [{ code: 'missing_noncurrent_block', message: `This supplied proposal lacks a noncurrent_version_expiration block for your ${input.requiredNoncurrentDays}-day requirement; expiration.days is not a substitute.`, sourceIds: ['L1', 'L2', 'L3'] }], missingInformation,
   };

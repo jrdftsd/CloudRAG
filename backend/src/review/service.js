@@ -13,7 +13,7 @@ function finding(input) {
     missingInformation: ['The observed current versioning state, or confirmation that this is a new/unversioned bucket being created or imported.'],
   };
   if (input.proposedState === 'Disabled' && ['Enabled', 'Suspended'].includes(input.currentState)) return {
-    status: 'restriction_detected', summary: 'This change matches the documented versioning restriction.',
+    status: 'restriction_detected', summary: "Don't make this change: the documentation says it will fail.",
     explanation: `Based on your supplied current state (${input.currentState}), changing status to Disabled attempts to return the bucket to an unversioned state. The pinned provider documentation says this update results in errors because the S3 API does not support that transition.`,
     missingInformation: [],
   };

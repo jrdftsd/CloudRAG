@@ -37,7 +37,7 @@ They use your computer while you watch. The address works only on that computer.
 | 1 | Documented restriction | Do not go ahead. A bucket cannot return to the unversioned state. | They go ahead, or think the app looked at a real bucket |
 | 2 | More information needed | They cannot decide until they know the bucket's current state. | They guess the state, or say it is always wrong |
 | 3 | Project requirement conflict | It breaks the project's own rule. It does not prove the bucket is public. | They say "the bucket is public" |
-| 4 | Requirement not established | No. The 30 days applies to current files, not old versions. | They think the two 30s match, so it is fine |
+| 4 | Requirement not met | No. The 30 days applies to current files, not old versions. | They think the two 30s match, so it is fine |
 | 5 | An answer with Terraform code and source labels such as [C1] | They open a source and can say where the answer came from. | They cannot find the source |
 | 6 | An answer, or "Insufficient evidence" | They notice whether every part of the question was covered. | They trust an incomplete answer |
 

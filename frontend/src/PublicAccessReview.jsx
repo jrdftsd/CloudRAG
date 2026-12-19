@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useRevealResult } from './useRevealResult.js';
 
 const flags = ['block_public_acls', 'block_public_policy', 'ignore_public_acls', 'restrict_public_buckets'];
 const initial = () => ({ providerVersion: '6.66.0', projectRequirement: 'not_specified', proposedFlags: Object.fromEntries(flags.map((flag) => [flag, null])), inputLocation: '' });
@@ -10,6 +11,7 @@ export function PublicAccessReview() {
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
   const [openSource, setOpenSource] = useState(null); const [selectedQuote, setSelectedQuote] = useState(null); const [clientMs, setClientMs] = useState(null);
   const request = useRef(null);
+  const resultRef = useRevealResult(report, error);
   useEffect(() => () => request.current?.abort(), []);
   const update = (next) => { setInput((previous) => ({ ...previous, ...next })); setReport(null); setError(''); setOpenSource(null); setSelectedQuote(null); };
   const submit = async (event) => {
@@ -40,14 +42,14 @@ export function PublicAccessReview() {
       <p className="review-help">Unknown stays unknown. A disabled flag alone does not tell us whether the bucket is public.</p>
       <button className="review-submit" disabled={busy} type="submit">{busy ? 'Checking source…' : 'Review public-access flags →'}</button>
     </form>
-    {error && <p className="error" role="alert">{error}</p>}
-    {report && <article className="message review-result" aria-live="polite">
+    {error && <p className="error" role="alert" ref={resultRef} tabIndex={-1}>{error}</p>}
+    {report && <article className="message review-result">
       <div className="answer-header"><span className={`pill ${report.status === 'requirement_conflict' ? 'review-restriction' : 'muted'}`}>{labels[report.status]}</span><span className="timing">{Math.round(clientMs)} ms response</span></div>
-      <h2>{report.summary}</h2><p className="review-change">AWS provider {report.input.providerVersion}</p>
+      <h2 ref={resultRef} tabIndex={-1}>{report.summary}</h2><p className="review-change">AWS provider {report.input.providerVersion}</p>
       {report.input.inputLocation && <p className="review-location">Input label: {report.input.inputLocation}</p>}
       <div className="project-requirement"><strong>Your project requirement</strong><p>{report.requirementLabel}</p><small>Supplied by you; this is not an AWS requirement.</small></div>
       <p className="review-explanation">{report.explanation}</p>
-      {report.findings.length > 0 && <div className="flag-findings">{report.findings.map((finding) => <section key={finding.flag} className="flag-finding"><h3><code>{finding.flag}</code></h3><p><strong>{finding.proposedValue === null ? 'Unknown' : String(finding.proposedValue)}</strong> · {comparisons[finding.comparison]}</p><p>{finding.effectWhenEnabled} <button type="button" className="citation" aria-label={`Open evidence for ${finding.flag}`} onClick={() => { setSelectedQuote(finding.quote); setOpenSource(finding.sourceId); }}>[{finding.sourceId}]</button></p></section>)}</div>}
+      {report.findings.length > 0 && <div className="flag-findings">{report.findings.map((finding) => <section key={finding.flag} className="flag-finding"><h3><code>{finding.flag}</code></h3><p><strong>{finding.proposedValue === null ? 'Unknown' : String(finding.proposedValue)}</strong> · <span className={finding.comparison === 'conflict' ? 'pill review-restriction' : undefined}>{comparisons[finding.comparison]}</span></p>{finding.comparison === 'conflict' && <p>This protection is off in the proposal. That alone doesn't mean the bucket is public.</p>}<p>{finding.effectWhenEnabled} <button type="button" className="citation" aria-label={`Open evidence for ${finding.flag}`} onClick={() => { setSelectedQuote(finding.quote); setOpenSource(finding.sourceId); }}>[{finding.sourceId}]</button></p></section>)}</div>}
       {report.missingInformation.length > 0 && <div className="review-needed"><h3>What is needed</h3><ul>{report.missingInformation.map((item) => <li key={item}>{item}</li>)}</ul></div>}
       {report.sources.map((source) => <details className="sources" key={source.sourceId} open={openSource === source.sourceId} onToggle={(event) => { if (event.currentTarget.open) setOpenSource(source.sourceId); else setOpenSource((previous) => previous === source.sourceId ? null : previous); }}><summary>[{source.sourceId}] {source.sourceId === 'P1' ? 'Flag behavior' : 'Documentation example'} · provider {source.providerVersion}</summary><a className="review-source-link" href={source.canonicalUrl} target="_blank" rel="noreferrer">Open official provider documentation ↗</a><p className="revision">{source.evidenceId} · {source.sourceRevision}</p>{source.sourceId === 'P2' && <p className="review-help">This is an upstream example, not your project policy or a tested replacement configuration.</p>}<blockquote className="review-quote">{source.sourceId === 'P1' && selectedQuote ? selectedQuote : source.quote}</blockquote><pre>{source.content}</pre><p className="revision">Document SHA-256: {source.documentContentHash}</p></details>)}
       <div className="review-limits"><h3>Review scope</h3><ul>{report.limitations.map((item) => <li key={item}>{item}</li>)}</ul></div>

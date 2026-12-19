@@ -1,0 +1,5 @@
+/* Separate file: history tests require review.css to keep its evaluated bytes. */
+.review-result,.review-form~.error{scroll-margin-top:20px}
+.review-fields .locked-field{color:#657460}
+.review-fields .locked-field input,.review-fields .locked-field select{background:#e6eae2;border-style:dashed;color:#59685a;opacity:1;cursor:not-allowed}
+.locked-field input::placeholder{color:#59685a;opacity:1}
