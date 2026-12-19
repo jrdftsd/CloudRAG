@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useRevealResult } from './useRevealResult.js';
 
 const labels = {
   restriction_detected: 'Documented restriction', needs_information: 'More information needed',
@@ -10,6 +11,7 @@ export function VersioningReview() {
   const [report, setReport] = useState(null); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
   const [showEvidence, setShowEvidence] = useState(false); const [clientMs, setClientMs] = useState(null);
   const request = useRef(null);
+  const resultRef = useRevealResult(report, error);
   useEffect(() => () => request.current?.abort(), []);
   const change = (field, value) => { setInput((previous) => ({ ...previous, [field]: value })); setReport(null); setError(''); };
   const submit = async (event) => {
@@ -38,10 +40,10 @@ export function VersioningReview() {
       <p className="review-help">Enter the provider version selected for your project. Current state is supplied by you; AWS is not inspected.</p>
       <button className="review-submit" disabled={busy} type="submit">{busy ? 'Checking source…' : 'Review change →'}</button>
     </form>
-    {error && <p className="error" role="alert">{error}</p>}
-    {report && <article className="message review-result" aria-live="polite">
+    {error && <p className="error" role="alert" ref={resultRef} tabIndex={-1}>{error}</p>}
+    {report && <article className="message review-result">
       <div className="answer-header"><span className={`pill ${report.status === 'restriction_detected' ? 'review-restriction' : 'muted'}`}>{labels[report.status]}</span><span className="timing">{Math.round(clientMs)} ms response</span></div>
-      <h2>{report.summary}</h2>
+      <h2 ref={resultRef} tabIndex={-1}>{report.summary}</h2>
       <p className="review-change">{report.input.currentState} → {report.input.proposedState} · AWS provider {report.input.providerVersion}</p>
       {report.input.inputLocation && <p className="review-location">Input label: {report.input.inputLocation}</p>}
       <p className="review-explanation">{report.explanation} {report.sources.length > 0 && <button type="button" className="citation" aria-label="Open versioning evidence V1" onClick={() => setShowEvidence(true)}>[V1]</button>}</p>

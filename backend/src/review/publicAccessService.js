@@ -24,7 +24,7 @@ function finding(input) {
   };
   const conflicts = FLAGS.filter((flag) => input.proposedFlags[flag] === false);
   if (conflicts.length) return {
-    status: 'requirement_conflict', summary: 'The proposed flags conflict with your project requirement.',
+    status: 'requirement_conflict', summary: "This proposal doesn't meet your project requirement.",
     explanation: `${conflicts.join(', ')} ${conflicts.length === 1 ? 'is' : 'are'} false, while your supplied project requirement calls for all four flags to be true. This is a project-requirement conflict, not an AWS rule that all four must always be enabled.${unknown.length ? ' Other values are unknown; their comparison remains incomplete.' : ''} A false flag alone does not establish that the bucket is public.`,
     missingInformation,
   };

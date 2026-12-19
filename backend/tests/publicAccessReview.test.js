@@ -16,6 +16,7 @@ test('public-access review identifies a project conflict and distinguishes ignor
   const request = input(); request.proposedFlags.ignore_public_acls = false; request.inputLocation = 'infra/storage.tf';
   const report = await service.review(request);
   assert.equal(report.status, 'requirement_conflict'); assert.deepEqual(report.input, request);
+  assert.equal(report.summary, "This proposal doesn't meet your project requirement.");
   assert.equal(report.requirementOrigin, 'user_supplied'); assert.match(report.explanation, /not an AWS rule/);
   assert.match(report.explanation, /does not establish that the bucket is public/);
   const finding = report.findings.find((entry) => entry.flag === 'ignore_public_acls');

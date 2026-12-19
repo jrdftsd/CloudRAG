@@ -17,6 +17,7 @@ test('R4 current-only expiration does not establish a noncurrent rule or infer u
   const request = input({ noncurrentExpirationState: 'absent', noncurrentDays: null, inputLocation: 'infra/storage.tf' });
   const report = await service.review(request);
   assert.equal(report.status, 'requirement_gap'); assert.deepEqual(report.input, request);
+  assert.equal(report.summary, 'This proposal has no rule to expire old versions.');
   assert.equal(report.issues[0].code, 'missing_noncurrent_block'); assert.deepEqual(report.issues[0].sourceIds, ['L1', 'L2', 'L3']);
   assert.match(report.explanation, /30 days.*does not establish a noncurrent-version/);
   assert.match(report.explanation, /Other rules or files have not been inspected/);

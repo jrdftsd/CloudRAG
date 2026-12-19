@@ -7,6 +7,7 @@ import { PublicAccessReview } from './PublicAccessReview.jsx';
 import { RetentionReview } from './RetentionReview.jsx';
 import './style.css';
 import './review.css';
+import './reviewClarity.css';
 
 const examples = ['How do I enable S3 versioning in Terraform?', 'What is the difference between blocking and ignoring public ACLs on an S3 bucket?', 'How do I configure an RDS Multi-AZ database using Terraform?'];
 const reviewTools = {
