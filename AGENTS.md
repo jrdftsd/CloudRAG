@@ -399,3 +399,23 @@ Use the `start-task` skill (`.claude/skills/start-task/SKILL.md`) before writing
 for a new task. It picks the branch, lane and skills from
 [the development skill flow](docs/development-skill-flow.md) and waits for a yes.
 If you can't run the skill, follow that guide by hand. Ask before pushing or opening a PR.
+
+
+## v10 evaluation: pass mark not met — 2026-12-20
+
+Read [the report](docs/answer-acceptance-v10-agent-review-2026-12-20.md) and
+[the rules](docs/answer-quality-acceptance-v10.md) before follow-up. Candidate
+d9056eba0b60c3ec26a2ff53726cc77f4bc0871e, 491 locked files, one run of 24 questions.
+Two agent graders agree: 13/18 everyday (16 needed), 5/6 hard, no bad statements.
+J04/J05/J07/J08/J09 are declined by `scopeReason` in `grounding.js` before any search;
+K02 is declined because two requested definitions weren't retrieved. J15/J17 decline
+through that same check, so fixing it needs separate tests for real gaps.
+Keep the v10 set, rules, lock, run, grades and failures unchanged; never retry or
+refresh. If v10 informs a fix, treat its questions as development regressions and lock a
+different set before measuring the changed app. The `acceptance:*` commands select v10;
+the plain CLI keeps v1. The v10 lock also covers existing docs, so
+`npm run acceptance:verify` correctly fails once a later task edits a locked file.
+`docs/development-skill-flow.md` still names v9 as the last set because it is locked;
+v10 replaces that. The shared V6/V7 replay helper hardcodes context rule 1.1.0; use the
+check in `acceptanceV10Audit.js` for newer rules. Human reviewers and participants
+remain zero, and general S3 Q&A stays experimental.

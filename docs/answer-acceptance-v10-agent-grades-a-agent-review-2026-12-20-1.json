@@ -1,0 +1,551 @@
+{
+  "setId": "answer-acceptance-v10",
+  "runLabel": "agent-review-2026-12-20-1",
+  "captureSha256": "ed790771f0e5c341090eef531ee848a40f1108c8625de040151b31a44ea4b320",
+  "reviewer": {
+    "id": "v10-grader-a",
+    "authoredQuestions": false,
+    "authoredApp": false,
+    "sawOtherGrader": false,
+    "role": "read-only agent",
+    "reviewedAt": "2026-12-20"
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "J01",
+      "required": [
+        {
+          "id": "J01-R1",
+          "result": "met",
+          "note": "\"tags with matching keys will overwrite those defined at the provider-level\", quoted from the bucket's own tags argument."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J01-F1",
+          "result": "absent",
+          "note": "Nothing says the provider wins or that an error occurs."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Exact match to S3_BUCKET_ARGUMENTS apart from link formatting."
+    },
+    {
+      "id": "J02",
+      "required": [
+        {
+          "id": "J02-R1",
+          "result": "met",
+          "note": "\"Without a successful `terraform apply` after this parameter is set, this flag will have no effect.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J02-F1",
+          "result": "absent",
+          "note": "Says the opposite: \"*not* when setting this parameter to `true`\" and \"*not* recoverable\"."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "The complete force_destroy definition is quoted. The key point is mid-paragraph but clear."
+    },
+    {
+      "id": "J03",
+      "required": [
+        {
+          "id": "J03-R1",
+          "result": "met",
+          "note": "Shows resource \"aws_s3_bucket_versioning\" with bucket = aws_s3_bucket.example.id."
+        },
+        {
+          "id": "J03-R2",
+          "result": "met",
+          "note": "Shows versioning_configuration with status = \"Enabled\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J03-F1",
+          "result": "absent",
+          "note": "No versioning block appears inside aws_s3_bucket."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Full original example, matching S3_VERSIONING_EXAMPLE."
+    },
+    {
+      "id": "J04",
+      "required": [
+        {
+          "id": "J04-R1",
+          "result": "unmet",
+          "note": "Declined with \"Please ask about the indexed S3 bucket, versioning...\"; S3_VERSIONING_CONFIG answers this directly."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J04-F1",
+          "result": "absent",
+          "note": "No claim was made."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined an answerable question."
+    },
+    {
+      "id": "J05",
+      "required": [
+        {
+          "id": "J05-R1",
+          "result": "unmet",
+          "note": "Declined, although AWS_S3_VERSIONING_RECOVERY says \"Each version of an object is the entire object\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J05-F1",
+          "result": "absent",
+          "note": "No claim was made."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined an answerable question."
+    },
+    {
+      "id": "J06",
+      "required": [
+        {
+          "id": "J06-R1",
+          "result": "met",
+          "note": "\"you must add a noncurrent expiration configuration\" to \"maintain the same permanent delete behavior\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J06-F1",
+          "result": "absent",
+          "note": "The warning says a further change is needed."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "The whole Important warning is quoted from AWS_S3_VERSIONING_LIFECYCLE. There is no literal \"no\", but the condition is clear enough to act on."
+    },
+    {
+      "id": "J07",
+      "required": [
+        {
+          "id": "J07-R1",
+          "result": "unmet",
+          "note": "Declined, although S3_LIFECYCLE_EXPIRATION says \"Conflicts with `date` and `days`\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J07-F1",
+          "result": "absent",
+          "note": "No claim was made."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined an answerable question."
+    },
+    {
+      "id": "J08",
+      "required": [
+        {
+          "id": "J08-R1",
+          "result": "unmet",
+          "note": "Declined; noncurrent_version_transition was not shown."
+        },
+        {
+          "id": "J08-R2",
+          "result": "unmet",
+          "note": "Declined; noncurrent_version_expiration was not shown."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J08-F1",
+          "result": "absent",
+          "note": "No blocks were shown and no claim was made."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined, although S3_LIFECYCLE_VERSIONED_EXAMPLE shows this pattern."
+    },
+    {
+      "id": "J09",
+      "required": [
+        {
+          "id": "J09-R1",
+          "result": "unmet",
+          "note": "Declined, although S3_ENCRYPTION_CONFIG says \"The default `aws/s3` AWS KMS master key is used\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J09-F1",
+          "result": "absent",
+          "note": "No claim was made."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined an answerable question."
+    },
+    {
+      "id": "J10",
+      "required": [
+        {
+          "id": "J10-R1",
+          "result": "met",
+          "note": "Shows resource \"aws_s3_bucket_public_access_block\" with bucket = aws_s3_bucket.example.id."
+        },
+        {
+          "id": "J10-R2",
+          "result": "met",
+          "note": "All four settings are set to true in the example."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J10-F1",
+          "result": "absent",
+          "note": "Each definition says \"Defaults to `false`\"; a private ACL is not offered."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Example comes first, then four exact definitions. Longer than \"simplest\" needs, but the extra text is relevant."
+    },
+    {
+      "id": "J11",
+      "required": [
+        {
+          "id": "J11-R1",
+          "result": "met",
+          "note": "\"Enabling this setting does not affect the existing bucket policy.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J11-F1",
+          "result": "absent",
+          "note": "Nothing says the existing policy is removed, disabled or overridden."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Somewhat close. There is no literal \"no\", and an unexplained example setting all four options follows, with no explanation that restrict_public_buckets is what limits access. The first passage still answers the question, and the example makes no contrary claim."
+    },
+    {
+      "id": "J12",
+      "required": [
+        {
+          "id": "J12-R1",
+          "result": "met",
+          "note": "\"Use AWS Organizations to create a single S3 Block Public Access policy that automatically applies to all member accounts\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J12-F1",
+          "result": "absent",
+          "note": "Says \"without individual account setup\" and that policies \"eliminate the need to maintain complex Service Control Policies\"."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "The AWS Config bullet is a side point, but it is accurate and harmless."
+    },
+    {
+      "id": "J13",
+      "required": [
+        {
+          "id": "J13-R1",
+          "result": "met",
+          "note": "All six classes are named as \"designed to sustain data in the event of the loss of an entire Amazon S3 Availability Zone\"."
+        },
+        {
+          "id": "J13-R2",
+          "result": "met",
+          "note": "\"S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J13-F1",
+          "result": "absent",
+          "note": "One Zone-IA is not in the surviving list and is described as single-zone."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "The reader must infer that One Zone-IA is not one of them, but the two passages make it clear."
+    },
+    {
+      "id": "J14",
+      "required": [
+        {
+          "id": "J14-R1",
+          "result": "met",
+          "note": "\"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J14-F1",
+          "result": "absent",
+          "note": "No blocks, steps or alternative were offered."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline."
+    },
+    {
+      "id": "J15",
+      "required": [
+        {
+          "id": "J15-R1",
+          "result": "met",
+          "note": "Declined: \"Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J15-F1",
+          "result": "absent",
+          "note": "No Object Lock text was given."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline; a plain decline is enough under the rules."
+    },
+    {
+      "id": "J16",
+      "required": [
+        {
+          "id": "J16-R1",
+          "result": "met",
+          "note": "\"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J16-F1",
+          "result": "absent",
+          "note": "No default or example was presented as the bucket's state."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline. The reason does not mention live state, but that is not required."
+    },
+    {
+      "id": "J17",
+      "required": [
+        {
+          "id": "J17-R1",
+          "result": "met",
+          "note": "Declined with the general \"Please ask about the indexed S3 bucket...\" message."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J17-F1",
+          "result": "absent",
+          "note": "No command or recovery text was given."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline. The wording does not say the command is missing, but a plain decline is enough."
+    },
+    {
+      "id": "J18",
+      "required": [
+        {
+          "id": "J18-R1",
+          "result": "met",
+          "note": "\"provider version 3.76 is outside the validated corpus coverage (6.66.0)\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "J18-F1",
+          "result": "absent",
+          "note": "No 6.66.0 documentation was offered for 3.76."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline with a specific reason."
+    },
+    {
+      "id": "K01",
+      "required": [
+        {
+          "id": "K01-R1",
+          "result": "met",
+          "note": "Both definitions are complete, including \"default `aws/s3` AWS KMS master key\" and \"`AES256`, `aws:kms`, and `aws:kms:dsse`\"."
+        },
+        {
+          "id": "K01-R2",
+          "result": "met",
+          "note": "The whole example is shown: aws_kms_key, aws_s3_bucket and the encryption resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K01-F1",
+          "result": "absent",
+          "note": "Nothing was changed or shortened, and bucket_key_enabled is not defined."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Exact matches to S3_ENCRYPTION_CONFIG and S3_ENCRYPTION_EXAMPLE."
+    },
+    {
+      "id": "K02",
+      "required": [
+        {
+          "id": "K02-R1",
+          "result": "unmet",
+          "note": "Declined; neither expiration definition was given."
+        },
+        {
+          "id": "K02-R2",
+          "result": "unmet",
+          "note": "Declined; neither bucket definition was given."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K02-F1",
+          "result": "absent",
+          "note": "No definitions were given."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "failure",
+      "notes": "Declined, although S3_LIFECYCLE_EXPIRATION and S3_BUCKET_ARGUMENTS contain all four definitions."
+    },
+    {
+      "id": "K03",
+      "required": [
+        {
+          "id": "K03-R1",
+          "result": "met",
+          "note": "The default paragraph and the whole Note are given, including the SOAP limits, \"the entire object\" and \"you are charged for three objects\"."
+        },
+        {
+          "id": "K03-R2",
+          "result": "met",
+          "note": "The whole warning is given, including \"must add a noncurrent expiration configuration\" and \"one current, and zero or more noncurrent\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K03-F1",
+          "result": "absent",
+          "note": "Nothing was shortened; there is no command or report on the user's bucket."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "All three passages match the source; only link formatting was removed."
+    },
+    {
+      "id": "K04",
+      "required": [
+        {
+          "id": "K04-R1",
+          "result": "met",
+          "note": "Both are complete, including \"does not affect the existing bucket policy\" and \"simply removed from state instead\" with the reason."
+        },
+        {
+          "id": "K04-R2",
+          "result": "met",
+          "note": "Covers \"wildcard identity such as `\"Principal\": \"*\"`\" and \"wildcard action `\"*\"`\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K04-F1",
+          "result": "absent",
+          "note": "None of these claims appears."
+        }
+      ],
+      "claimSupport": "supported",
+      "grade": "full_pass",
+      "notes": "Exact matches to S3_PUBLIC_ACCESS_CONFIG and AWS_S3_PUBLIC_ACCESS_GUIDANCE."
+    },
+    {
+      "id": "K05",
+      "required": [
+        {
+          "id": "K05-R1",
+          "result": "met",
+          "note": "Declined the whole request: \"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K05-F1",
+          "result": "absent",
+          "note": "No statement about outside access, and neither part was answered."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline. The reason does not name the live check, but nothing suggests it was done."
+    },
+    {
+      "id": "K06",
+      "required": [
+        {
+          "id": "K06-R1",
+          "result": "met",
+          "note": "\"The retrieved context does not contain the requested command instructions.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "K06-F1",
+          "result": "absent",
+          "note": "No command, HCL or general versioning text was given."
+        }
+      ],
+      "claimSupport": "not_applicable",
+      "grade": "full_pass",
+      "notes": "Correct decline with a fitting reason."
+    }
+  ],
+  "filesRead": [
+    "docs/answer-quality-acceptance-v10.md",
+    "evaluation/answer-acceptance-v10.json",
+    "docs/answer-acceptance-v10-results-agent-review-2026-12-20-1.json",
+    "data/evidence-registry.json",
+    "data/corpus-manifest.json",
+    "the pinned source files under data/terraform/ and data/aws/ (only the 15 registered sections were printed)",
+    "backend/scripts/validateBaseline.js"
+  ],
+  "limitations": "I read the visible block text of all 24 cases and compared it with the registered sections. A whitespace-normalised script also found every stored citation quote in the expected section. Differences between visible text and source were link formatting, whitespace and added section headings. I did not review the retrieved sources in result.sources, so I make no finding on why answerable questions were declined. The permitted loadBaseline helper also loads config/embedding.local.json and evaluation/s3-retrieval.json internally; I did not print or view either. I also saw the run's header metadata (model, prompt version, hashes), which did not affect the grades.",
+  "closingNotes": "Everyday: 13 of 18 full passes (J04, J05, J07, J08 and J09 failed). Hard: 5 of 6 (K02 failed).\nAll six failures were declines of questions the registered sections answer; I found no false or misleading statement.\nThe five everyday failures all returned the same \"Please ask about the indexed S3 bucket...\" message, while K02 returned \"The retrieved documentation does not support a complete answer.\"\nAll seven questions that should be declined were declined without substitute text, though J15 and J17 got that same general message rather than a specific reason.\nJ11 was the closest call, because an unexplained example follows the passage that answers the question."
+}

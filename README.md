@@ -518,3 +518,15 @@ Milestone 3 (Docker and CI) ran from 2026-12-16 to 2026-12-20. [The app and Qdra
 run in Docker, and [CI](docs/ci.md) checks every pull request and every push to `main`.
 This changes how the project runs and is tested, not its answer quality: the Milestone 2
 limits above still apply. Deployment remains later work.
+
+
+## v10 evaluation: pass mark not met — 2026-12-20
+
+The app got 13 of 18 everyday questions and 5 of 6 hard ones right. It needed 16 everyday
+passes. It made no false or misleading statements. Read
+[the report](docs/answer-acceptance-v10-agent-review-2026-12-20.md) and
+[the rules](docs/answer-quality-acceptance-v10.md). All six failures were refusals of
+questions the sources answer. Five were stopped before any search because they didn't
+say "S3", "bucket", "noncurrent" or "object version". Two agents graded the answers;
+no person has. General S3 Q&A stays experimental, and v9 stays 11 passes, one partial
+and six failures. The `acceptance:*` commands now select v10.
