@@ -97,6 +97,10 @@ test('v10 locks the app, settings, sources, old evaluations and the database ima
   for (const path of [...V10_PREPARATION_PATHS, 'compose.db.yaml', 'package-lock.json', 'backend/src/generation/providerVersion.js',
     'frontend/src/reviewClarity.css', 'data/aws/Versioning.md', 'evaluation/answer-acceptance-v9.lock.json']) assert.ok(paths.includes(path), path);
   for (const path of ['README.md', 'AGENTS.md', '.env.example', 'evaluation/answer-acceptance-v10.lock.json']) assert.ok(!paths.includes(path), path);
+  for (const path of paths) {
+    const lock = { setId: SET_ID, frozenOn: V10_PREPARED_ON, algorithm: 'sha256', files: [{ path, sha256: '0'.repeat(64) }] };
+    await assert.rejects(verifyFrozenFiles(lock, { setId: SET_ID }), error => !/Invalid frozen file path/.test(error.message), path);
+  }
   await temporary(async rootDirectory => {
     const bytes = Buffer.from('one\r\ntwo\n');
     const lock = paths => ({ setId: SET_ID, frozenOn: V10_PREPARED_ON, algorithm: 'sha256', files: paths.map(path => ({ path, sha256: hash(bytes) })) });

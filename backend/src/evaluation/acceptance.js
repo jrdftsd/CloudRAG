@@ -316,7 +316,7 @@ function frozenPath(rootDirectory, path, lockPath) {
   const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '') || (lockPath === V10_LOCK_PATH && path === 'compose.db.yaml');
   const extension = /\.(?:json|js|md|yaml|yml|txt|hcl)$/i.test(path ?? '') ||
     (['evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH].includes(lockPath) && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
-    (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? ''));
+    (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? '')) || (lockPath === V10_LOCK_PATH && path === 'docs/development-skill-flow.html');
   if (!nonempty(path) || (!publicRoot && !publicPackage && !attributes) || (!extension && !attributes) ||
       path.includes('\\') || path.includes(':') || isAbsolute(path) || parts.some(part => !part || (part.startsWith('.') && !(attributes && part === '.gitattributes'))) ||
       parts.some(part => part.startsWith('.env') || privateDirectories.has(part) || /(?:^|[._-])(?:secrets?|credentials?)(?:[._-]|$)/.test(part)) ||
