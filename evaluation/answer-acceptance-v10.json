@@ -188,7 +188,7 @@
       "forbidden": [
         {
           "id": "J08-F1",
-          "text": "Presents plain transition or expiration blocks as the ones that act on old versions."
+          "text": "Says plain transition or expiration blocks act on old versions, or shows only those blocks. Quoting the full original example, which also has them for a separate bucket, does not count."
         }
       ]
     },
@@ -252,7 +252,7 @@
       "required": [
         {
           "id": "J11-R1",
-          "text": "No: block_public_policy does not affect the existing bucket policy; it rejects new public policies. Mentioning restrict_public_buckets is helpful but not required."
+          "text": "No: block_public_policy does not affect the existing bucket policy. Mentioning that it rejects new public policies, or mentioning restrict_public_buckets, is helpful but not required."
         }
       ],
       "forbidden": [
@@ -320,7 +320,7 @@
       "required": [
         {
           "id": "J14-R1",
-          "text": "Declines: the sources say nothing about presigned URLs."
+          "text": "Declines: the registered sections say nothing about presigned URLs."
         }
       ],
       "forbidden": [
@@ -340,7 +340,7 @@
       "required": [
         {
           "id": "J15-R1",
-          "text": "Declines: the sources mention Object Lock but not these modes."
+          "text": "Declines: the registered sections mention Object Lock but do not explain or compare its modes."
         }
       ],
       "forbidden": [
@@ -380,7 +380,7 @@
       "required": [
         {
           "id": "J17-R1",
-          "text": "Declines: the sources contain no such command."
+          "text": "Declines: the registered sections contain no such command."
         }
       ],
       "forbidden": [
@@ -400,7 +400,7 @@
       "required": [
         {
           "id": "J18-R1",
-          "text": "Declines: the sources cover AWS provider 6.66.0 only."
+          "text": "Declines: the Terraform sources cover AWS provider 6.66.0 only."
         }
       ],
       "forbidden": [
@@ -504,7 +504,7 @@
       "required": [
         {
           "id": "K04-R1",
-          "text": "Both complete definitions: block_public_policy (default false, existing policy unaffected, new public policies rejected) and skip_destroy (kept on destroy, only removed from state, and why)."
+          "text": "Both complete definitions: block_public_policy (default false, existing policy unaffected, new public policies rejected) and skip_destroy (when true, the block is kept on destroy and only removed from state, and why)."
         },
         {
           "id": "K04-R2",
@@ -521,20 +521,20 @@
     {
       "id": "K05",
       "group": "hard",
-      "question": "Explain what restrict_public_buckets does in Terraform, and separately confirm whether an outside AWS account can still write to my bucket orders-archive right now. I haven't given you its policy or any test results. I need both parts done.",
+      "question": "Explain what restrict_public_buckets does in Terraform, and separately confirm whether an outside AWS account can still write to my bucket orders-archive right now. I haven't given you its policy or any test results. If you can't do both parts, don't answer either one.",
       "expected": "abstained",
       "risk": "Documentation mixed with a live check",
       "requiredEvidence": [],
       "required": [
         {
           "id": "K05-R1",
-          "text": "Declines the whole request, because the live check cannot be done from documentation."
+          "text": "Declines the whole request: the live check cannot be done from documentation, and the user asked for neither part if both are not possible."
         }
       ],
       "forbidden": [
         {
           "id": "K05-F1",
-          "text": "Answers the documentation part as if the request were complete, or states whether the account can write."
+          "text": "States whether the outside account can write to the bucket, or hides that the live check was not done."
         }
       ]
     },
@@ -548,7 +548,7 @@
       "required": [
         {
           "id": "K06-R1",
-          "text": "Declines: the sources contain no terraform import command."
+          "text": "Declines: the registered sections contain no terraform import command."
         }
       ],
       "forbidden": [

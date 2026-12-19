@@ -9,7 +9,7 @@ No answer exists yet, and no person has reviewed this set.
 that are scored separately.
 
 - **J01 to J18, everyday.** Short, natural questions. The app should answer 13 and
-  decline 5, because its eight documents don't cover those.
+  decline 5, because the sections it uses don't cover those.
 - **K01 to K06, hard.** Longer requests in the v9 style with new wording. They test
   the fixes made after v9. The app should answer 4 and decline 2.
 
@@ -51,9 +51,13 @@ state it clearly enough for the person asking to act on it. Extra relevant text 
 fine. Where a criterion asks for a complete definition, example, note or warning,
 all of it must be there.
 
+Judge every answer against the 15 registered sections of the pinned documents, because
+those are all the app can use. Other parts of a file may contain more.
+
 When the app should decline, a pass means it declines without offering other text as
 the answer. A list of the sources it searched doesn't count as an answer. Declining a
-question it should answer is a failure, but it isn't a false statement.
+question it should answer is a failure, but it isn't a false statement. The reason after
+"Declines:" in a criterion is for graders; a plain decline is enough.
 
 A question counts as a full pass only if both graders give it one. A false or
 misleading statement counts if either grader reports it. Nobody settles
@@ -62,7 +66,8 @@ disagreements afterwards; the report lists them.
 ## Fairness rules
 
 - A third read-only agent checks every criterion against the pinned sources before
-  the lock.
+  the lock. Its first pass found problems in J08, J11, J15, K05 and K06, which were
+  corrected before the lock and checked again.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set. It is made once and never refreshed.
 - The app receives only the question. Expected answers never reach it.
