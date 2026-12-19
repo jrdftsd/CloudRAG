@@ -19,5 +19,6 @@ GitHub Actions checks every pull request and every push to `main`. The workflow 
 
 - Actions are pinned by commit, and the workflow has read-only access to the repository.
 - Node matches the version in the `Dockerfile`. Change both together.
+- The test job downloads the full Git history and creates a local branch. Some evaluation tests read older commits and clone from a branch.
 
 Run the same checks locally with `npm ci`, `npm run validate`, `npm test` and `npm run build`.
