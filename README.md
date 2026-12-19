@@ -1,9 +1,9 @@
 # CloudRAG
 
-An AWS and Terraform retrieval assistant under development. The current scope
-is **Milestone 2: Local RAG Application**, building on the reviewed retrieval baseline.
-The owner accepted Milestone 2 as a bounded prototype on 2026-12-16; general S3
+An AWS and Terraform retrieval assistant under development. **Milestone 2: Local RAG
+Application** was accepted by the owner as a bounded prototype on 2026-12-16; general S3
 Q&A remains experimental. See the [acceptance record](docs/milestone-2-acceptance-2026-12-16.md).
+**Milestone 3: Docker and CI** was completed on 2026-12-20. Deployment has not started.
 
 The first bounded change-review prototype is implemented: enter the provider
 version, observed current versioning state, and proposed state to check the
