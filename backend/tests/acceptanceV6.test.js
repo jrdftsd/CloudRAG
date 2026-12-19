@@ -183,7 +183,7 @@ test('v6 blank ledger matches fixed preparation and the CLI offers no retry, sub
   assert.equal(blank.humanReviewerCount, 0); assert.equal(blank.realParticipantCount, 0);
   assert.equal(blank.reviewer.independenceAttestation, null);
   assert.deepEqual(parseAcceptanceArguments(['--v6', 'capture', 'fresh-candidate']), { command: 'capture', label: 'fresh-candidate', setId: SET_ID });
-  for (const args of [['--v10', 'verify'], ['--v6', '--v5', 'verify'], ['--v6', 'capture', 'fresh', '--retry'],
+  for (const args of [['--v11', 'verify'], ['--v6', '--v5', 'verify'], ['--v6', 'capture', 'fresh', '--retry'],
     ['--v6', 'capture', 'fresh', '--case', 'F01'], ['--v6', 'verify', 'config/generation.openai.json'],
     ['--v6', '--provider', 'openai', 'capture', 'fresh'], ['--v6', 'capture', '../escape'], ['verify', '--v6']]) {
     assert.throws(() => parseAcceptanceArguments(args), /Use \[--v2\|--v3\|--v4\|--v5\|--v6\]/);

@@ -1,0 +1,48 @@
+{
+  "kind": "v10-offline-checks",
+  "preparedOn": "2026-12-20",
+  "checkedCommit": "98a89727e9c8ea44f9aff764b23b6c58301d97f3",
+  "checks": [
+    {
+      "command": "npm run validate",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run validate",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "fresh clone",
+      "passed": true
+    }
+  ],
+  "tests": {
+    "total": 318,
+    "passed": 318
+  },
+  "freshCloneBytesMatch": true,
+  "comparedFiles": 502,
+  "notes": [
+    "The project-folder build wrote to a temporary folder, so it did not replace the files the owner's open app was serving.",
+    "The lock, run, check and grading steps were rehearsed in the fresh clone without an API key or database. The run stopped at the readiness check, so no question was sent."
+  ],
+  "questionsSentToApp": false
+}
