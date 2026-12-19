@@ -96,6 +96,7 @@ frontend/          React app, POST SSE parser, and Vite configuration
 - [Public-access requirement review and measured checks](docs/public-access-review.md)
 - [Noncurrent retention review and measured checks](docs/retention-review.md)
 - [Versioning user-test guide and blank feedback sheet](docs/versioning-user-test.md)
+- [User testing: host guide](docs/user-test-host-guide.md) and [tester sheet](docs/user-test-tester-sheet.md)
 - [Source, evidence, and chunk contracts](docs/ingestion-contract.md)
 - [Chunker implementation and preview](docs/chunking.md)
 - [Embedding identity and collection compatibility](docs/embedding-contract.md)
