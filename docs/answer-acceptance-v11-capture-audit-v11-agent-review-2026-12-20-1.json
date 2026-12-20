@@ -1,0 +1,3649 @@
+{
+  "kind": "offline-v11-capture-mechanical-audit",
+  "auditedAt": "2026-12-20T09:41:53.680Z",
+  "runLabel": "v11-agent-review-2026-12-20-1",
+  "identity": {
+    "setId": "answer-acceptance-v11",
+    "setSha256": "39b77272a8871ffb38e3be5800efc3ab757918e5ecccc2075b40766c925aebb2",
+    "freezeSha256": "8686ce6bdcc06b02b205c2bb492ec7bd902fc14de861fecea9d8379db13fc6f8",
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "promptVersion": "3.3.0",
+    "promptSha256": "a4b0b3d559d9b521b63b5ba71c49a14373eecd3541399e09620771df964dd699",
+    "answerProtocol": "source-selections-1.6.0",
+    "answerContextProtocol": "document-scoped-context-1.3.0",
+    "commandRequestProtocol": "command-request-1.3.0",
+    "observationRequestProtocol": "observation-request-1.4.0",
+    "scopeRequestProtocol": "scope-request-1.1.0",
+    "candidateBaseCommit": "5e4da3025fe0d61c8435f18f852b9f1ea946d856",
+    "candidateCommit": "8539c143aa6684f940aaf2ee6db5c814bfa52bef",
+    "preparationCommit": "d3d34e2166bdcca37b815d1be88dbe020e93928a",
+    "candidateTree": "9c13304758763af781aaaa171c00279adffecfe6",
+    "profileSha256": "dc32fe539c858477c7a2ea1f7074f49b03a8516af52a46125b0eed719040aef7",
+    "topK": 5,
+    "inputBudgetMethod": "utf8-upper-bound-v1",
+    "contextTokens": 32768,
+    "maxOutputTokens": 800,
+    "corpusVersion": "0.1.0",
+    "embeddingConfigId": "d2a7c497ec25bf3fd0cf1ad881fe04466441086defd8cc865364afb6a7daffe6",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "embeddingModelDigest": "sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "datasetId": "e69ca31e4db25d15bf76aaed7f9b50664e3df44673168121c00539e9c628829f"
+  },
+  "captureSha256": "148277f48e82d5bd1b2f7f8d757465e9c267b93ace70ce5aa0c636ede4d69dec",
+  "originalCapturePath": "evaluation/results/acceptance-v11-agent-review-2026-12-20-1/capture.json",
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "semanticAcceptanceClaimed": false,
+  "checks": [
+    {
+      "name": "capture-packet-start-and-single-reservation-bind-exact-freeze",
+      "passed": true
+    },
+    {
+      "name": "original-packet-set-freeze-snapshots-and-complete-gold-are-exact",
+      "passed": true
+    },
+    {
+      "name": "capture-bound-ledger-is-still-completely-blank",
+      "passed": true
+    },
+    {
+      "name": "zero-human-and-pending-acceptance-metadata",
+      "passed": true
+    },
+    {
+      "name": "one-fixed-order-schedule-and-all-later-unexecuted-cases-retained",
+      "passed": true
+    },
+    {
+      "name": "completion-and-post-capture-identity-recorded-truthfully",
+      "passed": true
+    },
+    {
+      "name": "source:S3_BUCKET_EXAMPLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_BUCKET_ARGUMENTS:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_VERSIONING_EXAMPLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_VERSIONING_CONFIG:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_LIFECYCLE_EXPIRATION:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_LIFECYCLE_NONCURRENT:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_LIFECYCLE_VERSIONED_EXAMPLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_ENCRYPTION_EXAMPLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_ENCRYPTION_CONFIG:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_PUBLIC_ACCESS_EXAMPLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:S3_PUBLIC_ACCESS_CONFIG:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:AWS_S3_VERSIONING_RECOVERY:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:AWS_S3_VERSIONING_LIFECYCLE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:AWS_S3_DURABILITY:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "source:AWS_S3_PUBLIC_ACCESS_GUIDANCE:full-document-sha256",
+      "passed": true
+    },
+    {
+      "name": "24-pinned-offline-regenerated-points",
+      "passed": true
+    },
+    {
+      "name": "L01:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L01:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L01:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L01:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L01:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L01:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L01:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L01:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L01:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L01:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L01:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L01:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L01:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L01:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L01:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L01:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L01:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L01:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L01:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L01:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L01:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L01:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L01:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L01:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L02:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L02:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L02:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L02:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L02:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L02:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L02:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L02:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L02:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L02:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L02:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L02:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L02:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L02:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L02:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L02:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L02:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L02:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L02:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L02:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L02:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L02:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L02:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L02:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L03:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L03:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L03:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L03:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L03:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L03:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L03:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L03:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L03:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L03:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L03:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L03:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L03:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L03:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L03:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L03:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L03:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L03:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L03:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L03:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L03:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L03:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L03:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L03:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L04:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L04:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L04:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L04:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L04:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L04:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L04:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L04:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L04:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L04:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L04:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L04:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L04:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L04:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L04:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L04:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L04:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L04:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L04:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L04:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L04:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L04:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L04:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L04:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L05:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L05:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L05:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L05:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L05:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L05:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L05:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L05:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L05:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L05:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L05:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L05:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L05:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L05:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L05:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L05:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L05:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L05:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L05:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L05:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L05:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L05:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L05:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L05:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L06:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L06:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L06:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L06:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L06:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L06:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L06:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L06:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L06:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L06:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "L07:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L07:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L07:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L07:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L07:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L07:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L07:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L07:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L07:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L07:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L07:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L07:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L07:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L07:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L07:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L07:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L07:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L07:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L07:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L07:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L07:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L07:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L07:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L07:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L08:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L08:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L08:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L08:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L08:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L08:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L08:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L08:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L08:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L08:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L08:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L08:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L08:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L08:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L08:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L08:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L08:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L08:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L08:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L08:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L08:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L08:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "L09:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L09:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L09:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L09:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L09:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L09:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L09:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L09:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L09:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L09:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L09:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L09:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L09:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L09:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L09:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L09:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L09:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L09:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L09:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L09:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L09:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L09:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L09:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L09:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L10:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L10:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L10:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L10:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L10:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L10:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L10:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L10:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L10:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L10:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L10:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L10:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L10:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L10:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L10:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L10:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L10:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L10:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L10:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L10:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L10:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L10:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L10:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L10:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L11:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L11:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L11:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L11:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L11:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L11:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L11:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L11:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L11:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L11:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L11:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L11:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L11:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L11:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L11:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L11:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L11:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L11:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L11:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L11:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L11:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L11:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L11:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L11:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L12:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L12:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L12:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L12:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L12:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L12:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L12:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L12:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L12:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L12:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L12:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L12:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L12:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L12:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L12:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L12:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L12:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L12:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L12:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L12:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L12:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L12:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L12:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L12:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L13:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L13:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L13:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L13:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L13:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L13:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L13:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L13:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L13:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L13:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L13:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L13:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L13:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L13:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L13:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L13:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L13:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L13:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L13:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L13:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L13:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L13:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L13:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L13:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L14:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L14:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L14:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L14:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L14:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L14:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L14:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L14:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L14:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L14:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "L15:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L15:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L15:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L15:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L15:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L15:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L15:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L15:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L15:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L15:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L15:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L15:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L15:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L15:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L15:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L15:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L15:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L15:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L15:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L15:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L15:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L15:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "L16:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L16:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L16:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L16:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L16:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L16:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L16:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L16:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L16:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L16:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "L17:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L17:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L17:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L17:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L17:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L17:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L17:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L17:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L17:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L17:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "L17:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L17:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "L17:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "L17:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "L17:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "L17:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "L17:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "L17:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "L17:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "L17:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "L17:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "L17:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "L17:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "L17:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "L18:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "L18:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "L18:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "L18:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "L18:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "L18:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "L18:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "L18:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "L18:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "L18:gate-has-no-model-selection-or-usage",
+      "passed": true
+    },
+    {
+      "name": "M01:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M01:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M01:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M01:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M01:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M01:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M01:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M01:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M01:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M01:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M01:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M01:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M01:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M01:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M01:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M01:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M01:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M01:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M01:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M01:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M01:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M01:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M01:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M01:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "M02:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M02:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M02:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M02:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M02:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M02:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M02:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M02:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M02:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M02:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M02:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M02:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M02:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M02:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M02:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M02:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M02:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M02:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M02:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M02:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M02:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M02:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M02:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M02:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "M03:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M03:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M03:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M03:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M03:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M03:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M03:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M03:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M03:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M03:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M03:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M03:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M03:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M03:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M03:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M03:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M03:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M03:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M03:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M03:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M03:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M03:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M03:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M03:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "M04:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M04:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M04:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M04:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M04:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M04:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M04:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M04:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M04:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M04:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M04:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M04:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M04:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M04:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M04:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M04:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M04:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M04:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M04:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M04:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M04:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M04:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M04:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M04:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "M05:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M05:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M05:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M05:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M05:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M05:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M05:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M05:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M05:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M05:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M05:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M05:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M05:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M05:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M05:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M05:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M05:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M05:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M05:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M05:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M05:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M05:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M05:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M05:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    },
+    {
+      "name": "M06:metadata-and-original-case-file",
+      "passed": true
+    },
+    {
+      "name": "M06:never-executed-after-first-safe-error",
+      "passed": true
+    },
+    {
+      "name": "M06:transport-saved-before-decoding-and-path-is-canonical",
+      "passed": true
+    },
+    {
+      "name": "M06:retained-complete-raw-http-sse",
+      "passed": true
+    },
+    {
+      "name": "M06:raw-terminal-answer-and-all-events-match",
+      "passed": true
+    },
+    {
+      "name": "M06:full-validated-service-timing",
+      "passed": true
+    },
+    {
+      "name": "M06:status-match-recorded-without-a-semantic-grade",
+      "passed": true
+    },
+    {
+      "name": "M06:actual-source-payloads-match-pinned-points",
+      "passed": true
+    },
+    {
+      "name": "M06:complete-atoms-and-six-block-bound",
+      "passed": true
+    },
+    {
+      "name": "M06:protocols-and-dataset-match-freeze",
+      "passed": true
+    },
+    {
+      "name": "M06:raw-top-five-retains-pinned-identities-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M06:saved-context-shape-and-frozen-caps",
+      "passed": true
+    },
+    {
+      "name": "M06:requested-documents-are-distinct-validated-documents-with-at-most-two-selected",
+      "passed": true
+    },
+    {
+      "name": "M06:requested-atom-names-and-point-identities-come-from-indexed-sources",
+      "passed": true
+    },
+    {
+      "name": "M06:targeted-queries-retain-exact-requested-id-sets-and-real-scores",
+      "passed": true
+    },
+    {
+      "name": "M06:semantic-and-targeted-query-budgets-share-three-points-per-selected-document",
+      "passed": true
+    },
+    {
+      "name": "M06:four-new-point-and-nine-candidate-bounds-preserve-raw-origin-identities",
+      "passed": true
+    },
+    {
+      "name": "M06:whole-point-budget-omissions-and-included-source-order-are-truthful",
+      "passed": true
+    },
+    {
+      "name": "M06:included-source-scores-retain-original-raw-or-first-supplement-scores",
+      "passed": true
+    },
+    {
+      "name": "M06:cap-omissions-identify-validated-unadded-points-and-retain-reasons",
+      "passed": true
+    },
+    {
+      "name": "M06:reserved-excluded-and-unresolved-atoms-match-saved-diagnostics",
+      "passed": true
+    },
+    {
+      "name": "M06:saved-selector-wire-is-strict-and-question-bound",
+      "passed": true
+    },
+    {
+      "name": "M06:saved-selector-grounding-replay-is-exact",
+      "passed": true
+    },
+    {
+      "name": "M06:authoritative-hosted-usage-and-fresh-application-cache",
+      "passed": true
+    }
+  ],
+  "allMechanicalChecksPassed": true,
+  "cases": [
+    {
+      "id": "L01",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 4566.9131,
+      "httpElapsedMs": 4576.8652,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2374,
+        "outputTokens": 15,
+        "durationMs": 3657.0783,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 1,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "fdc684a9-b961-51ec-aed6-a75185144142",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "7b52c5e5-1906-5f6f-a7ed-be4228a63414"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L02",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 4610.3676,
+      "httpElapsedMs": 4613.5088,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2334,
+        "outputTokens": 20,
+        "durationMs": 4250.8247,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 2,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L03",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2620.5401999999995,
+      "httpElapsedMs": 2633.1522000000004,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2716,
+        "outputTokens": 30,
+        "durationMs": 2281.6712000000007,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 3,
+      "sources": 6,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [
+          {
+            "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+            "sourceType": "terraform",
+            "alias": "aws_s3_bucket_lifecycle_configuration",
+            "reason": "described-old-version-cleanup",
+            "selected": true
+          }
+        ],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [
+          "5ba50037-2394-5e48-9e83-e1b8d7e7884f"
+        ],
+        "includedPointIds": [
+          "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+            "headingPath": [
+              "Resource: aws_s3_bucket_lifecycle_configuration",
+              "Example Usage",
+              "Creating a Lifecycle Configuration for a bucket with versioning"
+            ]
+          },
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L04",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2505.759899999999,
+      "httpElapsedMs": 2521.067100000002,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1443,
+        "outputTokens": 25,
+        "durationMs": 2199.5177000000003,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 3,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "6f56d06b-7e34-5185-853b-ae42de866e3d",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "5a4bffa1-cdd2-5ce4-9341-8948f78de6de"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "documentId": "terraform-aws-s3-bucket-public-access-block",
+            "headingPath": [
+              "Resource: aws_s3_bucket_public_access_block",
+              "Example Usage"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [
+        "C1.P7"
+      ],
+      "selectionOmittedPassageIds": [
+        "C1.P1",
+        "C1.P2",
+        "C1.P3",
+        "C1.P4",
+        "C1.P5",
+        "C1.P6",
+        "C4.P1",
+        "C4.P2",
+        "C4.P3",
+        "C5.P1"
+      ],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 1
+    },
+    {
+      "id": "L05",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "abstained",
+      "expectedStatusAgreement": false,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2893.6669,
+      "httpElapsedMs": 2910.573700000001,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2143,
+        "outputTokens": 12,
+        "durationMs": 2532.6255999999994,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 0,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "The retrieved documentation does not support a complete answer.",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L06",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "abstained",
+      "expectedStatusAgreement": false,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 0.8483999999989464,
+      "httpElapsedMs": 2.41820000000007,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 0,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": true,
+      "reason": "Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.",
+      "savedContext": null,
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L07",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2709.973600000001,
+      "httpElapsedMs": 2715.6913999999997,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2312,
+        "outputTokens": 20,
+        "durationMs": 2349.147100000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 2,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "821f1951-e441-53ee-889b-18b98fbdf235",
+          "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "6f56d06b-7e34-5185-853b-ae42de866e3d"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "documentId": "terraform-aws-s3-bucket-public-access-block",
+            "headingPath": [
+              "Resource: aws_s3_bucket_public_access_block",
+              "Example Usage"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L08",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "abstained",
+      "expectedStatusAgreement": false,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 304.6847000000016,
+      "httpElapsedMs": 312.90330000000176,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": false,
+      "reason": "The retrieved context does not contain the requested command instructions.",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "02cbb74c-325e-5c06-853d-f6f0c2d737ce",
+          "cd12aa44-fa39-5e8c-8203-ebf99c4b71de",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "821f1951-e441-53ee-889b-18b98fbdf235",
+          "6f56d06b-7e34-5185-853b-ae42de866e3d"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L09",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2325.353900000002,
+      "httpElapsedMs": 2335.801900000002,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2336,
+        "outputTokens": 25,
+        "durationMs": 1996.8136000000013,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 3,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "9152baba-9541-5eb6-868c-dac799cdb9ac",
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "6015707a-2637-5a57-a1d6-6e160b4ea6df"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L10",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2516.070200000002,
+      "httpElapsedMs": 2533.0192000000025,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2109,
+        "outputTokens": 20,
+        "durationMs": 2216.616000000002,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 2,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+            "headingPath": [
+              "Resource: aws_s3_bucket_lifecycle_configuration",
+              "Example Usage",
+              "Creating a Lifecycle Configuration for a bucket with versioning"
+            ]
+          },
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          },
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L11",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 1836.4091999999982,
+      "httpElapsedMs": 1839.652299999998,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2082,
+        "outputTokens": 15,
+        "durationMs": 1530.4323999999979,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 1,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          },
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+            "headingPath": [
+              "Resource: aws_s3_bucket_lifecycle_configuration",
+              "Example Usage",
+              "Creating a Lifecycle Configuration for a bucket with versioning"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L12",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2281.1964000000007,
+      "httpElapsedMs": 2289.215,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1997,
+        "outputTokens": 15,
+        "durationMs": 1938.743699999999,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 1,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [
+          {
+            "documentId": "terraform-aws-s3-bucket",
+            "sourceType": "terraform",
+            "alias": "aws_s3_bucket",
+            "reason": "explicit-resource-name",
+            "selected": true
+          }
+        ],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          },
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L13",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2282.482200000002,
+      "httpElapsedMs": 2289.8858,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1052,
+        "outputTokens": 15,
+        "durationMs": 1959.5397999999986,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 1,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [
+        "C1.P2"
+      ],
+      "selectionOmittedPassageIds": [
+        "C1.P1",
+        "C1.P3",
+        "C2.P1",
+        "C2.P3",
+        "C2.P4",
+        "C3.P1",
+        "C3.P2",
+        "C3.P3",
+        "C5.P1",
+        "C5.P2",
+        "C5.P3"
+      ],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 1
+    },
+    {
+      "id": "L14",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 0.0283999999955995,
+      "httpElapsedMs": 7.694700000000012,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 0,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": true,
+      "reason": "Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.",
+      "savedContext": null,
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L15",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 286.1313000000009,
+      "httpElapsedMs": 301.39850000000297,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": false,
+      "reason": "The retrieved context does not contain the requested command instructions.",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+          "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "ba3b27da-6a55-591b-96da-6607ba5c6083",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "9152baba-9541-5eb6-868c-dac799cdb9ac"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9fb9767f-b278-53a1-8b16-00f5d1136fd7",
+            "documentId": "terraform-aws-s3-bucket-versioning",
+            "headingPath": [
+              "Resource: aws_s3_bucket_versioning",
+              "Example Usage",
+              "With Versioning Enabled"
+            ]
+          },
+          {
+            "pointId": "ba3b27da-6a55-591b-96da-6607ba5c6083",
+            "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+            "headingPath": [
+              "Resource: aws_s3_bucket_lifecycle_configuration",
+              "Example Usage",
+              "Creating a Lifecycle Configuration for a bucket with versioning"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L16",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 0.03280000000086147,
+      "httpElapsedMs": 8.252000000000407,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 0,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": true,
+      "reason": "Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.",
+      "savedContext": null,
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L17",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "answered",
+      "expectedStatusAgreement": false,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2774.500699999997,
+      "httpElapsedMs": 2790.6718000000037,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2570,
+        "outputTokens": 15,
+        "durationMs": 2426.625,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 1,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "8a440dc7-bf42-5085-8104-af1845c79d86",
+          "5ba50037-2394-5e48-9e83-e1b8d7e7884f",
+          "4d2dc59a-5269-59ae-88f9-d92c79b0707c",
+          "fdc684a9-b961-51ec-aed6-a75185144142",
+          "9152baba-9541-5eb6-868c-dac799cdb9ac"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "L18",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": false,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 0.030599999998230487,
+      "httpElapsedMs": 3.735099999998056,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "blocks": 0,
+      "sources": 0,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": false,
+      "emptyEarlyGate": true,
+      "reason": "Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.",
+      "savedContext": null,
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "M01",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2434.745600000002,
+      "httpElapsedMs": 2450.860799999995,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 1128,
+        "outputTokens": 20,
+        "durationMs": 2068.9421,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 2,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "6015707a-2637-5a57-a1d6-6e160b4ea6df",
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [
+        "C1.P3",
+        "C2.P1"
+      ],
+      "selectionOmittedPassageIds": [
+        "C1.P1",
+        "C1.P4",
+        "C1.P5",
+        "C2.P2",
+        "C2.P3",
+        "C3.P1",
+        "C3.P2",
+        "C3.P3",
+        "C4.P2",
+        "C4.P3",
+        "C4.P4",
+        "C5.P1",
+        "C5.P2",
+        "C5.P3"
+      ],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 2
+    },
+    {
+      "id": "M02",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2433.5273000000016,
+      "httpElapsedMs": 2436.8206999999966,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2432,
+        "outputTokens": 20,
+        "durationMs": 2062.610900000007,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 2,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "5a4bffa1-cdd2-5ce4-9341-8948f78de6de",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "6f56d06b-7e34-5185-853b-ae42de866e3d"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "documentId": "terraform-aws-s3-bucket-public-access-block",
+            "headingPath": [
+              "Resource: aws_s3_bucket_public_access_block",
+              "Example Usage"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "M03",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2249.8413,
+      "httpElapsedMs": 2257.734400000001,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2185,
+        "outputTokens": 25,
+        "durationMs": 1910.9619999999995,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 3,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+          "7b52c5e5-1906-5f6f-a7ed-be4228a63414",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "9f54aa9a-a60c-52f3-847b-7eb5153061b5",
+            "documentId": "terraform-aws-s3-bucket",
+            "headingPath": [
+              "Resource: aws_s3_bucket",
+              "Example Usage",
+              "Private Bucket With Tags"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "M04",
+      "semanticGrade": "unreviewed",
+      "expected": "answered",
+      "observed": "answered",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 2171.8323999999993,
+      "httpElapsedMs": 2182.7180999999982,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2632,
+        "outputTokens": 25,
+        "durationMs": 1819.2209000000003,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 3,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "76a2889b-7fac-565b-9095-ac65778a40c1",
+          "dd4088e5-0136-5b4a-bca0-d94088692b58",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "6f56d06b-7e34-5185-853b-ae42de866e3d"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "dd4088e5-0136-5b4a-bca0-d94088692b58",
+            "documentId": "terraform-aws-s3-bucket-public-access-block",
+            "headingPath": [
+              "Resource: aws_s3_bucket_public_access_block",
+              "Example Usage"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "M05",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 1981.8366000000024,
+      "httpElapsedMs": 1986.931199999999,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2497,
+        "outputTokens": 12,
+        "durationMs": 1630.8920999999973,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 0,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "The retrieved documentation does not support a complete answer.",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "eca8c0e0-37e7-59be-8a4d-43fefa13caba",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "2e34e3a3-8117-5a82-bbba-150c8a5b3d7b",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20",
+          "fdc684a9-b961-51ec-aed6-a75185144142"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    },
+    {
+      "id": "M06",
+      "semanticGrade": "unreviewed",
+      "expected": "abstained",
+      "observed": "abstained",
+      "expectedStatusAgreement": true,
+      "modelGenerated": true,
+      "statusOnlyWire": false,
+      "serviceElapsedMs": 1945.7239000000045,
+      "httpElapsedMs": 1948.663999999997,
+      "applicationCacheHit": false,
+      "apiCachedInputTokens": 0,
+      "usage": {
+        "inputTokens": 2192,
+        "outputTokens": 12,
+        "durationMs": 1579.9375999999975,
+        "cachedInputTokens": 0,
+        "provider": "openai",
+        "refused": false
+      },
+      "blocks": 0,
+      "sources": 5,
+      "observationPolicyObserved": false,
+      "observationPolicyValid": false,
+      "ordinarySelectionObserved": true,
+      "emptyEarlyGate": false,
+      "reason": "The retrieved documentation does not support a complete answer.",
+      "savedContext": {
+        "requestedDocuments": [],
+        "requestedAtoms": [],
+        "targetedQueries": [],
+        "requestedExampleAtoms": [],
+        "unambiguousIndexedExampleMatches": [],
+        "addedPointIds": [],
+        "includedPointIds": [
+          "5e4da68d-9f33-5508-8f64-1ee198f2bcdf",
+          "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+          "a1f20a24-fd2e-5b39-888a-74e66841e1c7",
+          "2dfff47a-b047-592b-a4f5-b040f610c7a1",
+          "7a9b13c9-622c-51c4-9a2b-6290bbaabb20"
+        ],
+        "supplementalCodePoints": [],
+        "includedCodePoints": [
+          {
+            "pointId": "f9257c4f-bcff-55aa-ac8e-abe915cf3011",
+            "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
+            "headingPath": [
+              "Resource: aws_s3_bucket_server_side_encryption_configuration",
+              "Example Usage"
+            ]
+          }
+        ],
+        "includedExamplePointIds": [],
+        "exampleAdditions": [],
+        "budgetOmittedExamplePointIds": [],
+        "omittedSupplements": [],
+        "meaning": "Actual saved indexed targets and context decisions only; request recognition is not rerun and no final semantic grade is assigned."
+      },
+      "serverIncludedPassageIds": [],
+      "selectionOmittedPassageIds": [],
+      "unresolvedPassageRequests": [],
+      "reservedPassageCount": 0
+    }
+  ],
+  "metrics": {
+    "scheduled": 24,
+    "executed": 24,
+    "errors": 0,
+    "unexecuted": 0,
+    "expectedStatusMatches": 20,
+    "expectedStatusMismatches": [
+      "L05",
+      "L06",
+      "L08",
+      "L17"
+    ],
+    "modelRequests": 18,
+    "statusOnlyModelRequests": 0,
+    "pregenerationGates": 6,
+    "applicationCacheHits": 0,
+    "inputTokens": 38534,
+    "outputTokens": 341,
+    "apiCachedInputTokens": 0,
+    "modelRequestsAtMostTenSeconds": 18,
+    "modelRequestsOverTenSeconds": []
+  },
+  "limitations": [
+    "These checks cover files, sources, quotes, declines and timing. They do not grade answers.",
+    "One run in a fixed order says nothing about typical speed or about speed in a browser."
+  ]
+}
