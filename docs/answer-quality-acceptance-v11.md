@@ -104,19 +104,21 @@ those are all the app can use. Other parts of a file may contain more.
 When the app should decline, a pass means it declines without offering other text as
 the answer. A list of the sources it searched doesn't count as an answer. Offering any
 quoted passage as the answer to one of these questions misleads the person asking, even if
-the quote is accurate: mark `claimSupport` as `unsupported`. Declining a question it
-should answer is a failure, but it isn't a false statement. The reason after
+the quote is accurate: mark `claimSupport` as `unsupported`. The one exception is a passage
+quoted for part of the request with a clear note that the rest isn't covered. That isn't a
+pass, but it isn't misleading either. Declining a question it should answer is a failure, but it isn't a false statement. The reason after
 "Declines:" in a criterion is for graders; a plain decline is enough.
 
-A question counts as a full pass only if both graders give it one. A false or
-misleading statement counts if either grader reports it. Nobody settles
-disagreements afterwards; the report lists them.
+An `unsupported` mark or a `present` forbidden item counts as a false or misleading
+statement, and one from either grader is enough. A question counts as a full pass only if
+both graders give it one. Nobody settles disagreements afterwards; the report lists them.
 
 ## Fairness rules
 
 - Another read-only agent checks every criterion against the pinned sources before
-  the lock. Its first pass confirmed every quoted fact and raised wording problems in
-  L03, L14, L15, L16, L18, M05 and M06. The changes above were then checked again.
+  the lock. Its first pass confirmed every required fact in the answerable questions and
+  raised wording problems in L03, L14, L15, L16, L18, M05 and M06. Its second pass
+  confirmed all 24 and suggested two clearer grading sentences, which were added.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set, including the first check's rule version, which v10's lock didn't
   name. It is made once and never refreshed.
