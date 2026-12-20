@@ -56,5 +56,5 @@ contains a setting name. Then the app verifies the index first and looks the nam
 - Old and new behavior were compared on all 243 questions in `evaluation/`, using the
   real embedding model and an in-memory search. The first check changed only for J04, J05,
   J07, J08, J09 and J17. J17 is now declined because its command is missing.
-- 27 of the 243 get different passages or reach the search for the first time. None lost
-  a passage the answer must include.
+- 18 of the 243 get a different set or order of passages. None lost a passage the answer
+  must include.
