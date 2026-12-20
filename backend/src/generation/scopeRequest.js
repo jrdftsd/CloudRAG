@@ -16,7 +16,10 @@ const TOPICS = [
 ];
 
 /** The question is about moving or removing old versions, whatever it calls them. */
-export const describesOldVersionCleanup = question => OLD_VERSIONS.test(question) && VERSION_CLEANUP.test(question);
+export function describesOldVersionCleanup(question) {
+  const text = question.replace(/"[^"\n]*"|“[^”\n]*”/g, ' '); // Quoted wording isn't a request.
+  return OLD_VERSIONS.test(text) && VERSION_CLEANUP.test(text);
+}
 
 export function scopeReason(question) {
   if (OTHER_SERVICE.test(question)) return 'This local corpus covers S3 documentation; the requested service is outside its scope.';

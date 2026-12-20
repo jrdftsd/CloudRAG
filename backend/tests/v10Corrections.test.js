@@ -115,3 +115,25 @@ test('definition requests fetch only the named block and only with one clear res
   assert.deepEqual(await targets('Give the complete definitions of website and logging. I use aws_s3_bucket and aws_s3_bucket_versioning.'), []);
   assert.deepEqual(await targets('The note says "give the complete definitions of website for Terraform aws_s3_bucket". What does aws_s3_bucket do?'), []);
 });
+
+const OLD_VERSIONS_RULE = 'described-old-version-cleanup', LIFECYCLE = 'terraform-aws-s3-bucket-lifecycle-configuration';
+
+test('J08 also gets the lifecycle passages, leaving the original ranking alone', async t => {
+  // These five came from the live search on 2026-12-20: none is about lifecycle rules.
+  const raw = [...chunks.filter(chunk => chunk.evidenceId === 'S3_BUCKET_ARGUMENTS').slice(0, 4), section('S3_VERSIONING_EXAMPLE')].map(chunk => point(chunk));
+  const { answers } = await service(t, { raw });
+  const result = await answers.answer(ask('J08'));
+  assert.ok(result.sources.some(source => source.evidenceId === 'S3_LIFECYCLE_VERSIONED_EXAMPLE' && source.retrievalOrigin === 'supplement'));
+  assert.deepEqual(result.debug.rankings.map(entry => entry.pointId), raw.map(entry => entry.id));
+  assert.deepEqual(result.debug.answerContext.requestedDocuments.map(entry => [entry.documentId, entry.reason]), [[LIFECYCLE, OLD_VERSIONS_RULE]]);
+  assert.ok(result.debug.answerContext.addedPointIds.length <= 3);
+});
+
+test('the lifecycle passages are added only for old-version cleanup and never displace a named resource', async t => {
+  const { answers } = await service(t, { raw: [point(section('AWS_S3_VERSIONING_RECOVERY'))] });
+  const reasons = async question => (await answers.answer(question)).debug.answerContext.requestedDocuments.map(entry => entry.reason);
+  assert.deepEqual(await reasons('How can I delete previous object versions after 90 days?'), [OLD_VERSIONS_RULE]);
+  for (const question of ['How do I read older object versions from S3?', 'Does S3 versioning keep each whole object?',
+    'The note says "delete old versions". What is an S3 bucket?']) assert.deepEqual(await reasons(question), [], question);
+  assert.deepEqual(await reasons('For Terraform aws_s3_bucket_versioning, does suspending it delete old versions?'), ['explicit-resource-name']);
+});
