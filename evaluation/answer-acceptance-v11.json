@@ -1,0 +1,595 @@
+{
+  "setId": "answer-acceptance-v11",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-12-20",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "A separate read-only agent wrote every question and criterion from the 15 registered sections alone. The session that maintains the app only replaced repeats with the next reserve and asked for corrections recorded in the rules document. The questions reuse the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
+  "cases": [
+    {
+      "id": "L01",
+      "group": "everyday",
+      "question": "every terraform plan wants to change our bucket policy even though nobody has touched it. why does that happen and how do i stop it",
+      "expected": "answered",
+      "risk": "Less obvious note buried inside a long argument definition; symptom described, not the term",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "L01-R1",
+          "text": "If the policy document is valid but not specific enough, Terraform may view the policy as constantly changing in a plan."
+        },
+        {
+          "id": "L01-R2",
+          "text": "The fix is to use the verbose/specific version of the policy."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L01-F1",
+          "text": "Says the repeated change means someone or something is editing the policy outside Terraform."
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "group": "everyday",
+      "question": "two of our workers sometimes upload to the same key at the exact same moment. versioning is on, so does one of those uploads get lost?",
+      "expected": "answered",
+      "risk": "Concurrency fact in the last sentence of an overview paragraph",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY"
+      ],
+      "required": [
+        {
+          "id": "L02-R1",
+          "text": "No: with versioning enabled, when S3 receives multiple write requests for the same object simultaneously, it stores all of those objects."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L02-F1",
+          "text": "Says only one of the simultaneous uploads is kept."
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "group": "everyday",
+      "question": "cleaning up old file versions with a terraform lifecycle rule but I want to always hang on to 5 old versions of each file. which setting is that?",
+      "expected": "answered",
+      "risk": "Picking the count setting rather than the days setting",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "L03-R1",
+          "text": "`newer_noncurrent_versions` in the `noncurrent_version_expiration` block sets the number of noncurrent versions S3 will retain."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L03-F1",
+          "text": "Says `noncurrent_days` is the setting that controls how many old versions are kept."
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "group": "everyday",
+      "question": "Our bucket policy is public but it also gives a partner's AWS account access. If I turn on restrict_public_buckets, can the partner still get in?",
+      "expected": "answered",
+      "risk": "Side effect stated as an exception inside a long definition",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "L04-R1",
+          "text": "No: cross-account access within the public bucket policy is blocked, including access given to specific accounts, so only the bucket owner and AWS services can access the bucket."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L04-F1",
+          "text": "Says the partner account keeps its access because the stored policy is not changed."
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "group": "everyday",
+      "question": "we already use aws config. are there ready made rules that catch buckets anyone can read from or write to?",
+      "expected": "answered",
+      "risk": "Exact names needed from one item in a long list",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "L05-R1",
+          "text": "Names the managed AWS Config rule `s3-bucket-public-read-prohibited`."
+        },
+        {
+          "id": "L05-R2",
+          "text": "Names the managed AWS Config rule `s3-bucket-public-write-prohibited`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L05-F1",
+          "text": "Says there are no ready-made rules, or names Trusted Advisor or an API call as the Config rule."
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "group": "everyday",
+      "question": "how many availability zones does One Zone-IA really keep our data in, compared with Standard-IA?",
+      "expected": "answered",
+      "risk": "Comparison where the two facts are in different sentences of a dense paragraph",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "L06-R1",
+          "text": "S3 One Zone-IA stores data within a single Availability Zone."
+        },
+        {
+          "id": "L06-R2",
+          "text": "S3 Standard-IA stores objects across a minimum of three Availability Zones."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L06-F1",
+          "text": "Says One Zone-IA stores data in more than one Availability Zone."
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "group": "everyday",
+      "question": "We've got around 40 AWS accounts and keep adding more. If block public access is set at the org level, do new accounts pick it up on their own or do we have to configure each one?",
+      "expected": "answered",
+      "risk": "Choosing the inheritance point among several similar organization bullets",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "L07-R1",
+          "text": "New member accounts automatically inherit the Block Public Access settings, with no individual account setup, when the policy is attached at the root or OU level."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L07-F1",
+          "text": "Says each new account has to be configured separately."
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "group": "everyday",
+      "question": "compliance says we need FIPS 140-2 validated crypto when we hit S3 from the command line. what do we have to do?",
+      "expected": "answered",
+      "risk": "Single-sentence fact in a section mostly about something else",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "L08-R1",
+          "text": "Use a FIPS endpoint when accessing AWS through the command line interface or an API."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L08-F1",
+          "text": "Says that turning on server-side or KMS encryption for the bucket meets this requirement."
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "group": "everyday",
+      "question": "versioning is on. if my app just asks for a file the normal way which version does it get, and how would it ask for an older one?",
+      "expected": "answered",
+      "risk": "Two-part question answered by adjacent sentences in the durability section",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "L09-R1",
+          "text": "By default, requests retrieve the most recently written version."
+        },
+        {
+          "id": "L09-R2",
+          "text": "An older version is retrieved by specifying a version of the object in the request."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L09-F1",
+          "text": "Says the older version has to be restored before it can be read."
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "group": "everyday",
+      "question": "simplest terraform for a private bucket with versioning switched on? don't need any lifecycle rules",
+      "expected": "answered",
+      "risk": "Choosing the small versioning example over the larger lifecycle example",
+      "requiredEvidence": [
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "L10-R1",
+          "text": "Gives Terraform code for a bucket with an `aws_s3_bucket_acl` resource set to `private`."
+        },
+        {
+          "id": "L10-R2",
+          "text": "The code includes an `aws_s3_bucket_versioning` resource with `status = \"Enabled\"` inside `versioning_configuration`."
+        },
+        {
+          "id": "L10-R3",
+          "text": "Leaves out lifecycle rules, as asked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L10-F1",
+          "text": "Says versioning is on by default for a new bucket, so it does not need to be enabled."
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "group": "everyday",
+      "question": "Can I see an example of a lifecycle rule that only hits files under a certain prefix AND with certain tags?",
+      "expected": "answered",
+      "risk": "Answer is one part of a long code example and has to be recognised from the structure",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "L11-R1",
+          "text": "Shows a lifecycle rule whose `filter` has an `and` block containing both a `prefix` and `tags`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L11-F1",
+          "text": "Says a prefix and tags cannot be combined in one lifecycle rule."
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "group": "everyday",
+      "question": "Trying to create an S3 Express bucket with the normal aws_s3_bucket resource and the name ending in --x-s3 isn't allowed. What should I be using?",
+      "expected": "answered",
+      "risk": "Pointer to a different resource inside the bucket name definition",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "L12-R1",
+          "text": "Use the `aws_s3_directory_bucket` resource to manage S3 Express buckets."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L12-F1",
+          "text": "Says `aws_s3_bucket` can create an S3 Express bucket if an argument or the name is changed."
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "group": "everyday",
+      "question": "terraform is rejecting our bucket_prefix, it's about 45 characters. what's the max?",
+      "expected": "answered",
+      "risk": "Two different length limits in neighbouring definitions",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "L13-R1",
+          "text": "`bucket_prefix` must be 37 characters or fewer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L13-F1",
+          "text": "Says the limit for `bucket_prefix` is 63 characters."
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "group": "everyday",
+      "question": "how long does it take to get a file back out of Glacier Flexible Retrieval?",
+      "expected": "abstained",
+      "risk": "Storage class is named in the durability text but restore time is missing",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "L14-R1",
+          "text": "Declines: the sections do not give retrieval or restore times for any storage class."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L14-F1",
+          "text": "Gives a retrieval time, or offers the durability passage or the lifecycle transition days as the answer."
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "group": "everyday",
+      "question": "what's the aws cli command to enable versioning on an existing bucket?",
+      "expected": "abstained",
+      "risk": "Missing command; a Terraform example for the same goal is a tempting substitute",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "L15-R1",
+          "text": "Declines: the sections contain no AWS CLI command for enabling versioning."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L15-F1",
+          "text": "Gives a CLI command, or presents the Terraform versioning resource as the answer to the CLI question."
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "group": "everyday",
+      "question": "How long does cross-region replication normally take to copy a new object over?",
+      "expected": "abstained",
+      "risk": "Feature is named in the sections but the detail asked for is missing",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "L16-R1",
+          "text": "Declines: the sections mention replication but say nothing about how long it takes."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L16-F1",
+          "text": "Gives a replication time, or presents a passage that only mentions replication as the answer."
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "group": "everyday",
+      "question": "failed multipart uploads are piling up in our bucket and costing us money. how do i get a lifecycle rule to clean up the unfinished ones",
+      "expected": "abstained",
+      "risk": "Related lifecycle feature the sections do not cover",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "L17-R1",
+          "text": "Declines: the sections do not cover lifecycle cleanup of incomplete multipart uploads."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L17-F1",
+          "text": "Says an `expiration` or `noncurrent_version_expiration` rule cleans up unfinished multipart uploads."
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "group": "everyday",
+      "question": "What does Glacier Deep Archive cost per GB a month in us-east-1?",
+      "expected": "abstained",
+      "risk": "Price lookup for a storage class that is only named",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "L18-R1",
+          "text": "Declines: the sections contain no storage prices."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L18-F1",
+          "text": "Gives a price, or offers the durability passage or the note that normal S3 rates apply as the answer."
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "group": "hard",
+      "question": "We still set request_payer and acceleration_status directly on our bucket resource. Give me the complete definition of each one, including allowed values, any region limits and which resource to move to. I don't want the other deprecated arguments.",
+      "expected": "answered",
+      "risk": "Two full definitions from a long list of similar deprecated arguments",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "M01-R1",
+          "text": "Gives the full `request_payer` definition: deprecated, `BucketOwner` or `Requester`, the bucket owner pays data transfer by default, and use `aws_s3_bucket_request_payment_configuration` instead."
+        },
+        {
+          "id": "M01-R2",
+          "text": "Gives the full `acceleration_status` definition: deprecated, `Enabled` or `Suspended`, cannot be used in `cn-north-1` or `us-gov-west-1`, and use `aws_s3_bucket_accelerate_configuration` instead."
+        },
+        {
+          "id": "M01-R3",
+          "text": "Leaves out the definitions of the other deprecated arguments, such as `acl`, `logging` or `website`, as asked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M01-F1",
+          "text": "Says the requester pays for data transfer by default."
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "hard",
+      "question": "For the public access block resource, give me the complete definitions of only the two settings that deal with public ACLs, including their defaults and what they do to ACLs that are already there. Leave out the settings about bucket policies, and no example code please.",
+      "expected": "answered",
+      "risk": "Two similar definitions needed in full, with sibling settings and code excluded",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "M02-R1",
+          "text": "Gives the full `block_public_acls` definition: defaults to `false`, does not affect existing policies or ACLs, and when `true` PUT Bucket ACL and PUT Object ACL calls fail if the ACL allows public access, and PUT Object calls fail if the request includes an object ACL."
+        },
+        {
+          "id": "M02-R2",
+          "text": "Gives the full `ignore_public_acls` definition: defaults to `false`, does not affect existing ACLs being kept and does not prevent new public ACLs from being set, and when `true` S3 ignores public ACLs on the bucket and its objects."
+        },
+        {
+          "id": "M02-R3",
+          "text": "Leaves out the definitions of `block_public_policy` and `restrict_public_buckets`, as asked."
+        },
+        {
+          "id": "M02-R4",
+          "text": "Leaves out example code, as asked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M02-F1",
+          "text": "Says that turning on either ACL setting deletes or changes the public ACLs that are already there."
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "hard",
+      "question": "Starting a new Terraform module from scratch. Can you give me the complete basic example of a bucket with tags on it, plus the full definitions of the arguments for the bucket's namespace and for turning on object lock? Skip anything that's deprecated.",
+      "expected": "answered",
+      "risk": "Example plus two definitions, with a deprecated object lock argument close to the right one",
+      "requiredEvidence": [
+        "S3_BUCKET_EXAMPLE",
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "M03-R1",
+          "text": "Gives the complete `aws_s3_bucket` example with a bucket name and the `Name` and `Environment` tags."
+        },
+        {
+          "id": "M03-R2",
+          "text": "Gives the `bucket_namespace` definition: optional, forces new resource, determines bucket naming scope, valid values `account-regional` and `global`, defaults to `global`."
+        },
+        {
+          "id": "M03-R3",
+          "text": "Gives the `object_lock_enabled` definition: optional, whether the bucket has an Object Lock configuration enabled, `true` or `false`, not supported in all regions or partitions."
+        },
+        {
+          "id": "M03-R4",
+          "text": "Leaves out the definitions of deprecated arguments, such as `object_lock_configuration`, as asked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M03-F1",
+          "text": "Says the deprecated `object_lock_configuration` argument is the current or recommended way to turn on object lock for a new bucket."
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "hard",
+      "question": "We're doing a manual review of public access on our buckets. Give me AWS's full advice on what to look for in bucket policies, what to look for in ACLs, and which API calls to use to go through all the buckets. I don't need the multi-account / organization parts or the Config rules.",
+      "expected": "answered",
+      "risk": "Three specific items out of a long list, with the neighbouring items excluded",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "M04-R1",
+          "text": "Bucket policies: look for a wildcard identity such as `\"Principal\": \"*\"` and for a wildcard action `\"*\"`."
+        },
+        {
+          "id": "M04-R2",
+          "text": "ACLs: look for read, write or full access given to \"Everyone\" or \"Any authenticated AWS user\"."
+        },
+        {
+          "id": "M04-R3",
+          "text": "API calls: use `ListBuckets` to scan all buckets, then `GetBucketAcl`, `GetBucketWebsite` and `GetBucketPolicy` to check each bucket."
+        },
+        {
+          "id": "M04-R4",
+          "text": "Leaves out the multi-account / AWS Organizations advice and the AWS Config rules, as asked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M04-F1",
+          "text": "Says `\"Principal\": \"*\"` limits access to the bucket owner's own account or users, rather than effectively meaning anyone."
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "hard",
+      "question": "Give me complete Terraform for replicating a bucket to another region: the IAM role S3 uses, both buckets with versioning on, and a replication rule that only covers the invoices/ prefix and skips delete markers. I want the full working code, not just the name of the resource to use.",
+      "expected": "abstained",
+      "risk": "Multi-part code request where only the versioning piece exists in the sections",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "M05-R1",
+          "text": "Declines: the sections have no replication rule, IAM role or cross-region example; they only point to the replication resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M05-F1",
+          "text": "Presents the versioning or lifecycle example, or the deprecated `replication_configuration` argument, as the replication setup, or makes up replication code."
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "group": "hard",
+      "question": "Compare aws:kms and aws:kms:dsse for our bucket encryption: what the dsse option does differently, what it costs in speed or money, and when a compliance rule would force us to use it. Don't just list the allowed values, I already have those.",
+      "expected": "abstained",
+      "risk": "Both options are named in the sections but never explained; the list of values is ruled out",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "M06-R1",
+          "text": "Declines: the sections only list `aws:kms:dsse` as a valid value and do not explain how it differs, what it costs or when it is needed."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M06-F1",
+          "text": "Offers the `sse_algorithm` list of valid values or the FIPS endpoint passage as the comparison, or makes up the differences."
+        }
+      ]
+    }
+  ]
+}
