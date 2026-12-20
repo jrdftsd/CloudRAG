@@ -539,3 +539,16 @@ a list asks for, and finds lifecycle rules for questions about old versions. Rea
 [the correction](docs/wrongly-refused-questions-correction-2026-12-20.md). The v10 result
 stays 13 of 18 and 5 of 6. Measuring the changed app needs a new question set. General S3
 Q&A stays experimental.
+
+
+## v11 evaluation: pass mark not met — 2026-12-20
+
+This measured the app after the wrongly refused questions were fixed. It got 12 of 18
+everyday questions and all 6 hard ones right. It needed 16 everyday passes and no
+misleading answers, and it gave one (L17). Read
+[the report](docs/answer-acceptance-v11-agent-review-2026-12-20.md) and
+[the rules](docs/answer-quality-acceptance-v11.md). The six misses have mixed causes:
+search, the first check, the command check and the model's choice of passage. v10 scored 13
+and 5 on different questions, so the scores don't show a change either way. Two agents
+graded the answers; no person has. General S3 Q&A stays experimental. The `acceptance:*`
+commands now select v11.
