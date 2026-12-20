@@ -2,6 +2,7 @@ import { selectionPlan } from './compact.js';
 import { requestedCommandRequirements } from './commandRequest.js';
 
 export { providerVersionReason } from './providerVersion.js';
+export { scopeReason } from './scopeRequest.js';
 
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 
@@ -56,13 +57,6 @@ export function makePrompt(question, sources) {
 
 export function makeHostedPrompt(question, sources) {
   return { instructions: HOSTED_SYSTEM, input: JSON.stringify(selectionData(question,sources)) };
-}
-
-export function scopeReason(question) {
-  // Conservative local MVP scope policy, not a learned or calibrated classifier.
-  if (/\b(rds|eks|azure|ec2|dynamodb|cloudfront|lambda|gcp|kubernetes)\b/i.test(question)) return 'This local corpus covers S3 documentation; the requested service is outside its scope.';
-  if (!/\b(s3|bucket|buckets|noncurrent)\b|aws_s3_|object versions?/i.test(question)) return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
-  return null;
 }
 
 export function selectSources(points, question, config, countTokens, buildPrompt = makePrompt) {
