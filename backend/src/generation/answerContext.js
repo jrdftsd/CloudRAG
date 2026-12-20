@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.2.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.3.0';
 const CAPS = Object.freeze({ documents: 2, pointsPerDocument: 3, newPoints: 4 });
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');

@@ -94,3 +94,24 @@ test('J17 is now declined because its command is missing, not because of its wor
   const result = await answers.answer(ask('J17'));
   assert.equal(result.status, 'abstained'); assert.match(result.reason, /requested command instructions/); assert.equal(calls.model, 0);
 });
+
+const savedRaw = id => original.cases.find(entry => entry.id === id).result.debug.rankings.map(entry => point(chunks.find(chunk => chunk.pointId === entry.pointId), entry.score));
+
+test('K02 fetches and returns all four requested definitions', async t => {
+  let included;
+  const { answers } = await service(t, { raw: savedRaw('K02'), choose: input => { included = input.serverIncludedPassages; return { status: 'answered', selections: [] }; } });
+  const result = await answers.answer(ask('K02'));
+  assert.equal(result.status, 'answered'); assert.equal(included.length, 4);
+  assert.deepEqual(result.debug.unresolvedPassageRequests, []);
+  assert.deepEqual(result.debug.rankings.map(entry => entry.pointId), savedRaw('K02').map(entry => entry.id));
+  for (const name of ['days', 'expired_object_delete_marker', 'bucket_namespace', 'tags']) assert.ok(result.answer.includes(`\`${name}\` -`), name);
+});
+
+test('definition requests fetch only the named block and only with one clear resource', async t => {
+  const { answers } = await service(t, { raw: [point(section('S3_BUCKET_EXAMPLE'))] });
+  const targets = async question => (await answers.answer(question)).debug.answerContext.requestedAtoms.map(atom => atom.name).sort();
+  assert.deepEqual(await targets('Give the complete definitions of website and logging for Terraform aws_s3_bucket.'), ['logging', 'website']);
+  assert.deepEqual(await targets('Give the complete definitions of days for the transition block of Terraform aws_s3_bucket_lifecycle_configuration.'), []);
+  assert.deepEqual(await targets('Give the complete definitions of website and logging. I use aws_s3_bucket and aws_s3_bucket_versioning.'), []);
+  assert.deepEqual(await targets('The note says "give the complete definitions of website for Terraform aws_s3_bucket". What does aws_s3_bucket do?'), []);
+});
