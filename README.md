@@ -530,3 +530,12 @@ questions the sources answer. Five were stopped before any search because they d
 say "S3", "bucket", "noncurrent" or "object version". Two agents graded the answers;
 no person has. General S3 Q&A stays experimental, and v9 stays 11 passes, one partial
 and six failures. The `acceptance:*` commands now select v10.
+
+
+## Wrongly refused questions fixed — 2026-12-20
+
+The app now searches S3 questions that don't say "S3" or "bucket", fetches every definition
+a list asks for, and finds lifecycle rules for questions about old versions. Read
+[the correction](docs/wrongly-refused-questions-correction-2026-12-20.md). The v10 result
+stays 13 of 18 and 5 of 6. Measuring the changed app needs a new question set. General S3
+Q&A stays experimental.

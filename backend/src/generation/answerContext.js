@@ -1,7 +1,11 @@
 import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
+import { describesOldVersionCleanup } from './scopeRequest.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.2.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.3.0';
+// People rarely name the resource that removes old versions, and similarity
+// search can miss it. A question that names any Terraform resource is left alone.
+const OLD_VERSION_RESOURCE = 'aws_s3_bucket_lifecycle_configuration';
 const CAPS = Object.freeze({ documents: 2, pointsPerDocument: 3, newPoints: 4 });
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -37,6 +41,10 @@ function requestedDocuments(question, ctx) {
       }).sort((left, right) => left.position - right.position || right.alias.length - left.alias.length);
       if (matches.length) requests.push({ documentId: document.documentId, sourceType: document.sourceType, ...matches[0], reason: 'explicit-aws-document-topic' });
     }
+  }
+  if (describesOldVersionCleanup(question) && !requests.some((request) => request.sourceType === 'terraform')) {
+    const chunk = ctx.chunks.find((entry) => entry.headingPath[0] === `Resource: ${OLD_VERSION_RESOURCE}`);
+    if (chunk) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: OLD_VERSION_RESOURCE, reason: 'described-old-version-cleanup', position: question.length });
   }
   return requests.sort((left, right) => left.position - right.position || left.documentId.localeCompare(right.documentId)).map(({ position, ...request }, index) => ({ ...request, selected: index < CAPS.documents }));
 }

@@ -419,3 +419,15 @@ the plain CLI keeps v1. The v10 lock also covers existing docs, so
 v10 replaces that. The shared V6/V7 replay helper hardcodes context rule 1.1.0; use the
 check in `acceptanceV10Audit.js` for newer rules. Human reviewers and participants
 remain zero, and general S3 Q&A stays experimental.
+
+
+## Wrongly refused questions fixed — 2026-12-20
+
+Read [the correction](docs/wrongly-refused-questions-correction-2026-12-20.md) before
+changing the first check, definition fetching or old-version search. The app now uses
+scope-request-1.1.0 (`scopeRequest.js`) and document-scoped-context-1.3.0. Other request
+rules, the model, prompts, documents, index, raw top five and fetch limits are unchanged.
+Named other services are always refused. A setting name counts only if an indexed Terraform
+section defines it. `acceptance:verify` now correctly fails because the app changed. Keep
+every v10 record as it is. v10's questions are known test cases now; lock a different set
+before measuring this app.

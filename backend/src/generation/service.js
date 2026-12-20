@@ -7,11 +7,12 @@ import { context, assertReady, withCollectionLock } from '../retrieval/runtime.j
 import { loadGenerationCounter } from './tokenizer.js';
 import { OllamaGenerationProvider } from './ollamaGenerationProvider.js';
 import { OpenAiGenerationProvider, hostedInputUpperBound } from './openAiGenerationProvider.js';
-import { scopeReason, providerVersionReason, selectSources, requiredSourceReason, validateGrounding, renderAnswer, SYSTEM, HOSTED_SYSTEM, makeHostedPrompt } from './grounding.js';
+import { providerVersionReason, selectSources, requiredSourceReason, validateGrounding, renderAnswer, SYSTEM, HOSTED_SYSTEM, makeHostedPrompt } from './grounding.js';
 import { compactSchema, expandDraft, passageChoices, selectionPlan, SELECTION_PROTOCOL } from './compact.js';
 import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.js';
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
+import { scopeReason, scopeSettings, documentedSettings } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
   // Trusted Node callers can supply a validated runtime for isolated tests;
@@ -46,12 +47,16 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
       };
       try {
         signal?.throwIfAborted();
-        const scoped = scopeReason(question);
-        if (scoped) return await abstain(scoped);
+        const scoped = scopeReason(question), settings = scoped ? scopeSettings(question) : [];
+        if (scoped && !settings.length) return await abstain(scoped);
         await emit('status', { stage: 'retrieving' });
         // Keep the collection immutable until generation finishes, matching CLI ingestion locking.
         return await withReadyCollection(async () => {
           const ctx = await loadContext(); await verifyContext(ctx); signal?.throwIfAborted();
+          if (scoped) {
+            const documented = documentedSettings(ctx.chunks);
+            if (!settings.some((name) => documented.has(name))) return await abstain(scoped);
+          }
           const versionGap = providerVersionReason(question, ctx.baseline.manifest.documents);
           if (versionGap) return await abstain(versionGap);
           const observationGap = observationRequestReason(question);

@@ -1,5 +1,6 @@
 import { markdownBlocks } from '../chunking/markdown.js';
 import { requestedBareFields } from './compact.js';
+import { fieldCatalogRequests } from './fieldCatalogCoverage.js';
 
 const argumentName = (block) => block.kind === 'prose' ? block.text.match(/^[*+-]\s+`([A-Za-z_]\w*)`\s*-/)?.[1] : undefined;
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -66,7 +67,7 @@ function catalog(chunks) {
         // A following orphan prose fragment can be a split argument atom.
         // Never reconstruct it or label its first fragment complete.
         const complete = block.text.length <= 3800 && !(next?.chunk.pointId !== block.chunk.pointId && next?.kind === 'prose' && !argumentName(next));
-        fields.push({ kind: 'field', name, pointId: block.chunk.pointId, documentId: block.chunk.documentId, complete, deprecated: block.text.includes('Deprecated') });
+        fields.push({ kind: 'field', name, blocks: block.chunk.headingPath.slice(1).flatMap((heading) => heading.match(/^`(\w+)` Block$/)?.[1].toLowerCase() ?? []), pointId: block.chunk.pointId, documentId: block.chunk.documentId, complete, deprecated: block.text.includes('Deprecated') });
       }
       if (block.kind === 'code') {
         const name = block.chunk.headingPath.at(-1);
@@ -75,6 +76,16 @@ function catalog(chunks) {
     }
   }
   return { fields, examples };
+}
+
+// Fetch what the definition-list grammar will later reserve, so a recognized
+// request isn't declined only because its passage was never retrieved.
+function definitionListFields(question, fields, requestedDocuments) {
+  return fieldCatalogRequests(question).filter((request) => request.owner && !request.unresolvedOwner).flatMap((request) => {
+    const owners = requestedDocuments.filter((document) => document.alias.toLowerCase() === request.owner).map((document) => document.documentId);
+    return fields.filter((field) => owners.includes(field.documentId) && request.names.includes(field.name.toLowerCase())
+      && (!request.block || field.blocks.includes(request.block)));
+  });
 }
 
 /** Targets are metadata-derived requests, never gold facts or generated text. */
@@ -124,6 +135,7 @@ export function requestedContextAtoms(question, chunks, requestedDocuments) {
     const match = new RegExp(`(?<![A-Za-z0-9])${title}(?![A-Za-z0-9])`, 'i').exec(segment);
     return match && /^(?:show|copy|reproduce|give|provide|include|add)\s+(?:(?:me|the|an?|entire|complete|original|registered|source)\s+)*$/i.test(segment.slice(0, match.index)) && /\b(?:example|code|fence)\b/i.test(segment);
   }));
+  const listed = definitionListFields(question, entries.fields, requestedDocuments);
   const result = [];
   for (const request of requestedDocuments) {
     const genericExample = segments.some((entry) => {
@@ -142,7 +154,7 @@ export function requestedContextAtoms(question, chunks, requestedDocuments) {
       const matches = entries.fields.filter((entry) => entry.documentId === request.documentId && entry.name === name);
       return matches.some((entry) => !entry.deprecated) ? matches.filter((entry) => !entry.deprecated) : matches;
     });
-    const selected = [...selectedFields, ...requestedExamples.filter((entry) => entry.documentId === request.documentId)];
+    const selected = [...new Set([...selectedFields, ...listed.filter((entry) => entry.documentId === request.documentId)]), ...requestedExamples.filter((entry) => entry.documentId === request.documentId)];
     for (const entry of selected) {
       if (result.some((item) => item.documentId === entry.documentId && item.kind === entry.kind && item.name === entry.name)) continue;
       const matches = selected.filter((item) => item.documentId === entry.documentId && item.kind === entry.kind && item.name === entry.name);

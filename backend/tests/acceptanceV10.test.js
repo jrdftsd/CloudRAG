@@ -56,8 +56,9 @@ const grade = (change = () => {}, capture = captureOf) => {
   return gradeV10({ spec, capture: capture(spec), captureSha256: 'a'.repeat(64), ledgers: [a, b] });
 };
 
-test('v10 is bound to the current app rules and to two fixed question groups', () => {
-  assert.deepEqual(acceptanceProtocolIdentity(SET_ID), { ...V10_PROTOCOLS });
+test('v10 stays bound to the rules it measured, rejects the changed app, and keeps two fixed question groups', () => {
+  assert.deepEqual(acceptanceProtocolIdentity(SET_ID, { ...V10_PROTOCOLS }), { ...V10_PROTOCOLS });
+  assert.throws(() => acceptanceProtocolIdentity(SET_ID), /frozen context/);
   assert.throws(() => acceptanceProtocolIdentity(SET_ID, { ...V10_PROTOCOLS, observationRequestProtocol: 'drift' }), /frozen .*protocol/);
   assert.deepEqual(validateAcceptanceSpec(fixture(), options), { cases: 24, criteria: 48 });
   for (const change of [spec => { spec.cases.pop(); }, spec => { spec.cases[0].group = 'hard'; },

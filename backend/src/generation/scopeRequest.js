@@ -1,0 +1,41 @@
+// First check on a question, before any search. It is a short word list, not a
+// classifier: passing only means the question may be searched. Later checks and
+// the model still decide whether the indexed documents answer it.
+export const SCOPE_REQUEST_PROTOCOL = 'scope-request-1.1.0';
+
+const OTHER_SERVICE = /\b(rds|eks|azure|ec2|dynamodb|cloudfront|lambda|gcp|kubernetes)\b/i;
+const OLD_VERSIONS = /\b(?:old|older|previous|prior|earlier|noncurrent|non-current)\s+(?:(?:object|file)\s+)?versions\b/i;
+const VERSION_CLEANUP = /\b(?:mov(?:e|es|ed|ing)|transition\w*|archiv\w*|cheaper|delet\w*|remov\w*|expir\w*|clean\w*)\b/i;
+const TOPICS = [
+  /\b(?:s3|buckets?)\b|aws_s3_|object versions?|noncurrent/i,
+  /(?<!\b(?:semantic|api|app|package|schema|database|model)\s)\bversioning\b/i,
+  /\bversions?\s+of\s+(?:(?:a|an|the|my|our|each|every|this|that)\s+)?(?:[\w.]+\s+){0,3}(?:files?|objects?)\b/i,
+  /\blifecycle\s+(?:rules?|polic(?:y|ies)|configurations?|transitions?|expirations?)\b/i,
+  /\bpublic[\s-]access\b|\bdelete markers?\b|\bserver[\s-]side encryption\b/i,
+  // The documents cover how storage classes survive failures, not their price or speed.
+  /\bstorage class(?:es)?\b.*\b(?:availability zones?|durab\w+|surviv\w+)\b|\b(?:availability zones?|durab\w+|surviv\w+)\b.*\bstorage class(?:es)?\b/i,
+  /\bobjects?\s+expir\w*|\bexpir(?:e|es|ing)\s+(?:\w+\s+){0,2}objects?\b/i,
+];
+
+/** The question is about moving or removing old versions, whatever it calls them. */
+export function describesOldVersionCleanup(question) {
+  const text = question.replace(/"[^"\n]*"|“[^”\n]*”/g, ' '); // Quoted wording isn't a request.
+  return OLD_VERSIONS.test(text) && VERSION_CLEANUP.test(text);
+}
+
+export function scopeReason(question) {
+  if (OTHER_SERVICE.test(question)) return 'This local corpus covers S3 documentation; the requested service is outside its scope.';
+  if (TOPICS.some(topic => topic.test(question)) || describesOldVersionCleanup(question)) return null;
+  return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
+}
+
+/** Names such as skip_destroy that could still bring a refused question into scope. */
+export const scopeSettings = question => OTHER_SERVICE.test(question) ? [] : (question.match(/[A-Za-z]\w*_\w+/g) ?? []).map(name => name.toLowerCase());
+
+/** Setting and block names defined by the validated Terraform passages. */
+export function documentedSettings(chunks) {
+  return new Set(chunks.filter(chunk => chunk.sourceType === 'terraform').flatMap(chunk => [
+    ...[...chunk.content.matchAll(/^[*+-]\s+`(\w+)`\s*-/gm)].map(match => match[1]),
+    ...chunk.headingPath.flatMap(heading => heading.match(/^`(\w+)` Block$/)?.[1] ?? []),
+  ]).filter(name => name.includes('_')).map(name => name.toLowerCase()));
+}
