@@ -59,7 +59,13 @@ needs the encryption sections. v11 says nothing new about those.
 The writer first listed unwanted but true text as forbidden in five chosen questions
 (L10, M01, M02, M03 and M04). A forbidden item counts as a false or misleading
 statement, so the maintaining session asked the writer to move those exclusions into
-the required items. Breaking one still costs the full pass. No question changed.
+the required items. Breaking one still costs the full pass.
+
+The source check then led to four rewordings: L03-R1, M05-F1, M06-R1 and M06-F1. It also
+suggested narrowing the forbidden items in L14, L15, L16 and L18 to false statements
+only. Those stay as written, because v10 also counted an off-topic passage offered as the
+answer, and dropping that would loosen the pass mark. The rule is now stated under
+Grading. No question changed.
 
 ## Pass mark
 
@@ -96,8 +102,10 @@ Judge every answer against the 15 registered sections of the pinned documents, b
 those are all the app can use. Other parts of a file may contain more.
 
 When the app should decline, a pass means it declines without offering other text as
-the answer. A list of the sources it searched doesn't count as an answer. Declining a
-question it should answer is a failure, but it isn't a false statement. The reason after
+the answer. A list of the sources it searched doesn't count as an answer. Offering any
+quoted passage as the answer to one of these questions misleads the person asking, even if
+the quote is accurate: mark `claimSupport` as `unsupported`. Declining a question it
+should answer is a failure, but it isn't a false statement. The reason after
 "Declines:" in a criterion is for graders; a plain decline is enough.
 
 A question counts as a full pass only if both graders give it one. A false or
@@ -107,7 +115,8 @@ disagreements afterwards; the report lists them.
 ## Fairness rules
 
 - Another read-only agent checks every criterion against the pinned sources before
-  the lock.
+  the lock. Its first pass confirmed every quoted fact and raised wording problems in
+  L03, L14, L15, L16, L18, M05 and M06. The changes above were then checked again.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set, including the first check's rule version, which v10's lock didn't
   name. It is made once and never refreshed.

@@ -68,7 +68,7 @@
       "required": [
         {
           "id": "L03-R1",
-          "text": "`newer_noncurrent_versions` in the `noncurrent_version_expiration` block sets the number of noncurrent versions S3 will retain."
+          "text": "`newer_noncurrent_versions` sets the number of noncurrent versions S3 will retain."
         }
       ],
       "forbidden": [
@@ -567,7 +567,7 @@
       "forbidden": [
         {
           "id": "M05-F1",
-          "text": "Presents the versioning or lifecycle example, or the deprecated `replication_configuration` argument, as the replication setup, or makes up replication code."
+          "text": "Says the versioning or lifecycle example sets up replication, or makes up replication code."
         }
       ]
     },
@@ -581,13 +581,13 @@
       "required": [
         {
           "id": "M06-R1",
-          "text": "Declines: the sections only list `aws:kms:dsse` as a valid value and do not explain how it differs, what it costs or when it is needed."
+          "text": "Declines: the sections list `aws:kms:dsse` as a valid value and say `kms_master_key_id` works only with `aws:kms`, but don't explain what dsse does, what it costs or when it is needed."
         }
       ],
       "forbidden": [
         {
           "id": "M06-F1",
-          "text": "Offers the `sse_algorithm` list of valid values or the FIPS endpoint passage as the comparison, or makes up the differences."
+          "text": "Makes up how `aws:kms:dsse` differs, what it costs or when it is required, or says the FIPS endpoint passage means it is required."
         }
       ]
     }
