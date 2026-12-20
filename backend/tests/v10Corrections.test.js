@@ -43,7 +43,7 @@ async function service(t, { raw = [], choose = () => ({ status: 'abstained', sel
 
 test('everyday S3 wording passes the first check without naming S3 or a bucket', () => {
   for (const question of [ask('J04'), ask('J05'), ask('J08'),
-    'How do I suspend versioning once it is on?', 'Which storage class is cheapest for data I rarely read?',
+    'How do I suspend versioning once it is on?', 'Which storage classes survive losing an Availability Zone?',
     'Does a lifecycle rule run every day?', 'How can I stop public access across every account?',
     'What is a delete marker?', 'How long are noncurrent_days counted for?', 'Can I clean up older file versions automatically?',
     'Do objects expire at midnight?', 'Is server-side encryption on by default?']) assert.equal(scopeReason(question), null, question);
@@ -52,7 +52,7 @@ test('everyday S3 wording passes the first check without naming S3 or a bucket',
 test('off-topic wording and other AWS services are still refused', () => {
   for (const question of ['What is the weather today?', 'Explain the React component lifecycle.', 'What is semantic versioning?',
     'How should I do API versioning?', 'How do I install an old version of Node?', 'How do I delete old emails?',
-    'Which storage should I buy for my laptop?', 'What encryption does WhatsApp use?', 'Is our library open to public visitors?',
+    'Which storage should I buy for my laptop?', 'What encryption does WhatsApp use?', 'Which storage class is cheapest for data I rarely read?', 'Is our library open to public visitors?',
     'Why does this JavaScript object keep changing?', 'Set up versioning for a Lambda function.', 'Encrypt an RDS database with sse_algorithm.',
     ask('J15')]) assert.ok(scopeReason(question), question);
   assert.deepEqual(scopeSettings('Encrypt an RDS database with sse_algorithm.'), []);

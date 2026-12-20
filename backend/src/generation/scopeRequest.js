@@ -11,7 +11,9 @@ const TOPICS = [
   /(?<!\b(?:semantic|api|app|package|schema|database|model)\s)\bversioning\b/i,
   /\bversions?\s+of\s+(?:(?:a|an|the|my|our|each|every|this|that)\s+)?(?:[\w.]+\s+){0,3}(?:files?|objects?)\b/i,
   /\blifecycle\s+(?:rules?|polic(?:y|ies)|configurations?|transitions?|expirations?)\b/i,
-  /\bpublic[\s-]access\b|\bstorage class(?:es)?\b|\bdelete markers?\b|\bserver[\s-]side encryption\b/i,
+  /\bpublic[\s-]access\b|\bdelete markers?\b|\bserver[\s-]side encryption\b/i,
+  // The documents cover how storage classes survive failures, not their price or speed.
+  /\bstorage class(?:es)?\b.*\b(?:availability zones?|durab\w+|surviv\w+)\b|\b(?:availability zones?|durab\w+|surviv\w+)\b.*\bstorage class(?:es)?\b/i,
   /\bobjects?\s+expir\w*|\bexpir(?:e|es|ing)\s+(?:\w+\s+){0,2}objects?\b/i,
 ];
 
