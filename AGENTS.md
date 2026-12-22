@@ -463,3 +463,16 @@ evaluation's lock should also record the subject-request version. v11 keeps its 
 its questions are known test cases now; lock a different set before measuring this app.
 `abort_incomplete_multipart_upload` is in the pinned Terraform file but isn't indexed;
 adding it needs the owner's approval and an index rebuild.
+
+
+## First check gets a second look — 2026-12-23
+
+Read [the record](docs/first-check-second-look-2026-12-23.md) before changing the first check.
+The app now uses scope-request-1.3.0. A question the word list doesn't recognize is searched
+and continues only if its best passage scores at least `SCOPE_SCORE_FLOOR` (0.60). Other
+services, and unrecognized questions about storage class price or speed, are refused before
+search. Keep `scopeReason` results stable, because older audits replay with it. The floor
+belongs to nomic-embed-text v1.5 and the current chunking; measure it again if either changes.
+One preset mark was missed (14 of 20 unseen answerable questions, 15 needed) and the owner kept
+0.60. Don't tune the floor on those questions. Every other rule, the model, prompts, documents
+and index are unchanged. Lock a different question set before measuring this app.
