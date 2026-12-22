@@ -63,3 +63,9 @@ zones.
 - 26 newly worded questions were tried the same way, and the code was reviewed. Both exposed
   rules that misread some wording. Each was fixed, with a test.
 - These checks show what the model is offered, not what it answers.
+
+## Development run
+
+The first attempt on 2026-12-23 stopped before any question was sent, because OpenAI
+rejected the API key (HTTP 401). [The stopped record](v11-wrong-answers-development-run-stopped-2026-12-23.json)
+is kept. No real model has answered the questions with this change yet.
