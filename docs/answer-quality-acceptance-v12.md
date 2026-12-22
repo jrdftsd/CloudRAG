@@ -116,10 +116,15 @@ both graders give it one. Nobody settles disagreements afterwards; the report li
 P13 doesn't name an argument. The sections repeat the same drift sentence for every deprecated
 argument, so a quote from any of them counts.
 
+`requiredEvidence` lists where the answer was found. It isn't graded: the same fact quoted from
+another registered section counts. If the app quotes a passage for part of a request it should
+decline, with a clear note that the rest isn't covered, the forbidden item is `absent`.
+
 ## Fairness rules
 
-- Another read-only agent checks every criterion against the pinned sources before
-  the lock.
+- Another read-only agent checked every criterion against the pinned sources before
+  the lock. It confirmed all 24 questions and suggested two clearer grading sentences,
+  which were added. No question or criterion changed.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set, plus the version of every request rule. That now includes the subject
   rule, which is new since v11. It is made once and never refreshed.
