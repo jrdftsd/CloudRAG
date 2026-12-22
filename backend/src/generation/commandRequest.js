@@ -28,7 +28,7 @@ function coordinatedExclusion(before) {
 // "When we use S3 from the command line" says where someone works. It isn't a
 // request for a command unless the question also asks how, or to be shown, something.
 const placeLead = /\b(?:when|whenever|if|while)\b[^,]*\b(?:from|through|via|on|in|over|using|with)\s+(?:(?:the|an?|our|my)\s+)?$/i;
-const asksForSteps = /\b(?:how\s+(?:do|does|can|could|would|should|to)|show|give|write|provide|include|(?:which|what|exact)\s+(?:\w+\s+){0,3}commands?(?!\s+line)|what\s+(?:do|should|can|would)\s+(?:i|we|you)\s+(?:type|enter|run|execute))\b|(?:^|[,.;!?\n])\s*(?:please\s+)?(?:enable|disable|turn|switch|set|create|configure|add|remove|delete|restore|list|check|copy|block|encrypt)\b/i;
+const asksForSteps = /\b(?:how\s+(?:do|does|can|could|would|should|to)|help\s+(?:me|us)|(?:need|want|trying)\s+to|flags?|syntax|show|give|write|provide|include|(?:which|what|exact)\s+(?:\w+\s+){0,3}commands?(?!\s+line)|what\s+(?:do|should|can|would)\s+(?:i|we|you)\s+(?:type|enter|run|execute))\b|(?:^|[,.;!?\n])\s*(?:please\s+)?(?:enable|disable|turn|switch|set|create|configure|add|remove|delete|restore|list|check|copy|block|encrypt)\b/i;
 function namesPlace(mention, before, after) {
   const place = /^commands?$/i.test(mention) ? /^[\s-]+line\b/i.test(after) : /^(?:aws\s+)?(?:cli|shell)$/i.test(mention);
   return place && placeLead.test(before);

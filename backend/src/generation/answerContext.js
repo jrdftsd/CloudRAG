@@ -59,8 +59,9 @@ function requestedDocuments(question, ctx) {
     if (chunk) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: OLD_VERSION_RESOURCE, reason: 'described-old-version-cleanup', position: question.length });
   }
   const text = question.replace(/"[^"\n]*"|“[^”\n]*”/g, ' '); // Quoted wording isn't a request.
+  // Added guides come after the lifecycle document, so they never take its place.
   const addGuide = (chunk, reason) => {
-    if (chunk && !requests.some((request) => request.documentId === chunk.documentId)) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: chunk.headingPath[0], reason, position: question.length });
+    if (chunk && !requests.some((request) => request.documentId === chunk.documentId)) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: chunk.headingPath[0], reason, position: question.length + 1 });
   };
   const guides = ctx.chunks.filter((chunk) => chunk.sourceType === 'aws');
   for (const [name, pattern] of AWS_SERVICES) if (pattern.test(text)) addGuide(guides.find((chunk) => chunk.content.includes(name)), 'named-aws-service');

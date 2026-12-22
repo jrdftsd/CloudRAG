@@ -48,8 +48,10 @@ const mentions = (text, topic) => new RegExp('\\b' + topic.replace(/ing$/, '').s
 
 /** Examples containing something the user ruled out, when another example covers the rest. */
 export function ruledOutExamples(question, choices) {
-  const text = maskQuoted(question), ruledOut = [...text.matchAll(RULED_OUT)].map(match => match[1]).join('\n');
+  const text = maskQuoted(question), exclusions = [...text.matchAll(RULED_OUT)], ruledOut = exclusions.map(match => match[1]).join('\n');
   if (!ruledOut) return [];
+  // "We don't use lifecycle rules yet. How do I add them?" asks for them.
+  if (/\b(?:them|ones?|it|those|these)\b/i.test(text.slice(exclusions[0].index + exclusions[0][0].length))) return [];
   const wanted = text.replace(RULED_OUT, ' ');
   const examples = choices.filter(choice => choice.kind === 'code').map(choice => ({ choice, topics: exampleTopics(choice.text) }));
   const unwanted = topic => mentions(ruledOut, topic) && !mentions(wanted, topic);

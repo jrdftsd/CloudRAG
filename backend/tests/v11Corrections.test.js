@@ -59,7 +59,8 @@ test('other S3 features the passages never mention are declined too', async t =>
 test('a feature that is only background, excluded, quoted or covered by a passage still reaches the model', async t => {
   for (const question of ['How do I enable versioning on an S3 bucket that receives multipart uploads?',
     'We do multipart uploads all day. How do I enable S3 versioning?', 'How do S3 lifecycle rules expire objects? I don\'t need anything about multipart uploads.',
-    'The note says "clean up multipart uploads". What is an S3 lifecycle rule?', 'How do I turn on versioning for a bucket with event notifications?']) {
+    'The note says "clean up multipart uploads". What is an S3 lifecycle rule?', 'How do I turn on versioning for a bucket with event notifications?',
+    'How does S3 select which version to return?', 'We use multipart uploads. When S3 objects have old versions, how do I delete them?']) {
     assert.ok((await respond(t, question, savedRaw('L17'))).input, question);
   }
   const covering = { ...section('S3_LIFECYCLE_EXPIRATION') };
@@ -83,7 +84,8 @@ test('an example is dropped only when it was clearly ruled out and another one c
     assert.equal(await lifecycle(question), false, question);
   for (const question of ['Show a Terraform lifecycle rule for an S3 bucket, no ACL needed.', 'We have no lifecycle rules yet. What does one look like for an S3 bucket in Terraform?',
     'Terraform for a versioned S3 bucket. The ticket says "no lifecycle rules".', 'Add lifecycle rules to a versioned S3 bucket in Terraform. Not only lifecycle rules, versioning too.',
-    'Terraform for a versioned S3 bucket with lifecycle rules, but no website.']) assert.equal(await lifecycle(question), true, question);
+    'Terraform for a versioned S3 bucket with lifecycle rules, but no website.',
+    'We don\'t use lifecycle rules yet. What Terraform adds them to a versioned S3 bucket?', 'Our versioned S3 bucket runs without lifecycle rules. Show Terraform that adds them.']) assert.equal(await lifecycle(question), true, question);
 });
 
 test('a complete example requested by resource name is kept even if part of it was ruled out', async t => {
@@ -104,7 +106,8 @@ test('only a place named inside a condition stops being a command request', asyn
     assert.ok((await respond(t, question, savedRaw('L08'))).input, question);
   for (const question of ['How do I enable S3 versioning from the command line?', 'When I am on the command line, how do I enable S3 versioning?', 'What command enables S3 versioning?',
     'When we hit S3 from the command line, show the command that enables versioning.', 'What is the command line to enable S3 versioning?', 'Enable S3 versioning from the command line.',
-    'While using the AWS CLI, what do I type to enable S3 versioning?', 'If I am using the command line, enable versioning on my S3 bucket.', ask('L15')]) {
+    'While using the AWS CLI, what do I type to enable S3 versioning?', 'If I am using the command line, enable versioning on my S3 bucket.',
+    'If we work from the command line, can you help me enable S3 versioning?', 'While on the command line I need to enable S3 versioning.', 'When using the CLI, which flags enable S3 versioning?', ask('L15')]) {
     const { result, input } = await respond(t, question, savedRaw('L08'));
     assert.match(result.reason, NEEDS_COMMAND, question); assert.equal(input, null, question);
   }
@@ -151,4 +154,9 @@ test('a named Terraform resource keeps its place ahead of an added guide', async
   const { result } = await respond(t, 'With Terraform aws_s3_bucket_versioning enabled, which version does a request return?', savedRaw('L09'));
   assert.deepEqual(fetched(result)[0], ['terraform-aws-s3-bucket-versioning', 'explicit-resource-name']);
   assert.ok(result.debug.answerContext.addedPointIds.length <= 4);
+});
+
+test('an added guide never pushes out the lifecycle passages for old-version cleanup', async t => {
+  const { result } = await respond(t, 'Per the AWS data protection guide and AWS Config, how do I delete old versions in S3?', savedRaw('L09'));
+  assert.deepEqual(result.debug.answerContext.requestedDocuments.filter(entry => entry.selected).map(entry => entry.reason), ['explicit-aws-document-topic', 'described-old-version-cleanup']);
 });

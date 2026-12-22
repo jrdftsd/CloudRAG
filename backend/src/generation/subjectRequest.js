@@ -12,10 +12,11 @@ const FEATURES = [
   ['S3 access points', /\baccess\s+points?\b(?!\s+in\b)/i],
   ['S3 Batch Operations', /\bbatch\s+operations?\b/i],
   ['S3 Inventory', /\bs3\s+inventory\b/i],
-  ['S3 Select', /\bs3\s+select\b/i],
+  ['S3 Select', /\bS3\s+Select\b/], // Case matters: "how does S3 select a version" isn't about it.
 ];
 const REQUEST = /(?:^\s*(?:(?:and|so|but|also|then|please)\s+)*(?:is|are|can|could|do|does|did|should|will|would|show|give|explain|describe|tell|compare|write|list)\b)|\b(?:how|what|which|why|where|when)\b/i;
-const REFERS_BACK = /\b(?:ones|them|these|those|they)\b/i;
+// "Them" means the feature unless the sentence names other things first.
+const REFERS_BACK = /^(?:(?!\b(?:objects|files|versions|rules|buckets|markers|policies|acls)\b).)*\b(?:ones|them|these|those|they)\b/i;
 // The feature only describes the situation, or was ruled out.
 const BACKGROUND = /(?:\b(?:that|which|with|using|receiving|where|when|while|because|since|if|after|before|not|no|without|skip|except|exclude|omit|ignore|leave out|rather than|instead of)\b|n['’]t\b)[^,]*$/i;
 

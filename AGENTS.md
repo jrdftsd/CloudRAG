@@ -449,3 +449,17 @@ plain CLI keeps v1. `npm run acceptance:verify` correctly fails once a later tas
 locked file. v11's lock also records the scope-request rule version, which v10's didn't.
 Put the version in a run name: `agent-review-2026-12-20-1` was already taken by v10. Human
 reviewers and participants remain zero, and general S3 Q&A stays experimental.
+
+
+## v11 wrong answers fixed — 2026-12-23
+
+Read [the correction](docs/v11-wrong-answers-correction-2026-12-23.md) before changing the
+declined-feature list, ruled-out examples, command-line wording, storage class names or
+guide fetching. The app now uses subject-request-1.0.0 (`subjectRequest.js`),
+scope-request-1.2.0, command-request-1.4.0, document-scoped-context-1.4.0 and
+source-selections-1.7.0. The model, prompts, documents, index, raw top five, fetch limits and
+observation rules are unchanged. Unclear wording keeps the stricter behavior. The next
+evaluation's lock should also record the subject-request version. v11 keeps its result, and
+its questions are known test cases now; lock a different set before measuring this app.
+`abort_incomplete_multipart_upload` is in the pinned Terraform file but isn't indexed;
+adding it needs the owner's approval and an index rebuild.
