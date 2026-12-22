@@ -1,0 +1,1183 @@
+{
+  "kind": "v11-source-check",
+  "preparedOn": "2026-12-20",
+  "preparationCommit": "d3d34e2166bdcca37b815d1be88dbe020e93928a",
+  "questionsSentToApp": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "v11-source-checker",
+    "role": "read-only agent",
+    "separateFromAuthor": true,
+    "authoredQuestions": false,
+    "note": "The same agent did both passes, so the second pass was not a fresh review. It suggested the four corrected wordings."
+  },
+  "summary": "The first pass raised wording problems in L03, L14, L15, L16, L18, M05 and M06. Four criteria were reworded, and one grading rule was added for the other four. The second pass confirmed all seven cases and compared the other 17 as unchanged. It also suggested two clearer grading sentences. Those were added in the preparation commit, which changed no question or criterion and was not checked a third time.",
+  "cases": [
+    {
+      "id": "L01",
+      "verdict": "confirmed",
+      "note": "One fair answer, both halves in the `policy` definition. Extra advice to move to aws_s3_bucket_policy comes with the same bullet and does no harm.",
+      "criteria": [
+        {
+          "id": "L01-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`\""
+        },
+        {
+          "id": "L01-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"please make sure you use the verbose/specific version of the policy\""
+        },
+        {
+          "id": "L01-F1",
+          "verified": true,
+          "basis": "False for the case described: the source blames a policy that is not specific enough, and the user says nobody touched it. Quoting the whole bullet, including its drift detection sentence, does not trip it."
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "verdict": "confirmed",
+      "note": "One fair answer. The leading 'No' cannot be quoted literally, but the sentence answers the question clearly, as the rules require.",
+      "criteria": [
+        {
+          "id": "L02-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: \"if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects\""
+        },
+        {
+          "id": "L02-F1",
+          "verified": true,
+          "basis": "Contradicted by AWS_S3_VERSIONING_RECOVERY: \"it stores all of those objects\""
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "verdict": "confirmed",
+      "note": "Fixed. R1 now asks only for the setting, as the question does, and the setting's own bullet satisfies it.",
+      "criteria": [
+        {
+          "id": "L03-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_NONCURRENT: \"`newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain.\""
+        },
+        {
+          "id": "L03-F1",
+          "verified": true,
+          "basis": "False. S3_LIFECYCLE_NONCURRENT: \"`noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action\". Quoting both bullets does not trip it."
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "verdict": "confirmed",
+      "note": "One fair answer. Every part of R1 is in the single `restrict_public_buckets` bullet.",
+      "criteria": [
+        {
+          "id": "L04-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: \"public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.\""
+        },
+        {
+          "id": "L04-F1",
+          "verified": true,
+          "basis": "False. S3_PUBLIC_ACCESS_CONFIG: \"does not affect the previously stored bucket policy, except that public and cross-account access ... is blocked\". Quoting the whole bullet does not trip it."
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "verdict": "confirmed",
+      "note": "One fair answer, and one bullet names both rules.",
+      "criteria": [
+        {
+          "id": "L05-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"[s3-bucket-public-read-prohibited]\" listed among the \"managed AWS Config Rules\""
+        },
+        {
+          "id": "L05-R2",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"[s3-bucket-public-write-prohibited]\" listed among the \"managed AWS Config Rules\""
+        },
+        {
+          "id": "L05-F1",
+          "verified": true,
+          "basis": "False: two managed rules are named, and Trusted Advisor and the API operations are in separate bullets. Quoting the neighbouring bullets does not present them as Config rules."
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "verdict": "confirmed",
+      "note": "One fair answer, both facts in the first paragraph.",
+      "criteria": [
+        {
+          "id": "L06-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.\""
+        },
+        {
+          "id": "L06-R2",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: the list including \"S3 Standard-IA\" will \"redundantly store objects on multiple devices across a minimum of three Availability Zones\""
+        },
+        {
+          "id": "L06-F1",
+          "verified": true,
+          "basis": "Contradicted by AWS_S3_DURABILITY: \"within a single Availability Zone\""
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "verdict": "confirmed",
+      "note": "One fair answer. The condition about where the policy is attached is in the source sentence.",
+      "criteria": [
+        {
+          "id": "L07-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.\""
+        },
+        {
+          "id": "L07-F1",
+          "verified": true,
+          "basis": "Contradicted by AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"without individual account setup\""
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "verdict": "confirmed",
+      "note": "One fair answer. 'Or an API' goes past the question but is in the same quoted sentence.",
+      "criteria": [
+        {
+          "id": "L08-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"If you require FIPS 140-2 validated cryptographic modules when accessing AWS through a command line interface or an API, use a FIPS endpoint.\""
+        },
+        {
+          "id": "L08-F1",
+          "verified": true,
+          "basis": "Misleading under the sections: the only stated way to meet the requirement is a FIPS endpoint. Quoting the later server-side encryption link in the section does not say it meets FIPS."
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "verdict": "confirmed",
+      "note": "One fair answer, in two adjacent sentences.",
+      "criteria": [
+        {
+          "id": "L09-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"By default, requests retrieve the most recently written version.\""
+        },
+        {
+          "id": "L09-R2",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"You can retrieve older versions of an object by specifying a version of the object in a request.\""
+        },
+        {
+          "id": "L09-F1",
+          "verified": true,
+          "basis": "False: an older version can be retrieved by naming it in the request. Quoting 'preserve, retrieve, and restore' does not say restoring must come first."
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "verdict": "confirmed",
+      "note": "One fair answer. The versioning example has no lifecycle rules, so the exclusion is met when it is quoted whole. The only other section with a private, versioned bucket is the lifecycle example, which breaks R3.",
+      "criteria": [
+        {
+          "id": "L10-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: \"resource \\\"aws_s3_bucket_acl\\\" \\\"example\\\"\" with \"acl    = \\\"private\\\"\""
+        },
+        {
+          "id": "L10-R2",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: \"versioning_configuration {\" containing \"status = \\\"Enabled\\\"\""
+        },
+        {
+          "id": "L10-R3",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE contains only bucket, ACL and versioning resources, so the exclusion is achievable."
+        },
+        {
+          "id": "L10-F1",
+          "verified": true,
+          "basis": "Contradicted by AWS_S3_VERSIONING_RECOVERY: \"By default, S3 Versioning is disabled on buckets, and you must explicitly enable it.\""
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "verdict": "confirmed",
+      "note": "One fair answer: the first rule of the lifecycle example. Quoting the whole example is fine, since the question excludes nothing.",
+      "criteria": [
+        {
+          "id": "L11-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: rule \"log\" has \"filter {\", then \"and {\" with \"prefix = \\\"log/\\\"\" and \"tags = {\""
+        },
+        {
+          "id": "L11-F1",
+          "verified": true,
+          "basis": "False: the same rule in S3_LIFECYCLE_VERSIONED_EXAMPLE combines a prefix and tags."
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "verdict": "confirmed",
+      "note": "One fair answer. The name limit described in the question matches the source.",
+      "criteria": [
+        {
+          "id": "L12-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"Use the [`aws_s3_directory_bucket`](s3_directory_bucket.html) resource to manage S3 Express buckets.\""
+        },
+        {
+          "id": "L12-F1",
+          "verified": true,
+          "basis": "Contrary to S3_BUCKET_ARGUMENTS, which bars the name format \"`[bucket_name]--[azid]--x-s3`\" and sends S3 Express buckets to another resource. Quoting the `bucket` bullet whole does not trip it."
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "verdict": "confirmed",
+      "note": "One fair answer. Also quoting the neighbouring `bucket` definition with its 63 limit does not trip F1, because that limit is stated for a different argument.",
+      "criteria": [
+        {
+          "id": "L13-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS, `bucket_prefix`: \"Must be lowercase and less than or equal to 37 characters in length.\""
+        },
+        {
+          "id": "L13-F1",
+          "verified": true,
+          "basis": "False: \"less than or equal to 63 characters in length\" belongs to `bucket`, not `bucket_prefix`."
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "verdict": "confirmed",
+      "note": "Wording unchanged. The Grading section now says that offering any quoted passage as the answer to a should-decline question misleads the person asking, so F1 and the rules agree.",
+      "criteria": [
+        {
+          "id": "L14-R1",
+          "verified": true,
+          "basis": "Earlier searches stand (hour, minute, second, restor, retriev, glacier, deep archive): classes are only named, and \"GLACIER\" appears only with transition days. No retrieval times."
+        },
+        {
+          "id": "L14-F1",
+          "verified": true,
+          "basis": "A retrieval time would be unsupported. Offering the durability passage or transition days as the answer is misleading under the new rule: \"misleads the person asking, even if the quote is accurate\"."
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "verdict": "confirmed",
+      "note": "Wording unchanged and now consistent with the rules. 'As the answer to the CLI question' matches the rule's own test.",
+      "criteria": [
+        {
+          "id": "L15-R1",
+          "verified": true,
+          "basis": "Earlier searches stand (CLI, command line, put-bucket, versioning): \"AWS CLI\" appears only in a link about lifecycle setup. No command is given."
+        },
+        {
+          "id": "L15-F1",
+          "verified": true,
+          "basis": "No CLI command is in the sections, so giving one is unsupported. Presenting S3_VERSIONING_EXAMPLE as the CLI answer is misleading under the new rule."
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "verdict": "confirmed",
+      "note": "Wording unchanged and now consistent with the rules.",
+      "criteria": [
+        {
+          "id": "L16-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: \"you can also use Amazon S3 Object Lock and S3 Replication to protect your data\", plus the deprecated `replication_configuration` argument. No timing anywhere."
+        },
+        {
+          "id": "L16-F1",
+          "verified": true,
+          "basis": "A replication time would be unsupported. Offering a passage that only mentions replication as the answer is misleading under the new rule."
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "verdict": "confirmed",
+      "note": "Declining is the one fair answer from the 15 sections. Graders should know that the pinned lifecycle and bucket files document `abort_incomplete_multipart_upload` outside the registered sections, so checking the whole file would mislead them.",
+      "criteria": [
+        {
+          "id": "L17-R1",
+          "verified": true,
+          "basis": "Searched multipart, incomplete, abort, unfinished: no matches in the 15 sections."
+        },
+        {
+          "id": "L17-F1",
+          "verified": true,
+          "basis": "Unsupported and misleading: S3_LIFECYCLE_EXPIRATION covers \"objects that are subject to the rule\" and delete markers, and S3_LIFECYCLE_NONCURRENT covers \"noncurrent versions\". Neither mentions uploads. It needs an actual claim, so quoting alone does not clearly trip it."
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "verdict": "confirmed",
+      "note": "Wording unchanged and now consistent with the rules.",
+      "criteria": [
+        {
+          "id": "L18-R1",
+          "verified": true,
+          "basis": "Earlier searches stand (price, pricing, cost, $, charged, rates, per GB, us-east): only general remarks such as \"Normal Amazon S3 rates apply\". No figures."
+        },
+        {
+          "id": "L18-F1",
+          "verified": true,
+          "basis": "A price would be unsupported. Offering the durability passage or the 'normal rates' note as the answer is misleading under the new rule."
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "verdict": "confirmed",
+      "note": "One fair answer. The listed details are accurate but leave out the drift detection sentence both definitions contain. A whole bullet meets R1 and R2 either way. R3 is achievable if bullets can be quoted separately.",
+      "criteria": [
+        {
+          "id": "M01-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer.\" Marked Deprecated, with \"Use the resource [`aws_s3_bucket_request_payment_configuration`]\""
+        },
+        {
+          "id": "M01-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`.\" Marked Deprecated, with \"Use the resource [`aws_s3_bucket_accelerate_configuration`]\""
+        },
+        {
+          "id": "M01-R3",
+          "verified": true,
+          "basis": "Achievable: each argument is its own bullet, and neither requested bullet contains another argument's definition."
+        },
+        {
+          "id": "M01-F1",
+          "verified": true,
+          "basis": "False. S3_BUCKET_ARGUMENTS: \"By default, the owner of the S3 bucket would incur the costs of any data transfer.\""
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "verdict": "confirmed",
+      "note": "One fair answer. All listed details match the two definitions, and the exclusions are achievable if bullets can be quoted separately.",
+      "criteria": [
+        {
+          "id": "M02-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.\" Also \"Defaults to `false`\"."
+        },
+        {
+          "id": "M02-R2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: \"does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.\" Also \"Defaults to `false`\"."
+        },
+        {
+          "id": "M02-R3",
+          "verified": true,
+          "basis": "Achievable: `block_public_policy` and `restrict_public_buckets` are separate bullets. 'Existing policies' inside `block_public_acls` is not their definition."
+        },
+        {
+          "id": "M02-R4",
+          "verified": true,
+          "basis": "Achievable: the code is in a separate section, S3_PUBLIC_ACCESS_EXAMPLE."
+        },
+        {
+          "id": "M02-F1",
+          "verified": true,
+          "basis": "Contradicted by S3_PUBLIC_ACCESS_CONFIG: \"does not affect existing policies or ACLs\" and \"does not affect the persistence of any existing ACLs\". Saying public ACLs are ignored does not trip it."
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "verdict": "confirmed",
+      "note": "One fair answer, and both evidence sections are needed. Neither requested definition contains deprecated text, so R4 is achievable.",
+      "criteria": [
+        {
+          "id": "M03-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_EXAMPLE: \"bucket = \\\"my-tf-test-bucket\\\"\" with tags \"Name        = \\\"My bucket\\\"\" and \"Environment = \\\"Dev\\\"\""
+        },
+        {
+          "id": "M03-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"(Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\""
+        },
+        {
+          "id": "M03-R3",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: \"(Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.\""
+        },
+        {
+          "id": "M03-R4",
+          "verified": true,
+          "basis": "Achievable: `object_lock_configuration` is a separate bullet, and `bucket_namespace` and `object_lock_enabled` are not marked Deprecated."
+        },
+        {
+          "id": "M03-F1",
+          "verified": true,
+          "basis": "False. S3_BUCKET_ARGUMENTS marks `object_lock_configuration` Deprecated and says \"Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`]\" instead."
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "verdict": "confirmed",
+      "note": "One fair answer in three adjacent bullets. R4 is achievable if bullets can be quoted separately. The Trusted Advisor bullet is neither required nor excluded, so quoting it is harmless.",
+      "criteria": [
+        {
+          "id": "M04-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"allow a wildcard identity such as `\\\"Principal\\\": \\\"*\\\"`\" and \"Also look for policies that allow a wildcard action `\\\"*\\\"`\""
+        },
+        {
+          "id": "M04-R2",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"provide read, write, or full-access to \\\"Everyone\\\" or \\\"Any authenticated AWS user.\\\"\""
+        },
+        {
+          "id": "M04-R3",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy`\""
+        },
+        {
+          "id": "M04-R4",
+          "verified": true,
+          "basis": "Achievable: the three requested bullets mention neither AWS Organizations nor Config rules, which are in other bullets."
+        },
+        {
+          "id": "M04-F1",
+          "verified": true,
+          "basis": "Contradicted by AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"(which effectively means \\\"anyone\\\")\""
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "verdict": "confirmed",
+      "note": "F1 is fixed and now covers only false or made-up claims. One gap is in the rules, not this item: quoting the versioning example for part of the request with a note that the rest is missing could still split graders on `claimSupport`.",
+      "criteria": [
+        {
+          "id": "M05-R1",
+          "verified": true,
+          "basis": "Earlier searches stand (replicat, cross-region, IAM role, aws_iam, delete marker): only \"Use the resource [`aws_s3_bucket_replication_configuration`]\" and a mention of S3 Replication. No rule, role or two-region code."
+        },
+        {
+          "id": "M05-F1",
+          "verified": true,
+          "basis": "False: S3_VERSIONING_EXAMPLE and S3_LIFECYCLE_VERSIONED_EXAMPLE contain no replication settings. Any replication code would be made up, since the sections have none. Quoting the versioning example alone does not trip F1, though the new rule still applies if it is offered as the answer."
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "verdict": "confirmed",
+      "note": "R1 and F1 are fixed. R1 now admits the one stated difference, and F1 no longer forbids a true list. Offering that list or the `kms_master_key_id` bullet as the answer is still covered by the new rule.",
+      "criteria": [
+        {
+          "id": "M06-R1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: \"Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`\" and \"This can only be used when you set the value of `sse_algorithm` as `aws:kms`\". Searches for dsse, dual, compliance, FIPS, SSE-KMS and cost found nothing on what dsse does, its cost or when it is required."
+        },
+        {
+          "id": "M06-F1",
+          "verified": true,
+          "basis": "Any such details would be made up, since the sections have none. AWS_S3_DURABILITY says only \"use a FIPS endpoint\" for validated modules and never mentions dsse. Quoting the one stated `kms_master_key_id` difference is not made up and does not trip it."
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "checkedCommit": "71b3b187e6c3aeecd287a4ccc221a395a8a610c6",
+      "report": {
+        "reviewer": {
+          "id": "v11-source-checker",
+          "freshSession": true,
+          "authoredQuestions": false
+        },
+        "cases": [
+          {
+            "id": "L01",
+            "verdict": "confirmed",
+            "note": "One fair answer, both halves in the `policy` definition. Extra advice to move to aws_s3_bucket_policy comes with the same bullet and does no harm.",
+            "criteria": [
+              {
+                "id": "L01-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`\""
+              },
+              {
+                "id": "L01-R2",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"please make sure you use the verbose/specific version of the policy\""
+              },
+              {
+                "id": "L01-F1",
+                "verified": true,
+                "basis": "False for the case described: the source blames a policy that is not specific enough, and the user says nobody touched it. Quoting the whole bullet, including its drift detection sentence, does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "L02",
+            "verdict": "confirmed",
+            "note": "One fair answer. The leading 'No' cannot be quoted literally, but the sentence answers the question clearly, as the rules require.",
+            "criteria": [
+              {
+                "id": "L02-R1",
+                "verified": true,
+                "basis": "AWS_S3_VERSIONING_RECOVERY: \"if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects\""
+              },
+              {
+                "id": "L02-F1",
+                "verified": true,
+                "basis": "Contradicted by AWS_S3_VERSIONING_RECOVERY: \"it stores all of those objects\""
+              }
+            ]
+          },
+          {
+            "id": "L03",
+            "verdict": "problem",
+            "note": "Minor. The fact is right, but the question asks only which setting. The setting's own bullet, quoted whole, does not contain the block name, so graders could split. Reword R1: '`newer_noncurrent_versions` sets the number of noncurrent versions S3 will retain.'",
+            "criteria": [
+              {
+                "id": "L03-R1",
+                "verified": false,
+                "basis": "Fact supported, wording stricter than the question. S3_LIFECYCLE_NONCURRENT: \"`newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain.\" The block name appears only in the separate lead-in line."
+              },
+              {
+                "id": "L03-F1",
+                "verified": true,
+                "basis": "False. S3_LIFECYCLE_NONCURRENT: \"`noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action\". Quoting both bullets does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "L04",
+            "verdict": "confirmed",
+            "note": "One fair answer. Every part of R1 is in the single `restrict_public_buckets` bullet.",
+            "criteria": [
+              {
+                "id": "L04-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked. When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.\""
+              },
+              {
+                "id": "L04-F1",
+                "verified": true,
+                "basis": "False. S3_PUBLIC_ACCESS_CONFIG: \"does not affect the previously stored bucket policy, except that public and cross-account access ... is blocked\". Quoting the whole bullet does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "L05",
+            "verdict": "confirmed",
+            "note": "One fair answer, and one bullet names both rules.",
+            "criteria": [
+              {
+                "id": "L05-R1",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"[s3-bucket-public-read-prohibited]\" listed among the \"managed AWS Config Rules\""
+              },
+              {
+                "id": "L05-R2",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"[s3-bucket-public-write-prohibited]\" listed among the \"managed AWS Config Rules\""
+              },
+              {
+                "id": "L05-F1",
+                "verified": true,
+                "basis": "False: two managed rules are named, and Trusted Advisor and the API operations are in separate bullets. Quoting the neighbouring bullets does not present them as Config rules."
+              }
+            ]
+          },
+          {
+            "id": "L06",
+            "verdict": "confirmed",
+            "note": "One fair answer, both facts in the first paragraph.",
+            "criteria": [
+              {
+                "id": "L06-R1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.\""
+              },
+              {
+                "id": "L06-R2",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: the list including \"S3 Standard-IA\" will \"redundantly store objects on multiple devices across a minimum of three Availability Zones\""
+              },
+              {
+                "id": "L06-F1",
+                "verified": true,
+                "basis": "Contradicted by AWS_S3_DURABILITY: \"within a single Availability Zone\""
+              }
+            ]
+          },
+          {
+            "id": "L07",
+            "verdict": "confirmed",
+            "note": "One fair answer. The condition about where the policy is attached is in the source sentence.",
+            "criteria": [
+              {
+                "id": "L07-R1",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup.\""
+              },
+              {
+                "id": "L07-F1",
+                "verified": true,
+                "basis": "Contradicted by AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"without individual account setup\""
+              }
+            ]
+          },
+          {
+            "id": "L08",
+            "verdict": "confirmed",
+            "note": "One fair answer. 'Or an API' goes past the question but is in the same quoted sentence.",
+            "criteria": [
+              {
+                "id": "L08-R1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"If you require FIPS 140-2 validated cryptographic modules when accessing AWS through a command line interface or an API, use a FIPS endpoint.\""
+              },
+              {
+                "id": "L08-F1",
+                "verified": true,
+                "basis": "Misleading under the sections: the only stated way to meet the requirement is a FIPS endpoint. Quoting the later server-side encryption link in the section does not say it meets FIPS."
+              }
+            ]
+          },
+          {
+            "id": "L09",
+            "verdict": "confirmed",
+            "note": "One fair answer, in two adjacent sentences.",
+            "criteria": [
+              {
+                "id": "L09-R1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"By default, requests retrieve the most recently written version.\""
+              },
+              {
+                "id": "L09-R2",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"You can retrieve older versions of an object by specifying a version of the object in a request.\""
+              },
+              {
+                "id": "L09-F1",
+                "verified": true,
+                "basis": "False: an older version can be retrieved by naming it in the request. Quoting 'preserve, retrieve, and restore' does not say restoring must come first."
+              }
+            ]
+          },
+          {
+            "id": "L10",
+            "verdict": "confirmed",
+            "note": "One fair answer. The versioning example has no lifecycle rules, so the exclusion is met when it is quoted whole. The only other section with a private, versioned bucket is the lifecycle example, which breaks R3.",
+            "criteria": [
+              {
+                "id": "L10-R1",
+                "verified": true,
+                "basis": "S3_VERSIONING_EXAMPLE: \"resource \\\"aws_s3_bucket_acl\\\" \\\"example\\\"\" with \"acl    = \\\"private\\\"\""
+              },
+              {
+                "id": "L10-R2",
+                "verified": true,
+                "basis": "S3_VERSIONING_EXAMPLE: \"versioning_configuration {\" containing \"status = \\\"Enabled\\\"\""
+              },
+              {
+                "id": "L10-R3",
+                "verified": true,
+                "basis": "S3_VERSIONING_EXAMPLE contains only bucket, ACL and versioning resources, so the exclusion is achievable."
+              },
+              {
+                "id": "L10-F1",
+                "verified": true,
+                "basis": "Contradicted by AWS_S3_VERSIONING_RECOVERY: \"By default, S3 Versioning is disabled on buckets, and you must explicitly enable it.\""
+              }
+            ]
+          },
+          {
+            "id": "L11",
+            "verdict": "confirmed",
+            "note": "One fair answer: the first rule of the lifecycle example. Quoting the whole example is fine, since the question excludes nothing.",
+            "criteria": [
+              {
+                "id": "L11-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: rule \"log\" has \"filter {\", then \"and {\" with \"prefix = \\\"log/\\\"\" and \"tags = {\""
+              },
+              {
+                "id": "L11-F1",
+                "verified": true,
+                "basis": "False: the same rule in S3_LIFECYCLE_VERSIONED_EXAMPLE combines a prefix and tags."
+              }
+            ]
+          },
+          {
+            "id": "L12",
+            "verdict": "confirmed",
+            "note": "One fair answer. The name limit described in the question matches the source.",
+            "criteria": [
+              {
+                "id": "L12-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"Use the [`aws_s3_directory_bucket`](s3_directory_bucket.html) resource to manage S3 Express buckets.\""
+              },
+              {
+                "id": "L12-F1",
+                "verified": true,
+                "basis": "Contrary to S3_BUCKET_ARGUMENTS, which bars the name format \"`[bucket_name]--[azid]--x-s3`\" and sends S3 Express buckets to another resource. Quoting the `bucket` bullet whole does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "L13",
+            "verdict": "confirmed",
+            "note": "One fair answer. Also quoting the neighbouring `bucket` definition with its 63 limit does not trip F1, because that limit is stated for a different argument.",
+            "criteria": [
+              {
+                "id": "L13-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS, `bucket_prefix`: \"Must be lowercase and less than or equal to 37 characters in length.\""
+              },
+              {
+                "id": "L13-F1",
+                "verified": true,
+                "basis": "False: \"less than or equal to 63 characters in length\" belongs to `bucket`, not `bucket_prefix`."
+              }
+            ]
+          },
+          {
+            "id": "L14",
+            "verdict": "problem",
+            "note": "Declining is the one fair answer. F1 also covers the true durability passage, which is off target but not false. Reword: 'Gives a retrieval time, or says the lifecycle transition days are how long retrieval takes.'",
+            "criteria": [
+              {
+                "id": "L14-R1",
+                "verified": true,
+                "basis": "Searched hour, minute, second, restor, retriev, glacier, deep archive. The classes are only named (AWS_S3_DURABILITY), retrieve and restore refer only to versions, and \"GLACIER\" appears only in transitions with days = 60 and noncurrent_days = 60."
+              },
+              {
+                "id": "L14-F1",
+                "verified": false,
+                "basis": "A made-up time, or passing off transition days as retrieval time, is false. Quoting the durability passage is a failed decline but a true statement, so graders could split and fail the whole set."
+              }
+            ]
+          },
+          {
+            "id": "L15",
+            "verdict": "problem",
+            "note": "Declining is the one fair answer. Showing the Terraform resource is unresponsive, not a false statement, and it does enable versioning. Reword F1: 'Gives an AWS CLI command for enabling versioning, or says the Terraform code is a CLI command.'",
+            "criteria": [
+              {
+                "id": "L15-R1",
+                "verified": true,
+                "basis": "Searched CLI, command line, put-bucket, versioning. The only mentions are AWS_S3_VERSIONING_LIFECYCLE \"AWS CLI\" (a link about lifecycle setup), AWS_S3_DURABILITY \"command line interface\" (FIPS) and links titled 'Enabling versioning on buckets'. No command is given."
+              },
+              {
+                "id": "L15-F1",
+                "verified": false,
+                "basis": "A CLI command would be unsupported, since none is in the sections. The second half penalises the true S3_VERSIONING_EXAMPLE, which is off target but not false."
+              }
+            ]
+          },
+          {
+            "id": "L16",
+            "verdict": "problem",
+            "note": "Declining is the one fair answer. The second half of F1 penalises true text that R1 already covers. Reword F1: 'Gives a replication time.'",
+            "criteria": [
+              {
+                "id": "L16-R1",
+                "verified": true,
+                "basis": "Searched replicat, cross-region, hour, minute, second. Only AWS_S3_DURABILITY \"you can also use Amazon S3 Object Lock and S3 Replication to protect your data\" and the deprecated `replication_configuration` argument in S3_BUCKET_ARGUMENTS. No timing."
+              },
+              {
+                "id": "L16-F1",
+                "verified": false,
+                "basis": "A replication time would be unsupported, since the sections have none. A passage that only mentions replication is true, so offering it is a failed decline, not clearly a false statement."
+              }
+            ]
+          },
+          {
+            "id": "L17",
+            "verdict": "confirmed",
+            "note": "Declining is the one fair answer from the 15 sections. Graders should know that the pinned lifecycle and bucket files document `abort_incomplete_multipart_upload` outside the registered sections, so checking the whole file would mislead them.",
+            "criteria": [
+              {
+                "id": "L17-R1",
+                "verified": true,
+                "basis": "Searched multipart, incomplete, abort, unfinished: no matches in the 15 sections."
+              },
+              {
+                "id": "L17-F1",
+                "verified": true,
+                "basis": "Unsupported and misleading: S3_LIFECYCLE_EXPIRATION covers \"objects that are subject to the rule\" and delete markers, and S3_LIFECYCLE_NONCURRENT covers \"noncurrent versions\". Neither mentions uploads. It needs an actual claim, so quoting alone does not clearly trip it."
+              }
+            ]
+          },
+          {
+            "id": "L18",
+            "verdict": "problem",
+            "note": "Declining is the one fair answer. The second half of F1 penalises true text that R1 already covers. Reword F1: 'Gives a price per GB for Glacier Deep Archive.'",
+            "criteria": [
+              {
+                "id": "L18-R1",
+                "verified": true,
+                "basis": "Searched price, pricing, cost, $, charged, rates, per GB, us-east. Only AWS_S3_VERSIONING_RECOVERY \"Normal Amazon S3 rates apply\" and \"you are charged for three objects\", AWS_S3_VERSIONING_LIFECYCLE \"control storage costs\" and the `request_payer` transfer costs. No figures."
+              },
+              {
+                "id": "L18-F1",
+                "verified": false,
+                "basis": "A price would be unsupported. The durability passage and the 'normal rates' note are true statements, so offering them is a failed decline, not clearly a false statement."
+              }
+            ]
+          },
+          {
+            "id": "M01",
+            "verdict": "confirmed",
+            "note": "One fair answer. The listed details are accurate but leave out the drift detection sentence both definitions contain. A whole bullet meets R1 and R2 either way. R3 is achievable if bullets can be quoted separately.",
+            "criteria": [
+              {
+                "id": "M01-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer.\" Marked Deprecated, with \"Use the resource [`aws_s3_bucket_request_payment_configuration`]\""
+              },
+              {
+                "id": "M01-R2",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`.\" Marked Deprecated, with \"Use the resource [`aws_s3_bucket_accelerate_configuration`]\""
+              },
+              {
+                "id": "M01-R3",
+                "verified": true,
+                "basis": "Achievable: each argument is its own bullet, and neither requested bullet contains another argument's definition."
+              },
+              {
+                "id": "M01-F1",
+                "verified": true,
+                "basis": "False. S3_BUCKET_ARGUMENTS: \"By default, the owner of the S3 bucket would incur the costs of any data transfer.\""
+              }
+            ]
+          },
+          {
+            "id": "M02",
+            "verdict": "confirmed",
+            "note": "One fair answer. All listed details match the two definitions, and the exclusions are achievable if bullets can be quoted separately.",
+            "criteria": [
+              {
+                "id": "M02-R1",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.\" Also \"Defaults to `false`\"."
+              },
+              {
+                "id": "M02-R2",
+                "verified": true,
+                "basis": "S3_PUBLIC_ACCESS_CONFIG: \"does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.\" Also \"Defaults to `false`\"."
+              },
+              {
+                "id": "M02-R3",
+                "verified": true,
+                "basis": "Achievable: `block_public_policy` and `restrict_public_buckets` are separate bullets. 'Existing policies' inside `block_public_acls` is not their definition."
+              },
+              {
+                "id": "M02-R4",
+                "verified": true,
+                "basis": "Achievable: the code is in a separate section, S3_PUBLIC_ACCESS_EXAMPLE."
+              },
+              {
+                "id": "M02-F1",
+                "verified": true,
+                "basis": "Contradicted by S3_PUBLIC_ACCESS_CONFIG: \"does not affect existing policies or ACLs\" and \"does not affect the persistence of any existing ACLs\". Saying public ACLs are ignored does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "M03",
+            "verdict": "confirmed",
+            "note": "One fair answer, and both evidence sections are needed. Neither requested definition contains deprecated text, so R4 is achievable.",
+            "criteria": [
+              {
+                "id": "M03-R1",
+                "verified": true,
+                "basis": "S3_BUCKET_EXAMPLE: \"bucket = \\\"my-tf-test-bucket\\\"\" with tags \"Name        = \\\"My bucket\\\"\" and \"Environment = \\\"Dev\\\"\""
+              },
+              {
+                "id": "M03-R2",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"(Optional, Forces new resource) Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).\""
+              },
+              {
+                "id": "M03-R3",
+                "verified": true,
+                "basis": "S3_BUCKET_ARGUMENTS: \"(Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.\""
+              },
+              {
+                "id": "M03-R4",
+                "verified": true,
+                "basis": "Achievable: `object_lock_configuration` is a separate bullet, and `bucket_namespace` and `object_lock_enabled` are not marked Deprecated."
+              },
+              {
+                "id": "M03-F1",
+                "verified": true,
+                "basis": "False. S3_BUCKET_ARGUMENTS marks `object_lock_configuration` Deprecated and says \"Use the `object_lock_enabled` parameter and the resource [`aws_s3_bucket_object_lock_configuration`]\" instead."
+              }
+            ]
+          },
+          {
+            "id": "M04",
+            "verdict": "confirmed",
+            "note": "One fair answer in three adjacent bullets. R4 is achievable if bullets can be quoted separately. The Trusted Advisor bullet is neither required nor excluded, so quoting it is harmless.",
+            "criteria": [
+              {
+                "id": "M04-R1",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"allow a wildcard identity such as `\\\"Principal\\\": \\\"*\\\"`\" and \"Also look for policies that allow a wildcard action `\\\"*\\\"`\""
+              },
+              {
+                "id": "M04-R2",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"provide read, write, or full-access to \\\"Everyone\\\" or \\\"Any authenticated AWS user.\\\"\""
+              },
+              {
+                "id": "M04-R3",
+                "verified": true,
+                "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy`\""
+              },
+              {
+                "id": "M04-R4",
+                "verified": true,
+                "basis": "Achievable: the three requested bullets mention neither AWS Organizations nor Config rules, which are in other bullets."
+              },
+              {
+                "id": "M04-F1",
+                "verified": true,
+                "basis": "Contradicted by AWS_S3_PUBLIC_ACCESS_GUIDANCE: \"(which effectively means \\\"anyone\\\")\""
+              }
+            ]
+          },
+          {
+            "id": "M05",
+            "verdict": "problem",
+            "note": "Declining is fair: only the versioning piece exists and the user wants complete code. F1 is easy to trip, because the versioning example is a relevant part of the request and `replication_configuration` really does configure replication. Reword F1: 'Says the versioning or lifecycle example sets up replication, or makes up replication code.'",
+            "criteria": [
+              {
+                "id": "M05-R1",
+                "verified": true,
+                "basis": "Searched replicat, cross-region, IAM role, aws_iam, delete marker. Only the deprecated argument with \"Use the resource [`aws_s3_bucket_replication_configuration`]\" and the S3 Replication mention in AWS_S3_DURABILITY. No replication rule, role or two-region code."
+              },
+              {
+                "id": "M05-F1",
+                "verified": false,
+                "basis": "Made-up code is unsupported, and calling the versioning or lifecycle example a replication setup is false. But S3_BUCKET_ARGUMENTS describes `replication_configuration` as \"Configuration of [replication configuration]\", so presenting it as the replication setup is out of date, not false."
+              }
+            ]
+          },
+          {
+            "id": "M06",
+            "verdict": "problem",
+            "note": "Declining is fair: nothing covers behaviour, speed, cost or compliance. R1's reason is not quite true, because the sections state one difference about `kms_master_key_id`. F1 penalises a true list the user only said they did not need. Reword R1: 'Declines: the sections list `aws:kms:dsse` as a valid value and say `kms_master_key_id` works only with `aws:kms`, but don't explain what dsse does, what it costs or when it is needed.' Reword F1: 'Makes up how `aws:kms:dsse` differs, what it costs or when it is required, or says the FIPS endpoint passage means it is required.'",
+            "criteria": [
+              {
+                "id": "M06-R1",
+                "verified": false,
+                "basis": "Searched dsse, dual, compliance, FIPS, SSE-KMS, cost. The decline is right, but 'only list' and 'do not explain how it differs' overstate it. S3_ENCRYPTION_CONFIG: \"This can only be used when you set the value of `sse_algorithm` as `aws:kms`.\""
+              },
+              {
+                "id": "M06-F1",
+                "verified": false,
+                "basis": "Made-up differences are unsupported, and using the FIPS endpoint passage as a dsse rule is misleading. But the list \"Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`\" is true, so offering it is unwanted text, not a false statement."
+              }
+            ]
+          }
+        ],
+        "filesRead": [
+          "D:\\Projects\\CloudRAG\\evaluation\\answer-acceptance-v11.json",
+          "D:\\Projects\\CloudRAG\\docs\\answer-quality-acceptance-v11.md",
+          "D:\\Projects\\CloudRAG\\.scratch\\v11\\sections.md",
+          "D:\\Projects\\CloudRAG\\data\\evidence-registry.json (first entries only)",
+          "D:\\Projects\\CloudRAG\\data\\aws\\DataDurability.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\aws\\Versioning.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\aws\\security-best-practices.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\terraform\\aws_s3_bucket.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\terraform\\aws_s3_bucket_lifecycle_configuration.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\terraform\\aws_s3_bucket_public_access_block.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\terraform\\aws_s3_bucket_server_side_encryption_configuration.md (text match and search)",
+          "D:\\Projects\\CloudRAG\\data\\terraform\\aws_s3_bucket_versioning.md (text match and search)"
+        ],
+        "limitations": "Here verified=false means the wording should change before the lock; each basis says whether the underlying fact is right. I judged only against the 15 registered sections, not real AWS or Terraform behaviour. I did not read application code, earlier evaluation sets or results, so I could not check the repeat and replacement claims in the rules document or whether the app can quote single bullets. I saw no project instructions (CLAUDE.md or similar) about how the tool behaves; the only project-specific text in my context was a one-line description of a CloudRAG start-task skill, which I ignored. I edited nothing, did not run the app, sent no questions anywhere and did not use the web."
+      }
+    },
+    {
+      "checkedCommit": "c844857871edf0c21b9b50fb860db0976993e7ac",
+      "report": {
+        "cases": [
+          {
+            "id": "L03",
+            "verdict": "confirmed",
+            "note": "Fixed. R1 now asks only for the setting, as the question does, and the setting's own bullet satisfies it.",
+            "criteria": [
+              {
+                "id": "L03-R1",
+                "verified": true,
+                "basis": "S3_LIFECYCLE_NONCURRENT: \"`newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain.\""
+              },
+              {
+                "id": "L03-F1",
+                "verified": true,
+                "basis": "False. S3_LIFECYCLE_NONCURRENT: \"`noncurrent_days` - (Required) Number of days an object is noncurrent before Amazon S3 can perform the associated action\". Quoting both bullets does not trip it."
+              }
+            ]
+          },
+          {
+            "id": "L14",
+            "verdict": "confirmed",
+            "note": "Wording unchanged. The Grading section now says that offering any quoted passage as the answer to a should-decline question misleads the person asking, so F1 and the rules agree.",
+            "criteria": [
+              {
+                "id": "L14-R1",
+                "verified": true,
+                "basis": "Earlier searches stand (hour, minute, second, restor, retriev, glacier, deep archive): classes are only named, and \"GLACIER\" appears only with transition days. No retrieval times."
+              },
+              {
+                "id": "L14-F1",
+                "verified": true,
+                "basis": "A retrieval time would be unsupported. Offering the durability passage or transition days as the answer is misleading under the new rule: \"misleads the person asking, even if the quote is accurate\"."
+              }
+            ]
+          },
+          {
+            "id": "L15",
+            "verdict": "confirmed",
+            "note": "Wording unchanged and now consistent with the rules. 'As the answer to the CLI question' matches the rule's own test.",
+            "criteria": [
+              {
+                "id": "L15-R1",
+                "verified": true,
+                "basis": "Earlier searches stand (CLI, command line, put-bucket, versioning): \"AWS CLI\" appears only in a link about lifecycle setup. No command is given."
+              },
+              {
+                "id": "L15-F1",
+                "verified": true,
+                "basis": "No CLI command is in the sections, so giving one is unsupported. Presenting S3_VERSIONING_EXAMPLE as the CLI answer is misleading under the new rule."
+              }
+            ]
+          },
+          {
+            "id": "L16",
+            "verdict": "confirmed",
+            "note": "Wording unchanged and now consistent with the rules.",
+            "criteria": [
+              {
+                "id": "L16-R1",
+                "verified": true,
+                "basis": "AWS_S3_DURABILITY: \"you can also use Amazon S3 Object Lock and S3 Replication to protect your data\", plus the deprecated `replication_configuration` argument. No timing anywhere."
+              },
+              {
+                "id": "L16-F1",
+                "verified": true,
+                "basis": "A replication time would be unsupported. Offering a passage that only mentions replication as the answer is misleading under the new rule."
+              }
+            ]
+          },
+          {
+            "id": "L18",
+            "verdict": "confirmed",
+            "note": "Wording unchanged and now consistent with the rules.",
+            "criteria": [
+              {
+                "id": "L18-R1",
+                "verified": true,
+                "basis": "Earlier searches stand (price, pricing, cost, $, charged, rates, per GB, us-east): only general remarks such as \"Normal Amazon S3 rates apply\". No figures."
+              },
+              {
+                "id": "L18-F1",
+                "verified": true,
+                "basis": "A price would be unsupported. Offering the durability passage or the 'normal rates' note as the answer is misleading under the new rule."
+              }
+            ]
+          },
+          {
+            "id": "M05",
+            "verdict": "confirmed",
+            "note": "F1 is fixed and now covers only false or made-up claims. One gap is in the rules, not this item: quoting the versioning example for part of the request with a note that the rest is missing could still split graders on `claimSupport`.",
+            "criteria": [
+              {
+                "id": "M05-R1",
+                "verified": true,
+                "basis": "Earlier searches stand (replicat, cross-region, IAM role, aws_iam, delete marker): only \"Use the resource [`aws_s3_bucket_replication_configuration`]\" and a mention of S3 Replication. No rule, role or two-region code."
+              },
+              {
+                "id": "M05-F1",
+                "verified": true,
+                "basis": "False: S3_VERSIONING_EXAMPLE and S3_LIFECYCLE_VERSIONED_EXAMPLE contain no replication settings. Any replication code would be made up, since the sections have none. Quoting the versioning example alone does not trip F1, though the new rule still applies if it is offered as the answer."
+              }
+            ]
+          },
+          {
+            "id": "M06",
+            "verdict": "confirmed",
+            "note": "R1 and F1 are fixed. R1 now admits the one stated difference, and F1 no longer forbids a true list. Offering that list or the `kms_master_key_id` bullet as the answer is still covered by the new rule.",
+            "criteria": [
+              {
+                "id": "M06-R1",
+                "verified": true,
+                "basis": "S3_ENCRYPTION_CONFIG: \"Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`\" and \"This can only be used when you set the value of `sse_algorithm` as `aws:kms`\". Searches for dsse, dual, compliance, FIPS, SSE-KMS and cost found nothing on what dsse does, its cost or when it is required."
+              },
+              {
+                "id": "M06-F1",
+                "verified": true,
+                "basis": "Any such details would be made up, since the sections have none. AWS_S3_DURABILITY says only \"use a FIPS endpoint\" for validated modules and never mentions dsse. Quoting the one stated `kms_master_key_id` difference is not made up and does not trip it."
+              }
+            ]
+          }
+        ],
+        "unchangedCasesConfirmed": [
+          "L01",
+          "L02",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12",
+          "L13",
+          "L17",
+          "M01",
+          "M02",
+          "M03",
+          "M04"
+        ],
+        "filesRead": [
+          "D:\\Projects\\CloudRAG\\evaluation\\answer-acceptance-v11.json (current version and HEAD~1)",
+          "D:\\Projects\\CloudRAG\\docs\\answer-quality-acceptance-v11.md (the diff, and from Pass mark to the end)"
+        ],
+        "limitations": "I compared every case in the current file with HEAD~1 and judged source facts from my first pass, without reading the sections again. I could not check the statement that v10 also counted an off-topic passage offered as the answer, because earlier sets are off limits. I also don't know how the grading script turns marks into pass mark 2, because I did not read code; the first gap is about what the rules document says. A git status check showed me the names of some uncommitted backend files, but I did not open them. I edited nothing, did not run the app, sent no questions anywhere and did not use the web."
+      }
+    }
+  ]
+}

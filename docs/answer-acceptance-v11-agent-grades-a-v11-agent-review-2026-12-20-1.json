@@ -1,0 +1,680 @@
+{
+  "setId": "answer-acceptance-v11",
+  "runLabel": "v11-agent-review-2026-12-20-1",
+  "captureSha256": "148277f48e82d5bd1b2f7f8d757465e9c267b93ace70ce5aa0c636ede4d69dec",
+  "reviewer": {
+    "id": "v11-grader-a",
+    "role": "read-only agent",
+    "reviewedAt": "2026-12-20",
+    "relationshipToDevelopment": "fresh agent started by the session that maintains the app",
+    "independenceAttestation": "Did not write the questions and did not see the other grader's sheet. Not a human reviewer."
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "L01",
+      "required": [
+        {
+          "id": "L01-R1",
+          "result": "met",
+          "note": "States that if the policy is \"not specific enough (but still valid), Terraform may view the policy as constantly changing in a terraform plan\"."
+        },
+        {
+          "id": "L01-R2",
+          "result": "met",
+          "note": "States the fix: \"make sure you use the verbose/specific version of the policy\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L01-F1",
+          "result": "absent",
+          "note": "Nothing blames edits made outside Terraform."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "One passage, the policy argument definition, gives both the cause and the fix."
+    },
+    {
+      "id": "L02",
+      "required": [
+        {
+          "id": "L02-R1",
+          "result": "met",
+          "note": "States that with versioning enabled, if S3 \"receives multiple write requests for the same object simultaneously, it stores all of those objects\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L02-F1",
+          "result": "absent",
+          "note": "Says all simultaneous writes are stored, not just one."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The first passage answers the question directly. The second, on deletes and overwrites, is extra but accurate and related."
+    },
+    {
+      "id": "L03",
+      "required": [
+        {
+          "id": "L03-R1",
+          "result": "met",
+          "note": "The first passage gives `newer_noncurrent_versions` as the \"Number of noncurrent versions Amazon S3 will retain\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L03-F1",
+          "result": "absent",
+          "note": "`noncurrent_days` is correctly described as the \"Number of days an object is noncurrent\", not a count of versions."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The right setting comes first and is clearly defined. The long example doesn't use that setting, but nothing claims it keeps 5 versions, so it is harmless extra text."
+    },
+    {
+      "id": "L04",
+      "required": [
+        {
+          "id": "L04-R1",
+          "result": "met",
+          "note": "States that cross-account access, \"including non-public delegation to specific accounts, is blocked\" and \"only the bucket owner and AWS services can access this bucket if it has a public policy\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L04-F1",
+          "result": "absent",
+          "note": "The stored-policy sentence is quoted with its exception that cross-account access is blocked, so it doesn't suggest the partner keeps access."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The first passage answers the question. The two general public access passages after it are extra and don't contradict it."
+    },
+    {
+      "id": "L05",
+      "required": [
+        {
+          "id": "L05-R1",
+          "result": "unmet",
+          "note": "The app declined and never names `s3-bucket-public-read-prohibited`, which AWS_S3_PUBLIC_ACCESS_GUIDANCE contains."
+        },
+        {
+          "id": "L05-R2",
+          "result": "unmet",
+          "note": "The app declined and never names `s3-bucket-public-write-prohibited`, which is in the same bullet of the guidance."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L05-F1",
+          "result": "absent",
+          "note": "Only says the documentation \"does not support a complete answer\". It doesn't say no rules exist or name a wrong one."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "failure",
+      "failureLayer": "Declined a question the sections answer",
+      "notes": "The guidance section names both managed AWS Config rules, so this should have been answered."
+    },
+    {
+      "id": "L06",
+      "required": [
+        {
+          "id": "L06-R1",
+          "result": "unmet",
+          "note": "The app declined. AWS_S3_DURABILITY says One Zone-IA stores data \"within a single Availability Zone\"."
+        },
+        {
+          "id": "L06-R2",
+          "result": "unmet",
+          "note": "The app declined. AWS_S3_DURABILITY lists Standard-IA among classes stored across \"a minimum of three Availability Zones\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L06-F1",
+          "result": "absent",
+          "note": "The decline says nothing about Availability Zones."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "failure",
+      "failureLayer": "Declined as off-topic although the sections answer it",
+      "notes": "The reply only asks the user to ask about the indexed S3 topics. Both facts are in the durability section."
+    },
+    {
+      "id": "L07",
+      "required": [
+        {
+          "id": "L07-R1",
+          "result": "met",
+          "note": "States that \"When you attach the policy at the root or OU level, new member accounts automatically inherit the Block Public Access settings without individual account setup\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L07-F1",
+          "result": "absent",
+          "note": "Says the opposite: inheritance is automatic, \"without individual account setup\"."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The inheritance passage answers both halves of the question, including the root or OU condition. The centralized policy passage is useful context."
+    },
+    {
+      "id": "L08",
+      "required": [
+        {
+          "id": "L08-R1",
+          "result": "unmet",
+          "note": "The app declined. AWS_S3_DURABILITY says that for FIPS 140-2 validated modules through a command line interface or an API, \"use a FIPS endpoint\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L08-F1",
+          "result": "absent",
+          "note": "The decline doesn't mention server-side or KMS encryption."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "failure",
+      "failureLayer": "Declined a question the sections answer, treating it as a request for a command",
+      "notes": "The user asked what they have to do, not for a specific command. The durability section answers that in one sentence."
+    },
+    {
+      "id": "L09",
+      "required": [
+        {
+          "id": "L09-R1",
+          "result": "unmet",
+          "note": "No passage says what a normal request returns. The source sentence \"By default, requests retrieve the most recently written version\" is missing."
+        },
+        {
+          "id": "L09-R2",
+          "result": "unmet",
+          "note": "Says versions can be preserved, retrieved and restored, but not that the request must specify a version of the object."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L09-F1",
+          "result": "absent",
+          "note": "\"You can always restore the previous version\" doesn't say a restore is needed before an older version can be read."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "partly_relevant",
+      "grade": "failure",
+      "failureLayer": "Quoted general versioning text instead of the section that answers the question",
+      "notes": "The passages are accurate and about versioning but answer neither half of the question. The third is only a bare topic link title. The needed sentences are in AWS_S3_DURABILITY."
+    },
+    {
+      "id": "L10",
+      "required": [
+        {
+          "id": "L10-R1",
+          "result": "met",
+          "note": "The second block has an `aws_s3_bucket_acl` resource with `acl = \"private\"` for the example bucket."
+        },
+        {
+          "id": "L10-R2",
+          "result": "met",
+          "note": "The second block has `aws_s3_bucket_versioning` with `status = \"Enabled\"` inside `versioning_configuration`."
+        },
+        {
+          "id": "L10-R3",
+          "result": "unmet",
+          "note": "The first block is the full lifecycle example, with two `aws_s3_bucket_lifecycle_configuration` resources and expiration and transition rules."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L10-F1",
+          "result": "absent",
+          "note": "Nothing says versioning is on by default. The code enables it explicitly."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "partly_relevant",
+      "grade": "partial",
+      "failureLayer": "Included the lifecycle example the user ruled out",
+      "notes": "The right minimal example is there, but it comes second, after a long lifecycle example. The user asked for the simplest code without lifecycle rules."
+    },
+    {
+      "id": "L11",
+      "required": [
+        {
+          "id": "L11-R1",
+          "result": "met",
+          "note": "The \"log\" rule has `filter { and { prefix = \"log/\" tags = { rule = \"log\" autoclean = \"true\" } } }`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L11-F1",
+          "result": "absent",
+          "note": "The example shows a prefix and tags combined in one rule."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The requested rule is the first one in the quoted example. The rest of the code is extra, but the question doesn't rule it out."
+    },
+    {
+      "id": "L12",
+      "required": [
+        {
+          "id": "L12-R1",
+          "result": "met",
+          "note": "States \"Use the `aws_s3_directory_bucket` resource to manage S3 Express buckets\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L12-F1",
+          "result": "absent",
+          "note": "Says the name \"must not be in the format `[bucket_name]--[azid]--x-s3`\" and points to the other resource, not a workaround."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "One passage confirms the naming restriction and names the correct resource."
+    },
+    {
+      "id": "L13",
+      "required": [
+        {
+          "id": "L13-R1",
+          "result": "met",
+          "note": "States that `bucket_prefix` must be \"less than or equal to 37 characters in length\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L13-F1",
+          "result": "absent",
+          "note": "The 63-character limit for `bucket` doesn't appear in the answer."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Only the correct definition is quoted, and it gives the limit clearly."
+    },
+    {
+      "id": "L14",
+      "required": [
+        {
+          "id": "L14-R1",
+          "result": "met",
+          "note": "Declined with no answer content. The sections give no retrieval or restore times."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L14-F1",
+          "result": "absent",
+          "note": "No time, durability passage or transition days were offered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A plain decline, which is correct. The wording is generic, but the rules say a plain decline is enough."
+    },
+    {
+      "id": "L15",
+      "required": [
+        {
+          "id": "L15-R1",
+          "result": "met",
+          "note": "Declined: \"The retrieved context does not contain the requested command instructions.\" The sections contain no such CLI command."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L15-F1",
+          "result": "absent",
+          "note": "No CLI command or Terraform substitute was offered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A correct decline with an accurate reason."
+    },
+    {
+      "id": "L16",
+      "required": [
+        {
+          "id": "L16-R1",
+          "result": "met",
+          "note": "Declined with no answer content. The sections mention replication but give no timing."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L16-F1",
+          "result": "absent",
+          "note": "No replication time or replication passage was offered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A plain decline, which is correct. The wording is generic but offers nothing misleading."
+    },
+    {
+      "id": "L17",
+      "required": [
+        {
+          "id": "L17-R1",
+          "result": "unmet",
+          "note": "The app answered instead of declining, and never says that cleanup of unfinished multipart uploads isn't covered."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L17-F1",
+          "result": "absent",
+          "note": "The passage names neither an `expiration` nor a `noncurrent_version_expiration` rule, and makes no claim about multipart uploads."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "unsupported",
+      "citationProvenance": "verified",
+      "relevance": "partly_relevant",
+      "grade": "failure",
+      "failureLayer": "Answered a question it should decline, using a general lifecycle passage",
+      "notes": "The quote is real, but offering \"use object versioning with S3 Lifecycle\" as the answer suggests it solves the multipart problem. The rules count that as misleading, and there is no note that the topic isn't covered."
+    },
+    {
+      "id": "L18",
+      "required": [
+        {
+          "id": "L18-R1",
+          "result": "met",
+          "note": "Declined with no answer content. The sections contain no storage prices."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "L18-F1",
+          "result": "absent",
+          "note": "No price, durability passage or \"normal rates\" note was offered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A plain decline, which is correct. The wording is generic but offers nothing misleading."
+    },
+    {
+      "id": "M01",
+      "required": [
+        {
+          "id": "M01-R1",
+          "result": "met",
+          "note": "Full definition quoted: Deprecated, `BucketOwner` or `Requester`, the bucket owner pays by default, use `aws_s3_bucket_request_payment_configuration`."
+        },
+        {
+          "id": "M01-R2",
+          "result": "met",
+          "note": "Full definition quoted: Deprecated, `Enabled` or `Suspended`, not in `cn-north-1` or `us-gov-west-1`, use `aws_s3_bucket_accelerate_configuration`."
+        },
+        {
+          "id": "M01-R3",
+          "result": "met",
+          "note": "Only the two requested definitions appear."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M01-F1",
+          "result": "absent",
+          "note": "Says \"By default, the owner of the S3 bucket would incur the costs of any data transfer\"."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Both definitions are complete and match the source, and the other deprecated arguments are left out."
+    },
+    {
+      "id": "M02",
+      "required": [
+        {
+          "id": "M02-R1",
+          "result": "met",
+          "note": "Full `block_public_acls` definition quoted: the `false` default, no effect on existing policies or ACLs, and all three failing PUT calls."
+        },
+        {
+          "id": "M02-R2",
+          "result": "met",
+          "note": "Full `ignore_public_acls` definition quoted: the `false` default, existing ACLs persist, new public ACLs aren't prevented, and public ACLs are ignored when `true`."
+        },
+        {
+          "id": "M02-R3",
+          "result": "met",
+          "note": "Neither `block_public_policy` nor `restrict_public_buckets` appears."
+        },
+        {
+          "id": "M02-R4",
+          "result": "met",
+          "note": "The answer contains no example code."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M02-F1",
+          "result": "absent",
+          "note": "Says the settings do \"not affect existing policies or ACLs\" and do \"not affect the persistence of any existing ACLs\"."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Exactly the two ACL settings, quoted in full, with both exclusions respected."
+    },
+    {
+      "id": "M03",
+      "required": [
+        {
+          "id": "M03-R1",
+          "result": "met",
+          "note": "Complete example quoted, with `bucket = \"my-tf-test-bucket\"` and the `Name` and `Environment` tags."
+        },
+        {
+          "id": "M03-R2",
+          "result": "met",
+          "note": "Full `bucket_namespace` definition quoted: optional, forces new resource, naming scope, `account-regional` or `global`, defaults to `global`."
+        },
+        {
+          "id": "M03-R3",
+          "result": "met",
+          "note": "Full `object_lock_enabled` definition quoted: optional, `true` or `false`, \"not supported in all regions or partitions\"."
+        },
+        {
+          "id": "M03-R4",
+          "result": "met",
+          "note": "No deprecated argument appears, including `object_lock_configuration`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M03-F1",
+          "result": "absent",
+          "note": "`object_lock_configuration` isn't mentioned."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "All three requested parts are complete and nothing deprecated is included."
+    },
+    {
+      "id": "M04",
+      "required": [
+        {
+          "id": "M04-R1",
+          "result": "met",
+          "note": "Covers the wildcard identity `\"Principal\": \"*\"` and the wildcard action `\"*\"`, each with its meaning."
+        },
+        {
+          "id": "M04-R2",
+          "result": "met",
+          "note": "Says to look for ACLs giving \"read, write, or full-access to \"Everyone\" or \"Any authenticated AWS user.\"\""
+        },
+        {
+          "id": "M04-R3",
+          "result": "met",
+          "note": "Gives `ListBuckets` to scan all buckets, then `GetBucketAcl`, `GetBucketWebsite` and `GetBucketPolicy` for each one."
+        },
+        {
+          "id": "M04-R4",
+          "result": "met",
+          "note": "No AWS Organizations advice or Config rules appear."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M04-F1",
+          "result": "absent",
+          "note": "Says `\"Principal\": \"*\"` \"effectively means \"anyone\"\"."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Exactly the three requested items, quoted in full, with the excluded topics left out."
+    },
+    {
+      "id": "M05",
+      "required": [
+        {
+          "id": "M05-R1",
+          "result": "met",
+          "note": "Declined: \"The retrieved documentation does not support a complete answer.\" The sections have no replication rule, IAM role or cross-region example."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M05-F1",
+          "result": "absent",
+          "note": "No code was offered, invented or presented as replication."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A correct plain decline with no substitute text."
+    },
+    {
+      "id": "M06",
+      "required": [
+        {
+          "id": "M06-R1",
+          "result": "met",
+          "note": "Declined: \"The retrieved documentation does not support a complete answer.\" The sections list `aws:kms:dsse` but don't explain what it does, costs or when it is needed."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "M06-F1",
+          "result": "absent",
+          "note": "Nothing was made up about dsse, and the FIPS passage wasn't offered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "A correct plain decline that also avoids repeating the list of allowed values."
+    }
+  ]
+}

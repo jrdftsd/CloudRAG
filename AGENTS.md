@@ -431,3 +431,21 @@ Named other services are always refused. A setting name counts only if an indexe
 section defines it. `acceptance:verify` now correctly fails because the app changed. Keep
 every v10 record as it is. v10's questions are known test cases now; lock a different set
 before measuring this app.
+
+
+## v11 evaluation: pass mark not met — 2026-12-20
+
+Read [the report](docs/answer-acceptance-v11-agent-review-2026-12-20.md) and
+[the rules](docs/answer-quality-acceptance-v11.md) before follow-up. Candidate
+8539c143aa6684f940aaf2ee6db5c814bfa52bef, 514 locked files, one run of 24 questions.
+Two agent graders agree: 12/18 everyday (16 needed), 6/6 hard, one misleading answer
+(L17). Causes differ: L05 and L09 search missed the section; L06 `scopeReason` word list;
+L08 command check misread "command line"; L10 and L17 the model picked the wrong passage.
+L14, L16 and L18 were declined by the first check, so fixing it needs separate tests for
+real gaps. Keep the v11 set, rules, lock, run, grades and failures unchanged; never retry
+or refresh. If v11 informs a fix, treat its questions as development regressions and lock a
+different set before measuring the changed app. The `acceptance:*` commands select v11; the
+plain CLI keeps v1. `npm run acceptance:verify` correctly fails once a later task edits a
+locked file. v11's lock also records the scope-request rule version, which v10's didn't.
+Put the version in a run name: `agent-review-2026-12-20-1` was already taken by v10. Human
+reviewers and participants remain zero, and general S3 Q&A stays experimental.
