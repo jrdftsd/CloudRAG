@@ -118,3 +118,36 @@ test('price, speed and unrelated uses of those words are still refused', () => {
   for (const question of [ask('L14'), ask('L18'), 'Is One Zone-IA cheaper because it uses one Availability Zone?', 'How fast is Standard-IA across Availability Zones?', 'What is One Zone-IA?',
     'Will this glacier survive until 2050?', 'Which storage class is cheapest if I can lose an Availability Zone?', 'Does Standard-IA on EC2 survive a zone failure?']) assert.ok(scopeReason(question), question);
 });
+
+const fetched = result => result.debug.answerContext.requestedDocuments.map(entry => [entry.documentId, entry.reason]);
+const GUIDE = 'aws-s3-security', PROTECTION = 'aws-s3-data-protection';
+
+test('L05 also gets the security guide, which names the AWS Config rules', async t => {
+  const { result, input } = await respond(t, ask('L05'), savedRaw('L05'));
+  assert.deepEqual(fetched(result), [[GUIDE, 'named-aws-service']]);
+  assert.ok(input.evidence.flatMap(entry => entry.passages).some(passage => passage.text.includes('s3-bucket-public-read-prohibited') && passage.text.includes('s3-bucket-public-write-prohibited')));
+  assert.deepEqual(result.debug.rankings.map(entry => entry.pointId), savedRaw('L05').map(entry => entry.id));
+  assert.deepEqual(result.debug.omittedPointIds, []);
+});
+
+test('L09 also gets the guide that says which version a read returns', async t => {
+  const { result, input } = await respond(t, ask('L09'), savedRaw('L09'));
+  assert.deepEqual(fetched(result), [[PROTECTION, 'described-version-read']]);
+  assert.ok(input.evidence.flatMap(entry => entry.passages).some(passage => passage.text.includes('By default, requests retrieve the most recently written version. You can retrieve older versions')));
+  assert.deepEqual(result.debug.omittedPointIds, []);
+});
+
+test('the AWS guides are fetched only for a named service or a question about reading versions', async t => {
+  const raw = savedRaw('L09'), reasons = async question => fetched((await respond(t, question, raw)).result).map(([, reason]) => reason);
+  for (const question of ['Can AWS Trusted Advisor check my S3 buckets?', 'Does CloudTrail help me audit S3 public access?']) assert.deepEqual(await reasons(question), ['named-aws-service'], question);
+  for (const question of ['How do I read older object versions from S3?', 'If I download an S3 object, which version is returned?', 'How can my app fetch a previous version of a file from S3?'])
+    assert.deepEqual(await reasons(question), ['described-version-read'], question);
+  for (const question of ['Where is my aws config file for S3?', 'The note says "use AWS Config". What is an S3 bucket?', 'How do I configure an S3 bucket?', 'How do I get rid of older versions in S3?',
+    'Which version of the AWS provider do I get for S3?', 'What does S3 versioning do?', 'Do I pay for older versions in S3?']) assert.ok(!(await reasons(question)).some(reason => /service|read/.test(reason)), question);
+});
+
+test('a named Terraform resource keeps its place ahead of an added guide', async t => {
+  const { result } = await respond(t, 'With Terraform aws_s3_bucket_versioning enabled, which version does a request return?', savedRaw('L09'));
+  assert.deepEqual(fetched(result)[0], ['terraform-aws-s3-bucket-versioning', 'explicit-resource-name']);
+  assert.ok(result.debug.answerContext.addedPointIds.length <= 4);
+});

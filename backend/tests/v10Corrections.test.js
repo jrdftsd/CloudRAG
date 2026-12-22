@@ -133,7 +133,8 @@ test('the lifecycle passages are added only for old-version cleanup and never di
   const { answers } = await service(t, { raw: [point(section('AWS_S3_VERSIONING_RECOVERY'))] });
   const reasons = async question => (await answers.answer(question)).debug.answerContext.requestedDocuments.map(entry => entry.reason);
   assert.deepEqual(await reasons('How can I delete previous object versions after 90 days?'), [OLD_VERSIONS_RULE]);
-  for (const question of ['How do I read older object versions from S3?', 'Does S3 versioning keep each whole object?',
+  assert.deepEqual(await reasons('How do I read older object versions from S3?'), ['described-version-read']);
+  for (const question of ['Does S3 versioning keep each whole object?',
     'The note says "delete old versions". What is an S3 bucket?']) assert.deepEqual(await reasons(question), [], question);
   assert.deepEqual(await reasons('For Terraform aws_s3_bucket_versioning, does suspending it delete old versions?'), ['explicit-resource-name']);
 });
