@@ -1,7 +1,11 @@
 // First check on a question, before any search. It is a short word list, not a
 // classifier: passing only means the question may be searched. Later checks and
 // the model still decide whether the indexed documents answer it.
-export const SCOPE_REQUEST_PROTOCOL = 'scope-request-1.2.0';
+export const SCOPE_REQUEST_PROTOCOL = 'scope-request-1.3.0';
+// A question the word list doesn't know is searched, and continues only if its best
+// passage scores this much. Measured for nomic-embed-text v1.5 with this chunking.
+// Some off-topic questions score higher, so the model must still decline those.
+export const SCOPE_SCORE_FLOOR = 0.6;
 
 const OTHER_SERVICE = /\b(rds|eks|azure|ec2|dynamodb|cloudfront|lambda|gcp|kubernetes)\b/i;
 const OLD_VERSIONS = /\b(?:old|older|previous|prior|earlier|noncurrent|non-current)\s+(?:(?:object|file)\s+)?versions\b/i;
@@ -32,6 +36,12 @@ export function scopeReason(question) {
   if (TOPICS.some(topic => topic.test(question)) || asksStorageClassSafety(question) || describesOldVersionCleanup(question)) return null;
   return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
 }
+
+/** Refusals that no search result can change. */
+export const isFinalScopeRefusal = question => OTHER_SERVICE.test(question) || (STORAGE_CLASS.test(question) && PRICE_OR_SPEED.test(question));
+
+/** Points are in rank order, best first. */
+export const passesSecondLook = points => Number.isFinite(points[0]?.score) && points[0].score >= SCOPE_SCORE_FLOOR;
 
 /** Names such as skip_destroy that could still bring a refused question into scope. */
 export const scopeSettings = question => OTHER_SERVICE.test(question) ? [] : (question.match(/[A-Za-z]\w*_\w+/g) ?? []).map(name => name.toLowerCase());
