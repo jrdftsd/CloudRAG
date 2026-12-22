@@ -76,15 +76,16 @@ test('a setting name counts only when the indexed documents define it', async t 
     const result = await answers.answer(question);
     assert.equal(result.status, 'answered', question); assert.ok(result.answer.includes(text), question);
   }
+  raw.splice(0, raw.length, point(section('S3_VERSIONING_CONFIG'), 0.5));
   const before = { ...calls };
   const unknown = await answers.answer('What does instance_type do?');
   assert.equal(unknown.status, 'abstained'); assert.match(unknown.reason, /Please ask about/); assert.deepEqual(unknown.sources, []);
-  assert.deepEqual(calls, { ...before, opened: before.opened + 1 });
+  assert.deepEqual(calls, { ...before, opened: before.opened + 1, searches: before.searches + 1 });
 });
 
-test('a question with no topic or setting name is refused without opening the index', async t => {
+test('a question about another service is refused without opening the index', async t => {
   const { answers, calls } = await service(t, { ready: false });
-  for (const question of ['What is the weather today?', 'Encrypt an RDS database with sse_algorithm.']) assert.equal((await answers.answer(question)).status, 'abstained');
+  assert.equal((await answers.answer('Encrypt an RDS database with sse_algorithm.')).status, 'abstained');
   assert.deepEqual(calls, { opened: 0, searches: 0, model: 0 });
   await assert.rejects(answers.answer('What does skip_destroy do?'), /Not ready/);
 });

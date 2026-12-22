@@ -561,3 +561,11 @@ no longer offers examples the user ruled out, and it finds more of the AWS guida
 ask about. Read [the correction](docs/v11-wrong-answers-correction-2026-12-23.md). The v11
 result stays 12 of 18 and 6 of 6. Measuring the changed app needs a new question set. General
 S3 Q&A stays experimental.
+
+
+## First check gets a second look — 2026-12-23
+
+The app no longer refuses a question just because its first check doesn't recognize the wording.
+It searches first, and refuses only if no passage matches well enough. Read
+[the record](docs/first-check-second-look-2026-12-23.md), including the one pass mark it missed.
+Some answerable questions are still refused. General S3 Q&A stays experimental.
