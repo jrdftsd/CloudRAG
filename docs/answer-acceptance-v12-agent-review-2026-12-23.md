@@ -40,7 +40,8 @@ the same kind of mistake in v11 (L17).
 - Six of the seven questions the app should decline were declined without other text. The
   first check stopped Q06, the second look stopped P15 and P16, and the model declined P17,
   P18 and Q05.
-- Every request to leave something out was followed.
+- Q02, Q03 and Q04 left out what the question ruled out. Q01 still shows the log and tmp rules the
+  person didn't need, because the app quotes a code example whole. The locked rules allow that.
 - Every quoted passage matched its source.
 
 Some correct answers are hard to read. P01 puts a long, unneeded Terraform example before the
