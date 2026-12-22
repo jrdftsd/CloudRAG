@@ -13,7 +13,7 @@ import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
-import { scopeReason, scopeSettings, documentedSettings } from './scopeRequest.js';
+import { scopeReason, scopeSettings, documentedSettings, isFinalScopeRefusal, passesSecondLook } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
   // Trusted Node callers can supply a validated runtime for isolated tests;
@@ -49,15 +49,14 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
       try {
         signal?.throwIfAborted();
         const scoped = scopeReason(question), settings = scoped ? scopeSettings(question) : [];
-        if (scoped && !settings.length) return await abstain(scoped);
+        if (scoped && !settings.length && isFinalScopeRefusal(question)) return await abstain(scoped);
         await emit('status', { stage: 'retrieving' });
         // Keep the collection immutable until generation finishes, matching CLI ingestion locking.
         return await withReadyCollection(async () => {
           const ctx = await loadContext(); await verifyContext(ctx); signal?.throwIfAborted();
-          if (scoped) {
-            const documented = documentedSettings(ctx.chunks);
-            if (!settings.some((name) => documented.has(name))) return await abstain(scoped);
-          }
+          const documented = settings.length ? documentedSettings(ctx.chunks) : new Set();
+          const needsSecondLook = scoped && !settings.some((name) => documented.has(name));
+          if (needsSecondLook && isFinalScopeRefusal(question)) return await abstain(scoped);
           const versionGap = providerVersionReason(question, ctx.baseline.manifest.documents);
           if (versionGap) return await abstain(versionGap);
           const observationGap = observationRequestReason(question);
@@ -75,6 +74,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           }
           const vector = await ctx.provider.embedQuery(question, { signal });
           const points = await ctx.store.query(vector, ctx.expected.embeddingConfigId, config.topK, { signal });
+          if (needsSecondLook && !passesSecondLook(points)) return await abstain(scoped);
           const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
