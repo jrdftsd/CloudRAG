@@ -11,9 +11,9 @@ second look based on how well search matches it.
 [service.js](../backend/src/generation/service.js):
 
 - A question that passes the word list works as before, whatever it scores.
-- Questions that name another service (RDS, Azure and the rest of the list) are still
-  refused before any search. So are questions the list doesn't recognize that ask about a
-  storage class's price or speed.
+- Questions that name another service are refused before any search. For questions the word
+  list doesn't recognize, a second list adds services such as EBS, SQS, Secrets Manager and
+  BigQuery. Storage class questions it doesn't recognize are refused there too.
 - Any other question is searched. It continues only if the best passage scores 0.60 or
   more. Otherwise the user sees the same refusal as before, without source cards.
 - A question with a documented setting name, such as `skip_destroy`, skips the second look.
@@ -44,8 +44,13 @@ least 15 of 20 answerable reach the model, and at least 14 of 20 others are refu
 first got 14 and the second got 20. The owner chose to keep 0.60 rather than fit it to this
 set. The unseen answerable questions were all written to fail the word list.
 
-None of the 267 saved evaluation questions changed. `npm run validate`, `npm test` (363
+None of the 267 saved evaluation questions changed. `npm run validate`, `npm test` (364
 tests) and `npm run build` pass.
+
+**The review found a gap, now fixed.** With only the original service list, questions such as
+"how do i encrypt an ebs volume with kms" scored 0.63 to 0.72 and would have reached the model
+with S3 passages. The second service list and the storage class rule were added for this, after
+the paid run below. Every question in that run still takes the same path, so it wasn't repeated.
 
 ## Development run
 
@@ -71,6 +76,8 @@ this isn't an independent review or a score.
 - 0.60 belongs to nomic-embed-text v1.5 with this chunking. Measure it again if either changes.
 - The margin is thin. Unseen off-topic questions scored up to 0.595, and answerable ones as low
   as 0.533. "What happens to the old file when i overwrite it" is still refused.
+- The service lists are short. An unlisted service can still get through, such as "terraform
+  example for an iam role" (0.657), and the model then has to decline it.
 - Some off-topic technical questions reach the model, which has to decline them. Each costs
   about 0.1 US cents.
 - Keyword and hybrid search were also tried. On the 40 questions, hybrid search found 35 of the

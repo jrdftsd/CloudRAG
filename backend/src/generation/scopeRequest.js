@@ -37,8 +37,12 @@ export function scopeReason(question) {
   return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
 }
 
-/** Refusals that no search result can change. */
-export const isFinalScopeRefusal = question => OTHER_SERVICE.test(question) || (STORAGE_CLASS.test(question) && PRICE_OR_SPEED.test(question));
+// S3 passages match these well, because encryption, tags and expiry read alike
+// everywhere. Kept apart from OTHER_SERVICE so that scopeReason stays the same.
+const UNCOVERED_SERVICE = /\b(?:ebs|efs|fsx|ecs|ecr|fargate|sqs|sns|msk|emr|vpc|aks|gke|gcs|aurora|redshift|athena|kinesis|sagemaker|bedrock|cognito|cloudwatch|cloudformation|eventbridge|elasticache|opensearch|documentdb|lightsail|route\s?53|secrets? manager|parameter store|step functions?|api gateway|google (?:cloud|drive)|bigquery|firestore|snowflake|databricks|postgres\w*|mysql|mariadb|mongodb|redis|dropbox|onedrive|icloud)\b/i;
+
+/** Refusals that no search result can change. Only for questions scopeReason refuses. */
+export const isFinalScopeRefusal = question => OTHER_SERVICE.test(question) || UNCOVERED_SERVICE.test(question) || STORAGE_CLASS.test(question);
 
 /** Points are in rank order, best first. */
 export const passesSecondLook = points => Number.isFinite(points[0]?.score) && points[0].score >= SCOPE_SCORE_FLOOR;

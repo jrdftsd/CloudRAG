@@ -11,11 +11,22 @@ import { SCOPE_REQUEST_PROTOCOL, scopeReason, isFinalScopeRefusal, passesSecondL
 const { cases } = JSON.parse(await readFile(resolve(root, 'evaluation/answer-acceptance-v11.json')));
 const ask = id => cases.find(entry => entry.id === id).question;
 
-test('other services and storage class price or speed are refused for good', () => {
+test('other services and storage class price or speed are refused before any search', () => {
   assert.equal(SCOPE_REQUEST_PROTOCOL, 'scope-request-1.3.0');
   for (const question of ['Encrypt an RDS database', 'Which storage class is cheapest for data I rarely read?', ask('L14'), ask('L18')]) {
     assert.ok(scopeReason(question), question); assert.equal(isFinalScopeRefusal(question), true, question);
   }
+});
+
+test('services outside the documents and storage class advice never get a second look', () => {
+  for (const question of ['how do i encrypt an ebs volume with kms', 'terraform for an encrypted sqs queue', 'how do i turn on encryption for EFS',
+    'which kms key does secrets manager use by default', 'how do i encrypt a redshift cluster', 'how do i tag an sns topic in terraform', 'how do i expire old cloudwatch logs',
+    'how do i encrypt google cloud storage', 'how do i encrypt a bigquery table', 'which storage class should i use for backups', 'is glacier deep archive worth it']) {
+    assert.ok(scopeReason(question), question); assert.equal(isFinalScopeRefusal(question), true, question);
+  }
+  // The documents mention these, so naming one is no reason to refuse.
+  for (const question of ['which aws config rules find open permissions', 'can trusted advisor check my permissions', 'do i need an iam user for each person', 'which kms key is used by default'])
+    assert.equal(isFinalScopeRefusal(question), false, question);
 });
 
 test('other wording the first check does not know can get a second look', () => {

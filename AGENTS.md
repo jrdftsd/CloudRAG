@@ -470,8 +470,8 @@ adding it needs the owner's approval and an index rebuild.
 Read [the record](docs/first-check-second-look-2026-12-23.md) before changing the first check.
 The app now uses scope-request-1.3.0. A question the word list doesn't recognize is searched
 and continues only if its best passage scores at least `SCOPE_SCORE_FLOOR` (0.60). Other
-services, and unrecognized questions about storage class price or speed, are refused before
-search. Keep `scopeReason` results stable, because older audits replay with it. The floor
+services, and storage class questions the list doesn't recognize, are refused before
+search. `UNCOVERED_SERVICE` lists services that only the second look checks. Keep `scopeReason` results stable, because older audits replay with it. The floor
 belongs to nomic-embed-text v1.5 and the current chunking; measure it again if either changes.
 One preset mark was missed (14 of 20 unseen answerable questions, 15 needed) and the owner kept
 0.60. Don't tune the floor on those questions. Every other rule, the model, prompts, documents
