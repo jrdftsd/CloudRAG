@@ -198,9 +198,9 @@ test('v10 counts a disagreement or an unasked question as not passed and reports
 test('v10 command keeps the v1 default and refuses retries, subsets and outside settings', async () => {
   assert.equal(parseAcceptanceArguments(['verify']).setId, 'answer-acceptance-v1');
   assert.deepEqual(parseAcceptanceArguments(['--v10', 'capture', 'fixture']), { command: 'capture', label: 'fixture', setId: SET_ID });
-  for (const args of [['--v12', 'verify'], ['--v10', '--v9', 'verify'], ['--v10', 'capture', 'fixture', '--retry'],
+  for (const args of [['--v13', 'verify'], ['--v10', '--v9', 'verify'], ['--v10', 'capture', 'fixture', '--retry'],
     ['--v10', 'capture', 'fixture', '--case'], ['--v10', '--provider', 'openai']]) assert.throws(() => parseAcceptanceArguments(args), /or --v10/);
   const { scripts } = JSON.parse(await readFile(resolve(root, 'package.json')));
-  for (const command of ['verify', 'prepare']) assert.equal(scripts[`acceptance:${command}`], `node backend/scripts/answerAcceptance.js --v11 ${command}`);
+  for (const command of ['verify', 'prepare']) assert.equal(scripts[`acceptance:${command}`], `node backend/scripts/answerAcceptance.js --v12 ${command}`);
   assert.match(V10_BASE_COMMIT, /^[a-f0-9]{40}$/);
 });

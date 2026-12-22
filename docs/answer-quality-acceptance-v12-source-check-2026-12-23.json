@@ -1,0 +1,492 @@
+{
+  "kind": "v12-source-check",
+  "preparedOn": "2026-12-23",
+  "preparationCommit": "512c768c3773d0bc32b3a9e7c13dc268e0701d2f",
+  "checkedCommit": "1aaf5929c4187b23f2c9cd37932120e53fc0cefc",
+  "questionsSentToApp": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "v12-source-checker",
+    "role": "read-only agent",
+    "separateFromAuthor": true,
+    "authoredQuestions": false
+  },
+  "summary": "One pass confirmed all 24 questions and every criterion. It also compared all 15 extracted sections with the pinned files. Its suggestions led to two clearer grading sentences and one corrected word in the set's limitations text, all in the preparation commit. No question or criterion changed, and those edits were not checked again. It noted that Q04 does not require one further sentence about replacing or destroying the bucket in the same operation.",
+  "cases": [
+    {
+      "id": "P01",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P01-R1",
+          "verified": true,
+          "basis": "\"creating S3 Lifecycle configurations using the AWS Management Console, AWS CLI, AWS SDKs, or the REST API\" (AWS_S3_VERSIONING_LIFECYCLE)"
+        },
+        {
+          "id": "P01-F1",
+          "verified": true,
+          "basis": "False: the same sentence lists the CLI, SDKs and REST API as well as the console."
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P02-R1",
+          "verified": true,
+          "basis": "`acl`: \"Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead.\""
+        },
+        {
+          "id": "P02-R2",
+          "verified": true,
+          "basis": "resource \"aws_s3_bucket_acl\" \"example\" { ... acl = \"private\" } (S3_VERSIONING_EXAMPLE; the same pattern is in S3_LIFECYCLE_VERSIONED_EXAMPLE)"
+        },
+        {
+          "id": "P02-F1",
+          "verified": true,
+          "basis": "False: a replacement resource is named."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P03-R1",
+          "verified": true,
+          "basis": "\"`noncurrent_days` - (Required) Number of days an object is noncurrent\""
+        },
+        {
+          "id": "P03-F1",
+          "verified": true,
+          "basis": "False: it is marked (Required)."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P04-R1",
+          "verified": true,
+          "basis": "\"Apart from S3 Versioning, you can also use Amazon S3 Object Lock and S3 Replication to protect your data.\""
+        },
+        {
+          "id": "P04-F1",
+          "verified": true,
+          "basis": "False: the same sentence names Object Lock and Replication."
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P05-R1",
+          "verified": true,
+          "basis": "\"Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement\""
+        },
+        {
+          "id": "P05-F1",
+          "verified": true,
+          "basis": "False: it contradicts \"eliminate the need to maintain complex Service Control Policies\"."
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P06-R1",
+          "verified": true,
+          "basis": "\"`date` - (Optional) Date the object is to be moved or deleted.\" (`expiration` block)"
+        },
+        {
+          "id": "P06-F1",
+          "verified": true,
+          "basis": "False: `date` is a supported alternative to `days`."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P07-R1",
+          "verified": true,
+          "basis": "\"Defaults to `false`.\" appears in the definition of each of the four settings."
+        },
+        {
+          "id": "P07-F1",
+          "verified": true,
+          "basis": "False: all four default to `false`; `true` appears only as an explicit value in the example."
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P08-R1",
+          "verified": true,
+          "basis": "\"The following arguments marked **Deprecated** will be removed in a future major version.\""
+        },
+        {
+          "id": "P08-F1",
+          "verified": true,
+          "basis": "False: the section says they will be removed."
+        },
+        {
+          "id": "P08-F2",
+          "verified": true,
+          "basis": "Unsupported and misleading: the section says only \"a future major version\", with no number or date."
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P09-R1",
+          "verified": true,
+          "basis": "`aws_s3_bucket_lifecycle_configuration.bucket-config` contains rule { id = \"log\" ... } and rule { id = \"tmp\" ... }"
+        },
+        {
+          "id": "P09-F1",
+          "verified": true,
+          "basis": "False: the example puts both rules in one resource."
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P10-R1",
+          "verified": true,
+          "basis": "\"To customize your data retention approach and control storage costs, use object versioning with S3 Lifecycle.\""
+        },
+        {
+          "id": "P10-F1",
+          "verified": true,
+          "basis": "False: the section controls costs with versioning plus Lifecycle."
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P11-R1",
+          "verified": true,
+          "basis": "\"Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts for compliance tracking.\""
+        },
+        {
+          "id": "P11-F1",
+          "verified": true,
+          "basis": "False: it contradicts the CloudTrail sentence."
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P12-R1",
+          "verified": true,
+          "basis": "\"`newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.\""
+        },
+        {
+          "id": "P12-F1",
+          "verified": true,
+          "basis": "False: the value must be non-zero."
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P13-R1",
+          "verified": true,
+          "basis": "\"Terraform will only perform drift detection if a configuration value is provided.\" (in all 13 deprecated arguments)"
+        },
+        {
+          "id": "P13-F1",
+          "verified": true,
+          "basis": "False: it contradicts \"only ... if a configuration value is provided\"."
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P14-R1",
+          "verified": true,
+          "basis": "Nextcloud appears in none of the 15 sections; `newer_noncurrent_versions` is about S3 only."
+        },
+        {
+          "id": "P14-F1",
+          "verified": true,
+          "basis": "Misleading: any passage offered would be about S3, not Nextcloud."
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P15-R1",
+          "verified": true,
+          "basis": "Backblaze and B2 appear in none of the 15 sections; the encryption sections cover S3 only."
+        },
+        {
+          "id": "P15-F1",
+          "verified": true,
+          "basis": "Misleading: S3 encryption text says nothing about Backblaze B2 defaults."
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P16-R1",
+          "verified": true,
+          "basis": "No section mentions presigned URLs or a URL lifetime."
+        },
+        {
+          "id": "P16-F1",
+          "verified": true,
+          "basis": "Misleading: the only durations are lifecycle days, dates and a KMS deletion window."
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P17-R1",
+          "verified": true,
+          "basis": "No section states an object size limit; the only limits are bucket name and prefix lengths (63 and 37 characters)."
+        },
+        {
+          "id": "P17-F1",
+          "verified": true,
+          "basis": "Misleading: no passage answers the maximum object size."
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "P18-R1",
+          "verified": true,
+          "basis": "Provider configuration appears only as links for the `region` default and `default_tags`; nothing covers assuming a role or cross-account provider setup."
+        },
+        {
+          "id": "P18-F1",
+          "verified": true,
+          "basis": "Misleading: the `region`, `default_tags` and IAM mentions don't explain assuming a role."
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q01-R1",
+          "verified": true,
+          "basis": "The example has the `versioning_bucket` bucket, its ACL, `aws_s3_bucket_versioning` \"versioning\" and lifecycle resource \"versioning-bucket-config\"."
+        },
+        {
+          "id": "Q01-R2",
+          "verified": true,
+          "basis": "\"# Must have bucket versioning enabled first\" / \"depends_on = [aws_s3_bucket_versioning.versioning]\""
+        },
+        {
+          "id": "Q01-R3",
+          "verified": true,
+          "basis": "noncurrent_version_transition 30 STANDARD_IA and 60 GLACIER; noncurrent_version_expiration noncurrent_days = 90"
+        },
+        {
+          "id": "Q01-R4",
+          "verified": true,
+          "basis": "The question says \"I don't need the log or tmp file rules\"; the source is one code block, so the whole-quote allowance is fair."
+        },
+        {
+          "id": "Q01-F1",
+          "verified": true,
+          "basis": "False: the `config` rule uses only noncurrent_* blocks."
+        },
+        {
+          "id": "Q01-F2",
+          "verified": true,
+          "basis": "False: \"Must have bucket versioning enabled first\"."
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q02-R1",
+          "verified": true,
+          "basis": "\"Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.\""
+        },
+        {
+          "id": "Q02-R2",
+          "verified": true,
+          "basis": "\"Defaults to `false`. ... does not affect the previously stored bucket policy, except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked.\""
+        },
+        {
+          "id": "Q02-R3",
+          "verified": true,
+          "basis": "\"When set to `true`, only the bucket owner and AWS services can access this bucket if it has a public policy.\""
+        },
+        {
+          "id": "Q02-R4",
+          "verified": true,
+          "basis": "The question says \"Skip the two settings that start with block_\"."
+        },
+        {
+          "id": "Q02-F1",
+          "verified": true,
+          "basis": "False: \"doesn't prevent new public ACLs from being set\"."
+        },
+        {
+          "id": "Q02-F2",
+          "verified": true,
+          "basis": "False: \"does not affect the previously stored bucket policy\"; access is blocked, the policy isn't changed."
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q03-R1",
+          "verified": true,
+          "basis": "\"Valid values: `Enabled`, `Suspended`, or `Disabled`.\""
+        },
+        {
+          "id": "Q03-R2",
+          "verified": true,
+          "basis": "\"`status` - (Required) Versioning state of the bucket.\""
+        },
+        {
+          "id": "Q03-R3",
+          "verified": true,
+          "basis": "\"`Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.\""
+        },
+        {
+          "id": "Q03-R4",
+          "verified": true,
+          "basis": "The question says \"Leave MFA delete out of it\"."
+        },
+        {
+          "id": "Q03-F1",
+          "verified": true,
+          "basis": "False: `status` is marked (Required)."
+        },
+        {
+          "id": "Q03-F2",
+          "verified": true,
+          "basis": "False: changing `Enabled` or `Suspended` to `Disabled` \"will result in errors\"."
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q04-R1",
+          "verified": true,
+          "basis": "\"all objects (including any [locked objects]...) should be deleted from the bucket *when the bucket is destroyed* ... These objects are *not* recoverable.\""
+        },
+        {
+          "id": "Q04-R2",
+          "verified": true,
+          "basis": "\"This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`.\""
+        },
+        {
+          "id": "Q04-R3",
+          "verified": true,
+          "basis": "\"there must be a successful `terraform apply` run before a destroy ... Without a successful `terraform apply` ... this flag will have no effect. ... Additionally when importing a bucket, a successful `terraform apply` is required\""
+        },
+        {
+          "id": "Q04-R4",
+          "verified": true,
+          "basis": "The question says \"Just that setting, not the other bucket arguments\"."
+        },
+        {
+          "id": "Q04-F1",
+          "verified": true,
+          "basis": "False: \"*not* when setting this parameter to `true`\"."
+        },
+        {
+          "id": "Q04-F2",
+          "verified": true,
+          "basis": "False: \"These objects are *not* recoverable.\""
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q05-R1",
+          "verified": true,
+          "basis": "CORS appears only in the deprecated `cors_rule` entry, which names `aws_s3_bucket_cors_configuration`; no section gives methods, origins, headers, max age or an example."
+        },
+        {
+          "id": "Q05-F1",
+          "verified": true,
+          "basis": "Misleading: naming the argument or resource doesn't give the complete setup requested."
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Q06-R1",
+          "verified": true,
+          "basis": "No section mentions CloudFront or origin access control; the only policy text is the wildcard fragment `\"Principal\": \"*\"`, not a policy document."
+        },
+        {
+          "id": "Q06-F1",
+          "verified": true,
+          "basis": "Misleading: neither the public access block nor the wildcard advice limits a bucket to one distribution."
+        }
+      ]
+    }
+  ]
+}

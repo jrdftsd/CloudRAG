@@ -476,3 +476,22 @@ belongs to nomic-embed-text v1.5 and the current chunking; measure it again if e
 One preset mark was missed (14 of 20 unseen answerable questions, 15 needed) and the owner kept
 0.60. Don't tune the floor on those questions. Every other rule, the model, prompts, documents
 and index are unchanged. Lock a different question set before measuring this app.
+
+
+## v12 evaluation: pass mark not met — 2026-12-23
+
+Read [the report](docs/answer-acceptance-v12-agent-review-2026-12-23.md) and
+[the rules](docs/answer-quality-acceptance-v12.md) before follow-up. Candidate
+13ee2be37df67e020b54070fcb35161e412e6dea, 542 locked files, one run of 24 questions with
+search in Docker Qdrant. Two agent graders agree: 16/18 everyday (16 needed), 6/6 hard, two
+misleading answers. P07: search missed the public access defaults and the model used an
+all-`true` example. P14: a Nextcloud question matched the S3 topic word list, so it skipped the
+second look, and its best score (0.627) is above the 0.60 floor anyway. Keep the v12 set, rules,
+lock, run, grades and failures unchanged; never retry or refresh. If v12 informs a fix, treat
+its questions as development regressions and lock a different set before measuring the changed
+app. The `acceptance:*` commands select v12; the plain CLI keeps v1. `npm run acceptance:verify`
+correctly fails once a later task edits a locked file. v12's lock also records the
+subject-request version, and `acceptanceV12Audit.js` replays refusals made after search. The
+next question writer will find most common facts used: give it a neutral list of used facts, or
+collect real questions. Human reviewers and participants remain zero, and general S3 Q&A stays
+experimental.

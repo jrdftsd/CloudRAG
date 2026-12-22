@@ -569,3 +569,14 @@ The app no longer refuses a question just because its first check doesn't recogn
 It searches first, and refuses only if no passage matches well enough. Read
 [the record](docs/first-check-second-look-2026-12-23.md), including the one pass mark it missed.
 Some answerable questions are still refused. General S3 Q&A stays experimental.
+
+
+## v12 evaluation: pass mark not met — 2026-12-23
+
+This measured the app after the v11 fixes and the second look. It got 16 of 18 everyday
+questions and all 6 hard ones right, which reaches the everyday mark. It still didn't pass,
+because two answers were misleading (P07 and P14) and none were allowed. Read
+[the report](docs/answer-acceptance-v12-agent-review-2026-12-23.md) and
+[the rules](docs/answer-quality-acceptance-v12.md). v11 scored 12 and 6 on different questions,
+so this suggests an improvement without proving one. Two agents graded the answers; no person
+has. General S3 Q&A stays experimental. The `acceptance:*` commands now select v12.

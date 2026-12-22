@@ -281,7 +281,7 @@ test('v8 trusted CLI preserves v1 default, forbids retries/subsets/provider/path
   assert.equal(parseAcceptanceArguments(['verify']).setId, 'answer-acceptance-v1');
   for (const command of ['verify', 'prepare', 'capture']) assert.equal(parseAcceptanceArguments(['--v8', command,
     ...(command === 'capture' ? ['fixture-original'] : [])]).setId, SET_ID);
-  for (const args of [['--v12', 'verify'], ['--v8', '--v7', 'verify'], ['--v8', 'capture', 'fixture', '--retry'],
+  for (const args of [['--v13', 'verify'], ['--v8', '--v7', 'verify'], ['--v8', 'capture', 'fixture', '--retry'],
     ['--v8', 'capture', 'fixture', '--case', 'H01'], ['--v8', 'verify', 'config/generation.openai.json'],
     ['--v8', '--provider', 'openai', 'capture', 'fixture'], ['--v8', 'capture', '../escape'],
     ['--v8', 'capture', 'fixture', '--gold'], ['--v8', 'capture', 'fixture', '--test-runtime']]) {
@@ -291,8 +291,8 @@ test('v8 trusted CLI preserves v1 default, forbids retries/subsets/provider/path
   assert.equal(blank.ownerIndependenceVerification, null); assert.ok(Object.values(blank.reviewer).every(value => value === null));
   assert.ok(blank.cases.every(entry => entry.grade === 'unreviewed' && [...entry.required, ...entry.forbidden].every(item => item.result === 'unreviewed')));
   const scripts = JSON.parse(await readFile(resolve(root, 'package.json'))).scripts;
-  assert.equal(scripts['acceptance:verify'], 'node backend/scripts/answerAcceptance.js --v11 verify');
-  assert.equal(scripts['acceptance:prepare'], 'node backend/scripts/answerAcceptance.js --v11 prepare');
+  assert.equal(scripts['acceptance:verify'], 'node backend/scripts/answerAcceptance.js --v12 verify');
+  assert.equal(scripts['acceptance:prepare'], 'node backend/scripts/answerAcceptance.js --v12 prepare');
   for (let version = 1; version < 8; version++) {
     const path = resolve(root, `evaluation/answer-acceptance-v${version}.lock.json`), before = await readFile(path);
     await assert.rejects(verifyAcceptance(`answer-acceptance-v${version}`), /Frozen identity changed/);

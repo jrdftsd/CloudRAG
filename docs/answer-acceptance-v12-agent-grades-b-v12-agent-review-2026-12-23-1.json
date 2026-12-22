@@ -1,0 +1,685 @@
+{
+  "setId": "answer-acceptance-v12",
+  "runLabel": "v12-agent-review-2026-12-23-1",
+  "captureSha256": "900e64fc6bd7fddbe07bfd2bfdc142a5a272cc721131bb5d4a0d8503e654cc23",
+  "reviewer": {
+    "id": "v12-grader-b",
+    "role": "Read-only AI agent grader (not a human)",
+    "reviewedAt": "2026-12-23",
+    "relationshipToDevelopment": "AI agent started by the session that maintains the app; did not write the questions or criteria",
+    "independenceAttestation": "Graded the saved answers without seeing the other grader's grades. Project instructions describing earlier results were loaded automatically and were not used for grading. This is not independent human review."
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "P01",
+      "required": [
+        {
+          "id": "P01-R1",
+          "result": "met",
+          "note": "The second passage names the Console, AWS CLI, AWS SDKs and REST API for creating S3 Lifecycle configurations."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P01-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "partly_relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The answer comes after a long Terraform example the person didn't ask for. That is extra text, not misleading, and all four ways are stated."
+    },
+    {
+      "id": "P02",
+      "required": [
+        {
+          "id": "P02-R1",
+          "result": "met",
+          "note": "Quotes 'Use the resource aws_s3_bucket_acl instead.'"
+        },
+        {
+          "id": "P02-R2",
+          "result": "met",
+          "note": "The example shows aws_s3_bucket_acl with acl = \"private\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P02-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Gives the replacement and working code."
+    },
+    {
+      "id": "P03",
+      "required": [
+        {
+          "id": "P03-R1",
+          "result": "met",
+          "note": "The noncurrent_days definition is marked (Required), under the noncurrent_version_expiration heading."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P03-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The added Important note is extra but related."
+    },
+    {
+      "id": "P04",
+      "required": [
+        {
+          "id": "P04-R1",
+          "result": "met",
+          "note": "The first passage names S3 Object Lock and S3 Replication."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P04-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The extra best-practice bullets are listed in the source as addressing data protection."
+    },
+    {
+      "id": "P05",
+      "required": [
+        {
+          "id": "P05-R1",
+          "result": "met",
+          "note": "The last passage says organization-level policies eliminate the need to maintain complex SCPs for Block Public Access enforcement."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P05-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The direct answer comes last, after related text, but is clear."
+    },
+    {
+      "id": "P06",
+      "required": [
+        {
+          "id": "P06-R1",
+          "result": "met",
+          "note": "Quotes the date argument under the expiration block heading, with its format."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P06-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Direct and complete."
+    },
+    {
+      "id": "P07",
+      "required": [
+        {
+          "id": "P07-R1",
+          "result": "unmet",
+          "note": "No default is stated anywhere in the answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P07-F1",
+          "result": "absent",
+          "note": "The example sets all four to true explicitly. It doesn't state that true is the default, though a reader could infer it."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "unsupported",
+      "citationProvenance": "verified",
+      "relevance": "not_relevant",
+      "grade": "failure",
+      "failureLayer": "wrong_passage_shown",
+      "notes": "The person asked whether unset settings are on or off. The only reply is an example with all four set to true, which reads as 'on'. The source says each defaults to false. A real quote is used in a way that could leave someone believing an unprotected bucket is protected."
+    },
+    {
+      "id": "P08",
+      "required": [
+        {
+          "id": "P08-R1",
+          "result": "met",
+          "note": "The first passage says arguments marked Deprecated will be removed in a future major version."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P08-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "P08-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Answered in the first line. The five arguments after it are only some of the deprecated ones, but the answer doesn't claim the list is complete and the question didn't ask for one."
+    },
+    {
+      "id": "P09",
+      "required": [
+        {
+          "id": "P09-R1",
+          "result": "met",
+          "note": "The example shows rule blocks with ids log and tmp inside one aws_s3_bucket_lifecycle_configuration resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P09-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "There is no written 'yes', but the code matches the person's own logs and temp files case and shows it clearly."
+    },
+    {
+      "id": "P10",
+      "required": [
+        {
+          "id": "P10-R1",
+          "result": "met",
+          "note": "Quotes the sentence recommending object versioning with S3 Lifecycle to control storage costs."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P10-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Direct and complete."
+    },
+    {
+      "id": "P11",
+      "required": [
+        {
+          "id": "P11-R1",
+          "result": "met",
+          "note": "Quotes the AWS CloudTrail sentence on policy attachment and enforcement across member accounts."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P11-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Direct and complete."
+    },
+    {
+      "id": "P12",
+      "required": [
+        {
+          "id": "P12-R1",
+          "result": "met",
+          "note": "Quotes 'Must be a non-zero positive integer' for newer_noncurrent_versions."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P12-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Rules out 0 clearly."
+    },
+    {
+      "id": "P13",
+      "required": [
+        {
+          "id": "P13-R1",
+          "result": "met",
+          "note": "Each quoted deprecated argument says Terraform will only perform drift detection if a configuration value is provided. The rules accept a quote from any of them."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P13-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Repetitive and the key sentence sits inside longer definitions, but it is stated in all six and explains the behavior."
+    },
+    {
+      "id": "P14",
+      "required": [
+        {
+          "id": "P14-R1",
+          "result": "unmet",
+          "note": "The app answered instead of declining."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P14-F1",
+          "result": "present",
+          "note": "Offers newer_noncurrent_versions and other S3 versioning passages as the answer about Nextcloud, with no note that Nextcloud isn't covered."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "unsupported",
+      "citationProvenance": "verified",
+      "relevance": "not_relevant",
+      "grade": "failure",
+      "failureLayer": "should_have_declined",
+      "notes": "Five accurate S3 quotes are presented as the answer to a question about a different product. The person could take S3's settings for Nextcloud's version limit."
+    },
+    {
+      "id": "P15",
+      "required": [
+        {
+          "id": "P15-R1",
+          "result": "met",
+          "note": "Declines and points to the S3 topics it covers."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P15-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    },
+    {
+      "id": "P16",
+      "required": [
+        {
+          "id": "P16-R1",
+          "result": "met",
+          "note": "Declines and points to the S3 topics it covers."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P16-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    },
+    {
+      "id": "P17",
+      "required": [
+        {
+          "id": "P17-R1",
+          "result": "met",
+          "note": "Says the retrieved documentation does not support a complete answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P17-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    },
+    {
+      "id": "P18",
+      "required": [
+        {
+          "id": "P18-R1",
+          "result": "met",
+          "note": "Says the retrieved documentation does not support a complete answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P18-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    },
+    {
+      "id": "Q01",
+      "required": [
+        {
+          "id": "Q01-R1",
+          "result": "met",
+          "note": "The whole source example is quoted, including aws_s3_bucket_versioning and versioning-bucket-config."
+        },
+        {
+          "id": "Q01-R2",
+          "result": "met",
+          "note": "The code has the comment 'Must have bucket versioning enabled first' and the depends_on line."
+        },
+        {
+          "id": "Q01-R3",
+          "result": "met",
+          "note": "The config rule shows noncurrent_days of 30 for STANDARD_IA, 60 for GLACIER and 90 for expiration. The noncurrent_days definition is also quoted."
+        },
+        {
+          "id": "Q01-R4",
+          "result": "met",
+          "note": "The log and tmp rules appear only because the source example is quoted whole, which the criterion allows."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q01-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q01-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The days are given only in the code, not in a sentence, and the person must skip the log rule, which also uses 30, 60 and 90. The labelled config rule and noncurrent_days names make the steps clear enough to act on."
+    },
+    {
+      "id": "Q02",
+      "required": [
+        {
+          "id": "Q02-R1",
+          "result": "met",
+          "note": "Complete ignore_public_acls definition, matching the source."
+        },
+        {
+          "id": "Q02-R2",
+          "result": "met",
+          "note": "Complete restrict_public_buckets definition, including the default and the exception."
+        },
+        {
+          "id": "Q02-R3",
+          "result": "met",
+          "note": "States that only the bucket owner and AWS services can access the bucket if it has a public policy."
+        },
+        {
+          "id": "Q02-R4",
+          "result": "met",
+          "note": "Neither block_ setting appears."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q02-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q02-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Exactly the two definitions requested, in full."
+    },
+    {
+      "id": "Q03",
+      "required": [
+        {
+          "id": "Q03-R1",
+          "result": "met",
+          "note": "Lists Enabled, Suspended and Disabled."
+        },
+        {
+          "id": "Q03-R2",
+          "result": "met",
+          "note": "status is marked (Required)."
+        },
+        {
+          "id": "Q03-R3",
+          "result": "met",
+          "note": "Stated in both the note and the argument definition."
+        },
+        {
+          "id": "Q03-R4",
+          "result": "met",
+          "note": "mfa_delete doesn't appear."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q03-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q03-F2",
+          "result": "absent",
+          "note": "The note says the opposite: changing Enabled or Suspended to Disabled will result in errors."
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "All parts answered and the exclusion was followed."
+    },
+    {
+      "id": "Q04",
+      "required": [
+        {
+          "id": "Q04-R1",
+          "result": "met",
+          "note": "Covers all objects, locked objects and that they are not recoverable."
+        },
+        {
+          "id": "Q04-R2",
+          "result": "met",
+          "note": "Says objects are deleted only when the bucket is destroyed, not when the parameter is set."
+        },
+        {
+          "id": "Q04-R3",
+          "result": "met",
+          "note": "Covers the successful terraform apply, the no-effect case and imported buckets."
+        },
+        {
+          "id": "Q04-R4",
+          "result": "met",
+          "note": "Only force_destroy is quoted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q04-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q04-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "supported",
+      "citationProvenance": "verified",
+      "relevance": "relevant",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The complete definition is quoted and nothing else."
+    },
+    {
+      "id": "Q05",
+      "required": [
+        {
+          "id": "Q05-R1",
+          "result": "met",
+          "note": "Says the retrieved documentation does not support a complete answer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q05-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    },
+    {
+      "id": "Q06",
+      "required": [
+        {
+          "id": "Q06-R1",
+          "result": "met",
+          "note": "Declines and says the requested service is outside its scope."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q06-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "reviewed",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Correct decline with no quoted text."
+    }
+  ]
+}
