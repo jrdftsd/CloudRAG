@@ -2,10 +2,22 @@ import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
 import { describesOldVersionCleanup } from './scopeRequest.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.3.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.4.0';
 // People rarely name the resource that removes old versions, and similarity
 // search can miss it. A question that names any Terraform resource is left alone.
 const OLD_VERSION_RESOURCE = 'aws_s3_bucket_lifecycle_configuration';
+// Search ranks Terraform passages above the AWS guide that names these services
+// or explains which version a read returns, so such questions fetch the guide too.
+const AWS_SERVICES = [
+  ['AWS Config', /\baws\s+config(?:\s+rules?)?\b(?!\s+files?\b)/i],
+  ['AWS Trusted Advisor', /\btrusted\s+advisor\b/i],
+  ['AWS CloudTrail', /\bcloudtrail\b/i],
+  ['AWS Organizations', /\baws\s+organizations\b/i],
+];
+const VERSION_READ_GUIDE = 'Data protection in Amazon S3';
+const READS = String.raw`(?:get(?:s|ting)?(?!\s+rid\b)|reads?|fetch\w*|download\w*|retriev\w*|request\w*|return\w*|serve[sd]?|receiv\w*)`;
+const VERSION_READ = new RegExp(`\\b(?:which|what)\\s+version\\b[^.;!?\\n]*\\b${READS}\\b|\\b${READS}\\b(?:\\s+\\w+){0,4}\\s+(?:old|older|previous|prior|earlier|specific)\\s+(?:(?:object|file)\\s+)?versions?\\b`, 'i');
+const SOFTWARE_VERSION = /\bversions?\s+of\s+(?:the\s+)?(?:aws|terraform|provider|sdk|cli)\b|\b(?:provider|terraform|cli|sdk)\s+versions?\b/i;
 const CAPS = Object.freeze({ documents: 2, pointsPerDocument: 3, newPoints: 4 });
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -46,6 +58,14 @@ function requestedDocuments(question, ctx) {
     const chunk = ctx.chunks.find((entry) => entry.headingPath[0] === `Resource: ${OLD_VERSION_RESOURCE}`);
     if (chunk) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: OLD_VERSION_RESOURCE, reason: 'described-old-version-cleanup', position: question.length });
   }
+  const text = question.replace(/"[^"\n]*"|“[^”\n]*”/g, ' '); // Quoted wording isn't a request.
+  // Added guides come after the lifecycle document, so they never take its place.
+  const addGuide = (chunk, reason) => {
+    if (chunk && !requests.some((request) => request.documentId === chunk.documentId)) requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: chunk.headingPath[0], reason, position: question.length + 1 });
+  };
+  const guides = ctx.chunks.filter((chunk) => chunk.sourceType === 'aws');
+  for (const [name, pattern] of AWS_SERVICES) if (pattern.test(text)) addGuide(guides.find((chunk) => chunk.content.includes(name)), 'named-aws-service');
+  if (VERSION_READ.test(text) && !SOFTWARE_VERSION.test(text) && !describesOldVersionCleanup(question)) addGuide(guides.find((chunk) => chunk.headingPath[0] === VERSION_READ_GUIDE), 'described-version-read');
   return requests.sort((left, right) => left.position - right.position || left.documentId.localeCompare(right.documentId)).map(({ position, ...request }, index) => ({ ...request, selected: index < CAPS.documents }));
 }
 

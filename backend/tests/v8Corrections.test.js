@@ -132,7 +132,7 @@ test('new reservations preserve six-slot wire, overflow abstention, whole warnin
 });
 
 test('selection bump leaves shared document-target bare-field grammar unchanged', () => {
-  assert.equal(SELECTION_PROTOCOL, 'source-selections-1.6.0');
+  assert.equal(SELECTION_PROTOCOL, 'source-selections-1.7.0');
   const defs = new Map([['alpha', {}], ['beta', {}]]);
   for (const q of [`Explain the entire alpha and beta argument definitions of ${owner}.`, `Describe the outer block arguments alpha and beta in ${owner}.`, `Define alpha and beta as an argument catalog for ${owner}.`]) assert.deepEqual([...requestedBareFields(q, defs)], []);
 });

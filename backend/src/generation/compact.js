@@ -1,9 +1,9 @@
 import { requestedProseCoverage } from './proseCoverage.js';
-import { requestedExampleCoverage } from './exampleCoverage.js';
+import { requestedExampleCoverage, ruledOutExamples } from './exampleCoverage.js';
 import { requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.6.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.7.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -123,7 +123,8 @@ export function selectionPlan(sources, question = '') {
   const required = [...new Map([...fields, ...catalog.required, ...prose.required, ...examples.required].map(choice => [choice.selectionId, choice])).values()];
   const unresolved = [...examples.unresolved, ...prose.unresolved, ...catalog.unresolved];
   const ids = new Set(required.map(choice => choice.selectionId));
-  return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId)), offered, catalog };
+  const ruledOut = new Set(ruledOutExamples(question, offered).map(choice => choice.selectionId));
+  return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId) && !ruledOut.has(choice.selectionId)), offered, catalog };
 }
 
 export function expandDraft(draft, sources, question = '') {

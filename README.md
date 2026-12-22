@@ -552,3 +552,12 @@ search, the first check, the command check and the model's choice of passage. v1
 and 5 on different questions, so the scores don't show a change either way. Two agents
 graded the answers; no person has. General S3 Q&A stays experimental. The `acceptance:*`
 commands now select v11.
+
+
+## v11 wrong answers fixed — 2026-12-23
+
+The app now declines S3 features its documents don't explain, such as multipart uploads. It
+no longer offers examples the user ruled out, and it finds more of the AWS guidance people
+ask about. Read [the correction](docs/v11-wrong-answers-correction-2026-12-23.md). The v11
+result stays 12 of 18 and 6 of 6. Measuring the changed app needs a new question set. General
+S3 Q&A stays experimental.
