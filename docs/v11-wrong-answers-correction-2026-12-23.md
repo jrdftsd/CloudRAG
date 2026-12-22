@@ -66,6 +66,23 @@ zones.
 
 ## Development run
 
-The first attempt on 2026-12-23 stopped before any question was sent, because OpenAI
-rejected the API key (HTTP 401). [The stopped record](v11-wrong-answers-development-run-stopped-2026-12-23.json)
-is kept. No real model has answered the questions with this change yet.
+30 questions were sent once to the hosted model on 2026-12-23, at commit `dcd9644`: all 24
+from v11 and the six fixed after v10. 25 reached the model, for about 2.3 US cents. The author
+compared each answer with its written criteria and source, so this isn't an independent review
+or a score. [The full run](v11-wrong-answers-development-run-2026-12-23.json) is saved unchanged.
+
+| Questions | Result |
+| --- | --- |
+| L05, L06, L08, L09 and L10 | Answered with every required fact |
+| L17 | Declined before the model, as it should be |
+| The other 18 from v11 | All still right. 17 answers are identical to v11's; L04 is worded differently |
+| The six from v10 | All answered correctly and completely |
+
+- L10 gives the right example first, then adds a basic bucket example the question didn't need.
+  L09 also adds two general versioning paragraphs.
+- All 45 quotes match the pinned files.
+- Docker wasn't running, so search ran in memory over the same passages with the same embedding
+  model.
+- An earlier attempt the same day stopped before any question was sent, because OpenAI rejected
+  the API key (HTTP 401). The owner replaced the key.
+  [The stopped record](v11-wrong-answers-development-run-stopped-2026-12-23.json) is kept.
