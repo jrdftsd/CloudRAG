@@ -1,0 +1,47 @@
+{
+  "kind": "v12-offline-checks",
+  "preparedOn": "2026-12-23",
+  "checkedCommit": "00aff849cb89f86bcca9567506754d09a12d119e",
+  "checks": [
+    {
+      "command": "npm run validate",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run validate",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "fresh clone",
+      "passed": true
+    }
+  ],
+  "tests": {
+    "total": 376,
+    "passed": 376
+  },
+  "freshCloneBytesMatch": true,
+  "comparedFiles": 553,
+  "notes": [
+    "The lock, run, check and grading steps were rehearsed in the fresh clone without an API key. The run stopped at the readiness check, so no question was sent."
+  ],
+  "questionsSentToApp": false
+}
