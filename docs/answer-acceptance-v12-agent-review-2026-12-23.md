@@ -34,8 +34,9 @@ the same kind of mistake in v11 (L17).
 ## What worked
 
 - No question that the documents answer was refused. v10 and v11 each had several.
-- The second look helped. The word list alone would have refused P09 and Q02, and both were
-  answered correctly.
+- The second look helped once. The word list alone would have refused P09, and it was answered
+  correctly. The list doesn't match Q02 either, but Q02 names two documented settings, so an
+  older rule let it through.
 - Six of the seven questions the app should decline were declined without other text. The
   first check stopped Q06, the second look stopped P15 and P16, and the model declined P17,
   P18 and Q05.
