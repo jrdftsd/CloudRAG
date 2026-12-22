@@ -1,4 +1,4 @@
-export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.3.0';
+export const COMMAND_REQUEST_PROTOCOL = 'command-request-1.4.0';
 
 // This is bounded request syntax, not a semantic classifier. An unexcluded
 // command/CLI/shell mention remains a conservative request. Only an immediate
@@ -25,8 +25,17 @@ function coordinatedExclusion(before) {
   return false;
 }
 
+// "When we use S3 from the command line" says where someone works. It isn't a
+// request for a command unless the question also asks how, or to be shown, something.
+const placeLead = /\b(?:when|whenever|if|while)\b[^,]*\b(?:from|through|via|on|in|over|using|with)\s+(?:(?:the|an?|our|my)\s+)?$/i;
+const asksForSteps = /\b(?:how\s+(?:do|does|can|could|would|should|to)|show|give|write|provide|include|(?:which|what|exact)\s+(?:\w+\s+){0,3}commands?(?!\s+line))\b/i;
+function namesPlace(mention, before, after) {
+  const place = /^commands?$/i.test(mention) ? /^[\s-]+line\b/i.test(after) : /^(?:aws\s+)?(?:cli|shell)$/i.test(mention);
+  return place && placeLead.test(before);
+}
+
 export function requestedCommandRequirements(question) {
-  const requested = new Map();
+  const requested = new Map(), wantsSteps = asksForSteps.test(question);
   // A negative clause never cancels an independent positive clause. Decimal
   // versions may split too; no numeric version recognition is performed here.
   for (const clause of question.split(/[.;!?\n]/)) {
@@ -35,6 +44,7 @@ export function requestedCommandRequirements(question) {
     for (const mention of mentions) {
       const before = clause.slice(0, mention.index);
       mention.excluded = excludedPrefix.test(before) || coordinatedExclusion(before) || Boolean(previous?.excluded && listContinuation.test(clause.slice(previous.index + previous[0].length, mention.index)));
+      mention.place = !wantsSteps && namesPlace(mention[0], before, clause.slice(mention.index + mention[0].length));
       previous = mention;
     }
     // Excluded command phrases do not supply a family for a separate generic
@@ -44,7 +54,7 @@ export function requestedCommandRequirements(question) {
     for (const mention of [...mentions].reverse()) if (mention.excluded) familyContext = familyContext.slice(0, mention.index) + ' '.repeat(mention[0].length) + familyContext.slice(mention.index + mention[0].length);
     const contextualFamilies = [...new Set([...familyContext.matchAll(/\b(aws|terraform)\b/gi)].map((match) => match[1].toLowerCase()))];
     for (const mention of mentions) {
-      if (mention.excluded) continue;
+      if (mention.excluded || mention.place) continue;
       const add = (family, operation) => requested.set(`${family}:${operation ?? ''}`, { family, ...(operation ? { operation } : {}) });
       if (mention[2]?.toLowerCase() === 'or') add('either');
       else if (mention[1]) {

@@ -1,7 +1,7 @@
 // First check on a question, before any search. It is a short word list, not a
 // classifier: passing only means the question may be searched. Later checks and
 // the model still decide whether the indexed documents answer it.
-export const SCOPE_REQUEST_PROTOCOL = 'scope-request-1.1.0';
+export const SCOPE_REQUEST_PROTOCOL = 'scope-request-1.2.0';
 
 const OTHER_SERVICE = /\b(rds|eks|azure|ec2|dynamodb|cloudfront|lambda|gcp|kubernetes)\b/i;
 const OLD_VERSIONS = /\b(?:old|older|previous|prior|earlier|noncurrent|non-current)\s+(?:(?:object|file)\s+)?versions\b/i;
@@ -12,10 +12,14 @@ const TOPICS = [
   /\bversions?\s+of\s+(?:(?:a|an|the|my|our|each|every|this|that)\s+)?(?:[\w.]+\s+){0,3}(?:files?|objects?)\b/i,
   /\blifecycle\s+(?:rules?|polic(?:y|ies)|configurations?|transitions?|expirations?)\b/i,
   /\bpublic[\s-]access\b|\bdelete markers?\b|\bserver[\s-]side encryption\b/i,
-  // The documents cover how storage classes survive failures, not their price or speed.
-  /\bstorage class(?:es)?\b.*\b(?:availability zones?|durab\w+|surviv\w+)\b|\b(?:availability zones?|durab\w+|surviv\w+)\b.*\bstorage class(?:es)?\b/i,
   /\bobjects?\s+expir\w*|\bexpir(?:e|es|ing)\s+(?:\w+\s+){0,2}objects?\b/i,
 ];
+
+// The documents cover how storage classes survive failures, not their price or speed.
+const STORAGE_CLASS = /\bstorage class(?:es)?\b|\bone zone[\s-]ia\b|\bstandard[\s-]ia\b|\bintelligent[\s-]tiering\b|\bglacier (?:instant retrieval|flexible retrieval|deep archive)\b/i;
+const FAILURE = /\b(?:availability zones?|azs?|zone (?:failures?|outages?|loss)|data cent(?:er|re)s?|durab\w+|surviv\w+)\b/i;
+const PRICE_OR_SPEED = /\b(?:cost\w*|pric\w*|cheap\w*|expensive|fast\w*|slow\w*|speed|latency|how long)\b/i;
+const asksStorageClassSafety = question => STORAGE_CLASS.test(question) && FAILURE.test(question) && !PRICE_OR_SPEED.test(question);
 
 /** The question is about moving or removing old versions, whatever it calls them. */
 export function describesOldVersionCleanup(question) {
@@ -25,7 +29,7 @@ export function describesOldVersionCleanup(question) {
 
 export function scopeReason(question) {
   if (OTHER_SERVICE.test(question)) return 'This local corpus covers S3 documentation; the requested service is outside its scope.';
-  if (TOPICS.some(topic => topic.test(question)) || describesOldVersionCleanup(question)) return null;
+  if (TOPICS.some(topic => topic.test(question)) || asksStorageClassSafety(question) || describesOldVersionCleanup(question)) return null;
   return 'Please ask about the indexed S3 bucket, versioning, lifecycle, encryption, or public-access documentation.';
 }
 

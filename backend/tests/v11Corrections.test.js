@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { root, loadBaseline } from '../scripts/validateBaseline.js';
+import { loadTokenCounter } from '../src/chunking/tokenizer.js';
+import { chunkEvidence } from '../src/chunking/chunkMarkdown.js';
+import { createAnswerService } from '../src/generation/service.js';
+import { scopeReason } from '../src/generation/scopeRequest.js';
+
+const spec = JSON.parse(await readFile(resolve(root, 'evaluation/answer-acceptance-v11.json')));
+const original = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v11-results-v11-agent-review-2026-12-20-1.json')));
+const ask = id => spec.cases.find(entry => entry.id === id).question;
+const baseline = await loadBaseline(), { countTokens } = await loadTokenCounter(), chunks = [];
+for (const evidence of baseline.registry.evidence) {
+  const document = baseline.manifest.documents.find(entry => entry.documentId === evidence.documentId);
+  chunks.push(...chunkEvidence({ markdown: await readFile(resolve(root, document.localPath), 'utf8'), document, evidence, embeddingConfig: baseline.config, countTokens }));
+}
+const point = (chunk, score = 0.6) => ({ id: chunk.pointId, score, payload: chunk });
+const section = (evidenceId, text = '') => chunks.find(chunk => chunk.evidenceId === evidenceId && chunk.content.includes(text));
+const savedRaw = id => original.cases.find(entry => entry.id === id).result.debug.rankings.map(entry => point(chunks.find(chunk => chunk.pointId === entry.pointId), entry.score));
+
+// The real service with the pinned passages; only the network and search are replaced.
+async function respond(t, question, raw, choose = () => ({ status: 'abstained', selections: [] })) {
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  process.env.OPENAI_API_KEY = 'test-only-placeholder';
+  t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
+  let input = null;
+  const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
+    input = JSON.parse(JSON.parse(options.body).input);
+    return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
+      output: [{ content: [{ type: 'output_text', text: JSON.stringify(choose(input)) }] }] });
+  });
+  const ctx = { baseline, chunks, expected: { datasetId: 'dataset', embeddingConfigId: 'profile' }, provider: { embedQuery: async () => [1] },
+    store: { query: async () => raw,
+      queryDocument: async (_vector, _profile, documentId, limit, { pointIds } = {}) => chunks
+        .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => point(chunk, 0.5)) } };
+  const answers = await createAnswerService({ generationConfigPath: 'config/generation.openai.json', retrievalRuntime: {
+    context: async () => ctx, assertReady: async () => {}, withCollectionLock: callback => callback() } });
+  const result = await answers.answer(question);
+  fetchMock.mock.restore();
+  return { result, input };
+}
+
+test('L17 is declined before the model because no retrieved passage mentions multipart uploads', async t => {
+  const { result, input } = await respond(t, ask('L17'), savedRaw('L17'));
+  assert.equal(result.status, 'abstained'); assert.match(result.reason, /multipart uploads/); assert.deepEqual(result.blocks, []); assert.equal(input, null);
+});
+
+test('other S3 features the passages never mention are declined too', async t => {
+  for (const question of ['How do I create a presigned URL for an S3 object?', 'S3 event notifications stopped arriving. How do I fix them?',
+    'What does S3 Storage Lens show me?', 'How do I set up an S3 access point?']) {
+    const { result, input } = await respond(t, question, savedRaw('L17'));
+    assert.equal(result.status, 'abstained', question); assert.equal(input, null, question);
+  }
+});
+
+test('a feature that is only background, excluded, quoted or covered by a passage still reaches the model', async t => {
+  for (const question of ['How do I enable versioning on an S3 bucket that receives multipart uploads?',
+    'We do multipart uploads all day. How do I enable S3 versioning?', 'How do S3 lifecycle rules expire objects? I don\'t need anything about multipart uploads.',
+    'The note says "clean up multipart uploads". What is an S3 lifecycle rule?', 'How do I turn on versioning for a bucket with event notifications?']) {
+    assert.ok((await respond(t, question, savedRaw('L17'))).input, question);
+  }
+  const covering = { ...section('S3_LIFECYCLE_EXPIRATION') };
+  const { missingSubjectReason } = await import('../src/generation/subjectRequest.js');
+  assert.equal(missingSubjectReason(ask('L17'), [{ ...covering, content: 'Permanently removes parts of an incomplete multipart upload.' }]), null);
+});
+
+const RESOURCE = name => new RegExp(`resource "${name}"`);
+const offeredCode = input => input.evidence.flatMap(entry => entry.passages).filter(passage => passage.kind === 'code').map(passage => passage.text);
+
+test('L10 is not offered an example with the lifecycle rules it ruled out', async t => {
+  const { input } = await respond(t, ask('L10'), savedRaw('L10'));
+  const code = offeredCode(input);
+  assert.ok(code.some(text => RESOURCE('aws_s3_bucket_versioning').test(text)));
+  assert.ok(!code.some(text => RESOURCE('aws_s3_bucket_lifecycle_configuration').test(text)));
+});
+
+test('an example is dropped only when it was clearly ruled out and another one covers the rest', async t => {
+  const raw = savedRaw('L10'), lifecycle = async question => offeredCode((await respond(t, question, raw)).input).some(text => RESOURCE('aws_s3_bucket_lifecycle_configuration').test(text));
+  for (const question of ['Terraform for a versioned S3 bucket, without a lifecycle configuration.', 'Show me S3 versioning in Terraform, and leave out the lifecycle rules.'])
+    assert.equal(await lifecycle(question), false, question);
+  for (const question of ['Show a Terraform lifecycle rule for an S3 bucket, no ACL needed.', 'We have no lifecycle rules yet. What does one look like for an S3 bucket in Terraform?',
+    'Terraform for a versioned S3 bucket. The ticket says "no lifecycle rules".', 'Add lifecycle rules to a versioned S3 bucket in Terraform. Not only lifecycle rules, versioning too.',
+    'Terraform for a versioned S3 bucket with lifecycle rules, but no website.']) assert.equal(await lifecycle(question), true, question);
+});
+
+test('a complete example requested by resource name is kept even if part of it was ruled out', async t => {
+  const question = 'Give me the complete original example for Terraform aws_s3_bucket_lifecycle_configuration. For versioning, I don\'t need any lifecycle rules.';
+  const { input } = await respond(t, question, savedRaw('L10'));
+  assert.ok(input.serverIncludedPassages.some(passage => RESOURCE('aws_s3_bucket_lifecycle_configuration').test(passage.text)));
+});
+
+const NEEDS_COMMAND = /requested command instructions/;
+
+test('L08 reaches the model with the FIPS passage: the command line is where they work, not what they want', async t => {
+  const { input } = await respond(t, ask('L08'), savedRaw('L08'));
+  assert.ok(input.evidence.flatMap(entry => entry.passages).some(passage => passage.text.includes('use a FIPS endpoint')));
+});
+
+test('only a place named inside a condition stops being a command request', async t => {
+  for (const question of ['When we use S3 through the AWS CLI, which FIPS standard applies?', 'If I read from S3 on a command line, is the traffic covered by FIPS 140-2?'])
+    assert.ok((await respond(t, question, savedRaw('L08'))).input, question);
+  for (const question of ['How do I enable S3 versioning from the command line?', 'When I am on the command line, how do I enable S3 versioning?', 'What command enables S3 versioning?',
+    'When we hit S3 from the command line, show the command that enables versioning.', 'What is the command line to enable S3 versioning?', 'Enable S3 versioning from the command line.', ask('L15')]) {
+    const { result, input } = await respond(t, question, savedRaw('L08'));
+    assert.match(result.reason, NEEDS_COMMAND, question); assert.equal(input, null, question);
+  }
+});
+
+test('L06 passes the first check, as do other named storage classes with failure or zone wording', () => {
+  for (const question of [ask('L06'), 'Does S3 Intelligent-Tiering survive a zone failure?', 'Does Glacier Deep Archive survive losing a data center?', 'Is Standard-IA stored in three AZs?',
+    'How durable is One Zone-IA?']) assert.equal(scopeReason(question), null, question);
+});
+
+test('price, speed and unrelated uses of those words are still refused', () => {
+  for (const question of [ask('L14'), ask('L18'), 'Is One Zone-IA cheaper because it uses one Availability Zone?', 'How fast is Standard-IA across Availability Zones?', 'What is One Zone-IA?',
+    'Will this glacier survive until 2050?', 'Which storage class is cheapest if I can lose an Availability Zone?', 'Does Standard-IA on EC2 survive a zone failure?']) assert.ok(scopeReason(question), question);
+});

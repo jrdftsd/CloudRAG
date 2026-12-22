@@ -140,7 +140,7 @@ test('saved B10 false abstention is preserved while the corrected gate permits i
   }
   const guidance = saved.sources.find((entry) => entry.evidenceId === 'AWS_S3_PUBLIC_ACCESS_GUIDANCE');
   for (const operation of ['ListBuckets', 'GetBucketAcl', 'GetBucketWebsite', 'GetBucketPolicy']) assert.ok(guidance.content.includes(operation));
-  assert.equal(COMMAND_REQUEST_PROTOCOL, 'command-request-1.3.0');
+  assert.equal(COMMAND_REQUEST_PROTOCOL, 'command-request-1.4.0');
   assert.deepEqual(requestedCommandFamilies(saved.question), []);
   assert.equal(requiredSourceReason(saved.question, saved.sources), null);
   assert.match(requiredSourceReason(`${saved.question} Also provide an AWS CLI command.`, saved.sources), /requested command instructions/);

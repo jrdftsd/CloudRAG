@@ -12,6 +12,7 @@ import { compactSchema, expandDraft, passageChoices, selectionPlan, SELECTION_PR
 import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.js';
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
+import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
 import { scopeReason, scopeSettings, documentedSettings } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
@@ -61,7 +62,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           if (versionGap) return await abstain(versionGap);
           const observationGap = observationRequestReason(question);
           if (observationGap) return await abstain(observationGap, { requestPolicy: { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' } });
-          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
+          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
           const cached = cache.get(cacheKey);
           if (cached) {
             await generator.verify(signal); // A changed/missing model cannot be hidden by a cache hit.
@@ -77,14 +78,14 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
-          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
+          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
           const plan = selectionPlan(selected.sources, question);
           const offered = new Set([...plan.selectable, ...plan.required].map(choice => choice.selectionId));
           debug.serverIncludedPassageIds = plan.required.map(choice => choice.selectionId);
           debug.unresolvedPassageRequests = plan.unresolved;
           debug.selectionOmittedPassageIds = passageChoices(selected.sources).filter(choice => !offered.has(choice.selectionId)).map(choice => choice.selectionId);
           await emit('sources', { sources: selected.sources, debug });
-          const missing = requiredSourceReason(question, selected.sources);
+          const missing = requiredSourceReason(question, selected.sources) ?? missingSubjectReason(question, selected.sources);
           if (missing || !selected.sources.length) return await abstain(missing ?? 'No usable evidence was retrieved.', { sources: selected.sources, debug });
           await emit('status', { stage: 'generating' });
           const wireSchema = compactSchema(selected.sources, question);

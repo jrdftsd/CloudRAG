@@ -37,3 +37,24 @@ export function requestedExampleCoverage(question, sources, choices) {
   }
   return { required: [...new Map(required.map(choice => [choice.selectionId, choice])).values()], unresolved };
 }
+
+const RULED_OUT = /(?:\b(?:(?:do not|don['’]?t)\s+(?:\w+\s+)?(?:need|want|include|add|show|give|use)|without|leav(?:e|ing) out|skip(?:ping)?|omit(?:ting)?|exclud(?:e|ing))|(?<!\b(?:have|has|had|got|is|are|was|were|there['’]s)\s+)\bno)\s+((?:(?!\b(?:but|just|only|then)\b)[^,.;:!?\n])*)/gi;
+
+// Each S3 resource in an example is a topic, such as versioning or lifecycle.
+function exampleTopics(code) {
+  return [...new Set([...code.matchAll(/^resource "aws_s3_bucket_(\w+)"/gm)].map(match => match[1].replace(/_configuration$/, '')))];
+}
+const mentions = (text, topic) => new RegExp('\\b' + topic.replace(/ing$/, '').split('_').map(escapePattern).join('[\\s_-]+') + '\\w*', 'i').test(text);
+
+/** Examples containing something the user ruled out, when another example covers the rest. */
+export function ruledOutExamples(question, choices) {
+  const text = maskQuoted(question), ruledOut = [...text.matchAll(RULED_OUT)].map(match => match[1]).join('\n');
+  if (!ruledOut) return [];
+  const wanted = text.replace(RULED_OUT, ' ');
+  const examples = choices.filter(choice => choice.kind === 'code').map(choice => ({ choice, topics: exampleTopics(choice.text) }));
+  const unwanted = topic => mentions(ruledOut, topic) && !mentions(wanted, topic);
+  return examples.filter(({ topics }) => topics.some(unwanted)).filter(({ topics }) => {
+    const needed = topics.filter(topic => mentions(wanted, topic));
+    return needed.length && examples.some(other => !other.topics.some(unwanted) && needed.every(topic => other.topics.includes(topic)));
+  }).map(({ choice }) => choice);
+}
