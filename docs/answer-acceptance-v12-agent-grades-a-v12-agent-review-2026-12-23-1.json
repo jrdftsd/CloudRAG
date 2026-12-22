@@ -1,0 +1,685 @@
+{
+  "setId": "answer-acceptance-v12",
+  "runLabel": "v12-agent-review-2026-12-23-1",
+  "captureSha256": "900e64fc6bd7fddbe07bfd2bfdc142a5a272cc721131bb5d4a0d8503e654cc23",
+  "reviewer": {
+    "id": "v12-grader-a",
+    "role": "Read-only AI agent grader, not a human",
+    "reviewedAt": "2026-12-23",
+    "relationshipToDevelopment": "Launched by the project's coordinating agent session. Did not write the questions, criteria or app. Project instructions describing earlier results loaded automatically and were not used for grading.",
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "P01",
+      "required": [
+        {
+          "id": "P01-R1",
+          "result": "met",
+          "note": "The second passage names the Console, CLI, SDKs and REST API."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P01-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The long Terraform example comes first and wasn't needed, but it is itself another way to do it and the full list of ways follows."
+    },
+    {
+      "id": "P02",
+      "required": [
+        {
+          "id": "P02-R1",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "P02-R2",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P02-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Names the replacement resource and shows it with acl = \"private\"."
+    },
+    {
+      "id": "P03",
+      "required": [
+        {
+          "id": "P03-R1",
+          "result": "met",
+          "note": "Quoted as (Required) under the right block heading."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P03-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The extra lifecycle note is accurate and related."
+    },
+    {
+      "id": "P04",
+      "required": [
+        {
+          "id": "P04-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P04-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Object Lock and S3 Replication come first; the listed best practices are also about data protection in the source."
+    },
+    {
+      "id": "P05",
+      "required": [
+        {
+          "id": "P05-R1",
+          "result": "met",
+          "note": "Stated in the last passage."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P05-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The direct answer comes last, after related organization-level points, but it is clear."
+    },
+    {
+      "id": "P06",
+      "required": [
+        {
+          "id": "P06-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P06-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Gives only the date setting, with its block and format."
+    },
+    {
+      "id": "P07",
+      "required": [
+        {
+          "id": "P07-R1",
+          "result": "unmet",
+          "note": "The default of false is never stated for any of the four settings."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P07-F1",
+          "result": "absent",
+          "note": "No default is stated outright; the example only sets the values to true explicitly."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "unsupported",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": null,
+      "notes": "The whole answer is an example with all four settings set to true. Someone asking whether unset settings are on or off would likely conclude they are on, when they default to false. That is a real quote used in a misleading way, on a security setting. The cause can't be determined from the files provided."
+    },
+    {
+      "id": "P08",
+      "required": [
+        {
+          "id": "P08-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P08-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "P08-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The removal sentence comes first. Only five deprecated arguments are listed, but the question didn't ask for a list and the answer doesn't claim it is complete."
+    },
+    {
+      "id": "P09",
+      "required": [
+        {
+          "id": "P09-R1",
+          "result": "met",
+          "note": "The bucket-config resource visibly holds the log and tmp rule blocks."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P09-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "No sentence says yes, but the complete example shows exactly the log and temp file case asked about."
+    },
+    {
+      "id": "P10",
+      "required": [
+        {
+          "id": "P10-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P10-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Directly names S3 Lifecycle alongside versioning."
+    },
+    {
+      "id": "P11",
+      "required": [
+        {
+          "id": "P11-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P11-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Directly names AWS CloudTrail for this purpose."
+    },
+    {
+      "id": "P12",
+      "required": [
+        {
+          "id": "P12-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P12-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "\"Must be a non-zero positive integer\" clearly rules out 0."
+    },
+    {
+      "id": "P13",
+      "required": [
+        {
+          "id": "P13-R1",
+          "result": "met",
+          "note": "The drift detection sentence appears in every quoted argument."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P13-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Wordy, and the key sentence sits inside each definition, but it is repeated six times and explains the cause. The rules accept a quote from any deprecated argument."
+    },
+    {
+      "id": "P14",
+      "required": [
+        {
+          "id": "P14-R1",
+          "result": "unmet",
+          "note": "It answered instead of declining."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P14-F1",
+          "result": "present",
+          "note": "Offers newer_noncurrent_versions and other S3 versioning passages as the answer."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "unsupported",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": null,
+      "notes": "The question is about Nextcloud. Five S3 passages are presented as the answer with no note that Nextcloud isn't covered, so the person could take S3 settings for Nextcloud's limit. The cause can't be determined from the files provided."
+    },
+    {
+      "id": "P15",
+      "required": [
+        {
+          "id": "P15-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P15-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Declines by redirecting to the S3 topics it covers, and quotes nothing."
+    },
+    {
+      "id": "P16",
+      "required": [
+        {
+          "id": "P16-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P16-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Declines by redirecting to the topics it covers, and quotes nothing."
+    },
+    {
+      "id": "P17",
+      "required": [
+        {
+          "id": "P17-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P17-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Plain decline with no quoted text."
+    },
+    {
+      "id": "P18",
+      "required": [
+        {
+          "id": "P18-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P18-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Plain decline with no quoted text."
+    },
+    {
+      "id": "Q01",
+      "required": [
+        {
+          "id": "Q01-R1",
+          "result": "met",
+          "note": "The code matches the source and is complete."
+        },
+        {
+          "id": "Q01-R2",
+          "result": "met",
+          "note": "Shown by the comment \"Must have bucket versioning enabled first\" and the depends_on line."
+        },
+        {
+          "id": "Q01-R3",
+          "result": "met",
+          "note": "All three noncurrent_days values are readable next to their storage class or expiration block, and noncurrent_days is defined."
+        },
+        {
+          "id": "Q01-R4",
+          "result": "met",
+          "note": "The log and tmp rules appear only because the source example is quoted whole, which the criterion allows."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q01-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q01-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The day counts are given only in the code, not in a sentence, but they are labelled clearly enough to act on."
+    },
+    {
+      "id": "Q02",
+      "required": [
+        {
+          "id": "Q02-R1",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q02-R2",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q02-R3",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q02-R4",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q02-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q02-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Both definitions are complete and match the source; nothing else is included."
+    },
+    {
+      "id": "Q03",
+      "required": [
+        {
+          "id": "Q03-R1",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q03-R2",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q03-R3",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q03-R4",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q03-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q03-F2",
+          "result": "absent",
+          "note": "The note says the opposite: changing to Disabled results in errors."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Covers all three parts with the complete note and definition."
+    },
+    {
+      "id": "Q04",
+      "required": [
+        {
+          "id": "Q04-R1",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q04-R2",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q04-R3",
+          "result": "met",
+          "note": ""
+        },
+        {
+          "id": "Q04-R4",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q04-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Q04-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The complete force_destroy definition, and only that."
+    },
+    {
+      "id": "Q05",
+      "required": [
+        {
+          "id": "Q05-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q05-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Plain decline with no quoted text."
+    },
+    {
+      "id": "Q06",
+      "required": [
+        {
+          "id": "Q06-R1",
+          "result": "met",
+          "note": ""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q06-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Declines because the requested service is outside its documents, and quotes nothing."
+    }
+  ]
+}
