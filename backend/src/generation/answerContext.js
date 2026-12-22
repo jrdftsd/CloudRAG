@@ -17,7 +17,7 @@ const AWS_SERVICES = [
 const VERSION_READ_GUIDE = 'Data protection in Amazon S3';
 const READS = String.raw`(?:get(?:s|ting)?(?!\s+rid\b)|reads?|fetch\w*|download\w*|retriev\w*|request\w*|return\w*|serve[sd]?|receiv\w*)`;
 const VERSION_READ = new RegExp(`\\b(?:which|what)\\s+version\\b[^.;!?\\n]*\\b${READS}\\b|\\b${READS}\\b(?:\\s+\\w+){0,4}\\s+(?:old|older|previous|prior|earlier|specific)\\s+(?:(?:object|file)\\s+)?versions?\\b`, 'i');
-const SOFTWARE_VERSION = /\bversion\s+of\s+(?:the\s+)?(?:aws|terraform|provider)\b|\b(?:provider|terraform|cli|sdk)\s+version\b/i;
+const SOFTWARE_VERSION = /\bversions?\s+of\s+(?:the\s+)?(?:aws|terraform|provider|sdk|cli)\b|\b(?:provider|terraform|cli|sdk)\s+versions?\b/i;
 const CAPS = Object.freeze({ documents: 2, pointsPerDocument: 3, newPoints: 4 });
 const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');

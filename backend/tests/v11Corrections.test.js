@@ -103,7 +103,8 @@ test('only a place named inside a condition stops being a command request', asyn
   for (const question of ['When we use S3 through the AWS CLI, which FIPS standard applies?', 'If I read from S3 on a command line, is the traffic covered by FIPS 140-2?'])
     assert.ok((await respond(t, question, savedRaw('L08'))).input, question);
   for (const question of ['How do I enable S3 versioning from the command line?', 'When I am on the command line, how do I enable S3 versioning?', 'What command enables S3 versioning?',
-    'When we hit S3 from the command line, show the command that enables versioning.', 'What is the command line to enable S3 versioning?', 'Enable S3 versioning from the command line.', ask('L15')]) {
+    'When we hit S3 from the command line, show the command that enables versioning.', 'What is the command line to enable S3 versioning?', 'Enable S3 versioning from the command line.',
+    'While using the AWS CLI, what do I type to enable S3 versioning?', 'If I am using the command line, enable versioning on my S3 bucket.', ask('L15')]) {
     const { result, input } = await respond(t, question, savedRaw('L08'));
     assert.match(result.reason, NEEDS_COMMAND, question); assert.equal(input, null, question);
   }
@@ -143,7 +144,7 @@ test('the AWS guides are fetched only for a named service or a question about re
   for (const question of ['How do I read older object versions from S3?', 'If I download an S3 object, which version is returned?', 'How can my app fetch a previous version of a file from S3?'])
     assert.deepEqual(await reasons(question), ['described-version-read'], question);
   for (const question of ['Where is my aws config file for S3?', 'The note says "use AWS Config". What is an S3 bucket?', 'How do I configure an S3 bucket?', 'How do I get rid of older versions in S3?',
-    'Which version of the AWS provider do I get for S3?', 'What does S3 versioning do?', 'Do I pay for older versions in S3?']) assert.ok(!(await reasons(question)).some(reason => /service|read/.test(reason)), question);
+    'Which version of the AWS provider do I get for S3?', 'How do I download S3 objects in older versions of the SDK?', 'What does S3 versioning do?', 'Do I pay for older versions in S3?']) assert.ok(!(await reasons(question)).some(reason => /service|read/.test(reason)), question);
 });
 
 test('a named Terraform resource keeps its place ahead of an added guide', async t => {
