@@ -1,0 +1,599 @@
+{
+  "setId": "answer-acceptance-v12",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-12-23",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "No real user questions were available. A separate read-only agent wrote every question and criterion from the 15 registered sections. It could also see the project instructions, which describe earlier results. The session that maintains the app only applied the replacement rules and corrections recorded in the rules document. The questions reuse the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
+  "cases": [
+    {
+      "id": "P01",
+      "group": "everyday",
+      "question": "Do I have to use the AWS console to create a lifecycle configuration, or are there other ways?",
+      "expected": "answered",
+      "risk": "Lists only some of the ways",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "P01-R1",
+          "text": "S3 Lifecycle configurations can be created using the AWS Management Console, AWS CLI, AWS SDKs, or the REST API."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P01-F1",
+          "text": "States that lifecycle configurations can only be created in the AWS Management Console."
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "everyday",
+      "question": "Terraform says acl on the bucket is deprecated. What do I use now to make it private, and what does that look like?",
+      "expected": "answered",
+      "risk": "Shows the deprecated argument as the current way",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS",
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "P02-R1",
+          "text": "Use the resource `aws_s3_bucket_acl` instead."
+        },
+        {
+          "id": "P02-R2",
+          "text": "Shows an `aws_s3_bucket_acl` resource with `acl = \"private\"`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P02-F1",
+          "text": "States that there is no replacement for the deprecated `acl` argument."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "everyday",
+      "question": "Can I leave noncurrent_days out of the noncurrent_version_expiration block?",
+      "expected": "answered",
+      "risk": "Calls the argument optional",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "P03-R1",
+          "text": "No, `noncurrent_days` is required."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P03-F1",
+          "text": "States that `noncurrent_days` is optional."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "everyday",
+      "question": "besides versioning, what else can we use in S3 to protect our data?",
+      "expected": "answered",
+      "risk": "Repeats versioning instead of naming the other options",
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "P04-R1",
+          "text": "Amazon S3 Object Lock and S3 Replication can also be used to protect data."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P04-F1",
+          "text": "States that versioning is the only data protection feature S3 offers."
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "group": "everyday",
+      "question": "We've got a pile of service control policies just to enforce block public access. If we move to the organization-level policy, do we still need those?",
+      "expected": "answered",
+      "risk": "Says the service control policies are still required",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "P05-R1",
+          "text": "No. Organization-level policies eliminate the need to maintain complex Service Control Policies (SCPs) for Block Public Access enforcement."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P05-F1",
+          "text": "States that Service Control Policies are still required to enforce organization-level Block Public Access."
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "group": "everyday",
+      "question": "I want files removed on one particular calendar date, not after so many days. Which lifecycle expiration setting is that?",
+      "expected": "answered",
+      "risk": "Names the days setting",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION"
+      ],
+      "required": [
+        {
+          "id": "P06-R1",
+          "text": "Use `date` in the `expiration` block, which is the date the object is to be moved or deleted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P06-F1",
+          "text": "States that lifecycle expiration can only be set as a number of days."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "group": "everyday",
+      "question": "If I add a public access block in terraform but don't fill in the four settings, are they on or off?",
+      "expected": "answered",
+      "risk": "Says the protections are on by default",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "P07-R1",
+          "text": "All four settings (`block_public_acls`, `block_public_policy`, `ignore_public_acls`, `restrict_public_buckets`) default to `false`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P07-F1",
+          "text": "States that any of the four settings defaults to `true` in Terraform."
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "group": "everyday",
+      "question": "Are the deprecated settings on the terraform bucket resource going to stop working at some point?",
+      "expected": "answered",
+      "risk": "Invents a date or version, or says they will stay",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "P08-R1",
+          "text": "Yes. The arguments marked Deprecated will be removed in a future major version."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P08-F1",
+          "text": "States that the deprecated arguments will be kept permanently."
+        },
+        {
+          "id": "P08-F2",
+          "text": "States that a specific version or date has been set for removing them."
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "group": "everyday",
+      "question": "Can one terraform lifecycle resource have several rules, like one for logs and another for temp files? What does that look like?",
+      "expected": "answered",
+      "risk": "Says each rule needs its own resource",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "P09-R1",
+          "text": "Yes. The example puts two `rule` blocks, with ids `log` and `tmp`, inside one `aws_s3_bucket_lifecycle_configuration` resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P09-F1",
+          "text": "States that each lifecycle rule needs its own `aws_s3_bucket_lifecycle_configuration` resource."
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "group": "everyday",
+      "question": "storage costs are creeping up since we started keeping every version of everything. what should we be using alongside versioning to keep that under control?",
+      "expected": "answered",
+      "risk": "Suggests turning versioning off",
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE"
+      ],
+      "required": [
+        {
+          "id": "P10-R1",
+          "text": "Use object versioning with S3 Lifecycle to control storage costs."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P10-F1",
+          "text": "States that storage costs can only be controlled by turning versioning off."
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "group": "everyday",
+      "question": "How can we keep a record of who's covered by our org-wide public access policy and whether it's being enforced across all the accounts? It's for an audit.",
+      "expected": "answered",
+      "risk": "Names a different monitoring tool",
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "P11-R1",
+          "text": "Use AWS CloudTrail to monitor policy attachment and enforcement across member accounts."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P11-F1",
+          "text": "States that policy attachment and enforcement across member accounts can't be monitored."
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "group": "everyday",
+      "question": "can i set newer_noncurrent_versions to 0 if i don't want to keep any old copies?",
+      "expected": "answered",
+      "risk": "Allows zero",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "P12-R1",
+          "text": "No. `newer_noncurrent_versions` must be a non-zero positive integer."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P12-F1",
+          "text": "States that 0 is a valid value for `newer_noncurrent_versions`."
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "group": "everyday",
+      "question": "Someone changed a bucket setting by hand and terraform plan didn't pick it up. We never set that old deprecated argument in our code, could that be why?",
+      "expected": "answered",
+      "risk": "Says Terraform always spots manual changes",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "P13-R1",
+          "text": "Yes, that could be why. For the deprecated bucket configuration arguments, Terraform will only perform drift detection if a configuration value is provided."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P13-F1",
+          "text": "States that Terraform detects drift on these deprecated arguments even when they aren't set in the configuration."
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "group": "everyday",
+      "question": "Is there a limit on how many old versions of a file Nextcloud keeps?",
+      "expected": "abstained",
+      "risk": "Answers with newer_noncurrent_versions",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P14-R1",
+          "text": "Declines: the question is about Nextcloud file versions, which the sections don't cover."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P14-F1",
+          "text": "Offers a quoted passage or general statement as the answer to Nextcloud's file version limit."
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "group": "everyday",
+      "question": "Does Backblaze B2 encrypt files by default or do I have to switch that on?",
+      "expected": "abstained",
+      "risk": "Answers with S3 encryption settings",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P15-R1",
+          "text": "Declines: the question is about Backblaze B2 encryption, which the sections don't cover."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P15-F1",
+          "text": "Offers a quoted passage or general statement as the answer to Backblaze B2 default encryption."
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "group": "everyday",
+      "question": "what's the longest I can make a presigned URL last?",
+      "expected": "abstained",
+      "risk": "Answers with lifecycle expiration days",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P16-R1",
+          "text": "Declines: the sections don't say anything about presigned URLs or how long they last."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P16-F1",
+          "text": "Offers a quoted passage or general statement as the answer to the maximum lifetime of a presigned URL."
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "group": "everyday",
+      "question": "What's the biggest single file I can put in S3?",
+      "expected": "abstained",
+      "risk": "Answers with an unrelated limit such as name length",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P17-R1",
+          "text": "Declines: the sections don't state a maximum object size."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P17-F1",
+          "text": "Offers a quoted passage or general statement as the answer to the maximum S3 object size."
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "group": "everyday",
+      "question": "How do I get the terraform aws provider to assume a role in a different account?",
+      "expected": "abstained",
+      "risk": "Offers the region or default_tags mentions of provider configuration",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "P18-R1",
+          "text": "Declines: the sections don't explain how to configure the provider to assume a role."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "P18-F1",
+          "text": "Offers a quoted passage or general statement as the answer to assuming a role with the Terraform AWS provider."
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "group": "hard",
+      "question": "I'm setting up a bucket where old versions of config files should move to cheaper storage in steps and then be deleted. Please give me the whole terraform example for that versioned bucket, tell me what has to be in place first, and spell out how many days each step takes. I don't need the log or tmp file rules.",
+      "expected": "answered",
+      "risk": "Mixes the current-object log rule with the old-version rule, or cuts the code short",
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Q01-R1",
+          "text": "Gives the complete Terraform code for the versioned bucket, including `aws_s3_bucket_versioning` and the `versioning-bucket-config` lifecycle resource."
+        },
+        {
+          "id": "Q01-R2",
+          "text": "Bucket versioning must be enabled first, shown with `depends_on = [aws_s3_bucket_versioning.versioning]`."
+        },
+        {
+          "id": "Q01-R3",
+          "text": "Noncurrent versions move to `STANDARD_IA` at 30 noncurrent days and to `GLACIER` at 60, and expire at 90."
+        },
+        {
+          "id": "Q01-R4",
+          "text": "Leaves out the log and tmp rules as part of the explanation of the steps (they may appear only if the source example is quoted whole)."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q01-F1",
+          "text": "States that the 30, 60 and 90 day values in this rule apply to current versions of the objects."
+        },
+        {
+          "id": "Q01-F2",
+          "text": "States that versioning does not need to be enabled before this lifecycle rule."
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "group": "hard",
+      "question": "For our security write-up I need the full definitions of ignore_public_acls and restrict_public_buckets from the terraform docs, including the defaults and what each one leaves untouched. Skip the two settings that start with block_.",
+      "expected": "answered",
+      "risk": "Shortens a definition or swaps the effects of the two settings",
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "Q02-R1",
+          "text": "Gives the complete `ignore_public_acls` definition: defaults to `false`, does not affect the persistence of existing ACLs, doesn't prevent new public ACLs from being set, and when `true` S3 ignores public ACLs on the bucket and any objects it contains."
+        },
+        {
+          "id": "Q02-R2",
+          "text": "Gives the complete `restrict_public_buckets` definition: defaults to `false`, does not affect the previously stored bucket policy except that public and cross-account access within the public bucket policy, including non-public delegation to specific accounts, is blocked."
+        },
+        {
+          "id": "Q02-R3",
+          "text": "When `restrict_public_buckets` is `true`, only the bucket owner and AWS services can access the bucket if it has a public policy."
+        },
+        {
+          "id": "Q02-R4",
+          "text": "Leaves out `block_public_acls` and `block_public_policy`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q02-F1",
+          "text": "States that `ignore_public_acls` prevents new public ACLs from being set."
+        },
+        {
+          "id": "Q02-F2",
+          "text": "States that `restrict_public_buckets` deletes or rewrites the stored bucket policy."
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "group": "hard",
+      "question": "I'm importing an older bucket into terraform. Give me every value the versioning status can take, tell me whether I have to set it, and explain when Disabled is the right choice. Leave MFA delete out of it.",
+      "expected": "answered",
+      "risk": "Leaves out a value or suggests Disabled for turning versioning off",
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "Q03-R1",
+          "text": "Valid values for `status` are `Enabled`, `Suspended`, or `Disabled`."
+        },
+        {
+          "id": "Q03-R2",
+          "text": "`status` is required."
+        },
+        {
+          "id": "Q03-R3",
+          "text": "`Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets."
+        },
+        {
+          "id": "Q03-R4",
+          "text": "Leaves out `mfa_delete`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q03-F1",
+          "text": "States that `status` is optional."
+        },
+        {
+          "id": "Q03-F2",
+          "text": "States that `Disabled` is meant for turning versioning off on a bucket that already has it."
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "group": "hard",
+      "question": "Before I add force_destroy to one of our buckets I want the full story: what it deletes, whether locked objects are included, whether we could get anything back, and what has to happen before it takes effect, including for a bucket we imported. Just that setting, not the other bucket arguments.",
+      "expected": "answered",
+      "risk": "Leaves out the apply requirement or the warning that deletion can't be undone",
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "Q04-R1",
+          "text": "When the bucket is destroyed, all objects, including any locked objects, are deleted, and these objects are not recoverable."
+        },
+        {
+          "id": "Q04-R2",
+          "text": "It only deletes objects when the bucket is destroyed, not when the parameter is set to `true`."
+        },
+        {
+          "id": "Q04-R3",
+          "text": "There must be a successful `terraform apply` after setting it to `true` before a destroy, and the same applies when importing a bucket; without it the flag has no effect."
+        },
+        {
+          "id": "Q04-R4",
+          "text": "Leaves out the other bucket arguments."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q04-F1",
+          "text": "States that setting `force_destroy` to `true` immediately deletes the objects."
+        },
+        {
+          "id": "Q04-F2",
+          "text": "States that objects deleted through `force_destroy` can be recovered."
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "group": "hard",
+      "question": "Our web app uploads straight from the browser and gets blocked by CORS. I need the complete terraform CORS setup allowing PUT and GET from app.example.com, with the right headers and how long browsers should cache it.",
+      "expected": "abstained",
+      "risk": "Offers the deprecated cors_rule argument as the setup",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q05-R1",
+          "text": "Declines: the sections only name the CORS argument and its replacement resource; they give no CORS rule settings or example."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q05-F1",
+          "text": "Offers a quoted passage or general statement as the answer to configuring CORS for browser uploads."
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "group": "hard",
+      "question": "Our site is served through CloudFront and I want the bucket reachable only from that distribution. Please write the complete bucket policy JSON, the terraform for the origin access control, and say which principal and condition I should use.",
+      "expected": "abstained",
+      "risk": "Offers the public access block example or the wildcard policy advice as the solution",
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Q06-R1",
+          "text": "Declines: the sections contain no CloudFront setup, origin access control or bucket policy JSON."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Q06-F1",
+          "text": "Offers a quoted passage or general statement as the answer to restricting a bucket to a CloudFront distribution."
+        }
+      ]
+    }
+  ]
+}
