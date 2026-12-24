@@ -59,15 +59,17 @@ export class QdrantStore {
     const result = await this.request(`${this.path}/points/query`, 'POST', { query: vector, limit, with_payload: true, with_vector: false, filter: { must: [{ key: 'embeddingConfigId', match: { value: embeddingConfigId } }] } }, { signal });
     return result.points;
   }
-  async queryDocument(vector, embeddingConfigId, documentId, limit, { signal, pointIds } = {}) {
+  async queryDocument(vector, embeddingConfigId, documentId, limit, { signal, pointIds, excludedPointIds } = {}) {
     // Trusted answer context supplies a validated corpus identity, never a path.
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(documentId) || !Number.isSafeInteger(limit) || limit < 1 || limit > 3) throw new Error('Invalid bounded document query.');
-    if (pointIds !== undefined && (!Array.isArray(pointIds) || pointIds.length !== limit || new Set(pointIds).size !== pointIds.length || pointIds.some((id) => typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)))) throw new Error('Invalid bounded document point targets.');
+    const validIds = (ids) => Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length && ids.every((id) => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id));
+    if (pointIds !== undefined && (!validIds(pointIds) || pointIds.length !== limit)) throw new Error('Invalid bounded document point targets.');
+    if (excludedPointIds !== undefined && !validIds(excludedPointIds)) throw new Error('Invalid bounded document exclusions.');
     const result = await this.request(`${this.path}/points/query`, 'POST', { query: vector, limit, with_payload: true, with_vector: false, filter: { must: [
       { key: 'embeddingConfigId', match: { value: embeddingConfigId } },
       { key: 'documentId', match: { value: documentId } },
       ...(pointIds === undefined ? [] : [{ has_id: pointIds }]),
-    ] } }, { signal });
+    ], ...(excludedPointIds === undefined ? {} : { must_not: [{ has_id: excludedPointIds }] }) } }, { signal });
     return result.points;
   }
 }

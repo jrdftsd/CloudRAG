@@ -2,10 +2,13 @@ import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
 import { describesOldVersionCleanup } from './scopeRequest.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.5.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.6.0';
 // People rarely name the resource that removes old versions, and similarity
 // search can miss it. A question that names any Terraform resource is left alone.
 const OLD_VERSION_RESOURCE = 'aws_s3_bucket_lifecycle_configuration';
+// In that document the passage on unfinished uploads can outrank the example for
+// old versions, so it isn't added unless the question mentions uploads.
+const UPLOAD_PASSAGE = /\babort_incomplete_multipart_upload\b/;
 // Search ranks Terraform passages above the AWS guide that names these services
 // or explains which version a read returns, so such questions fetch the guide too.
 const AWS_SERVICES = [
@@ -99,6 +102,8 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
   const additions = new Map();
   const queries = [];
   const targetedQueries = [];
+  const offTopic = describesOldVersionCleanup(question) && !/\bupload/i.test(question)
+    ? ctx.chunks.filter((chunk) => UPLOAD_PASSAGE.test(chunk.headingPath.at(-1))).map((chunk) => chunk.pointId) : [];
   const omitted = [];
   const priority = [];
   const requestedAtoms = requestedContextAtoms(question, ctx.chunks, requested);
@@ -139,12 +144,13 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
     const limit = CAPS.pointsPerDocument - (usedByDocument.get(request.documentId) ?? 0);
     if (!limit) { for (const point of raw.values()) if (point.payload.documentId === request.documentId) priority.push(point.id); continue; }
     signal?.throwIfAborted();
-    const fetched = await ctx.store.queryDocument(vector, ctx.expected.embeddingConfigId, request.documentId, limit, { signal });
+    const fetched = await ctx.store.queryDocument(vector, ctx.expected.embeddingConfigId, request.documentId, limit, { signal, ...(offTopic.length ? { excludedPointIds: offTopic } : {}) });
     signal?.throwIfAborted();
     if (!Array.isArray(fetched) || fetched.length > limit) throw new Error('Answer context query exceeded its point limit.');
     for (const point of fetched) {
       validatePoint(point, catalog);
       if (point.payload.documentId !== request.documentId) throw new Error('Answer context query returned a different document.');
+      if (offTopic.includes(point.id)) throw new Error('Answer context query returned an excluded point.');
     }
     queries.push({ documentId: request.documentId, alias: request.alias, reason: request.reason, limit, rankings: fetched.map((point) => ({ pointId: point.id, score: point.score, evidenceId: point.payload.evidenceId })) });
     for (const point of fetched) {

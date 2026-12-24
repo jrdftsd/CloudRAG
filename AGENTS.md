@@ -512,3 +512,17 @@ should also record the answer-check version, and its audit should expect up to t
 per question. v12 keeps its result, and its questions are known test cases now; lock a different
 set before measuring this app. Run `node --test backend/tests/*.test.js` as well as `npm test`,
 which can hide a test file that crashes while loading.
+
+
+## Failed uploads fixed — 2026-12-24
+
+Read [the correction](docs/failed-uploads-correction-2026-12-24.md) before changing the evidence
+list, the multipart rule, the `force_destroy` rule or document fetching. The owner approved one new
+label, `S3_LIFECYCLE_ABORT_MULTIPART`, and an index rebuild: 16 labels, 25 chunks. This replaces
+earlier notes that the section isn't indexed. The app now uses subject-request-1.1.0,
+source-selections-1.8.0 (`unfinishedUploads.js`) and document-scoped-context-1.6.0. The models,
+prompts, pinned files, passage limits, answer check and 0.60 floor are unchanged. Test both sides of
+the `force_destroy` rule: it must stay available when someone wants to delete or empty a bucket.
+Keep both development runs and their missed pass marks unchanged. The next evaluation's lock should
+record the three new versions. The questions here are known test cases; lock a different set before
+measuring this app.

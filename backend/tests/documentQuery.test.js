@@ -46,3 +46,15 @@ test('trusted point targeting keeps real-vector document/profile filters and a b
   store.fetch = async (_url, options) => { controller.abort(reason); options.signal.throwIfAborted(); };
   await assert.rejects(store.queryDocument(vector, 'embedding', 'named-document', 2, { pointIds: ids, signal: controller.signal }), (error) => error === reason);
 });
+
+test('trusted exclusions narrow a document search and reject malformed or repeated IDs', async () => {
+  const calls = [], id = '11111111-1111-5111-8111-111111111111', vector = [0.2, 0.8];
+  const store = new QdrantStore({ fetchImpl: async (_url, options) => { calls.push(JSON.parse(options.body)); return Response.json({ result: { points: [] } }); } });
+  const must = [{ key: 'embeddingConfigId', match: { value: 'embedding' } }, { key: 'documentId', match: { value: 'named-document' } }];
+  await store.queryDocument(vector, 'embedding', 'named-document', 3, { excludedPointIds: [id] });
+  assert.deepEqual(calls[0].filter, { must, must_not: [{ has_id: [id] }] });
+  await store.queryDocument(vector, 'embedding', 'named-document', 3);
+  assert.deepEqual(calls[1].filter, { must });
+  for (const excludedPointIds of [[], ['../../private'], [id, id], 'point']) await assert.rejects(store.queryDocument(vector, 'embedding', 'named-document', 3, { excludedPointIds }), /bounded document exclusions/);
+  assert.equal(calls.length, 2);
+});

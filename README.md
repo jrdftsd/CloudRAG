@@ -31,7 +31,7 @@ Matching fields do not prove effective deletion or rule coverage.
 - Three AWS S3 guidance documents stored as dated, content-addressed snapshots.
 - JSON Schema 2020-12 contracts for Document, Evidence, Chunk, EmbeddingConfig,
   and the retrieval benchmark.
-- Fifteen stable evidence labels bound to actual source sections.
+- Sixteen stable evidence labels bound to actual source sections.
 - Fifteen benchmark questions: five direct, four paraphrased, three cross-section,
   and three out-of-corpus.
 - Offline integrity validation and generation, streaming, and retrieval tests.
@@ -41,10 +41,10 @@ Matching fields do not prove effective deletion or rule coverage.
 **Local embeddings are now implemented and verified.** The installed model is
 nomic-embed-text:v1.5, pinned by its full digest in config/embedding.local.json.
 It produces 768-dimensional vectors. The configured 2,048-token boundary and
-truncate=false behavior are verified against the local runtime. All 24 chunks
+truncate=false behavior are verified against the local runtime. All 25 chunks
 and all 15 benchmark questions have been embedded successfully.
 
-**Milestone 1 is implemented and evaluated.** Local Qdrant stores 24 points;
+**Milestone 1 is implemented and evaluated.** Local Qdrant stores 25 points;
 serialized ingestion, profile checks, stale cleanup, and CLI search work.
 The first development benchmark reaches 100% Hit@3 and 95.8% Recall@3. One
 cross-source question still misses its AWS guidance; see the results report.
@@ -590,3 +590,14 @@ P07 is now answered correctly and P14 is declined. Some questions about failed u
 misleading answers, and the local profile doesn't have the new check. Read
 [the correction](docs/misleading-answers-correction-2026-12-24.md). The v12 result stays 16 of 18
 and 6 of 6. Measuring the changed app needs a new question set. General S3 Q&A stays experimental.
+
+
+## Failed uploads fixed — 2026-12-24
+
+The app now finds the setting that removes unfinished uploads. It also stops offering
+`force_destroy`, which deletes everything in the bucket, as a way to clear them. The first live run
+missed four of its five pass marks. After fixes, a second run of 10 questions met six of its seven and
+gave no misleading answers. Read
+[the correction](docs/failed-uploads-correction-2026-12-24.md), including its limits.
+The index has a new section, so run `npm run ingest` if yours is older. The v12 result is unchanged,
+and general S3 Q&A stays experimental.
