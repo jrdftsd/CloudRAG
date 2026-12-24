@@ -495,3 +495,20 @@ subject-request version, and `acceptanceV12Audit.js` replays refusals made after
 next question writer will find most common facts used: give it a neutral list of used facts, or
 collect real questions. Human reviewers and participants remain zero, and general S3 Q&A stays
 experimental.
+
+
+## Misleading answers fixed — 2026-12-24
+
+Read [the correction](docs/misleading-answers-correction-2026-12-24.md) before changing document
+fetching or the answer check. The app now uses document-scoped-context-1.5.0 and
+answer-check-1.2.0 (`answerCheck.js`). With the OpenAI profile, a second request checks that the
+chosen passages answer the question; a failed check is an error, never an answer. Test the check's
+wording again before changing it or the model. Keep it off for local Qwen 7B, which refused 18 of
+24 good answers in a trial. Keep the model's explanation of its verdict on the server.
+Still failing: rewordings of L17 about failed uploads, one of which got `force_destroy`. The
+answer is in the pinned lifecycle file but isn't indexed; adding it needs the owner's approval and
+an index rebuild. Keep the trial and the development run unchanged. The next evaluation's lock
+should also record the answer-check version, and its audit should expect up to two model requests
+per question. v12 keeps its result, and its questions are known test cases now; lock a different
+set before measuring this app. Run `node --test backend/tests/*.test.js` as well as `npm test`,
+which can hide a test file that crashes while loading.

@@ -28,6 +28,7 @@ async function respond(t, question, raw, choose = () => ({ status: 'abstained', 
   let input = null;
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
+    if (JSON.parse(options.body).text.format.schema.properties.verdict) return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 }, output: [{ content: [{ type: 'output_text', text: '{"asked":"","evidence":"","verdict":"answered"}' }] }] });
     input = JSON.parse(JSON.parse(options.body).input);
     return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
       output: [{ content: [{ type: 'output_text', text: JSON.stringify(choose(input)) }] }] });

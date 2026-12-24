@@ -13,6 +13,7 @@ import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
+import { exampleOnlyReason, checkAnswer, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
 import { scopeReason, scopeSettings, documentedSettings, isFinalScopeRefusal, passesSecondLook } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
@@ -61,7 +62,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           if (versionGap) return await abstain(versionGap);
           const observationGap = observationRequestReason(question);
           if (observationGap) return await abstain(observationGap, { requestPolicy: { protocol: OBSERVATION_REQUEST_PROTOCOL, code: 'ACTUAL_OBSERVATIONS_UNAVAILABLE' } });
-          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
+          const cacheKey = hash(JSON.stringify({ config, schema, prompt: hosted ? HOSTED_SYSTEM : SYSTEM, protocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, answerCheckProtocol: ANSWER_CHECK_PROTOCOL, question, datasetId: ctx.expected.datasetId, embeddingConfigId: ctx.expected.embeddingConfigId }));
           const cached = cache.get(cacheKey);
           if (cached) {
             await generator.verify(signal); // A changed/missing model cannot be hidden by a cache hit.
@@ -78,7 +79,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
-          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
+          const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, answerCheckProtocol: ANSWER_CHECK_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
           const plan = selectionPlan(selected.sources, question);
           const offered = new Set([...plan.selectable, ...plan.required].map(choice => choice.selectionId));
           debug.serverIncludedPassageIds = plan.required.map(choice => choice.selectionId);
@@ -97,7 +98,14 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           }
           await inspectGeneration(generated.value);
           const validWire = new Ajv({ strict: true }).compile(wireSchema)(generated.value);
-          const checked = validWire ? validateGrounding(expandDraft(generated.value, selected.sources, question), selected.sources, validate) : { status: 'abstained', reason: 'The response failed the answer contract.', blocks: [] };
+          let checked = validWire ? validateGrounding(expandDraft(generated.value, selected.sources, question), selected.sources, validate) : { status: 'abstained', reason: 'The response failed the answer contract.', blocks: [] };
+          let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
+          // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
+          if (hosted && checked.status === 'answered' && !unanswered) {
+            const verdict = await checkAnswer(generator, question, checked.blocks, { signal });
+            unanswered = verdict.reason; debug.answerCheck = verdict.diagnostics;
+          }
+          if (unanswered) checked = { status: 'abstained', reason: unanswered, blocks: [] };
           signal?.throwIfAborted();
           const result = { ...checked, answer: renderAnswer(checked), sources: selected.sources, debug, usage: generated.usage, cache: { hit: false }, elapsedMs: performance.now() - started };
           cache.set(cacheKey, result);
