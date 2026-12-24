@@ -31,7 +31,7 @@ Matching fields do not prove effective deletion or rule coverage.
 - Three AWS S3 guidance documents stored as dated, content-addressed snapshots.
 - JSON Schema 2020-12 contracts for Document, Evidence, Chunk, EmbeddingConfig,
   and the retrieval benchmark.
-- Fifteen stable evidence labels bound to actual source sections.
+- Sixteen stable evidence labels bound to actual source sections.
 - Fifteen benchmark questions: five direct, four paraphrased, three cross-section,
   and three out-of-corpus.
 - Offline integrity validation and generation, streaming, and retrieval tests.
@@ -41,10 +41,10 @@ Matching fields do not prove effective deletion or rule coverage.
 **Local embeddings are now implemented and verified.** The installed model is
 nomic-embed-text:v1.5, pinned by its full digest in config/embedding.local.json.
 It produces 768-dimensional vectors. The configured 2,048-token boundary and
-truncate=false behavior are verified against the local runtime. All 24 chunks
+truncate=false behavior are verified against the local runtime. All 25 chunks
 and all 15 benchmark questions have been embedded successfully.
 
-**Milestone 1 is implemented and evaluated.** Local Qdrant stores 24 points;
+**Milestone 1 is implemented and evaluated.** Local Qdrant stores 25 points;
 serialized ingestion, profile checks, stale cleanup, and CLI search work.
 The first development benchmark reaches 100% Hit@3 and 95.8% Recall@3. One
 cross-source question still misses its AWS guidance; see the results report.
