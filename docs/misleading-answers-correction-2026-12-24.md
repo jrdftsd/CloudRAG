@@ -25,7 +25,7 @@ not whether they answered anything.
 now fetches that resource's documentation, as writing its Terraform name already did. The name
 needs at least two words. It never takes the place of a document that was already fetched.
 
-**Examples and unset values** (`answer-check-1.1.0`, in
+**Examples and unset values** (`answer-check-1.2.0`, in
 [answerCheck.js](../backend/src/generation/answerCheck.js)). If a question asks about a default
 or a setting left out, and the model chose only example code, the app declines. Questions that
 ask for code are not affected.
@@ -87,6 +87,10 @@ each answer with its source, so this isn't an independent review or a score.
   files under `tmp/`) were declined because search missed the right section. Before this change,
   F15 was answered with a pointer to the right resource and no code.
 - Questions that reached the model took 4.3 seconds (median) and at most 7.4.
+- The run used `answer-check-1.1.0`. The code review then found that the example rule could refuse
+  plain requests such as "Terraform for a bucket with encryption by default", or wording such as
+  "not specific". `answer-check-1.2.0` fixes that. The second request didn't change, and the fixed
+  rule gives the same result on every question in the run.
 - Docker wasn't running, so search ran in memory over the same passages with the same embedding
   model.
 
@@ -104,7 +108,7 @@ each answer with its source, so this isn't an independent review or a score.
 
 ## Checks
 
-- `npm run validate`, `npm test` (391 tests) and `npm run build` pass.
+- `npm run validate`, `npm test` (392 tests) and `npm run build` pass.
 - 322 saved questions were compared before and after, with the real embedding model, an in-memory
   search and no paid model. Seven get extra passages and two get the same passages in another
   order. None lost a passage or is newly refused before the model.

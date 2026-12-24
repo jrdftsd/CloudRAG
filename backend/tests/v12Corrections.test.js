@@ -100,7 +100,7 @@ const EXAMPLE_ONLY = /show an example/;
 test('P07 is declined when the model picks only the example, and no answer text is sent', async t => {
   const { result, events } = await respond(t, P07.question, RAW, pick('code'));
   assert.equal(result.status, 'abstained'); assert.match(result.reason, EXAMPLE_ONLY); assert.equal(result.answer, result.reason); assert.deepEqual(result.blocks, []);
-  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.1.0');
+  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.2.0');
 });
 
 const UNSET = ['What is the default for the S3 public access block settings?', 'Are the S3 public access settings true or false by default?', 'What happens if I leave out block_public_acls on my S3 bucket?',
@@ -127,6 +127,18 @@ test('example code still answers a question that asks for code or not about an u
     'Which S3 resource holds the default encryption settings?', 'The note says "off by default". Which S3 settings block public access?', 'What should I write so the S3 settings aren\'t left at their defaults?']) {
     const { result } = await respond(t, question, RAW, pick('code'));
     assert.equal(result.status, 'answered', question);
+  }
+});
+
+test('example code answers a plain request for Terraform, or wording that only sounds like an unset value', async t => {
+  for (const question of ['Terraform for an S3 bucket with public access blocked by default', 'I need Terraform to block S3 public access by default.', 'Provide the Terraform for an S3 bucket without setting a lifecycle rule.',
+    'Which S3 resource blocks public access, not including ACLs?', 'Which S3 resource for public access is not specific to one bucket?']) {
+    const { result } = await respond(t, question, RAW, pick('code'));
+    assert.equal(result.status, 'answered', question);
+  }
+  for (const question of ['Terraform for an S3 public access block without the four settings: are they on or off?', 'I have Terraform for an S3 bucket. What is public access by default?', 'What does S3 do if I never specified block_public_acls?', 'In S3, what if block_public_acls isn\'t included?']) {
+    const { result } = await respond(t, question, RAW, pick('code'));
+    assert.equal(result.status, 'abstained', question);
   }
 });
 

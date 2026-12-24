@@ -501,7 +501,7 @@ experimental.
 
 Read [the correction](docs/misleading-answers-correction-2026-12-24.md) before changing document
 fetching or the answer check. The app now uses document-scoped-context-1.5.0 and
-answer-check-1.1.0 (`answerCheck.js`). With the OpenAI profile, a second request checks that the
+answer-check-1.2.0 (`answerCheck.js`). With the OpenAI profile, a second request checks that the
 chosen passages answer the question; a failed check is an error, never an answer. Test the check's
 wording again before changing it or the model. Keep it off for local Qwen 7B, which refused 18 of
 24 good answers in a trial. Keep the model's explanation of its verdict on the server.
