@@ -103,7 +103,8 @@ test('force_destroy is never offered for unfinished uploads: it deletes every ob
     'Can I destroy the pieces of interrupted uploads in my bucket?', 'uploads that got cut off are still sitting in our bucket, can terraform remove them',
     'how do I delete the chunks in the bucket from an upload that never completed?', 'How do I delete failed uploads without deleting the bucket?', 'How do I clear my S3 bucket of failed uploads?',
     'How do I purge S3 bucket storage used by aborted uploads?', 'How do I remove all the files from interrupted uploads in S3?', 'Can Terraform remove uploads that nobody ever finished from the bucket?',
-    'wifi dropped during a big s3 upload, what cleans up what was already sent?']) {
+    'wifi dropped during a big s3 upload, what cleans up what was already sent?', 'An upload to my S3 bucket failed. How do I delete it?',
+    'A failed upload is stuck in our S3 bucket. How do I delete it with a lifecycle rule?']) {
     const { offered } = await respond(t, question, BUCKET);
     assert.ok(offered?.includes(ABORTS), question); assert.ok(!offered.some(DESTROYS), question);
   }
@@ -116,6 +117,8 @@ test('force_destroy is still offered when the question is about it, or about rem
     'terraform destroy fails because my bucket still has incomplete uploads. how do I get past that?', 'How do I delete an S3 bucket that has half finished uploads in it?',
     'How do I empty our S3 bucket? Some uploads failed last week.', 'Why can this S3 bucket not be deleted while it holds interrupted uploads?',
     "I can't delete the S3 bucket because of failed uploads. What lets Terraform do it?", "My S3 bucket won't delete because of incomplete uploads.",
+    "I'm retiring a bucket people used for uploads, and some of them failed. How do I let terraform delete it with everything inside?",
+    'Some uploads to our test S3 bucket failed. How do I destroy it and all its contents?', 'We are decommissioning an S3 bucket full of failed uploads. What do we set?',
     'We upload files every day. What lets Terraform delete a non-empty S3 bucket?', 'Which S3 bucket argument deletes all objects? We upload a lot of files.',
     'The ticket says "failed uploads". Which S3 bucket argument deletes all objects?'])
     assert.ok((await respond(t, question, BUCKET)).offered?.some(DESTROYS), question);
