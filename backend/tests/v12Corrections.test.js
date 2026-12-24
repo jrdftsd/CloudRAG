@@ -35,9 +35,10 @@ async function respond(t, question, raw, choose = () => ({ status: 'abstained', 
         .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => point(chunk, 0.5)) } };
   const answers = await createAnswerService({ generationConfigPath: 'config/generation.openai.json', retrievalRuntime: {
     context: async () => ctx, assertReady: async () => {}, withCollectionLock: callback => callback() } });
-  const result = await answers.answer(question);
+  const events = [];
+  const result = await answers.answer(question, { emit: async event => { events.push(event); } });
   fetchMock.mock.restore();
-  return { result, input };
+  return { result, input, events };
 }
 
 const fetched = result => result.debug.answerContext.requestedDocuments.map(entry => [entry.documentId, entry.reason]);
@@ -71,4 +72,49 @@ test('a plain-word name never takes the place of a document that was already fet
   assert.deepEqual(await selected('Our S3 bucket has a public access block. How do I delete old versions, and does AWS Config check it?'), ['described-old-version-cleanup', 'named-aws-service']);
   const { result } = await respond(t, 'For aws_s3_bucket_public_access_block, is a public access block required?', RAW);
   assert.deepEqual(fetched(result), [[PUBLIC_ACCESS, 'explicit-resource-name']]);
+});
+
+const pick = kind => input => ({ status: 'answered', selections: input.evidence.flatMap(entry => entry.passages).filter(passage => passage.kind === 'code' ? kind !== 'prose' : kind !== 'code' && passage.text.includes('block_public_acls` -')).slice(0, 2).map(passage => passage.selectionId) });
+const EXAMPLE_ONLY = /show an example/;
+
+test('P07 is declined when the model picks only the example, and no answer text is sent', async t => {
+  const { result, events } = await respond(t, P07.question, RAW, pick('code'));
+  assert.equal(result.status, 'abstained'); assert.match(result.reason, EXAMPLE_ONLY); assert.equal(result.answer, result.reason); assert.deepEqual(result.blocks, []);
+  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.0.0');
+});
+
+const UNSET = ['What is the default for the S3 public access block settings?', 'Are the S3 public access settings true or false by default?', 'What happens if I leave out block_public_acls on my S3 bucket?',
+  'In my Terraform code I don\'t give any S3 public access settings. Are they on?', 'In S3, what if I don\'t set ignore_public_acls?', 'If the S3 public access block has no settings filled in, is it on or off?', 'What does S3 do when block_public_policy is omitted?'];
+
+test('example code alone never answers what an unset value means', async t => {
+  for (const question of UNSET) {
+    const { result } = await respond(t, question, RAW, pick('code'));
+    assert.equal(result.status, 'abstained', question); assert.match(result.reason, EXAMPLE_ONLY, question);
+  }
+});
+
+const WITH_DEFAULTS = [point(section('S3_PUBLIC_ACCESS_CONFIG'), 0.7), ...RAW.slice(0, 4)];
+test('the same questions are answered when a definition is quoted, with or without the example', async t => {
+  for (const question of [P07.question, ...UNSET]) for (const kind of ['prose', 'both']) {
+    const { result } = await respond(t, question, WITH_DEFAULTS, pick(kind));
+    assert.equal(result.status, 'answered', `${kind}: ${question}`);
+  }
+});
+
+test('example code still answers a question that asks for code or not about an unset value', async t => {
+  for (const question of ['Show me an S3 public access block that doesn\'t rely on the defaults.', 'How do I turn on all four S3 public access settings instead of the defaults?',
+    'Can you give me Terraform for an S3 public access block without leaving anything unset?', 'What does an S3 public access block look like in Terraform?',
+    'Which S3 resource holds the default encryption settings?', 'The note says "off by default". Which S3 settings block public access?', 'What should I write so the S3 settings aren\'t left at their defaults?']) {
+    const { result } = await respond(t, question, RAW, pick('code'));
+    assert.equal(result.status, 'answered', question);
+  }
+});
+
+test('every saved right answer made only of code is kept', async () => {
+  const { exampleOnlyReason } = await import('../src/generation/answerCheck.js');
+  for (const [file, ids] of [['docs/answer-acceptance-v10-results-agent-review-2026-12-20-1.json', ['J03']], ['docs/answer-acceptance-v11-results-v11-agent-review-2026-12-20-1.json', ['L10', 'L11']],
+    ['docs/answer-acceptance-v12-results-v12-agent-review-2026-12-23-1.json', ['P09']]]) {
+    const { cases } = JSON.parse(await readFile(resolve(root, file)));
+    for (const id of ids) { const entry = cases.find(item => item.id === id); assert.equal(exampleOnlyReason(entry.question, entry.result.blocks), null, id); }
+  }
 });
