@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
 import { describesOldVersionCleanup } from './scopeRequest.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.4.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.5.0';
 // People rarely name the resource that removes old versions, and similarity
 // search can miss it. A question that names any Terraform resource is left alone.
 const OLD_VERSION_RESOURCE = 'aws_s3_bucket_lifecycle_configuration';
@@ -29,6 +29,13 @@ function awsTitleAlias(heading) {
   let previous;
   do { previous = alias; alias = alias.replace(framing, '').trim(); } while (alias !== previous);
   return alias.replace(/\s+/g, ' ');
+}
+
+// "Public access block" for aws_s3_bucket_public_access_block. One-word names,
+// such as versioning, are too common to count.
+function plainNamePattern(resource) {
+  const parts = resource.replace(/^aws_s3_bucket_?/, '').split('_').filter(Boolean);
+  return parts.length < 2 ? null : new RegExp(`(?<![A-Za-z0-9_])${parts.map(escapePattern).join('[\\s-]+')}s?(?![A-Za-z0-9_])`, 'i');
 }
 
 function requestedDocuments(question, ctx) {
@@ -66,6 +73,12 @@ function requestedDocuments(question, ctx) {
   const guides = ctx.chunks.filter((chunk) => chunk.sourceType === 'aws');
   for (const [name, pattern] of AWS_SERVICES) if (pattern.test(text)) addGuide(guides.find((chunk) => chunk.content.includes(name)), 'named-aws-service');
   if (VERSION_READ.test(text) && !SOFTWARE_VERSION.test(text) && !describesOldVersionCleanup(question)) addGuide(guides.find((chunk) => chunk.headingPath[0] === VERSION_READ_GUIDE), 'described-version-read');
+  // Resources named in plain words come last, so they never take another document's place.
+  for (const chunk of ctx.chunks.filter((entry) => entry.sourceType === 'terraform')) {
+    const resource = chunk.headingPath[0].match(/^Resource:\s*([A-Za-z_]\w*)\s*$/)?.[1];
+    if (!resource || requests.some((request) => request.documentId === chunk.documentId) || !plainNamePattern(resource)?.test(text)) continue;
+    requests.push({ documentId: chunk.documentId, sourceType: chunk.sourceType, alias: resource, reason: 'described-resource-name', position: question.length + 2 });
+  }
   return requests.sort((left, right) => left.position - right.position || left.documentId.localeCompare(right.documentId)).map(({ position, ...request }, index) => ({ ...request, selected: index < CAPS.documents }));
 }
 

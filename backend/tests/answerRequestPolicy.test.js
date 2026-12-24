@@ -449,7 +449,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
     observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
-  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.7.0', answerContextProtocol: 'document-scoped-context-1.4.0' })));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.7.0', answerContextProtocol: 'document-scoped-context-1.5.0' })));
   assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
   modelStatus = 'abstained';
   const no = await service.answer(entry.question + ' Explain only the source.');

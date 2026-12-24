@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { root, loadBaseline } from '../scripts/validateBaseline.js';
+import { loadTokenCounter } from '../src/chunking/tokenizer.js';
+import { chunkEvidence } from '../src/chunking/chunkMarkdown.js';
+import { createAnswerService } from '../src/generation/service.js';
+
+const original = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v12-results-v12-agent-review-2026-12-23-1.json')));
+const P07 = original.cases.find(entry => entry.id === 'P07');
+const baseline = await loadBaseline(), { countTokens } = await loadTokenCounter(), chunks = [];
+for (const evidence of baseline.registry.evidence) {
+  const document = baseline.manifest.documents.find(entry => entry.documentId === evidence.documentId);
+  chunks.push(...chunkEvidence({ markdown: await readFile(resolve(root, document.localPath), 'utf8'), document, evidence, embeddingConfig: baseline.config, countTokens }));
+}
+const point = (chunk, score = 0.6) => ({ id: chunk.pointId, score, payload: chunk });
+const RAW = P07.result.debug.rankings.map(entry => point(chunks.find(chunk => chunk.pointId === entry.pointId), entry.score));
+
+// The real service with the pinned passages; only the network and search are replaced.
+async function respond(t, question, raw, choose = () => ({ status: 'abstained', selections: [] })) {
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  process.env.OPENAI_API_KEY = 'test-only-placeholder';
+  t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
+  let input = null;
+  const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
+    input = JSON.parse(JSON.parse(options.body).input);
+    return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
+      output: [{ content: [{ type: 'output_text', text: JSON.stringify(choose(input)) }] }] });
+  });
+  const ctx = { baseline, chunks, expected: { datasetId: 'dataset', embeddingConfigId: 'profile' }, provider: { embedQuery: async () => [1] },
+    store: { query: async () => raw,
+      queryDocument: async (_vector, _profile, documentId, limit, { pointIds } = {}) => chunks
+        .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => point(chunk, 0.5)) } };
+  const answers = await createAnswerService({ generationConfigPath: 'config/generation.openai.json', retrievalRuntime: {
+    context: async () => ctx, assertReady: async () => {}, withCollectionLock: callback => callback() } });
+  const result = await answers.answer(question);
+  fetchMock.mock.restore();
+  return { result, input };
+}
+
+const fetched = result => result.debug.answerContext.requestedDocuments.map(entry => [entry.documentId, entry.reason]);
+const PUBLIC_ACCESS = 'terraform-aws-s3-bucket-public-access-block', LIFECYCLE = 'terraform-aws-s3-bucket-lifecycle-configuration';
+const SETTINGS = ['block_public_acls', 'block_public_policy', 'ignore_public_acls', 'restrict_public_buckets'];
+
+test('P07 also gets the passages that say all four settings default to false', async t => {
+  const { result, input } = await respond(t, P07.question, RAW);
+  assert.deepEqual(fetched(result), [[PUBLIC_ACCESS, 'described-resource-name']]);
+  const offered = input.evidence.flatMap(entry => entry.passages).map(passage => passage.text);
+  for (const name of SETTINGS) assert.ok(offered.some(text => text.startsWith(`* \`${name}\` -`) && text.includes('Defaults to `false`')), name);
+  assert.deepEqual(result.debug.rankings.map(entry => entry.pointId), RAW.map(entry => entry.id));
+  for (const { id } of RAW) assert.ok(result.sources.some(source => source.pointId === id));
+});
+
+test('a resource counts as named when its own name is written in plain words', async t => {
+  for (const [question, documentId] of [['Is the S3 public-access-block resource optional?', PUBLIC_ACCESS], ['Do Public Access Blocks apply to one S3 bucket?', PUBLIC_ACCESS],
+    ['What does a lifecycle configuration do to an S3 bucket?', LIFECYCLE], ['Is a server-side encryption configuration required for an S3 bucket?', 'terraform-aws-s3-bucket-server-side-encryption-configuration']])
+    assert.deepEqual(fetched((await respond(t, question, RAW)).result), [[documentId, 'described-resource-name']], question);
+});
+
+test('quoted, similar or single-word names fetch nothing extra', async t => {
+  for (const question of ['The ticket says "public access block". What is an S3 bucket?', 'What does S3 Block Public Access do?', 'How do I stop public access to an S3 bucket?',
+    'Is S3 versioning on by default?', 'How is S3 encryption configured?', 'Which public access blocking options does S3 have?'])
+    assert.deepEqual(fetched((await respond(t, question, RAW)).result), [], question);
+});
+
+test('a plain-word name never takes the place of a document that was already fetched', async t => {
+  const selected = async question => (await respond(t, question, RAW)).result.debug.answerContext.requestedDocuments.filter(entry => entry.selected).map(entry => entry.reason);
+  assert.deepEqual(await selected('With a public access block in place, compare aws_s3_bucket_versioning and aws_s3_bucket_lifecycle_configuration.'), ['explicit-resource-name', 'explicit-resource-name']);
+  assert.deepEqual(await selected('Our S3 bucket has a public access block. How do I delete old versions, and does AWS Config check it?'), ['described-old-version-cleanup', 'named-aws-service']);
+  const { result } = await respond(t, 'For aws_s3_bucket_public_access_block, is a public access block required?', RAW);
+  assert.deepEqual(fetched(result), [[PUBLIC_ACCESS, 'explicit-resource-name']]);
+});
