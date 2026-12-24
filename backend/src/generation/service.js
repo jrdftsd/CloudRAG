@@ -13,7 +13,7 @@ import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
-import { exampleOnlyReason, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
+import { exampleOnlyReason, checkAnswer, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
 import { scopeReason, scopeSettings, documentedSettings, isFinalScopeRefusal, passesSecondLook } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
@@ -99,7 +99,12 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           await inspectGeneration(generated.value);
           const validWire = new Ajv({ strict: true }).compile(wireSchema)(generated.value);
           let checked = validWire ? validateGrounding(expandDraft(generated.value, selected.sources, question), selected.sources, validate) : { status: 'abstained', reason: 'The response failed the answer contract.', blocks: [] };
-          const unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
+          let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
+          // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
+          if (hosted && checked.status === 'answered' && !unanswered) {
+            const verdict = await checkAnswer(generator, question, checked.blocks, { signal });
+            unanswered = verdict.reason; debug.answerCheck = verdict.diagnostics;
+          }
           if (unanswered) checked = { status: 'abstained', reason: unanswered, blocks: [] };
           signal?.throwIfAborted();
           const result = { ...checked, answer: renderAnswer(checked), sources: selected.sources, debug, usage: generated.usage, cache: { hit: false }, elapsedMs: performance.now() - started };

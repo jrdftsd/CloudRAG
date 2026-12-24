@@ -6,6 +6,7 @@ import { root, loadBaseline } from '../scripts/validateBaseline.js';
 import { loadTokenCounter } from '../src/chunking/tokenizer.js';
 import { chunkEvidence } from '../src/chunking/chunkMarkdown.js';
 import { createAnswerService } from '../src/generation/service.js';
+import { loadGenerationCounter } from '../src/generation/tokenizer.js';
 
 const original = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v12-results-v12-agent-review-2026-12-23-1.json')));
 const P07 = original.cases.find(entry => entry.id === 'P07');
@@ -18,27 +19,46 @@ const point = (chunk, score = 0.6) => ({ id: chunk.pointId, score, payload: chun
 const RAW = P07.result.debug.rankings.map(entry => point(chunks.find(chunk => chunk.pointId === entry.pointId), entry.score));
 
 // The real service with the pinned passages; only the network and search are replaced.
-async function respond(t, question, raw, choose = () => ({ status: 'abstained', selections: [] })) {
+// check(input) fakes the second request, which judges the chosen passages; it can also return a Response.
+const APPROVED = { asked: 'test', evidence: 'test', verdict: 'answered' };
+async function open(t, { raw = RAW, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, config = 'config/generation.openai.json' } = {}) {
   const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
-  let input = null;
+  const requests = [], local = config.endsWith('local.json') && JSON.parse(await readFile(resolve(root, config))), counter = local && await loadGenerationCounter();
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
-    input = JSON.parse(JSON.parse(options.body).input);
+    if (String(url).endsWith('/api/tags')) return Response.json({ models: [{ name: local.model, digest: local.modelDigest }] });
+    if (String(url).endsWith('/api/generate')) {
+      const { prompt } = JSON.parse(options.body); requests.push({ kind: 'choose' });
+      return new Response(JSON.stringify({ model: local.model, response: JSON.stringify(choose()), done: true, done_reason: 'stop', prompt_eval_count: counter.countTokens(prompt), eval_count: 5, total_duration: 1 }));
+    }
+    const body = JSON.parse(options.body), input = JSON.parse(body.input), kind = body.text.format.schema.properties.verdict ? 'check' : 'choose';
+    requests.push({ kind, instructions: body.instructions, input });
+    const value = kind === 'check' ? check(input) : choose(input);
+    if (value instanceof Response) return value;
     return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
-      output: [{ content: [{ type: 'output_text', text: JSON.stringify(choose(input)) }] }] });
+      output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] });
   });
   const ctx = { baseline, chunks, expected: { datasetId: 'dataset', embeddingConfigId: 'profile' }, provider: { embedQuery: async () => [1] },
     store: { query: async () => raw,
       queryDocument: async (_vector, _profile, documentId, limit, { pointIds } = {}) => chunks
         .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => point(chunk, 0.5)) } };
-  const answers = await createAnswerService({ generationConfigPath: 'config/generation.openai.json', retrievalRuntime: {
+  const answers = await createAnswerService({ generationConfigPath: config, retrievalRuntime: {
     context: async () => ctx, assertReady: async () => {}, withCollectionLock: callback => callback() } });
-  const events = [];
-  const result = await answers.answer(question, { emit: async event => { events.push(event); } });
-  fetchMock.mock.restore();
-  return { result, input, events };
+  const ask = async (question, signal) => {
+    const events = [];
+    try { return { events, result: await answers.answer(question, { signal, emit: async event => { events.push(event); } }) }; }
+    catch (error) { return { events, error }; }
+  };
+  return { ask, requests, close: () => fetchMock.mock.restore() };
+}
+
+async function respond(t, question, raw, choose) {
+  const service = await open(t, { raw, choose }), { result, events, error } = await service.ask(question);
+  service.close();
+  if (error) throw error;
+  return { result, events, input: service.requests.find(request => request.kind === 'choose')?.input ?? null };
 }
 
 const fetched = result => result.debug.answerContext.requestedDocuments.map(entry => [entry.documentId, entry.reason]);
@@ -80,7 +100,7 @@ const EXAMPLE_ONLY = /show an example/;
 test('P07 is declined when the model picks only the example, and no answer text is sent', async t => {
   const { result, events } = await respond(t, P07.question, RAW, pick('code'));
   assert.equal(result.status, 'abstained'); assert.match(result.reason, EXAMPLE_ONLY); assert.equal(result.answer, result.reason); assert.deepEqual(result.blocks, []);
-  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.0.0');
+  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.1.0');
 });
 
 const UNSET = ['What is the default for the S3 public access block settings?', 'Are the S3 public access settings true or false by default?', 'What happens if I leave out block_public_acls on my S3 bucket?',
@@ -117,4 +137,64 @@ test('every saved right answer made only of code is kept', async () => {
     const { cases } = JSON.parse(await readFile(resolve(root, file)));
     for (const id of ids) { const entry = cases.find(item => item.id === id); assert.equal(exampleOnlyReason(entry.question, entry.result.blocks), null, id); }
   }
+});
+
+const trial = JSON.parse(await readFile(resolve(root, 'docs/answer-check-trial-2026-12-24.json')));
+const VERSIONING = 'How do I turn on versioning for my DigitalOcean Spaces bucket?';
+const first = input => ({ status: 'answered', selections: [input.evidence[0].passages[0].selectionId] });
+const UNANSWERED = /don't answer this question/;
+
+test('chosen passages are checked with the tested wording before they are shown', async t => {
+  const { ask, requests } = await open(t, { choose: first }), { result, events } = await ask(VERSIONING);
+  assert.equal(result.status, 'answered'); assert.ok(events.includes('delta'));
+  assert.deepEqual(requests.map(request => request.kind), ['choose', 'check']);
+  assert.equal(requests[1].instructions, trial.prompt);
+  assert.deepEqual(requests[1].input, { question: VERSIONING, passages: result.blocks.map(block => block.text) });
+  // The model's own words about its verdict are unverified, so they stay on the server.
+  assert.equal(result.debug.answerCheck.verdict, 'answered'); assert.equal(result.debug.answerCheck.usage.inputTokens, 10); assert.deepEqual(Object.keys(result.debug.answerCheck), ['verdict', 'usage']);
+});
+
+test('passages that do not answer the question are never shown or saved for reuse', async t => {
+  const { ask, requests } = await open(t, { choose: first, check: () => ({ asked: 'another product', evidence: '', verdict: 'not_answered' }) });
+  for (const round of [1, 2]) {
+    const { result, events } = await ask(VERSIONING);
+    assert.equal(result.status, 'abstained'); assert.match(result.reason, UNANSWERED); assert.equal(result.answer, result.reason);
+    assert.deepEqual(result.blocks, []); assert.ok(result.sources.length); assert.ok(!events.includes('delta'));
+    assert.equal(result.debug.answerCheck.verdict, 'not_answered'); assert.equal(requests.length, round * 2);
+  }
+});
+
+test('a check that fails is an error, never an answer, and the next question still works', async t => {
+  let reply;
+  const { ask } = await open(t, { choose: first, check: () => reply });
+  const model = 'gpt-4.1-mini-2025-04-14', done = { model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 } };
+  for (const [value, code] of [[new Response('{}', { status: 500 }), 'PROVIDER_FAILED'], [new Response('{}', { status: 429 }), 'API_RATE_LIMITED'],
+    [Response.json({ ...done, status: 'incomplete' }), 'OUTPUT_LIMIT'], [Response.json({ ...done, output: [{ content: [{ type: 'refusal', refusal: 'no' }] }] }), 'INVALID_RESPONSE'],
+    [{ asked: 'x', evidence: 'x', verdict: 'maybe' }, 'INVALID_RESPONSE'], [{ verdict: 'answered' }, 'INVALID_RESPONSE'], [{ ...APPROVED, extra: 1 }, 'INVALID_RESPONSE']]) {
+    reply = value;
+    const { result, events, error } = await ask(VERSIONING);
+    assert.equal(result, undefined); assert.equal(error.code, code); assert.ok(!events.includes('delta') && !events.includes('done'), code);
+  }
+  reply = APPROVED;
+  assert.equal((await ask(VERSIONING)).result.status, 'answered');
+});
+
+test('stopping during the check shows no answer', async t => {
+  const controller = new AbortController();
+  const { ask } = await open(t, { choose: first, check: () => { controller.abort(); return APPROVED; } });
+  const { result, events } = await ask(VERSIONING, controller.signal);
+  assert.equal(result, undefined); assert.ok(!events.includes('delta') && !events.includes('done'));
+});
+
+test('the check is skipped when there is nothing new to judge', async t => {
+  const kinds = async (options, question, times = 1) => { const service = await open(t, options); for (let i = 0; i < times; i++) await service.ask(question); service.close(); return service.requests.map(request => request.kind); };
+  assert.deepEqual(await kinds({}, VERSIONING), ['choose']);
+  assert.deepEqual(await kinds({ choose: pick('code') }, P07.question), ['choose']);
+  assert.deepEqual(await kinds({ choose: first }, VERSIONING, 2), ['choose', 'check']);
+});
+
+test('the local model is not used as a checker', async t => {
+  const { ask, requests } = await open(t, { config: 'config/generation.local.json', choose: () => ({ status: 'answered', selections: ['C1.P1'] }) });
+  const { result, error } = await ask(VERSIONING);
+  assert.equal(error, undefined); assert.equal(result.status, 'answered'); assert.equal(result.debug.answerCheck, undefined); assert.equal(requests.length, 1);
 });

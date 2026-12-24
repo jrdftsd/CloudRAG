@@ -49,6 +49,7 @@ async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, s
     options?.signal?.throwIfAborted();
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
     assert.ok(String(url).endsWith('/responses'));
+    if (JSON.parse(options.body).text.format.schema.properties.verdict) return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 }, output: [{ content: [{ type: 'output_text', text: '{"asked":"","evidence":"","verdict":"answered"}' }] }] });
     calls.generations++;
     return Response.json({ model, status: 'completed', usage: { input_tokens: 500, output_tokens: 20 },
       output: [{ content: [{ type: 'output_text', text: JSON.stringify(selectorValue ? selectorValue(JSON.parse(options.body)) : { status: 'answered', selections: ['C1.P1'] }) }] }] });
@@ -446,7 +447,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const { hash } = await import('../scripts/validateBaseline.js');
   const identity = { config, schema, prompt: HOSTED_SYSTEM, protocol: 'source-selections-1.4.0',
     answerContextProtocol: 'document-scoped-context-1.1.0', commandRequestProtocol: COMMAND_REQUEST_PROTOCOL,
-    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.0.0', question: entry.question,
+    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.1.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
   assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.7.0', answerContextProtocol: 'document-scoped-context-1.5.0' })));

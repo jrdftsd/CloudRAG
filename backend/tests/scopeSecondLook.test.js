@@ -54,8 +54,9 @@ async function service(t, { score, ready = true }) {
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
   const calls = { opened: 0, searches: 0, fetches: 0, model: 0 };
-  t.mock.method(globalThis, 'fetch', async url => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
+    if (JSON.parse(options.body).text.format.schema.properties.verdict) return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 }, output: [{ content: [{ type: 'output_text', text: '{"asked":"","evidence":"","verdict":"answered"}' }] }] });
     calls.model++;
     return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
       output: [{ content: [{ type: 'output_text', text: JSON.stringify({ status: 'answered', selections: ['C1.P2'] }) }] }] });
