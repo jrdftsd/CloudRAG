@@ -78,6 +78,17 @@
       "description": "Combine versioning and lifecycle configuration."
     },
     {
+      "evidenceId": "S3_LIFECYCLE_ABORT_MULTIPART",
+      "documentId": "terraform-aws-s3-bucket-lifecycle-configuration",
+      "headingPath": [
+        "Resource: aws_s3_bucket_lifecycle_configuration",
+        "Argument Reference",
+        "`abort_incomplete_multipart_upload` Block"
+      ],
+      "includeDescendants": false,
+      "description": "Abort incomplete multipart uploads after a number of days."
+    },
+    {
       "evidenceId": "S3_ENCRYPTION_EXAMPLE",
       "documentId": "terraform-aws-s3-bucket-server-side-encryption-configuration",
       "headingPath": [

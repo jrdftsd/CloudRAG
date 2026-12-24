@@ -6,7 +6,7 @@ const validators = await loadValidators();
 
 test('pinned corpus, real evidence selectors, and benchmark agree', async () => {
   assert.deepEqual(await validateBaseline(await loadBaseline(), validators), {
-    documents: 8, evidence: 15, questions: 15, embeddingStatus: (await loadBaseline()).config.status,
+    documents: 8, evidence: 16, questions: 15, embeddingStatus: (await loadBaseline()).config.status,
   });
 });
 
