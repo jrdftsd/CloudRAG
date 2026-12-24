@@ -71,7 +71,10 @@ test('that passage does not answer other questions about multipart uploads', asy
   for (const question of ['what part size should I use for S3 multipart uploads?', 'how do I speed up multipart uploads to my S3 bucket?',
     'how can I resume a failed multipart upload to S3?', 'what is the maximum number of parts in an S3 multipart upload?',
     'how do I list the incomplete multipart uploads in my bucket?', 'are S3 multipart uploads encrypted by default?',
-    'How do I create a multipart upload to S3 in Terraform?', 'Why did my S3 multipart upload fail after two days?', 'How much does a multipart upload to S3 cost?']) {
+    'How do I create a multipart upload to S3 in Terraform?', 'Why did my S3 multipart upload fail after two days?', 'How much does a multipart upload to S3 cost?',
+    'We already delete old files with lifecycle rules. What part size should I use for multipart uploads to S3?',
+    'What part size should I use for S3 multipart uploads? Also, how do I delete old versions?',
+    'How do I resume a failed S3 multipart upload without deleting the parts?', 'I do not want to remove the parts. How do I resume an S3 multipart upload?']) {
     const { result, offered } = await respond(t, question, FOUND);
     assert.equal(result.reason, NOT_COVERED, question); assert.equal(offered, null, question);
   }
@@ -81,7 +84,9 @@ test('questions about ending or limiting unfinished multipart uploads reach the 
   for (const question of ['how do I automatically remove incomplete multipart uploads from an S3 bucket after a week?', 'Can S3 abort a multipart upload that never finished?',
     'How do I get rid of abandoned multi-part uploads in my S3 bucket?', 'Show me an S3 lifecycle rule for multipart uploads.',
     'Which Terraform argument handles incomplete multipart uploads in S3?', 'How long can an unfinished multipart upload stay in my S3 bucket?',
-    'How do I stop paying for incomplete multipart uploads in S3?', 'Failed multipart uploads keep filling up our S3 bucket. Is there a setting for them?'])
+    'How do I stop paying for incomplete multipart uploads in S3?', 'Failed multipart uploads keep filling up our S3 bucket. Is there a setting for them?',
+    'Incomplete multipart uploads are costing us a lot in S3. What can we do about them in Terraform?', 'How do I prune unfinished multipart uploads in S3?',
+    'Why am I being charged for incomplete multipart uploads in S3 and how do I stop it?', 'Can I wipe S3 multipart uploads that were never completed?'])
     assert.ok((await respond(t, question, FOUND)).offered?.includes(ABORTS), question);
 });
 

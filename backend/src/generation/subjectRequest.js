@@ -6,9 +6,9 @@ export const SUBJECT_REQUEST_PROTOCOL = 'subject-request-1.1.0';
 
 // The indexed passage on multipart uploads only covers ending unfinished ones, so
 // it doesn't count for part size, speed or resuming. Unclear wording is declined.
-const ENDS_UPLOADS = /\b(?:abort\w*|clean\w*|clear\w*|remov\w*|delet\w*|purg\w*|expir\w*|cancel\w*|discard\w*|get(?:ting)?\s+rid|throw\w*\s+(?:\w+\s+)?(?:away|out)|lifecycle)\b/i;
+const ENDS_UPLOADS = /(?<!\b(?:without|not|never|don['’]t)\s+(?:\w+\s+){0,2})\b(?:abort\w*|clean\w*|clear\w*|remov\w*|delet\w*|purg\w*|expir\w*|cancel\w*|discard\w*|prun\w*|wip(?:e[sd]?|ing)|get(?:ting)?\s+rid|throw\w*\s+(?:\w+\s+)?(?:away|out)|lifecycle)\b/i;
 const UNFINISHED = /\b(?:incomplete|unfinished|half-?\s?finished|failed|abandoned|interrupted|stuck|partial|leftover|never\s+(?:finish\w*|complet\w*))\b/i;
-const LIMITS_THEM = /\b(?:arguments?|settings?|blocks?|rules?|how\s+long|stay\w*|paying)\b/i;
+const LIMITS_THEM = /\b(?:arguments?|settings?|blocks?|rules?|how\s+long|stay\w*|pay\w*|cost\w*|charg\w*|bill\w*)\b/i;
 const endsUploads = text => ENDS_UPLOADS.test(text) || (UNFINISHED.test(text) && LIMITS_THEM.test(text));
 
 // Name, wording, and optionally which questions a passage about it can answer.
@@ -34,11 +34,13 @@ export function missingSubjectReason(question, sources) {
   const sentences = text.split(/[.;!?\n]+/).filter(sentence => sentence.trim());
   const asks = sentences.map(sentence => REQUEST.test(sentence));
   for (const [name, pattern, covers = () => true] of FEATURES) {
-    if (covers(text) && sources.some(source => pattern.test(source.content))) continue;
+    const mentioned = sources.some(source => pattern.test(source.content));
     const requested = sentences.some((sentence, index) => {
       const mention = pattern.exec(sentence);
       if (!mention || BACKGROUND.test(sentence.slice(0, mention.index))) return false;
-      return asks[index] || (asks[index + 1] && REFERS_BACK.test(sentences[index + 1]));
+      const next = REFERS_BACK.test(sentences[index + 1] ?? '');
+      if (mentioned && covers(next ? `${sentence} ${sentences[index + 1]}` : sentence)) return false;
+      return asks[index] || (asks[index + 1] && next);
     });
     if (requested) return `The retrieved documentation does not cover ${name}.`;
   }
