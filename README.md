@@ -580,3 +580,13 @@ because two answers were misleading (P07 and P14) and none were allowed. Read
 [the rules](docs/answer-quality-acceptance-v12.md). v11 scored 12 and 6 on different questions,
 so this suggests an improvement without proving one. Two agents graded the answers; no person
 has. General S3 Q&A stays experimental. The `acceptance:*` commands now select v12.
+
+
+## Misleading answers fixed — 2026-12-24
+
+The app now checks that the passages it chose answer the question before showing them, using a
+second OpenAI request. It also finds a resource's documentation when you name it in plain words.
+P07 is now answered correctly and P14 is declined. Some questions about failed uploads still get
+misleading answers, and the local profile doesn't have the new check. Read
+[the correction](docs/misleading-answers-correction-2026-12-24.md). The v12 result stays 16 of 18
+and 6 of 6. Measuring the changed app needs a new question set. General S3 Q&A stays experimental.
