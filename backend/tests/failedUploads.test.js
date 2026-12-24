@@ -15,8 +15,8 @@ for (const evidence of baseline.registry.evidence) {
 const UPLOADS = 'S3_LIFECYCLE_ABORT_MULTIPART', ABORTS = '* `days_after_initiation` - (Optional) Number of days after which Amazon S3 aborts an incomplete multipart upload.';
 
 // The real service with the pinned passages; only the network and search are replaced.
-// search lists passages as "EVIDENCE_ID#chunk", best first.
-async function respond(t, question, search) {
+// search lists passages as "EVIDENCE_ID#chunk", best first; near does the same for a search inside one document.
+async function respond(t, question, search, near = []) {
   const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
@@ -34,8 +34,8 @@ async function respond(t, question, search) {
   });
   const ctx = { baseline, chunks, expected: { datasetId: 'dataset', embeddingConfigId: 'profile' }, provider: { embedQuery: async () => [1] },
     store: { query: async () => raw,
-      queryDocument: async (_vector, _profile, documentId, limit, { pointIds } = {}) => chunks
-        .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk })) } };
+      queryDocument: async (_vector, _profile, documentId, limit, { pointIds, excludedPointIds = [] } = {}) => [...near.map(name => chunks.find(entry => `${entry.evidenceId}#${entry.chunkIndex}` === name)), ...chunks.filter(chunk => !near.includes(`${chunk.evidenceId}#${chunk.chunkIndex}`))]
+        .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId)) && !excludedPointIds.includes(chunk.pointId)).slice(0, limit).map(chunk => ({ id: chunk.pointId, score: 0.5, payload: chunk })) } };
   const answers = await createAnswerService({ generationConfigPath: 'config/generation.openai.json', retrievalRuntime: {
     context: async () => ctx, assertReady: async () => {}, withCollectionLock: callback => callback() } });
   const result = await answers.answer(question);
@@ -93,4 +93,50 @@ test('questions about ending or limiting unfinished multipart uploads reach the 
 test('ending unfinished multipart uploads is still declined when no passage covers it', async t => {
   const { result, offered } = await respond(t, PILING, ['S3_LIFECYCLE_EXPIRATION#0', 'S3_LIFECYCLE_NONCURRENT#0']);
   assert.equal(result.reason, NOT_COVERED); assert.equal(offered, null);
+});
+
+const DESTROYS = text => text.includes('`force_destroy`');
+const BUCKET = ['S3_BUCKET_ARGUMENTS#2', `${UPLOADS}#0`];
+
+test('force_destroy is never offered for unfinished uploads: it deletes every object with the bucket', async t => {
+  for (const question of [DYING, BIG, PILING, 'half finished uploads in s3, how do we get rid of them with terraform', 'My S3 upload crashed. How do I delete the leftover parts?',
+    'Can I destroy the pieces of interrupted uploads in my bucket?', 'uploads that got cut off are still sitting in our bucket, can terraform remove them',
+    'how do I delete the chunks in the bucket from an upload that never completed?', 'How do I delete failed uploads without deleting the bucket?', 'How do I clear my S3 bucket of failed uploads?',
+    'How do I purge S3 bucket storage used by aborted uploads?', 'How do I remove all the files from interrupted uploads in S3?', 'Can Terraform remove uploads that nobody ever finished from the bucket?',
+    'wifi dropped during a big s3 upload, what cleans up what was already sent?']) {
+    const { offered } = await respond(t, question, BUCKET);
+    assert.ok(offered?.includes(ABORTS), question); assert.ok(!offered.some(DESTROYS), question);
+  }
+  // Nor when the upload passage wasn't found: declining is better.
+  assert.ok(!(await respond(t, DYING, ['S3_BUCKET_ARGUMENTS#2'])).offered?.some(DESTROYS));
+});
+
+test('force_destroy is still offered when the question is about it, or about removing or emptying the bucket', async t => {
+  for (const question of ['how do I let terraform destroy a bucket that still has files in it?', 'What does force_destroy do to unfinished uploads in S3?',
+    'terraform destroy fails because my bucket still has incomplete uploads. how do I get past that?', 'How do I delete an S3 bucket that has half finished uploads in it?',
+    'How do I empty our S3 bucket? Some uploads failed last week.', 'Why can this S3 bucket not be deleted while it holds interrupted uploads?',
+    "I can't delete the S3 bucket because of failed uploads. What lets Terraform do it?", "My S3 bucket won't delete because of incomplete uploads.",
+    'We upload files every day. What lets Terraform delete a non-empty S3 bucket?', 'Which S3 bucket argument deletes all objects? We upload a lot of files.',
+    'The ticket says "failed uploads". Which S3 bucket argument deletes all objects?'])
+    assert.ok((await respond(t, question, BUCKET)).offered?.some(DESTROYS), question);
+});
+
+// Real similarity order inside the lifecycle document for S07, on 2026-12-24.
+const NEAR = ['S3_LIFECYCLE_NONCURRENT#0', 'S3_LIFECYCLE_EXPIRATION#0', `${UPLOADS}#0`, 'S3_LIFECYCLE_VERSIONED_EXAMPLE#0'];
+const OLD = ['S3_LIFECYCLE_NONCURRENT#0', 'AWS_S3_VERSIONING_LIFECYCLE#0', 'S3_LIFECYCLE_EXPIRATION#0', 'AWS_S3_VERSIONING_RECOVERY#0', 'S3_VERSIONING_CONFIG#0'];
+const EXAMPLE = text => text.startsWith('```') && text.includes('noncurrent_version_expiration');
+
+test('the upload passage does not take the place of the example for old versions', async t => {
+  for (const question of ['How do I automatically remove old noncurrent object versions after 90 days?', 'how do i delete old versions of files in s3 after 90 days']) {
+    const { result, offered } = await respond(t, question, OLD, NEAR);
+    assert.ok(offered?.some(EXAMPLE), question); assert.ok(!offered.includes(ABORTS), question);
+    assert.deepEqual(result.debug.rankings.map(entry => `${entry.evidenceId}#0`), OLD, question);
+    assert.ok(result.debug.answerContext.addedPointIds.length <= 3, question);
+  }
+});
+
+test('the upload passage stays when search ranks it itself or the question also mentions uploads', async t => {
+  const ranked = await respond(t, 'how do i delete old versions of files in s3 after 90 days', [`${UPLOADS}#0`, ...OLD.slice(0, 4)], NEAR);
+  assert.ok(ranked.offered.includes(ABORTS)); assert.ok(ranked.offered.some(EXAMPLE));
+  assert.ok((await respond(t, 'How do I remove old object versions and unfinished uploads from S3?', OLD, NEAR)).offered.includes(ABORTS));
 });
