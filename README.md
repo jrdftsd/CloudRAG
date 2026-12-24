@@ -590,3 +590,13 @@ P07 is now answered correctly and P14 is declined. Some questions about failed u
 misleading answers, and the local profile doesn't have the new check. Read
 [the correction](docs/misleading-answers-correction-2026-12-24.md). The v12 result stays 16 of 18
 and 6 of 6. Measuring the changed app needs a new question set. General S3 Q&A stays experimental.
+
+
+## Failed uploads fixed — 2026-12-24
+
+The app now finds the setting that removes unfinished uploads. It also stops offering
+`force_destroy`, which deletes everything in the bucket, as a way to clear them. The first live run
+missed four of its five pass marks, and the fixes that followed haven't been tried with the hosted
+model. Read [the correction](docs/failed-uploads-correction-2026-12-24.md), including its limits.
+The index has a new section, so run `npm run ingest` if yours is older. The v12 result is unchanged,
+and general S3 Q&A stays experimental.
