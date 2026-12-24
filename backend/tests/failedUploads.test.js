@@ -63,3 +63,29 @@ test('the setting for unfinished uploads is indexed as one passage under its own
 test('the three known questions about failed uploads offer that passage to the model', async t => {
   for (const [question, search] of KNOWN) assert.ok((await respond(t, question, search)).offered?.includes(ABORTS), question);
 });
+
+const NOT_COVERED = 'The retrieved documentation does not cover multipart uploads.';
+const FOUND = [`${UPLOADS}#0`, 'S3_BUCKET_ARGUMENTS#2'];
+
+test('that passage does not answer other questions about multipart uploads', async t => {
+  for (const question of ['what part size should I use for S3 multipart uploads?', 'how do I speed up multipart uploads to my S3 bucket?',
+    'how can I resume a failed multipart upload to S3?', 'what is the maximum number of parts in an S3 multipart upload?',
+    'how do I list the incomplete multipart uploads in my bucket?', 'are S3 multipart uploads encrypted by default?',
+    'How do I create a multipart upload to S3 in Terraform?', 'Why did my S3 multipart upload fail after two days?', 'How much does a multipart upload to S3 cost?']) {
+    const { result, offered } = await respond(t, question, FOUND);
+    assert.equal(result.reason, NOT_COVERED, question); assert.equal(offered, null, question);
+  }
+});
+
+test('questions about ending or limiting unfinished multipart uploads reach the model', async t => {
+  for (const question of ['how do I automatically remove incomplete multipart uploads from an S3 bucket after a week?', 'Can S3 abort a multipart upload that never finished?',
+    'How do I get rid of abandoned multi-part uploads in my S3 bucket?', 'Show me an S3 lifecycle rule for multipart uploads.',
+    'Which Terraform argument handles incomplete multipart uploads in S3?', 'How long can an unfinished multipart upload stay in my S3 bucket?',
+    'How do I stop paying for incomplete multipart uploads in S3?', 'Failed multipart uploads keep filling up our S3 bucket. Is there a setting for them?'])
+    assert.ok((await respond(t, question, FOUND)).offered?.includes(ABORTS), question);
+});
+
+test('ending unfinished multipart uploads is still declined when no passage covers it', async t => {
+  const { result, offered } = await respond(t, PILING, ['S3_LIFECYCLE_EXPIRATION#0', 'S3_LIFECYCLE_NONCURRENT#0']);
+  assert.equal(result.reason, NOT_COVERED); assert.equal(offered, null);
+});

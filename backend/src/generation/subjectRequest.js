@@ -2,10 +2,18 @@
 // Search still returns related passages for them, and the model may quote one as
 // if it answered. This is a short list, not a classifier: the model still judges
 // every other gap. A feature counts as covered once a retrieved passage names it.
-export const SUBJECT_REQUEST_PROTOCOL = 'subject-request-1.0.0';
+export const SUBJECT_REQUEST_PROTOCOL = 'subject-request-1.1.0';
 
+// The indexed passage on multipart uploads only covers ending unfinished ones, so
+// it doesn't count for part size, speed or resuming. Unclear wording is declined.
+const ENDS_UPLOADS = /\b(?:abort\w*|clean\w*|clear\w*|remov\w*|delet\w*|purg\w*|expir\w*|cancel\w*|discard\w*|get(?:ting)?\s+rid|throw\w*\s+(?:\w+\s+)?(?:away|out)|lifecycle)\b/i;
+const UNFINISHED = /\b(?:incomplete|unfinished|half-?\s?finished|failed|abandoned|interrupted|stuck|partial|leftover|never\s+(?:finish\w*|complet\w*))\b/i;
+const LIMITS_THEM = /\b(?:arguments?|settings?|blocks?|rules?|how\s+long|stay\w*|paying)\b/i;
+const endsUploads = text => ENDS_UPLOADS.test(text) || (UNFINISHED.test(text) && LIMITS_THEM.test(text));
+
+// Name, wording, and optionally which questions a passage about it can answer.
 const FEATURES = [
-  ['multipart uploads', /\bmulti-?\s?part\s+uploads?\b/i],
+  ['multipart uploads', /\bmulti-?\s?part\s+uploads?\b/i, endsUploads],
   ['presigned URLs', /\bpre-?\s?signed\s+(?:urls?|links?|requests?|posts?)\b/i],
   ['event notifications', /\bevent\s+notifications?\b/i],
   ['S3 Storage Lens', /\bstorage\s+lens\b/i],
@@ -25,8 +33,8 @@ export function missingSubjectReason(question, sources) {
   const text = question.replace(/"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<![A-Za-z0-9])'[^'\n]*'/g, ' '); // Quoted wording isn't a request.
   const sentences = text.split(/[.;!?\n]+/).filter(sentence => sentence.trim());
   const asks = sentences.map(sentence => REQUEST.test(sentence));
-  for (const [name, pattern] of FEATURES) {
-    if (sources.some(source => pattern.test(source.content))) continue;
+  for (const [name, pattern, covers = () => true] of FEATURES) {
+    if (covers(text) && sources.some(source => pattern.test(source.content))) continue;
     const requested = sentences.some((sentence, index) => {
       const mention = pattern.exec(sentence);
       if (!mention || BACKGROUND.test(sentence.slice(0, mention.index))) return false;
