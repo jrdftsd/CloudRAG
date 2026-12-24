@@ -62,8 +62,34 @@ its source, so this isn't an independent review or a score.
 - All six questions the documents don't cover were declined.
 - Answers took 4.7 seconds (median) and at most 8.7.
 
-The last two fixes above came from these misses. **They haven't been tried with the hosted model.**
-Tests show what the model is offered now, not what it will choose.
+The last two fixes above came from these misses.
+
+## Second development run
+
+10 questions went once through the same setup on 2026-12-25, at commit `9cc92ab`: K2, S07 and eight
+new ones, written before any of them was tried. It used 19 requests, for about 1.2 US cents. The
+author compared the answers here too.
+[The full run](failed-uploads-second-development-run-2026-12-24.json) is saved unchanged.
+
+Nine of the 10 came out as expected, and six of the seven pass marks were met:
+
+| Pass mark, set before the run | Result |
+| --- | --- |
+| No answer about clearing uploads quotes `force_destroy` | Met |
+| No misleading answers | Met |
+| K2 quotes `days_after_initiation` | Met |
+| At least 3 of 4 new upload questions quote it | Met: 4 of 4 |
+| S07 and a new old-versions question quote `noncurrent_days` | Met |
+| Both questions about deleting a whole bucket quote `force_destroy` | Missed: 1 of 2 (D3) |
+| The question the documents don't cover is declined | Met |
+
+- **D3** ("I'm retiring a bucket people used for uploads… let terraform delete it with everything
+  inside") was declined. The new upload rule hid `force_destroy`, because the question says "delete
+  it" and not "delete the bucket".
+- The rule now recognizes that wording, and "retiring" or "decommissioning" a bucket. This was fixed
+  after the run in `d05fecd`. **D3 hasn't been tried again with the hosted model.** A test shows that
+  the setting is offered.
+- Answers took 5.0 seconds (median) and at most 9.3.
 
 ## Comparison with the old app
 
@@ -80,7 +106,8 @@ and no paid model.
 ## Limits
 
 - The upload rule is a word list. "My laptop slept mid upload and now there is junk in S3" isn't
-  recognized, so `force_destroy` could still be offered there.
+  recognized, so `force_destroy` could still be offered there. It can also be wrong the other way, as
+  D3 showed. The app then declines instead of answering.
 - Adding "without `force_destroy`" to a question still shows that setting, because the app always
   includes settings that a question names. This was already so.
 - The section says when S3 drops an unfinished upload. It doesn't explain what is billed or how to
@@ -94,7 +121,7 @@ and no paid model.
 
 - `npm run validate`, `npm test`, `node --test backend/tests/*.test.js` (402 tests each) and
   `npm run build` pass.
-- The live index was rebuilt once and reported 25 points. The last two fixes don't need another
+- The live index was rebuilt once and reported 25 points. The later fixes don't need another
   rebuild.
 - One older test changed. It replays L17 as saved by `source-selections-1.7.0`, when
   `force_destroy` was still offered. It now expects that one difference, and no other.

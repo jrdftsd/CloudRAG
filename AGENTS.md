@@ -523,6 +523,6 @@ earlier notes that the section isn't indexed. The app now uses subject-request-1
 source-selections-1.8.0 (`unfinishedUploads.js`) and document-scoped-context-1.6.0. The models,
 prompts, pinned files, passage limits, answer check and 0.60 floor are unchanged. Test both sides of
 the `force_destroy` rule: it must stay available when someone wants to delete or empty a bucket.
-Keep the development run and its missed pass marks unchanged. The next evaluation's lock should
+Keep both development runs and their missed pass marks unchanged. The next evaluation's lock should
 record the three new versions. The questions here are known test cases; lock a different set before
 measuring this app.
