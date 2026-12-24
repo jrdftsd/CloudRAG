@@ -93,7 +93,7 @@ test('example code alone never answers what an unset value means', async t => {
   }
 });
 
-const WITH_DEFAULTS = [point(section('S3_PUBLIC_ACCESS_CONFIG'), 0.7), ...RAW.slice(0, 4)];
+const WITH_DEFAULTS = [point(chunks.find(chunk => chunk.evidenceId === 'S3_PUBLIC_ACCESS_CONFIG'), 0.7), ...RAW.slice(0, 4)];
 test('the same questions are answered when a definition is quoted, with or without the example', async t => {
   for (const question of [P07.question, ...UNSET]) for (const kind of ['prose', 'both']) {
     const { result } = await respond(t, question, WITH_DEFAULTS, pick(kind));
