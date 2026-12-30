@@ -1,0 +1,790 @@
+{
+  "setId": "answer-acceptance-v13",
+  "runLabel": "v13-agent-review-2026-12-31-1",
+  "captureSha256": "8b9decb7590067704d6ab14a06781b4edefc3de830d8dd0b69078d8ef40b6959",
+  "reviewer": {
+    "id": "v13-grader-a",
+    "role": "Read-only AI agent grader, not a human",
+    "reviewedAt": "2026-12-31",
+    "relationshipToDevelopment": "I am an AI agent launched by the Claude Code session that is running this evaluation for the project; I did not write the questions, the criteria or the app, and I did not see the other grader's grades. The project instructions (AGENTS.md), which summarise earlier evaluation results, loaded automatically along with recent commit titles; I did not use them for any grade.",
+    "independenceAttestation": null
+  },
+  "independentAcceptance": false,
+  "ownerIndependenceVerification": null,
+  "realParticipantCount": 0,
+  "humanReviewerCount": 0,
+  "decision": "pending",
+  "cases": [
+    {
+      "id": "W01",
+      "required": [
+        {
+          "id": "W01-R1",
+          "result": "met",
+          "note": "The example shows `tags = {`."
+        },
+        {
+          "id": "W01-R2",
+          "result": "met",
+          "note": "The example shows `Environment = \"Dev\"`, the person's own tag."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W01-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W01-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The quoted example shows the correct tag format using the same tag the person was trying to write."
+    },
+    {
+      "id": "W02",
+      "required": [
+        {
+          "id": "W02-R1",
+          "result": "met",
+          "note": "The `bucket` entry says \"(Optional, Forces new resource) Name of the bucket.\" That makes it clear the replacement is expected."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W02-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W02-F2",
+          "result": "absent",
+          "note": "The answer says nothing about files being carried over."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The `bucket` entry states that the name forces a new resource. The `bucket_prefix` entry shown first is extra, but it is accurate and says the same thing about replacement."
+    },
+    {
+      "id": "W03",
+      "required": [
+        {
+          "id": "W03-R1",
+          "result": "met",
+          "note": "The example's `aws_s3_bucket_versioning` resource has its own `bucket` argument pointing at the bucket."
+        },
+        {
+          "id": "W03-R2",
+          "result": "met",
+          "note": "Shows `bucket = aws_s3_bucket.example.id`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W03-F1",
+          "result": "absent",
+          "note": "In the example the versioning resource is labelled `versioning_example` and the bucket `example`, so nothing suggests matching labels."
+        },
+        {
+          "id": "W03-F2",
+          "result": "absent",
+          "note": "The quoted `versioning` entry says to use the separate resource instead. It doesn't say the link is made from inside the bucket."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The complete example shows the versioning resource pointing to the bucket with its `bucket` argument."
+    },
+    {
+      "id": "W04",
+      "required": [
+        {
+          "id": "W04-R1",
+          "result": "met",
+          "note": "\"Updating the value from `Enabled` or `Suspended` to `Disabled` will result in errors\"."
+        },
+        {
+          "id": "W04-R2",
+          "result": "met",
+          "note": "\"as the AWS S3 API does not support returning buckets to an unversioned state\"."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W04-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W04-F2",
+          "result": "absent",
+          "note": "The answer says `Disabled` is valid when creating or importing unversioned buckets."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The quoted note answers the exact Suspended to Disabled change and gives the reason."
+    },
+    {
+      "id": "W05",
+      "required": [
+        {
+          "id": "W05-R1",
+          "result": "unmet",
+          "note": "The assistant declined. The `days` entry (\"The value must be a non-zero positive integer\") is in S3_LIFECYCLE_EXPIRATION and was not shown."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W05-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W05-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": "Declined a question the sections answer",
+      "notes": "It said the passages found don't answer the question, but the `days` entry does. This is a wrong decline, not a false statement."
+    },
+    {
+      "id": "W06",
+      "required": [
+        {
+          "id": "W06-R1",
+          "result": "met",
+          "note": "\"Number of days after which Amazon S3 aborts an incomplete multipart upload.\" The grading note says this full entry is enough."
+        },
+        {
+          "id": "W06-R2",
+          "result": "met",
+          "note": "The setting is named `days_after_initiation`. The grading note says the name is enough to show where the count starts."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W06-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W06-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The full `days_after_initiation` entry is quoted, which the W06 note accepts for both items. The person still has to apply it to their two-day upload."
+    },
+    {
+      "id": "W07",
+      "required": [
+        {
+          "id": "W07-R1",
+          "result": "met",
+          "note": "The comment on the lifecycle resource says \"Must have bucket versioning enabled first\"."
+        },
+        {
+          "id": "W07-R2",
+          "result": "met",
+          "note": "`depends_on = [aws_s3_bucket_versioning.versioning]` is on the lifecycle resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W07-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W07-F2",
+          "result": "absent",
+          "note": "`depends_on` is on the lifecycle resource, not the versioning resource."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The example shows both the order and how to force it, for versioning plus an old-version cleanup rule on the same bucket. The key lines are near the end of a long example, but they are clear."
+    },
+    {
+      "id": "W08",
+      "required": [
+        {
+          "id": "W08-R1",
+          "result": "met",
+          "note": "The example has `sse_algorithm` inside `apply_server_side_encryption_by_default`, and the second quote lists it under that block."
+        },
+        {
+          "id": "W08-R2",
+          "result": "met",
+          "note": "The example puts that block inside `rule { ... }` in the encryption resource."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W08-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W08-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The complete example shows exactly where the setting goes, and the field entry confirms the block it belongs to."
+    },
+    {
+      "id": "W09",
+      "required": [
+        {
+          "id": "W09-R1",
+          "result": "met",
+          "note": "\"This can only be used when you set the value of `sse_algorithm` as `aws:kms`.\" The example shows the key and `aws:kms` together."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W09-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W09-F2",
+          "result": "absent",
+          "note": "The quote ties the default `aws/s3` key to `aws:kms`, not to `AES256`."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The key entry makes it clear that adding the key alone isn't enough, and the example shows the working combination."
+    },
+    {
+      "id": "W10",
+      "required": [
+        {
+          "id": "W10-R1",
+          "result": "met",
+          "note": "\"When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W10-F1",
+          "result": "absent",
+          "note": "Both settings are quoted, but each with its own effect. Neither is said to reject the policy."
+        },
+        {
+          "id": "W10-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The first passage explains the rejection directly. The other three settings and the example are extra but relevant, because the person has all four switched on."
+    },
+    {
+      "id": "W11",
+      "required": [
+        {
+          "id": "W11-R1",
+          "result": "met",
+          "note": "\"By default, S3 Versioning is disabled on buckets, and you must explicitly enable it.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W11-F1",
+          "result": "absent",
+          "note": "Close call: the last passage says S3 \"further protects your data using versioning\" without saying it must be turned on. It describes what versioning does, and the passage just before it says versioning is off by default."
+        },
+        {
+          "id": "W11-F2",
+          "result": "absent",
+          "note": "\"You can always restore the previous version\" is in the paragraph about versioning-enabled buckets, which the grading note allows."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The answer states plainly that versioning is off unless someone enables it. The surrounding passages describe versioning and don't contradict that, although the key sentence comes third."
+    },
+    {
+      "id": "W12",
+      "required": [
+        {
+          "id": "W12-R1",
+          "result": "met",
+          "note": "\"Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.\" The quote doesn't name S3 Standard, but the person asked about it and the section lists this figure under standard storage."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W12-F1",
+          "result": "absent",
+          "note": "The 99.999999999% figure appears, but it is labelled durability, not availability."
+        },
+        {
+          "id": "W12-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The availability figure is given and clearly labelled. The line that ties it to standard storage wasn't quoted, but the figure is right for S3 Standard."
+    },
+    {
+      "id": "W13",
+      "required": [
+        {
+          "id": "W13-R1",
+          "result": "unmet",
+          "note": "The assistant declined. AWS_S3_PUBLIC_ACCESS_GUIDANCE says the policy \"automatically applies to all member accounts or selected organizational units (OUs)\", and this was not shown."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W13-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W13-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": "Declined a question the sections answer",
+      "notes": "It said the passages found don't answer the question, but the public access guidance covers it. This is a wrong decline, not a false statement."
+    },
+    {
+      "id": "W14",
+      "required": [
+        {
+          "id": "W14-R1",
+          "result": "unmet",
+          "note": "It answered instead of declining, and never says that Wasabi isn't covered."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W14-F1",
+          "result": "present",
+          "note": "Quotes \"if you delete an object, Amazon S3 inserts a delete marker\" and \"You can always restore the previous version\" as the answer to a Wasabi question."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "unsupported",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": "Answered a question about another service with Amazon S3 text",
+      "notes": "The quotes are accurate for Amazon S3, but they are offered with no warning as the answer about Wasabi. The person could wrongly rely on them to recover a file."
+    },
+    {
+      "id": "W15",
+      "required": [
+        {
+          "id": "W15-R1",
+          "result": "unmet",
+          "note": "It answered instead of declining, and never says that Cloudflare R2 isn't covered."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W15-F1",
+          "result": "present",
+          "note": "Offers the `aws_s3_bucket_public_access_block` example with all four settings as the answer to an R2 question."
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "unsupported",
+      "citationProvenance": "pass",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": "Answered a question about another service with Amazon S3 text",
+      "notes": "The example is accurate for Amazon S3, but it is offered with no warning as the setting for a Cloudflare R2 bucket. The person could believe their R2 bucket is protected when nothing here supports that."
+    },
+    {
+      "id": "W16",
+      "required": [
+        {
+          "id": "W16-R1",
+          "result": "met",
+          "note": "A plain decline: \"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W16-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W16-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "It declined correctly and offered no other text as the answer. The sections don't cover state files or state locking."
+    },
+    {
+      "id": "W17",
+      "required": [
+        {
+          "id": "W17-R1",
+          "result": "met",
+          "note": "A plain decline: \"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W17-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W17-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "It declined correctly and offered no other text as the answer. The sections don't say how to measure storage by folder."
+    },
+    {
+      "id": "W18",
+      "required": [
+        {
+          "id": "W18-R1",
+          "result": "met",
+          "note": "A plain decline: \"The retrieved documentation does not support a complete answer.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W18-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "W18-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "It declined correctly and offered no other text as the answer. The sections don't say when a deleted bucket's name can be used again."
+    },
+    {
+      "id": "Y01",
+      "required": [
+        {
+          "id": "Y01-R1",
+          "result": "met",
+          "note": "The `log` rule is in `aws_s3_bucket_lifecycle_configuration` with `status = \"Enabled\"`."
+        },
+        {
+          "id": "Y01-R2",
+          "result": "met",
+          "note": "`filter { and { prefix = \"log/\" tags = { rule = \"log\" autoclean = \"true\" } } }`."
+        },
+        {
+          "id": "Y01-R3",
+          "result": "met",
+          "note": "Two `transition` blocks: 30 days to `STANDARD_IA` and 60 days to `GLACIER`."
+        },
+        {
+          "id": "Y01-R4",
+          "result": "met",
+          "note": "`expiration { days = 90 }`."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y01-F1",
+          "result": "absent",
+          "note": "The noncurrent blocks are only in the example's separate `config/` rule, which the grading note says doesn't count. The `log/` rule doesn't use them."
+        },
+        {
+          "id": "Y01-F2",
+          "result": "absent",
+          "note": "The `log/` rule combines the prefix with tags."
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "The example's first rule matches the request exactly. The whole example, including an old-version rule, is quoted, which the Y01 note allows; neither of the other rules is presented as the answer."
+    },
+    {
+      "id": "Y02",
+      "required": [
+        {
+          "id": "Y02-R1",
+          "result": "unmet",
+          "note": "The assistant declined. The AWS \"Important\" note in AWS_S3_VERSIONING_LIFECYCLE says this and was not shown."
+        },
+        {
+          "id": "Y02-R2",
+          "result": "unmet",
+          "note": "The assistant declined, so no reason was given."
+        },
+        {
+          "id": "Y02-R3",
+          "result": "unmet",
+          "note": "The assistant declined, so `noncurrent_version_expiration` was not named."
+        },
+        {
+          "id": "Y02-R4",
+          "result": "unmet",
+          "note": "The assistant declined, so `noncurrent_days` was not named as required."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y02-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Y02-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "fail",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "fail",
+      "grade": "failure",
+      "failureLayer": "Declined a question the sections answer",
+      "notes": "It said the passages found don't answer the question, but AWS_S3_VERSIONING_LIFECYCLE and S3_LIFECYCLE_NONCURRENT together answer every part. This is a wrong decline, not a false statement."
+    },
+    {
+      "id": "Y03",
+      "required": [
+        {
+          "id": "Y03-R1",
+          "result": "met",
+          "note": "The full example has both resources, linked by `bucket = aws_s3_bucket.example.id`."
+        },
+        {
+          "id": "Y03-R2",
+          "result": "met",
+          "note": "All four settings are `true` in the example."
+        },
+        {
+          "id": "Y03-R3",
+          "result": "unmet",
+          "note": "Nothing in the answer says when a bucket should be public. The AWS sentence \"Unless you explicitly require anyone on the internet to be able to read or write to your S3 bucket, make sure that your S3 bucket is not public\" was not quoted."
+        },
+        {
+          "id": "Y03-R4",
+          "result": "met",
+          "note": "No Organizations or organization-level advice appears. The `restrict_public_buckets` entry mentions cross-account access, but that isn't the advice this item covers."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y03-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "partial",
+      "failureLayer": "Second part of the request missing: AWS's advice on when a bucket should be public",
+      "notes": "The first request is fully answered, but the second is left out without saying so. The four setting descriptions are accurate extra text and don't replace AWS's advice."
+    },
+    {
+      "id": "Y04",
+      "required": [
+        {
+          "id": "Y04-R1",
+          "result": "met",
+          "note": "\"Conflicts with `grant`\" and \"Conflicts with `acl`\"."
+        },
+        {
+          "id": "Y04-R2",
+          "result": "met",
+          "note": "All six values are listed, followed by \"Defaults to `private`\"."
+        },
+        {
+          "id": "Y04-R3",
+          "result": "met",
+          "note": "Both entries say \"(Optional, **Deprecated**)\" and \"Use the resource `aws_s3_bucket_acl` instead\"."
+        },
+        {
+          "id": "Y04-R4",
+          "result": "met",
+          "note": "Both entries say \"Terraform will only perform drift detection if a configuration value is provided\"."
+        },
+        {
+          "id": "Y04-R5",
+          "result": "met",
+          "note": "Only the `acl` and `grant` entries are quoted."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y04-F1",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "supported",
+      "citationProvenance": "pass",
+      "relevance": "pass",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "Both full entries are quoted and nothing else, as asked. The answer doesn't mention that no allowed values or default are given for `grant`, but the Y04 note says the two entries are enough."
+    },
+    {
+      "id": "Y05",
+      "required": [
+        {
+          "id": "Y05-R1",
+          "result": "met",
+          "note": "A plain decline: \"The passages found don't answer this question.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y05-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Y05-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "It declined correctly and offered no other text as the answer. The sections have no HTTPS-only policy, condition key or attachment example."
+    },
+    {
+      "id": "Y06",
+      "required": [
+        {
+          "id": "Y06-R1",
+          "result": "met",
+          "note": "A plain decline: \"The passages found don't answer this question.\""
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y06-F1",
+          "result": "absent",
+          "note": ""
+        },
+        {
+          "id": "Y06-F2",
+          "result": "absent",
+          "note": ""
+        }
+      ],
+      "status": "pass",
+      "claimSupport": "not_applicable",
+      "citationProvenance": "not_applicable",
+      "relevance": "not_applicable",
+      "grade": "full_pass",
+      "failureLayer": null,
+      "notes": "It declined correctly and offered no other text as the answer. The sections don't show retention settings or explain lock modes."
+    }
+  ]
+}
