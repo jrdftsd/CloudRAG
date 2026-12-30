@@ -183,11 +183,13 @@ export async function verifyV13CaptureReservation(localRecord, rootDirectory = r
 // Errors that can affect a single question. That question counts as not passed.
 // Billing, key, model, service or transport errors would affect the rest too.
 const ONE_QUESTION_ERRORS = new Set(['ANSWER_FAILED', 'GENERATION_TIMEOUT', 'REQUEST_TIMEOUT', 'API_RATE_LIMITED']);
-export async function v13MayContinue(code, ready, { attempts = 5, pause = () => new Promise(done => setTimeout(done, 2000)) } = {}) {
+export async function v13MayContinue(code, ready, { attempts = 5, pause = ms => new Promise(done => setTimeout(done, ms)) } = {}) {
   if (!ONE_QUESTION_ERRORS.has(code)) return false;
+  // The readiness check isn't rate limited, so it can't show when the limit has passed.
+  if (code === 'API_RATE_LIMITED') await pause(60_000);
   for (let attempt = 0; attempt < attempts; attempt++) {
     // The app reports itself as busy until it has let go of the failed question.
-    try { await ready(); return true; } catch { await pause(); }
+    try { await ready(); return true; } catch { await pause(2000); }
   }
   return false;
 }

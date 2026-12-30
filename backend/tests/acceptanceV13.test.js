@@ -269,8 +269,10 @@ test('v13 metrics count both OpenAI requests for each question', async () => {
 });
 
 test('v13 counts one failed question and carries on, but stops for anything wrong with the setup', async () => {
-  const ready = async () => ({ httpStatus: 200 }), pause = async () => {};
+  const waits = [], ready = async () => ({ httpStatus: 200 }), pause = async ms => { waits.push(ms); };
   for (const code of ['ANSWER_FAILED', 'GENERATION_TIMEOUT', 'REQUEST_TIMEOUT', 'API_RATE_LIMITED']) assert.equal(await v13MayContinue(code, ready, { pause }), true, code);
+  // Only a rate limit waits, so the next question isn't sent inside the same limit.
+  assert.deepEqual(waits, [60_000]);
   for (const code of ['API_BILLING_BLOCKED', 'API_AUTHENTICATION_FAILED', 'API_KEY_MISSING', 'API_MODEL_UNAVAILABLE', 'MODEL_IDENTITY_MISMATCH',
     'SERVICES_UNAVAILABLE', 'INVALID_SSE', 'HTTP_ERROR', 'CAPTURE_FAILED', undefined]) assert.equal(await v13MayContinue(code, ready, { pause }), false, code);
   let tries = 0;
