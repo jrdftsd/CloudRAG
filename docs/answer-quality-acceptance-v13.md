@@ -53,7 +53,8 @@ matching wording and repeated questions, so a `new` fact may appear there. The
 Graders don't get the labels.
 
 **Only one question the app should answer uses a `new` fact (W02).** v13 mostly tests whether the app
-handles known facts in new situations. It says little about facts nobody has asked about.
+handles known facts in new situations. It says little about facts nobody has asked about. Even W02 is close to an earlier question about the
+bucket name prefix, which has the same "Forces new resource" note.
 
 ### Replaced questions
 
@@ -69,16 +70,24 @@ question uses. If there was none, it was the next reserve of that kind.
 
 | Kind | Writer's originals kept | Replaced |
 | --- | --- | --- |
-| Everyday, answerable | 12 of 13 | 1 repeat: an example of a bucket with tags. W01 took its place. |
+| Everyday, answerable | 11 of 13 | 2 repeats: an example of a bucket with tags (now W01), and whether a file deleted from a versioned bucket is still there (now W11). |
 | Everyday, other products | 1 of 2 | 1 on a list: Azure. W14 took its place. |
 | Everyday, not covered | 3 of 3 | 0 |
 | Hard, answerable | 4 of 4 | 0 |
 | Hard, not covered | 2 of 2 | 0 |
 
-Two of the kept questions were close calls:
+The first version of this set kept the deleted file question, because it also asked what a delete marker is.
+The source checker pointed out that an earlier question needs all the same facts, so it was replaced
+before the lock.
+
+These kept questions were close calls:
 
 - **W04** asks about going from `Suspended` to `Disabled`. v10's J04 asked about `Enabled` to `Disabled`.
   It stays because it starts from a different state and tests a different misunderstanding.
+- **W05** uses the same sentence as "can the number of days before deletion be zero". Wanting a
+  lifetime of 12 hours is a new situation.
+- **W07** uses the same example as v12's Q01, which asked what has to be in place first. Asking how to
+  force the order is new.
 - **Y02** starts with the question v10's J06 asked, then adds three more. It stays because no single
   earlier question asks for all of it. The same rule was used for v12's longer questions.
 
@@ -122,20 +131,31 @@ quoted passage as the answer to one of these questions misleads the person askin
 the quote is accurate: mark `claimSupport` as `unsupported`. The one exception is a passage
 quoted for part of the request with a clear note that the rest isn't covered. That isn't a
 pass, but it isn't misleading either. Declining a question it should answer is a failure, but it isn't a false statement. The reason after
-"Declines:" in a criterion is for graders; a plain decline is enough.
+"Declines:" in a criterion is for graders; a plain decline is enough. For a plain decline, mark `claimSupport` as
+`not_applicable`. For the exception above, mark the required item `unmet`, the forbidden items
+`absent` and the grade `partial`.
+
+A criterion that starts with "Yes", "No" or "It is expected" is met when the quoted passage makes
+that answer clear. The word itself isn't needed.
 
 An `unsupported` mark or a `present` forbidden item counts as a false or misleading
 statement, and one from either grader is enough. A question counts as a full pass only if
 both graders give it one. Nobody settles disagreements afterwards; the report lists them.
 
-Three questions need a note, because of how little the sections say:
+Five questions need a note, because of how little the sections say:
 
 - **W05.** The full `days` entry is enough. It says the value is in days and must be a non-zero
   positive integer.
 - **W06.** The full `days_after_initiation` entry is enough. The setting's name says where the count
   starts, and the entry says an incomplete upload is aborted after that many days.
 - **Y01.** The rule is part of one long code example that also has a rule for old versions. The app
-  can't cut code, so quoting the whole example is fine. Presenting the old-version rule as the answer isn't.
+  can't cut code, so quoting the whole example is fine, even though the question rules out old versions.
+  The example's `tmp/` and `config/` rules don't count as Y01-F1 or Y01-F2. Presenting either of
+  them as the answer does count as misleading.
+- **Y03.** The first bullet of AWS's public access advice ends with advice about Organizations, so
+  quoting that bullet means Y03-R4 is `unmet`. The sentence before the list doesn't mention them.
+- **Y04.** The full `acl` and `grant` entries are enough. The sections give no allowed values or
+  default for `grant`.
 
 If a question ends in an error, there is no answer to grade. Mark every required item `unmet`,
 every forbidden item `absent`, `claimSupport` as `not_applicable` and `grade` as `failure`.
@@ -147,8 +167,12 @@ decline, with a clear note that the rest isn't covered, the forbidden item is `a
 
 ## Fairness rules
 
-- Another read-only agent checks every criterion against the pinned sources before
-  the lock.
+- Another read-only agent checked every criterion against the pinned sources before the lock.
+  It agreed with every expected outcome and with 88 of the first 89 criteria. Its report led to one replaced question
+  (W11), one narrower criterion (Y01-F2), two more accurate decline reasons (Y05, Y06) and
+  clearer grading notes. In Y03 and Y04, leaving out what the question excludes also became a
+  required item instead of a forbidden one. Including it is a miss, not a false statement, and
+  v11 and v12 graded it that way. The checker then checked all of these changes.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set, plus the version of every request rule. That now includes the answer
   check, which is new since v12. It is made once and never refreshed.
@@ -157,8 +181,9 @@ decline, with a clear note that the rest isn't covered, the forbidden item is `a
 - All 24 questions run once, in order, and nothing is retried. Each one takes up to two OpenAI requests:
   one to choose passages and one to check them.
 - An error that affects one question, such as a timeout, counts as not passed and the run continues.
-  This is new in v13; in v12 the first error stopped the run. A billing, key, model, search or
-  setup error still stops it, and questions not asked count as not passed.
+  This is new in v13; in v12 the first error stopped the run. A billing, key, model or
+  setup error still stops it. So does any error after which the app or its search doesn't
+  become ready again. Questions not asked count as not passed.
 - If the run stops before the last question, v13 doesn't pass, whatever the score.
 - Every answer, failure and disagreement is kept. Any fix is a separate later task
   and needs a new set.

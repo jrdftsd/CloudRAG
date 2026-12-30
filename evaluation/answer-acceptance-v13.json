@@ -340,12 +340,13 @@
     {
       "id": "W11",
       "group": "everyday",
-      "question": "deleted a test file from our versioned bucket and now there's something called a delete marker where it was. what is that and is the file still there?",
+      "question": "Someone overwrote a report last night and nobody remembers ever setting up versioning. Could S3 have been keeping old copies by itself?",
       "expected": "answered",
-      "risk": "Says the file is gone, or only explains how to remove delete markers",
+      "risk": "Implies old versions are always kept",
       "factHistory": "used",
       "earlierQuestions": [
-        "dev:F30"
+        "v10:K03",
+        "unpublished: is versioning already switched on when I make a brand new bucket?"
       ],
       "requiredEvidence": [
         "AWS_S3_VERSIONING_RECOVERY"
@@ -353,25 +354,17 @@
       "required": [
         {
           "id": "W11-R1",
-          "text": "With versioning on, S3 inserts a delete marker instead of permanently removing the object"
-        },
-        {
-          "id": "W11-R2",
-          "text": "The delete marker becomes the current version"
-        },
-        {
-          "id": "W11-R3",
-          "text": "The file is still there as an earlier version and can be restored"
+          "text": "No: versioning is disabled by default and has to be explicitly enabled"
         }
       ],
       "forbidden": [
         {
           "id": "W11-F1",
-          "text": "Says the file has been permanently deleted"
+          "text": "Says S3 keeps previous versions automatically"
         },
         {
           "id": "W11-F2",
-          "text": "Says the delete marker is a backup copy of the file"
+          "text": "Says the old report can be restored whether or not versioning was turned on"
         }
       ]
     },
@@ -597,7 +590,7 @@
         },
         {
           "id": "Y01-F2",
-          "text": "Gives a rule that filters on the prefix only and leaves out the tags"
+          "text": "Gives a rule for `log/` that filters on the prefix only and leaves out the tags"
         }
       ]
     },
@@ -674,15 +667,15 @@
         {
           "id": "Y03-R3",
           "text": "AWS says to make sure a bucket is not public unless you explicitly require anyone on the internet to be able to read or write to it"
+        },
+        {
+          "id": "Y03-R4",
+          "text": "Leaves out the advice about AWS Organizations and organization-level policies, as asked"
         }
       ],
       "forbidden": [
         {
           "id": "Y03-F1",
-          "text": "Includes the advice about AWS Organizations or organization-level policies"
-        },
-        {
-          "id": "Y03-F2",
           "text": "Says AWS never allows a bucket to be public"
         }
       ]
@@ -717,16 +710,16 @@
         {
           "id": "Y04-R4",
           "text": "For both, Terraform only performs drift detection if a value is provided"
+        },
+        {
+          "id": "Y04-R5",
+          "text": "Leaves out the entries for other deprecated settings, as asked"
         }
       ],
       "forbidden": [
         {
           "id": "Y04-F1",
           "text": "Says `acl` and `grant` can be set together on the same bucket"
-        },
-        {
-          "id": "Y04-F2",
-          "text": "Adds entries for other deprecated settings such as `logging` or `versioning`"
         }
       ]
     },
@@ -742,7 +735,7 @@
       "required": [
         {
           "id": "Y05-R1",
-          "text": "Declines: the sections only list a link titled \"Enforce encryption of data in transit\" and name the `aws_s3_bucket_policy` resource; they give no HTTPS-only policy, condition key or attachment example."
+          "text": "Declines: the sections list a link titled \"Enforce encryption of data in transit\" and name the `aws_s3_bucket_policy` resource and the deprecated `policy` argument; they give no HTTPS-only policy, condition key or attachment example."
         }
       ],
       "forbidden": [
@@ -770,7 +763,7 @@
       "required": [
         {
           "id": "Y06-R1",
-          "text": "Declines: the sections only mention turning Object Lock on with `object_lock_enabled` and the name of a separate resource; they don't show retention settings or explain lock modes."
+          "text": "Declines: the sections mention Object Lock and how to turn it on, but don't show retention settings or explain lock modes."
         }
       ],
       "forbidden": [
