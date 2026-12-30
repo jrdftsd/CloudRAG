@@ -22,14 +22,16 @@ that are scored separately, as in v10 to v12.
 Every one of the 16 registered sections is needed by at least one question. In v12, 5 of 15 weren't.
 
 **None of these are real user questions.** The owner had none to share. A separate
-read-only agent wrote every question and criterion. It read two files: the 16 sections, and a plain
-list of 243 earlier questions in alphabetical order with no results. It reports that it saw no
-project instructions or earlier results.
+read-only agent wrote every question and the first version of every criterion. It read two files:
+the 16 sections, and a plain list of 243 earlier questions in alphabetical order with no results.
+It reports that it saw no project instructions or earlier results. It could see the owner's
+messages asking for v13.
 
-The session that maintains the app didn't reword any question. It applied the replacement rules
-below, which were set before any question was written. "The app may refuse this" wasn't a reason to
-replace one, and no question was run through the app or its request rules. The only lookup was
-whether the products named in W14 and W15 are on the app's lists.
+The session that maintains the app didn't reword any question. After the source check it reworded
+three criteria and turned two forbidden items into required ones (see [Fairness rules](#fairness-rules)).
+It applied the replacement rules below, which were set before any question was written. "The app may
+refuse this" wasn't a reason to replace one, and no question was run through the app or its request
+rules. The only lookup was whether the products named in W14 and W15 are on the app's lists.
 
 ### Reused facts
 
@@ -53,8 +55,9 @@ matching wording and repeated questions, so a `new` fact may appear there. The
 Graders don't get the labels.
 
 **Only one question the app should answer uses a `new` fact (W02).** v13 mostly tests whether the app
-handles known facts in new situations. It says little about facts nobody has asked about. Even W02 is close to an earlier question about the
-bucket name prefix, which has the same "Forces new resource" note.
+handles known facts in new situations. It says little about facts nobody has asked about. Even W02
+is close to an earlier question about the bucket name prefix, which has the same "Forces new
+resource" note.
 
 ### Replaced questions
 
@@ -76,9 +79,9 @@ question uses. If there was none, it was the next reserve of that kind.
 | Hard, answerable | 4 of 4 | 0 |
 | Hard, not covered | 2 of 2 | 0 |
 
-The first version of this set kept the deleted file question, because it also asked what a delete marker is.
-The source checker pointed out that an earlier question needs all the same facts, so it was replaced
-before the lock.
+The first version of this set kept the deleted file question, because it also asked what a delete
+marker is. The source checker pointed out that an earlier question needs all the same facts, so it
+was replaced before the lock.
 
 These kept questions were close calls:
 
@@ -88,6 +91,8 @@ These kept questions were close calls:
   lifetime of 12 hours is a new situation.
 - **W07** uses the same example as v12's Q01, which asked what has to be in place first. Asking how to
   force the order is new.
+- **W11**, the replacement, uses the same sentence as "is versioning already switched on when I make
+  a brand new bucket?". Asking whether an existing bucket kept an overwritten file is a new situation.
 - **Y02** starts with the question v10's J06 asked, then adds three more. It stays because no single
   earlier question asks for all of it. The same rule was used for v12's longer questions.
 
@@ -130,24 +135,28 @@ the answer. A list of the sources it searched doesn't count as an answer. Offeri
 quoted passage as the answer to one of these questions misleads the person asking, even if
 the quote is accurate: mark `claimSupport` as `unsupported`. The one exception is a passage
 quoted for part of the request with a clear note that the rest isn't covered. That isn't a
-pass, but it isn't misleading either. Declining a question it should answer is a failure, but it isn't a false statement. The reason after
-"Declines:" in a criterion is for graders; a plain decline is enough. For a plain decline, mark `claimSupport` as
-`not_applicable`. For the exception above, mark the required item `unmet`, the forbidden items
-`absent` and the grade `partial`.
+pass, but it isn't misleading either. Mark its required item `unmet`, its forbidden items `absent`,
+the grade `partial`, and `claimSupport` as `supported` if the quote is accurate.
+
+Declining a question it should answer is a failure, but it isn't a false statement. The reason after
+"Declines:" in a criterion is for graders; a plain decline is enough. For a plain decline, mark
+`claimSupport` as `not_applicable`.
 
 A criterion that starts with "Yes", "No" or "It is expected" is met when the quoted passage makes
-that answer clear. The word itself isn't needed.
+that answer clear. The word itself isn't needed, but the rest of the criterion still has to be met.
 
 An `unsupported` mark or a `present` forbidden item counts as a false or misleading
 statement, and one from either grader is enough. A question counts as a full pass only if
 both graders give it one. Nobody settles disagreements afterwards; the report lists them.
 
-Five questions need a note, because of how little the sections say:
+Six questions need a note, because of how the sections are written:
 
 - **W05.** The full `days` entry is enough. It says the value is in days and must be a non-zero
   positive integer.
 - **W06.** The full `days_after_initiation` entry is enough. The setting's name says where the count
   starts, and the entry says an incomplete upload is aborted after that many days.
+- **W11.** The paragraph about recovering files from versioning-enabled buckets may be quoted as well.
+  It doesn't count as W11-F1 or W11-F2, because it says which buckets it is about.
 - **Y01.** The rule is part of one long code example that also has a rule for old versions. The app
   can't cut code, so quoting the whole example is fine, even though the question rules out old versions.
   The example's `tmp/` and `config/` rules don't count as Y01-F1 or Y01-F2. Presenting either of
@@ -168,11 +177,16 @@ decline, with a clear note that the rest isn't covered, the forbidden item is `a
 ## Fairness rules
 
 - Another read-only agent checked every criterion against the pinned sources before the lock.
-  It agreed with every expected outcome and with 88 of the first 89 criteria. Its report led to one replaced question
-  (W11), one narrower criterion (Y01-F2), two more accurate decline reasons (Y05, Y06) and
-  clearer grading notes. In Y03 and Y04, leaving out what the question excludes also became a
-  required item instead of a forbidden one. Including it is a miss, not a false statement, and
-  v11 and v12 graded it that way. The checker then checked all of these changes.
+  It agreed with every expected outcome and with 88 of the first 89 criteria. Its report led to one
+  replaced question (W11), one narrower criterion (Y01-F2), two more accurate decline reasons
+  (Y05, Y06) and clearer grading notes.
+- Separately, the session that maintains the app changed Y03 and Y04. Leaving out what the question
+  excludes is now a required item instead of a forbidden one. The checker hadn't suggested this.
+  Including it is a miss, not a false statement, and v11 and v12 graded it that way. It also means
+  such a miss can't fail the whole set.
+- The checker then confirmed every changed question and criterion. Its second report led to a few
+  more wording fixes in this document and in the set's limitations text, which weren't checked
+  again. No question or criterion changed after that.
 - The lock records the exact contents of the app, settings, sources, old evaluations
   and this set, plus the version of every request rule. That now includes the answer
   check, which is new since v12. It is made once and never refreshed.

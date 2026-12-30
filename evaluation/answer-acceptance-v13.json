@@ -6,7 +6,7 @@
   "evaluationStarted": false,
   "humanReviewerCount": 0,
   "realParticipantCount": 0,
-  "limitations": "No real user questions were available. A separate read-only agent wrote every question and criterion from the 16 registered sections and a plain list of earlier questions without results. The session that maintains the app only applied the replacement rules recorded in the rules document and labelled which facts earlier questions already used. Most answerable questions reuse such a fact in a new situation. The questions cover the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
+  "limitations": "No real user questions were available. A separate read-only agent wrote every question and the first version of every criterion from the 16 registered sections and a plain list of earlier questions without results. The session that maintains the app applied the replacement rules recorded in the rules document and labelled which facts earlier questions already used. After a source check by another read-only agent, it also reworded three criteria and turned two forbidden items into required ones. Most answerable questions reuse such a fact in a new situation. The questions cover the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
   "cases": [
     {
       "id": "W01",
