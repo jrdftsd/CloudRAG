@@ -526,3 +526,26 @@ the `force_destroy` rule: it must stay available when someone wants to delete or
 Keep both development runs and their missed pass marks unchanged. The next evaluation's lock should
 record the three new versions. The questions here are known test cases; lock a different set before
 measuring this app.
+
+
+## v13 evaluation: pass mark not met — 2026-12-31
+
+Read [the report](docs/answer-acceptance-v13-agent-review-2026-12-31.md) and
+[the rules](docs/answer-quality-acceptance-v13.md) before follow-up. Candidate
+4fca584877b864e671567076af3f9a888dcc2e76, 573 locked files, one run of 24 questions with search in
+Docker Qdrant. Two agent graders agree on every mark: 14/18 everyday (16 needed), 4/6 hard, two
+misleading answers. W14 (Wasabi) and W15 (Cloudflare R2): the products aren't on the first check's lists,
+"versioning" and "bucket" match its S3 topics, and answer-check-1.2.0 approved both. W05: the app picked
+the right passage and the answer check refused it. W13, Y02 and Y03: search missed
+AWS_S3_PUBLIC_ACCESS_GUIDANCE (its second half for W13) or AWS_S3_VERSIONING_LIFECYCLE; the check approved
+Y03 although part of the request was unanswered. Before blaming the check for a refusal, read the
+passage that was picked: for W13 and Y02 the refusal was right. Adding product names to a list fixes only
+those names. Test any change to the check's wording on both sides, as before. Keep the v13 set, rules,
+lock, run, grades and failures unchanged; never retry or refresh. If v13 informs a fix, treat its questions
+as development regressions and lock a different set before measuring the changed app. The `acceptance:*`
+commands select v13; the plain CLI keeps v1. `npm run acceptance:verify` correctly fails once a later task
+edits a locked file. New for the next evaluation: v13's lock records the answer-check version, a run can
+continue after an error on one question, and facts may be reused if they are labelled `new`, `used` or
+`corrected`. Only one answerable v13 question used a new fact. Practice the whole procedure in a throwaway
+clone before locking, because the tools can't change afterwards. Human reviewers and participants remain
+zero, and general S3 Q&A stays experimental.
