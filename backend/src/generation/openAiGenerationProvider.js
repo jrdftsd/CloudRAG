@@ -18,7 +18,7 @@ export class OpenAiGenerationProvider {
   #apiKey;
   constructor({config,apiKey,fetchImpl=fetch}) {
     if(config.provider!=='openai'||!/^gpt-4\.1-mini-\d{4}-\d{2}-\d{2}$/.test(config.model??'')||config.inputBudgetMethod!=='utf8-upper-bound-v1')throw new GenerationError('INVALID_CONFIG','OpenAI requires an explicit supported model snapshot and input-budget method.');
-    if(!Number.isSafeInteger(config.contextTokens)||config.contextTokens<2048||config.contextTokens>32768||!Number.isSafeInteger(config.maxOutputTokens)||config.maxOutputTokens<1||config.maxOutputTokens>=config.contextTokens||!Number.isSafeInteger(config.timeoutMs)||config.timeoutMs<1)throw new GenerationError('INVALID_CONFIG','Invalid hosted generation limits.');
+    if(!Number.isSafeInteger(config.contextTokens)||config.contextTokens<2048||config.contextTokens>131072||!Number.isSafeInteger(config.maxOutputTokens)||config.maxOutputTokens<1||config.maxOutputTokens>=config.contextTokens||!Number.isSafeInteger(config.timeoutMs)||config.timeoutMs<1)throw new GenerationError('INVALID_CONFIG','Invalid hosted generation limits.');
     if(typeof apiKey!=='string'||!apiKey.trim())throw new GenerationError('API_KEY_MISSING','OPENAI_API_KEY is missing.');
     this.#apiKey=apiKey; this.config=structuredClone(config); this.fetch=fetchImpl;
   }

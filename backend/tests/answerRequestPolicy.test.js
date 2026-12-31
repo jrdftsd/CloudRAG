@@ -59,7 +59,7 @@ async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, s
   const ctx = { baseline, chunks, expected: { datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId },
     provider: { async embedQuery(_question, { signal }) { calls.embeddings++; signal?.throwIfAborted(); return [1]; } },
     store: { async query(_vector, profile, topK, { signal }) {
-      calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, 5);
+      calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, chunks.length);
       return rawPoints ?? [{ id: recovery.pointId, score: 0.75, payload: recovery }];
     }, async queryDocument(_vector, _profile, documentId, limit = 3, { pointIds, signal } = {}) {
       calls.documentQueries++;
@@ -452,7 +452,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
     observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.3.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
-  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.6.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.7.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
   assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
   modelStatus = 'abstained';
   const no = await service.answer(entry.question + ' Explain only the source.');

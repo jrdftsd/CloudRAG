@@ -74,9 +74,11 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
             await emit('done', result); return result;
           }
           const vector = await ctx.provider.embedQuery(question, { signal });
-          const points = await ctx.store.query(vector, ctx.expected.embeddingConfigId, config.topK, { signal });
+          // The hosted model has room for the whole index; the local one gets only the top results.
+          const ranked = await ctx.store.query(vector, ctx.expected.embeddingConfigId, hosted ? Math.max(config.topK, ctx.chunks.length) : config.topK, { signal });
+          const points = ranked.slice(0, config.topK);
           if (needsSecondLook && !passesSecondLook(points)) return await abstain(scoped);
-          const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
+          const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, rankedPoints: hosted ? ranked : [], ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
           const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, answerCheckProtocol: ANSWER_CHECK_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };

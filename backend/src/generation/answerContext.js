@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { requestedContextAtoms } from './answerContextTargets.js';
 import { describesOldVersionCleanup } from './scopeRequest.js';
 
-export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.6.0';
+export const ANSWER_CONTEXT_PROTOCOL = 'document-scoped-context-1.7.0';
 // People rarely name the resource that removes old versions, and similarity
 // search can miss it. A question that names any Terraform resource is left alone.
 const OLD_VERSION_RESOURCE = 'aws_s3_bucket_lifecycle_configuration';
@@ -90,8 +90,13 @@ function validatePoint(point, catalog) {
   if (!Number.isFinite(point.score)) throw new Error('Answer context point has an invalid retrieval score.');
 }
 
-/** Answer-only routing. Raw search results and benchmark ranking stay intact. */
-export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, signal }) {
+/**
+ * Answer-only routing. Raw search results and benchmark ranking stay intact.
+ * rankedPoints is the whole index by similarity, for a model with room for all of it.
+ * Search often ranks the right passage below several alike ones, so the rest is added last,
+ * and a full prompt drops the least similar passages first.
+ */
+export async function retrieveAnswerContext({ question, vector, rawPoints, rankedPoints = [], ctx, signal }) {
   signal?.throwIfAborted();
   if (!Array.isArray(rawPoints) || rawPoints.length > 5) throw new Error('Answer context raw query exceeded its point limit.');
   const catalog = new Map(ctx.chunks.map((chunk) => [chunk.pointId, chunk]));
@@ -162,8 +167,13 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
     // original point from it did not appear in the bounded supplemental query.
     for (const point of raw.values()) if (point.payload.documentId === request.documentId) priority.push(point.id);
   }
-  const ids = [...new Set([...priority, ...raw.keys(), ...additions.keys()])];
-  const points = ids.map((id) => raw.get(id) ?? additions.get(id));
+  const rest = new Map();
+  for (const point of rankedPoints) {
+    validatePoint(point, catalog);
+    if (!raw.has(point.id) && !additions.has(point.id) && !offTopic.includes(point.id)) rest.set(point.id, point);
+  }
+  const ids = [...new Set([...priority, ...raw.keys(), ...additions.keys(), ...rest.keys()])];
+  const points = ids.map((id) => raw.get(id) ?? additions.get(id) ?? rest.get(id));
   signal?.throwIfAborted();
   return {
     points,
@@ -175,9 +185,11 @@ export async function retrieveAnswerContext({ question, vector, rawPoints, ctx, 
       targetedQueries,
       queries,
       addedPointIds: [...additions.keys()],
+      indexPointIds: [...rest.keys()],
       omittedSupplementPointIds: omitted.map((point) => point.pointId),
       omittedSupplements: omitted,
       sourceOrigins: points.map((point) => {
+        if (rest.has(point.id)) return { pointId: point.id, origin: 'index', documentId: point.payload.documentId, reason: 'rest-of-index' };
         const request = selected.find((entry) => entry.documentId === point.payload.documentId);
         const atoms = requestedAtoms.filter((atom) => atom.pointIds.includes(point.id));
         return { pointId: point.id, origin: raw.has(point.id) ? 'raw' : 'supplement', documentId: point.payload.documentId, reason: atoms.length ? 'requested-indexed-atom' : request?.reason ?? 'raw-top-k', ...(request ? { alias: request.alias } : {}), ...(atoms.length ? { targetKinds: [...new Set(atoms.map((atom) => atom.kind))], targetNames: atoms.map((atom) => atom.name) } : {}) };

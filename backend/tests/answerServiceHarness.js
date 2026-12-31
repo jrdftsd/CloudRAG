@@ -25,12 +25,13 @@ export function approvedCheck(body, model) {
 
 // The real service with the pinned passages; only the network and search are replaced.
 // check(input) fakes the request that judges the chosen passages, and product(input) the one that
-// says which product the question is about. Both can also return a Response.
-export async function open(t, { raw, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, product = () => S3, config = 'config/generation.openai.json' } = {}) {
+// says which product the question is about. Both can also return a Response. ranking is every
+// indexed passage in order, for the wider search.
+export async function open(t, { raw, ranking = raw, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, product = () => S3, config = 'config/generation.openai.json' } = {}) {
   const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
-  const requests = [], local = config.endsWith('local.json') && JSON.parse(await readFile(resolve(root, config))), counter = local && await loadGenerationCounter();
+  const requests = [], searches = [], local = config.endsWith('local.json') && JSON.parse(await readFile(resolve(root, config))), counter = local && await loadGenerationCounter();
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
     if (String(url).endsWith('/api/tags')) return Response.json({ models: [{ name: local.model, digest: local.modelDigest }] });
@@ -47,7 +48,7 @@ export async function open(t, { raw, choose = () => ({ status: 'abstained', sele
       output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] });
   });
   const ctx = { baseline, chunks, expected: { datasetId: 'dataset', embeddingConfigId: 'profile' }, provider: { embedQuery: async () => [1] },
-    store: { query: async () => raw,
+    store: { query: async (_vector, _profile, limit) => { searches.push(limit); return limit === 5 ? raw : ranking; },
       queryDocument: async (_vector, _profile, documentId, limit, { pointIds } = {}) => chunks
         .filter(chunk => chunk.documentId === documentId && (!pointIds || pointIds.includes(chunk.pointId))).slice(0, limit).map(chunk => point(chunk, 0.5)) } };
   const answers = await createAnswerService({ generationConfigPath: config, retrievalRuntime: {
@@ -57,5 +58,5 @@ export async function open(t, { raw, choose = () => ({ status: 'abstained', sele
     try { return { events, result: await answers.answer(question, { signal, emit: async event => { events.push(event); } }) }; }
     catch (error) { return { events, error }; }
   };
-  return { ask, requests, close: () => fetchMock.mock.restore() };
+  return { ask, requests, searches, close: () => fetchMock.mock.restore() };
 }
