@@ -57,7 +57,7 @@ const EXAMPLE_ONLY = /show an example/;
 test('P07 is declined when the model picks only the example, and no answer text is sent', async t => {
   const { result, events } = await respond(t, P07.question, RAW, pick('code'));
   assert.equal(result.status, 'abstained'); assert.match(result.reason, EXAMPLE_ONLY); assert.equal(result.answer, result.reason); assert.deepEqual(result.blocks, []);
-  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.2.0');
+  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.3.0');
 });
 
 const UNSET = ['What is the default for the S3 public access block settings?', 'Are the S3 public access settings true or false by default?', 'What happens if I leave out block_public_acls on my S3 bucket?',
@@ -116,7 +116,7 @@ const UNANSWERED = /don't answer this question/;
 test('chosen passages are checked with the tested wording before they are shown', async t => {
   const { ask, requests } = await open(t, { choose: first }), { result, events } = await ask(VERSIONING);
   assert.equal(result.status, 'answered'); assert.ok(events.includes('delta'));
-  assert.deepEqual(requests.map(request => request.kind), ['choose', 'check']);
+  assert.deepEqual(requests.map(request => request.kind), ['choose', 'check', 'product']);
   assert.equal(requests[1].instructions, trial.prompt);
   assert.deepEqual(requests[1].input, { question: VERSIONING, passages: result.blocks.map(block => block.text) });
   // The model's own words about its verdict are unverified, so they stay on the server.
@@ -129,7 +129,7 @@ test('passages that do not answer the question are never shown or saved for reus
     const { result, events } = await ask(VERSIONING);
     assert.equal(result.status, 'abstained'); assert.match(result.reason, UNANSWERED); assert.equal(result.answer, result.reason);
     assert.deepEqual(result.blocks, []); assert.ok(result.sources.length); assert.ok(!events.includes('delta'));
-    assert.equal(result.debug.answerCheck.verdict, 'not_answered'); assert.equal(requests.length, round * 2);
+    assert.equal(result.debug.answerCheck.verdict, 'not_answered'); assert.equal(requests.length, round * 3);
   }
 });
 
@@ -159,7 +159,7 @@ test('the check is skipped when there is nothing new to judge', async t => {
   const kinds = async (options, question, times = 1) => { const service = await open(t, options); for (let i = 0; i < times; i++) await service.ask(question); service.close(); return service.requests.map(request => request.kind); };
   assert.deepEqual(await kinds({}, VERSIONING), ['choose']);
   assert.deepEqual(await kinds({ choose: pick('code') }, P07.question), ['choose']);
-  assert.deepEqual(await kinds({ choose: first }, VERSIONING, 2), ['choose', 'check']);
+  assert.deepEqual(await kinds({ choose: first }, VERSIONING, 2), ['choose', 'check', 'product']);
 });
 
 test('the local model is not used as a checker', async t => {

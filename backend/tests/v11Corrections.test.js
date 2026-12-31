@@ -7,6 +7,7 @@ import { loadTokenCounter } from '../src/chunking/tokenizer.js';
 import { chunkEvidence } from '../src/chunking/chunkMarkdown.js';
 import { createAnswerService } from '../src/generation/service.js';
 import { scopeReason } from '../src/generation/scopeRequest.js';
+import { approvedCheck } from './answerServiceHarness.js';
 
 const spec = JSON.parse(await readFile(resolve(root, 'evaluation/answer-acceptance-v11.json')));
 const original = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v11-results-v11-agent-review-2026-12-20-1.json')));
@@ -28,7 +29,8 @@ async function respond(t, question, raw, choose = () => ({ status: 'abstained', 
   let input = null;
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
-    if (JSON.parse(options.body).text.format.schema.properties.verdict) return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 }, output: [{ content: [{ type: 'output_text', text: '{"asked":"","evidence":"","verdict":"answered"}' }] }] });
+    const approval = approvedCheck(options.body, model);
+    if (approval) return approval;
     input = JSON.parse(JSON.parse(options.body).input);
     return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
       output: [{ content: [{ type: 'output_text', text: JSON.stringify(choose(input)) }] }] });
