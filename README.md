@@ -158,7 +158,7 @@ npm start
 
 Open http://127.0.0.1:3001. The default versioning-review view verifies pinned
 documents offline and does not require a running model or vector database.
-Choose **S3 questions** for OpenAI answers using pinned GPT-4.1 mini, with Ollama
+Choose **S3 questions** for OpenAI answers using GPT-6 Luna, with Ollama
 embeddings and Qdrant running. The interface supports source citations,
 abstention, cancellation, and retrieval inspection. Answer text is buffered until
 citation validation completes. The view displays the provider and explains that
@@ -624,3 +624,14 @@ questions about other products, S3 answers dropped from five to none. The local 
 this check. Read [the correction](docs/other-products-correction-2026-12-31.md), including a wrong answer
 with a different cause. The v13 result is unchanged, and measuring the changed app needs a new question
 set. General S3 Q&A stays experimental.
+
+
+## Search misses fixed, and a new OpenAI model — 2026-12-31
+
+With the OpenAI profile, the app now gives the model every indexed passage, best match first, because
+search sometimes missed the one that answers the question. It also uses GPT-6 Luna. OpenAI shuts down
+the old model, GPT-4.1 mini, on 2027-01-14. All five known search misses now get a right answer, and
+the last two test runs had no misleading answers. The app declines too often, though: 7 of 20 new
+questions it could answer. That missed a pass mark, and the owner accepted it for now. Read
+[the correction](docs/search-misses-correction-2026-12-31.md). The v13 result is unchanged, and
+measuring the changed app needs a new question set. General S3 Q&A stays experimental.
