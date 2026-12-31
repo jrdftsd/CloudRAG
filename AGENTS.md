@@ -585,3 +585,24 @@ lock-bound and still names the old model; for the model, limits and prices, use 
 evaluation must allow `gpt-6-luna` in `acceptance.js`, and its lock should record the model, both efforts,
 the 131,072 limit and the new rule versions. v13 keeps its result, and every question here is a known test
 case now; lock a different set before measuring this app.
+
+
+## Fewer wrong refusals — 2026-12-31
+
+Read [the correction](docs/wrong-refusals-correction-2026-12-31.md) before changing how the model chooses
+passages, either check, the number of tries or how list items are shown. The app now uses
+source-selections-1.9.0, answer-check-1.6.0 and hosted prompt 3.4.0. The hosted model returns `answered` or
+`unsure`, both with passages. Both checks are asked three times. Two of three decide, but when the model is
+unsure all three answer checks have to approve. This replaces the earlier rule that a question is always
+declined when the hosted model gives up; a refusal by OpenAI itself still declines. Don't lower the unsure
+rule to two of three: B01 and D12 show that bad answers can pass two. One failed or unclear reply is an
+error, never an answer. `SYSTEM` is the local Qwen prompt and has to stay byte for byte the same; only
+`HOSTED_SYSTEM` differs. List items show and cite the line that opens their list, with both profiles.
+The new check wording missed a mark (5 of 129 good answers refused, 3 allowed), and the owner accepted it
+together with the unsure rule. The five marks for the changed app were all met: 11 of 14 known wrong
+refusals fixed, 26 of 30 new questions right, none misleading. Test any new wording on both sides, three
+tries each, because one try can be lucky. Keep all trials, runs and grades unchanged, including the repeat
+test's E03 mistake. The next evaluation's lock should record the new versions, and its audit should expect up
+to seven model requests per question, `debug.selectionStatus`, and `needed` and `tries` in the check
+records. v13 keeps its result, and every question here is a known test case now; lock a different set before
+measuring this app.

@@ -11,6 +11,10 @@ export function hostedSelectionSchema(schema) {
   // OpenAI's supported subset excludes allOf/if/then and uniqueItems. The
   // original stricter schema is still checked server-side before expansion.
   delete result.allOf; if (result.properties.selections) delete result.properties.selections.uniqueItems;
+  if (result.properties.status?.enum.includes('unsure')) {
+    result.properties.status.enum = ['answered', 'unsure'];
+    if (result.properties.selections) result.properties.selections.minItems = schema.allOf[0].then.properties.selections.minItems;
+  }
   return result;
 }
 

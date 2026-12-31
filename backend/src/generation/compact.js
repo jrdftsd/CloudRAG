@@ -4,7 +4,7 @@ import { requestedFieldCatalogCoverage } from './fieldCatalogCoverage.js';
 import { clearsUnfinishedUploads } from './unfinishedUploads.js';
 import { markdownBlocks } from '../chunking/markdown.js';
 
-export const SELECTION_PROTOCOL = 'source-selections-1.8.0';
+export const SELECTION_PROTOCOL = 'source-selections-1.9.0';
 
 // Temporary selection IDs belong only to this prompt. Persistent evidence IDs
 // and source bytes remain unchanged. Complete prose atoms preserve exceptions.
@@ -17,22 +17,25 @@ export function passageChoices(sources) {
   }));
 }
 
-export function compactSchema(sources, question = '') {
+// With `unsure`, the model names passages even when it doubts they are enough. "abstained" stays
+// valid for a refusal by the provider, but hostedSelectionSchema doesn't offer it to the model.
+export function compactSchema(sources, question = '', { unsure = false } = {}) {
   const plan = selectionPlan(sources, question);
   const ids = [...plan.selectable, ...plan.required].map((choice) => choice.selectionId);
   const limit = Math.max(0, 6 - plan.required.length);
+  const statuses = unsure ? ['answered', 'unsure', 'abstained'] : ['answered', 'abstained'];
   // When all slots are reserved, ask only for answerability. A zero-length
   // constrained selection array caused hosted output-limit failures. The server
   // still releases only validated complete atoms after an answered status.
-  if (!limit) return { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: ['answered', 'abstained'] } } };
+  if (!limit) return { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: statuses } } };
   return {
     type: 'object', additionalProperties: false, required: ['status', 'selections'],
     properties: {
-      status: { type: 'string', enum: ['answered', 'abstained'] },
+      status: { type: 'string', enum: statuses },
       selections: { type: 'array', maxItems: limit, uniqueItems: true, items: { type: 'string', ...(ids.length ? { enum: ids } : { const: '__no_available_passage__' }) } },
     },
     allOf: [
-      { if: { properties: { status: { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: plan.required.length ? 0 : 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
+      { if: { properties: { status: unsure ? { enum: ['answered', 'unsure'] } : { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: plan.required.length ? 0 : 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
       { if: { properties: { status: { const: 'abstained' } } }, then: { properties: { selections: { type: 'array', maxItems: 0 } } } },
     ],
   };
@@ -129,6 +132,16 @@ export function selectionPlan(sources, question = '') {
   return { required, unresolved, selectable: offered.filter(choice => !ids.has(choice.selectionId) && !ruledOut.has(choice.selectionId)), offered, catalog };
 }
 
+const LIST_ITEM = /^ {0,3}(?:[-+*]|\d+[.)])[ \t]+/;
+
+/** The passage that opens the list an item belongs to. Setting lists have none: their heading already says what they are. */
+function listOpening(item, available) {
+  if (item.kind !== 'prose' || !LIST_ITEM.test(item.text)) return undefined;
+  const before = available.slice(0, available.findIndex(choice => choice.selectionId === item.selectionId)).filter(choice => choice.sourceId === item.sourceId);
+  const opening = before.findLast(({ kind, text }) => kind === 'code' || !(LIST_ITEM.test(text) || text.startsWith('For more information, see ')));
+  return opening?.kind === 'prose' && opening.text.endsWith(':') && !opening.text.endsWith(' supports the following arguments:') ? opening : undefined;
+}
+
 export function expandDraft(draft, sources, question = '') {
   const available = passageChoices(sources);
   const choices = new Map(available.map((choice) => [choice.selectionId, choice]));
@@ -147,10 +160,17 @@ export function expandDraft(draft, sources, question = '') {
   const ids = new Set(fields.map(choice => choice.selectionId));
   const covered = [...fields, ...plan.required.filter(choice => !ids.has(choice.selectionId))];
   if (covered.length > 6) return { status:'abstained',reason:'The requested complete passages exceed the answer block limit.',blocks:[] };
-  return { status: draft.status, reason: '', blocks: covered.map((choice) => {
+  const shown = new Set(covered.map(choice => choice.selectionId));
+  return { status: 'answered', reason: '', blocks: covered.map((choice) => {
+    if (choice.kind === 'code') return { text: choice.text, citations: [{ sourceId: choice.sourceId, quote: choice.text }] };
     const source = sourceMap.get(choice.sourceId);
     const heading = source.headingPath?.at(-1) ?? 'Selected documentation';
-    const text = choice.kind === 'code' ? choice.text : `${heading}\n\n${displayProse(choice.text)}`;
-    return { text, citations: [{ sourceId: choice.sourceId, quote: choice.text }] };
+    // An item can mean something else without its opening line, such as which storage class it is about.
+    const opening = listOpening(choice, available), added = opening && !shown.has(opening.selectionId) ? [opening] : [];
+    for (const { selectionId } of added) shown.add(selectionId);
+    return {
+      text: [heading, ...[...added, choice].map(({ text }) => displayProse(text))].join('\n\n'),
+      citations: [choice, ...added].map(({ sourceId, text }) => ({ sourceId, quote: text })),
+    };
   }) };
 }

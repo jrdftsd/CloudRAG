@@ -440,7 +440,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const events = []; for await (const frame of readSse(response.body)) events.push(frame);
   const result = events.at(-1).data;
   assert.equal(result.status, 'answered'); assert.equal(result.blocks.length, 5);
-  assert.equal(result.debug.answerProtocol, 'source-selections-1.8.0');
+  assert.equal(result.debug.answerProtocol, 'source-selections-1.9.0');
   assert.equal(events.filter(frame => frame.event === 'delta').length, 5);
   assert.ok(events.findIndex(frame => frame.event === 'sources') < events.findIndex(frame => frame.event === 'delta'));
   const config = JSON.parse(await readFile(resolve(root, 'config/generation.openai.json')));
@@ -449,10 +449,10 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const { hash } = await import('../scripts/validateBaseline.js');
   const identity = { config, schema, prompt: HOSTED_SYSTEM, protocol: 'source-selections-1.4.0',
     answerContextProtocol: 'document-scoped-context-1.1.0', commandRequestProtocol: COMMAND_REQUEST_PROTOCOL,
-    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.5.0', question: entry.question,
+    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.6.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
-  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.7.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.9.0', answerContextProtocol: 'document-scoped-context-1.7.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
   assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
   modelStatus = 'abstained';
   const no = await service.answer(entry.question + ' Explain only the source.');
