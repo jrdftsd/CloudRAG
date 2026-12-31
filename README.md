@@ -635,3 +635,15 @@ the last two test runs had no misleading answers. The app declines too often, th
 questions it could answer. That missed a pass mark, and the owner accepted it for now. Read
 [the correction](docs/search-misses-correction-2026-12-31.md). The v13 result is unchanged, and
 measuring the changed app needs a new question set. General S3 Q&A stays experimental.
+
+
+## Fewer wrong refusals — 2026-12-31
+
+With the OpenAI profile, the app no longer gives up when it isn't sure that its documents cover every
+part of a question. It takes the closest passages, asks its answer check three times, and shows them only
+if all three approve. When it is sure, two of three are enough. On 60 new questions, 26 of 30 that the
+documents answer got a right answer, none of the 30 others was answered, and nothing was misleading. Some
+answerable questions are still declined, and answers cost and take slightly more. Read
+[the correction](docs/wrong-refusals-correction-2026-12-31.md), including the pass marks missed on the
+way. The v13 result is unchanged, and measuring the changed app needs a new question set. General S3
+Q&A stays experimental.
