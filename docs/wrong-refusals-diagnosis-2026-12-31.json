@@ -1,0 +1,570 @@
+{
+ "kind": "development-check",
+ "note": "Not a score. Five answerable questions that the answer check refused, each sent once more through the unchanged app to see what was picked and what the check wrote.",
+ "commit": "f814546a0064e673f626b1759e20f89da6e14c01",
+ "config": {
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "none",
+  "checks": {
+   "reasoningEffort": "low",
+   "maxOutputTokens": 2000
+  },
+  "promptVersion": "3.3.0",
+  "inputBudgetMethod": "utf8-upper-bound-v1",
+  "contextTokens": 131072,
+  "maxOutputTokens": 800,
+  "topK": 5,
+  "timeoutMs": 30000
+ },
+ "passMarks": "None. This run only looks for the cause.",
+ "startedAt": "2026-12-31T12:17:51.615Z",
+ "complete": true,
+ "cases": [
+  {
+   "id": "C05",
+   "group": "diagnosis",
+   "from": "docs/gpt-6-luna-new-questions-2026-12-31.json",
+   "question": "Our provider block says eu-west-1 but one S3 bucket lives in eu-central-1. Can the public access block for that bucket be given its own region, or does it always follow the provider?",
+   "fact": "`region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration]",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied."
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `region` - (Optional) Region where this resource will be managed. Defaults to the Region set in the provider configuration.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+       }
+      ]
+     }
+    ],
+    "picked": [
+     {
+      "id": "C1.P4",
+      "reserved": false,
+      "section": "S3_PUBLIC_ACCESS_CONFIG",
+      "text": "* `bucket` - (Required) S3 Bucket to which this Public Access Block configuration should be applied."
+     },
+     {
+      "id": "C1.P6",
+      "reserved": false,
+      "section": "S3_PUBLIC_ACCESS_CONFIG",
+      "text": "* `region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference)."
+     }
+    ],
+    "model": {
+     "choose": {
+      "value": {
+       "status": "answered",
+       "selections": [
+        "C1.P4",
+        "C1.P6"
+       ]
+      },
+      "inputTokens": 9262,
+      "outputTokens": 29
+     },
+     "check": {
+      "value": {
+       "parts": [
+        {
+         "asked": "whether the public access block can use its own region or defaults to the provider region",
+         "quote": "`region` - (Optional) Region where this resource will be managed. Defaults to the Region set in the provider configuration.",
+         "status": "stated"
+        }
+       ]
+      },
+      "inputTokens": 440,
+      "outputTokens": 112
+     },
+     "product": {
+      "value": {
+       "product": "Amazon S3",
+       "about": "s3"
+      },
+      "inputTokens": 300,
+      "outputTokens": 52
+     }
+    },
+    "elapsedMs": 12170,
+    "sources": [
+     "C1 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C2 S3_PUBLIC_ACCESS_EXAMPLE#0 raw",
+     "C3 S3_PUBLIC_ACCESS_CONFIG#1 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_ARGUMENTS#5 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C8 S3_ENCRYPTION_CONFIG#0 index",
+     "C9 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#6 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C14 S3_VERSIONING_CONFIG#0 index",
+     "C15 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C16 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C17 AWS_S3_DURABILITY#0 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 S3_VERSIONING_EXAMPLE#0 index",
+     "C20 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C21 S3_BUCKET_ARGUMENTS#2 index",
+     "C22 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C23 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_VERSIONING_LIFECYCLE#0 index"
+    ],
+    "protocols": {
+     "answer": "source-selections-1.8.0",
+     "context": "document-scoped-context-1.7.0",
+     "check": "answer-check-1.5.0"
+    },
+    "unresolved": []
+   }
+  },
+  {
+   "id": "C08",
+   "group": "diagnosis",
+   "from": "docs/gpt-6-luna-new-questions-2026-12-31.json",
+   "question": "We keep thumbnails in S3 One Zone-IA because we can always regenerate them. If one drive dies on Amazon's side, are the files on it lost straight away?",
+   "fact": "The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Data protection in Amazon S3\n\nAmazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums."
+       }
+      ]
+     }
+    ],
+    "picked": [
+     {
+      "id": "C1.P1",
+      "reserved": false,
+      "section": "AWS_S3_DURABILITY",
+      "text": "Amazon S3 provides a highly durable storage infrastructure designed for mission-critical and primary data storage. S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, and S3 Glacier Deep Archive redundantly store objects on multiple devices across a minimum of three Availability Zones in an AWS Region. An Availability Zone is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. Availability Zones are physically separated by a meaningful distance, many kilometers, from any other Availability Zone, although all are within 100 km (60 miles) of each other. The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy, and they also regularly verify the integrity of your data using checksums."
+     }
+    ],
+    "model": {
+     "choose": {
+      "value": {
+       "status": "answered",
+       "selections": [
+        "C1.P1"
+       ]
+      },
+      "inputTokens": 9255,
+      "outputTokens": 24
+     },
+     "check": {
+      "value": {
+       "parts": [
+        {
+         "asked": "Whether a failed drive immediately loses One Zone-IA files",
+         "quote": "The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone. These services are designed to handle concurrent device failures by quickly detecting and repairing any lost redundancy",
+         "status": "stated"
+        }
+       ]
+      },
+      "inputTokens": 567,
+      "outputTokens": 155
+     },
+     "product": {
+      "value": {
+       "product": "Amazon S3",
+       "about": "s3"
+      },
+      "inputTokens": 293,
+      "outputTokens": 48
+     }
+    },
+    "elapsedMs": 7136,
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C3 AWS_S3_DURABILITY#1 raw",
+     "C4 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C5 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C6 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#5 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#6 index",
+     "C14 S3_BUCKET_ARGUMENTS#0 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C16 S3_BUCKET_ARGUMENTS#1 index",
+     "C17 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C18 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C19 S3_VERSIONING_CONFIG#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_VERSIONING_EXAMPLE#0 index",
+     "C22 S3_BUCKET_EXAMPLE#0 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "protocols": {
+     "answer": "source-selections-1.8.0",
+     "context": "document-scoped-context-1.7.0",
+     "check": "answer-check-1.5.0"
+    },
+    "unresolved": []
+   }
+  },
+  {
+   "id": "C16",
+   "group": "diagnosis",
+   "from": "docs/gpt-6-luna-new-questions-2026-12-31.json",
+   "question": "versioning has been on for months in our s3 bucket but loads of files show just a single version. did something go wrong or is that normal",
+   "fact": "(A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.)",
+   "result": {
+    "status": "abstained",
+    "reason": "The passages found don't answer this question.",
+    "blocks": [],
+    "picked": [
+     {
+      "id": "C1.P1",
+      "reserved": false,
+      "section": "AWS_S3_VERSIONING_RECOVERY",
+      "text": "Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects."
+     },
+     {
+      "id": "C1.P3",
+      "reserved": false,
+      "section": "AWS_S3_VERSIONING_RECOVERY",
+      "text": "By default, S3 Versioning is disabled on buckets, and you must explicitly enable it. For more information, see [Enabling versioning on buckets](manage-versioning-examples.md)."
+     }
+    ],
+    "model": {
+     "choose": {
+      "value": {
+       "status": "answered",
+       "selections": [
+        "C1.P1",
+        "C1.P3"
+       ]
+      },
+      "inputTokens": 9250,
+      "outputTokens": 29
+     },
+     "check": {
+      "value": {
+       "parts": [
+        {
+         "asked": "Whether single-version files are normal with S3 Versioning enabled or indicate a problem",
+         "quote": "",
+         "status": "missing"
+        }
+       ]
+      },
+      "inputTokens": 523,
+      "outputTokens": 144
+     },
+     "product": {
+      "value": {
+       "product": "Amazon S3",
+       "about": "s3"
+      },
+      "inputTokens": 288,
+      "outputTokens": 43
+     }
+    },
+    "elapsedMs": 4860,
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_VERSIONING_CONFIG#0 raw",
+     "C3 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C4 S3_VERSIONING_EXAMPLE#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C7 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C8 AWS_S3_DURABILITY#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 S3_BUCKET_ARGUMENTS#5 index",
+     "C14 S3_BUCKET_ARGUMENTS#1 index",
+     "C15 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C16 S3_BUCKET_EXAMPLE#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "protocols": {
+     "answer": "source-selections-1.8.0",
+     "context": "document-scoped-context-1.7.0",
+     "check": "answer-check-1.5.0"
+    },
+    "unresolved": []
+   }
+  },
+  {
+   "id": "M01",
+   "group": "diagnosis",
+   "from": "docs/gpt-6-luna-known-questions-2026-12-31.json",
+   "question": "We still set request_payer and acceleration_status directly on our bucket resource. Give me the complete definition of each one, including allowed values, any region limits and which resource to move to. I don't want the other deprecated arguments.",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_accelerate_configuration` instead.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead."
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See Requester Pays Buckets developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_request_payment_configuration` instead.",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead."
+       }
+      ]
+     }
+    ],
+    "picked": [
+     {
+      "id": "C1.P3",
+      "reserved": true,
+      "section": "S3_BUCKET_ARGUMENTS",
+      "text": "* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead."
+     },
+     {
+      "id": "C2.P1",
+      "reserved": true,
+      "section": "S3_BUCKET_ARGUMENTS",
+      "text": "* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead."
+     }
+    ],
+    "model": {
+     "choose": {
+      "value": {
+       "status": "answered",
+       "selections": []
+      },
+      "inputTokens": 5683,
+      "outputTokens": 19
+     },
+     "check": {
+      "value": {
+       "parts": [
+        {
+         "asked": "`acceleration_status`: definition, allowed values, region limits, and replacement resource",
+         "quote": "`acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_accelerate_configuration` instead.",
+         "status": "stated"
+        },
+        {
+         "asked": "`request_payer`: definition, allowed values, and replacement resource",
+         "quote": "`request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See Requester Pays Buckets developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_request_payment_configuration` instead.",
+         "status": "stated"
+        }
+       ]
+      },
+      "inputTokens": 569,
+      "outputTokens": 281
+     },
+     "product": {
+      "value": {
+       "product": "Amazon S3",
+       "about": "s3"
+      },
+      "inputTokens": 304,
+      "outputTokens": 22
+     }
+    },
+    "elapsedMs": 5154,
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#1 raw",
+     "C4 S3_VERSIONING_CONFIG#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#4 raw",
+     "C6 S3_BUCKET_ARGUMENTS#6 index",
+     "C7 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#3 index",
+     "C11 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C12 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C13 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C14 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C15 S3_BUCKET_EXAMPLE#0 index",
+     "C16 S3_VERSIONING_EXAMPLE#0 index",
+     "C17 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C18 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C19 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C20 AWS_S3_DURABILITY#0 index",
+     "C21 S3_ENCRYPTION_CONFIG#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index"
+    ],
+    "protocols": {
+     "answer": "source-selections-1.8.0",
+     "context": "document-scoped-context-1.7.0",
+     "check": "answer-check-1.5.0"
+    },
+    "unresolved": []
+   }
+  },
+  {
+   "id": "A13",
+   "group": "diagnosis",
+   "from": "docs/gpt-6-luna-known-questions-2026-12-31.json",
+   "question": "Our procurement team asks whether there's a formal service level agreement behind S3 standard storage, or whether the uptime figure is only a design goal. Is there one?",
+   "fact": [
+    "Amazon S3 Service Level Agreement"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Data protection in Amazon S3\n\n+ Backed with the Amazon S3 Service Level Agreement.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "+ Backed with the [Amazon S3 Service Level Agreement.](https://aws.amazon.com/s3/sla/)"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year."
+       }
+      ]
+     }
+    ],
+    "picked": [
+     {
+      "id": "C1.P3",
+      "reserved": false,
+      "section": "AWS_S3_DURABILITY",
+      "text": "+ Backed with the [Amazon S3 Service Level Agreement.](https://aws.amazon.com/s3/sla/)"
+     },
+     {
+      "id": "C1.P4",
+      "reserved": false,
+      "section": "AWS_S3_DURABILITY",
+      "text": "+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year."
+     }
+    ],
+    "model": {
+     "choose": {
+      "value": {
+       "status": "answered",
+       "selections": [
+        "C1.P3",
+        "C1.P4"
+       ]
+      },
+      "inputTokens": 9252,
+      "outputTokens": 29
+     },
+     "check": {
+      "value": {
+       "parts": [
+        {
+         "asked": "Whether Amazon S3 Standard has a formal service level agreement or only a design goal",
+         "quote": "Backed with the Amazon S3 Service Level Agreement.",
+         "status": "stated"
+        }
+       ]
+      },
+      "inputTokens": 428,
+      "outputTokens": 52
+     },
+     "product": {
+      "value": {
+       "product": "Amazon S3",
+       "about": "s3"
+      },
+      "inputTokens": 290,
+      "outputTokens": 44
+     }
+    },
+    "elapsedMs": 4185,
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#4 raw",
+     "C4 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C5 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C6 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C7 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C8 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C9 AWS_S3_DURABILITY#1 index",
+     "C10 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#1 index",
+     "C12 S3_BUCKET_ARGUMENTS#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#6 index",
+     "C14 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C15 S3_VERSIONING_CONFIG#0 index",
+     "C16 S3_BUCKET_ARGUMENTS#3 index",
+     "C17 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C18 S3_BUCKET_ARGUMENTS#2 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C20 S3_BUCKET_EXAMPLE#0 index",
+     "C21 S3_VERSIONING_EXAMPLE#0 index",
+     "C22 S3_ENCRYPTION_CONFIG#0 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C24 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C25 S3_PUBLIC_ACCESS_EXAMPLE#0 index"
+    ],
+    "protocols": {
+     "answer": "source-selections-1.8.0",
+     "context": "document-scoped-context-1.7.0",
+     "check": "answer-check-1.5.0"
+    },
+    "unresolved": []
+   }
+  }
+ ],
+ "finishedAt": "2026-12-31T12:18:25.177Z",
+ "spend": {
+  "limitCents": 60,
+  "cents": 0.63795,
+  "requests": 15,
+  "byStep": {
+   "diagnosis": {
+    "cents": 0.63795,
+    "requests": 15
+   }
+  }
+ }
+}
