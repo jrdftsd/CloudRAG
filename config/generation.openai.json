@@ -1,6 +1,7 @@
 {
   "provider": "openai",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "none",
   "promptVersion": "3.3.0",
   "inputBudgetMethod": "utf8-upper-bound-v1",
   "contextTokens": 131072,

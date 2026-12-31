@@ -29,7 +29,7 @@ export function approvedCheck(body, model) {
 // each thing asked, and product(input) the one that says which product the question is about. All
 // three can also return a Response. ranking is every indexed passage in order, for the wider search.
 export async function open(t, { raw, ranking = raw, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, parts = () => STATED, product = () => S3, config = 'config/generation.openai.json' } = {}) {
-  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-6-luna';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
   const requests = [], searches = [], local = config.endsWith('local.json') && JSON.parse(await readFile(resolve(root, config))), counter = local && await loadGenerationCounter();

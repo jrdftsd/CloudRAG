@@ -136,7 +136,7 @@ test('passages that do not answer the question are never shown or saved for reus
 test('a check that fails is an error, never an answer, and the next question still works', async t => {
   let reply;
   const { ask } = await open(t, { choose: first, check: () => reply });
-  const model = 'gpt-4.1-mini-2025-04-14', done = { model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 } };
+  const model = 'gpt-6-luna', done = { model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 } };
   for (const [value, code] of [[new Response('{}', { status: 500 }), 'PROVIDER_FAILED'], [new Response('{}', { status: 429 }), 'API_RATE_LIMITED'],
     [Response.json({ ...done, status: 'incomplete' }), 'OUTPUT_LIMIT'], [Response.json({ ...done, output: [{ content: [{ type: 'refusal', refusal: 'no' }] }] }), 'INVALID_RESPONSE'],
     [{ asked: 'x', evidence: 'x', verdict: 'maybe' }, 'INVALID_RESPONSE'], [{ verdict: 'answered' }, 'INVALID_RESPONSE'], [{ ...APPROVED, extra: 1 }, 'INVALID_RESPONSE']]) {

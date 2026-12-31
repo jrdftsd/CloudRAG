@@ -5,14 +5,14 @@ import { OpenAiGenerationProvider, hostedInputUpperBound, hostedSelectionSchema 
 import { compactSchema } from '../src/generation/compact.js';
 import { makePrompt,makeHostedPrompt,SYSTEM,HOSTED_SYSTEM } from '../src/generation/grounding.js';
 
-const config={provider:'openai',model:'gpt-4.1-mini-2025-04-14',inputBudgetMethod:'utf8-upper-bound-v1',contextTokens:32768,maxOutputTokens:800,timeoutMs:1000};
+const config={provider:'openai',model:'gpt-6-luna',reasoningEffort:'none',inputBudgetMethod:'utf8-upper-bound-v1',contextTokens:32768,maxOutputTokens:800,timeoutMs:1000};
 const source={sourceId:'C1',sourceType:'terraform',headingPath:['Arguments'],content:'* `ignore_public_acls` - Does not prevent new ACLs.\n\n```terraform\nrule { enabled = true }\n```'};
 const prompt=makeHostedPrompt('Explain S3 ignore_public_acls.',[source]);
 const schema=compactSchema([source]);
 const validator=new Ajv().compile(schema);
-function mock({changed={},httpStatus=200,errorCode,fetchImpl}={}){
+function mock({changed={},httpStatus=200,errorCode,fetchImpl,settings={}}={}){
  const calls=[];
- const provider=new OpenAiGenerationProvider({config,apiKey:'test-only-placeholder',fetchImpl:fetchImpl??(async(url,options)=>{
+ const provider=new OpenAiGenerationProvider({config:{...config,...settings},apiKey:'test-only-placeholder',fetchImpl:fetchImpl??(async(url,options)=>{
   calls.push({url,options});
   if(url.includes('/models/'))return Response.json({id:config.model});
   if(httpStatus!==200)return Response.json({error:{code:errorCode,message:'Do not print test-only-placeholder or the supplied prompt.'}},{status:httpStatus});
@@ -39,8 +39,9 @@ test('hosted output subset keeps allowed IDs while server validation retains uni
  assert.equal(validator({status:'answered',selections:[]}),false);
 });
 
-test('hosted provider pins snapshots, fixes credential destination and disables persistence/truncation',async()=>{
- assert.throws(()=>new OpenAiGenerationProvider({config:{...config,model:'gpt-4.1-mini'},apiKey:'test'}),{code:'INVALID_CONFIG'});
+test('hosted provider accepts only the tested model, fixes credential destination and disables persistence/truncation',async()=>{
+ for(const change of [{model:'gpt-4.1-mini-2025-04-14'},{model:'gpt-6.1-terra'},{model:undefined},{reasoningEffort:undefined},{reasoningEffort:'medium'}])
+  assert.throws(()=>new OpenAiGenerationProvider({config:{...config,...change},apiKey:'test'}),{code:'INVALID_CONFIG'});
  assert.throws(()=>new OpenAiGenerationProvider({config,apiKey:''}),{code:'API_KEY_MISSING'});
  const {provider,calls}=mock();
  const result=await provider.generate(prompt,schema);
@@ -49,7 +50,15 @@ test('hosted provider pins snapshots, fixes credential destination and disables 
  assert.equal(request.url,'https://api.openai.com/v1/responses'); assert.equal(request.options.redirect,'error');
  assert.equal(body.model,config.model); assert.equal(body.store,false); assert.equal(body.truncation,'disabled');
  assert.equal(body.instructions,HOSTED_SYSTEM); assert.equal(body.max_output_tokens,800);
+ assert.deepEqual(body.reasoning,{effort:'none'}); assert.equal(body.temperature,0);
  await assert.rejects(provider.generate({...prompt,model:'another-model'},schema),{code:'INVALID_CONFIG'});
+});
+
+test('temperature is left out when the model thinks first, because the API rejects it',async()=>{
+ const {provider,calls}=mock({settings:{reasoningEffort:'low'}});
+ await provider.generate(prompt,schema);
+ const body=JSON.parse(calls.find(c=>c.url.endsWith('/responses')).options.body);
+ assert.deepEqual(body.reasoning,{effort:'low'}); assert.equal(Object.hasOwn(body,'temperature'),false);
 });
 
 test('hosted provider rejects identity drift, incomplete output, malformed JSON and usage above budget',async()=>{

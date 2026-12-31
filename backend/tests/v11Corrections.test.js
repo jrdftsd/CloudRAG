@@ -23,7 +23,7 @@ const savedRaw = id => original.cases.find(entry => entry.id === id).result.debu
 
 // The real service with the pinned passages; only the network and search are replaced.
 async function respond(t, question, raw, choose = () => ({ status: 'abstained', selections: [] })) {
-  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-6-luna';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
   let input = null;

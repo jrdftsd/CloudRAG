@@ -32,7 +32,7 @@ for (const evidence of baseline.registry.evidence) {
 const recovery = chunks.find(chunk => chunk.pointId === q12.result.sources[0].pointId);
 assert.ok(recovery);
 const validate = new Ajv({ strict: true }).compile(JSON.parse(await readFile(resolve(root, 'backend/schemas/GeneratedAnswer.schema.json'), 'utf8')));
-const model = 'gpt-4.1-mini-2025-04-14';
+const model = 'gpt-6-luna';
 const nativeFetch = globalThis.fetch;
 
 async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, selectorValue } = {}) {
