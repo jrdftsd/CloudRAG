@@ -14,21 +14,21 @@ for (const evidence of baseline.registry.evidence) {
 }
 export const point = (chunk, score = 0.6) => ({ id: chunk.pointId, score, payload: chunk });
 
-export const APPROVED = { asked: 'test', evidence: 'test', verdict: 'answered' };
-export const STATED = { parts: [{ asked: 'test', quote: 'test', status: 'stated' }] };
+const part = status => ({ parts: [{ asked: 'test', quote: 'test', status }] });
+export const APPROVED = part('stated'), REFUSED = part('missing');
 const S3 = { product: 'Amazon S3', about: 's3' };
 
 /** Approves every check, for tests about earlier steps. Null when the request isn't a check. */
 export function approvedCheck(body, model) {
-  const { properties } = JSON.parse(body).text.format.schema, value = properties.verdict ? APPROVED : properties.parts ? STATED : properties.about ? S3 : null;
+  const { properties } = JSON.parse(body).text.format.schema, value = properties.parts ? APPROVED : properties.about ? S3 : null;
   return value && Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 }, output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] });
 }
 
 // The real service with the pinned passages; only the network and search are replaced.
-// check(input) fakes the request that judges the chosen passages, parts(input) the one that judges
-// each thing asked, and product(input) the one that says which product the question is about. All
-// three can also return a Response. ranking is every indexed passage in order, for the wider search.
-export async function open(t, { raw, ranking = raw, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, parts = () => STATED, product = () => S3, config = 'config/generation.openai.json' } = {}) {
+// check(input) fakes the request that judges the chosen passages, and product(input) the one that
+// says which product the question is about. Both can also return a Response. ranking is every
+// indexed passage in order, for the wider search.
+export async function open(t, { raw, ranking = raw, choose = () => ({ status: 'abstained', selections: [] }), check = () => APPROVED, product = () => S3, config = 'config/generation.openai.json' } = {}) {
   const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-6-luna';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
@@ -41,9 +41,9 @@ export async function open(t, { raw, ranking = raw, choose = () => ({ status: 'a
       return new Response(JSON.stringify({ model: local.model, response: JSON.stringify(choose()), done: true, done_reason: 'stop', prompt_eval_count: counter.countTokens(prompt), eval_count: 5, total_duration: 1 }));
     }
     const body = JSON.parse(options.body), input = JSON.parse(body.input), { schema } = body.text.format;
-    const kind = schema.properties.verdict ? 'check' : schema.properties.parts ? 'parts' : schema.properties.about ? 'product' : 'choose';
-    requests.push({ kind, instructions: body.instructions, input, schema });
-    const value = { check, parts, product, choose }[kind](input);
+    const kind = schema.properties.parts ? 'check' : schema.properties.about ? 'product' : 'choose';
+    requests.push({ kind, instructions: body.instructions, input, schema, effort: body.reasoning.effort, limit: body.max_output_tokens });
+    const value = { check, product, choose }[kind](input);
     if (value instanceof Response) return value;
     return Response.json({ model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 },
       output: [{ content: [{ type: 'output_text', text: JSON.stringify(value) }] }] });

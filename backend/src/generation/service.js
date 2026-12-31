@@ -13,7 +13,7 @@ import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
-import { exampleOnlyReason, checkAnswer, checkParts, checkProduct, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
+import { exampleOnlyReason, checkAnswer, checkProduct, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
 import { scopeReason, scopeSettings, documentedSettings, isFinalScopeRefusal, passesSecondLook } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
@@ -29,6 +29,8 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
   const hosted = config.provider === 'openai';
   const counter = hosted ? { revision:'utf8-upper-bound-v1',countTokens:hostedInputUpperBound } : await loadGenerationCounter();
   const generator = hosted ? new OpenAiGenerationProvider({config,apiKey:process.env.OPENAI_API_KEY}) : new OllamaGenerationProvider({ config, countTokens: counter.countTokens, tokenizerRevision: counter.revision, baseUrl: process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11434' });
+  // The checks read more carefully than choosing passages needs, so the config gives them their own settings.
+  const checker = hosted ? new OpenAiGenerationProvider({ config: { ...config, ...config.checks }, apiKey: process.env.OPENAI_API_KEY }) : null;
   const cache = new AnswerCache();
   const info = Object.freeze({ provider: config.provider, model: config.model });
   let busy = false;
@@ -104,9 +106,9 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
           // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
           if (hosted && checked.status === 'answered' && !unanswered) {
-            const [verdict, parts, product] = await Promise.all([checkAnswer(generator, question, checked.blocks, { signal }), checkParts(generator, question, checked.blocks, { signal }), checkProduct(generator, question, { signal })]);
-            unanswered = product.reason ?? verdict.reason ?? parts.reason;
-            debug.answerCheck = verdict.diagnostics; debug.partsCheck = parts.diagnostics; debug.productCheck = product.diagnostics;
+            const [verdict, product] = await Promise.all([checkAnswer(checker, question, checked.blocks, { signal }), checkProduct(checker, question, { signal })]);
+            unanswered = product.reason ?? verdict.reason;
+            debug.answerCheck = verdict.diagnostics; debug.productCheck = product.diagnostics;
           }
           if (unanswered) checked = { status: 'abstained', reason: unanswered, blocks: [] };
           signal?.throwIfAborted();
