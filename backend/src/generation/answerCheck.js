@@ -69,8 +69,9 @@ const CHECK_SCHEMA = { type: 'object', additionalProperties: false, required: ['
     properties: { asked: { type: 'string' }, quote: { type: 'string' }, status: { type: 'string', enum: ['stated', 'missing'] } } } } } };
 const validCheck = new Ajv({ strict: true }).compile(CHECK_SCHEMA);
 
-/** Ask the hosted model whether the chosen passages answer every part of the question. `needed` of the three replies have to say so. */
-export async function checkAnswer(generator, question, blocks, { signal, needed = MAJORITY } = {}) {
+/** Ask the hosted model whether the chosen passages answer every part of the question. If it was unsure while choosing them, all three replies have to say so. */
+export async function checkAnswer(generator, question, blocks, { signal, unsure = false } = {}) {
+  const needed = unsure ? TRIES : MAJORITY;
   const input = JSON.stringify({ question, passages: blocks.map(block => block.text) });
   const { values, usage } = await askThreeTimes(generator, { instructions: CHECK_SYSTEM, input }, CHECK_SCHEMA, validCheck, signal, 'The answer check returned no clear reply.');
   const tries = values.map(({ parts }) => ({ parts: parts.length, missing: parts.filter(part => part.status === 'missing').length }));

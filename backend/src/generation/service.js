@@ -93,7 +93,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           const missing = requiredSourceReason(question, selected.sources) ?? missingSubjectReason(question, selected.sources);
           if (missing || !selected.sources.length) return await abstain(missing ?? 'No usable evidence was retrieved.', { sources: selected.sources, debug });
           await emit('status', { stage: 'generating' });
-          const wireSchema = compactSchema(selected.sources, question);
+          const wireSchema = compactSchema(selected.sources, question, { unsure: hosted });
           const generated = await generator.generate(selected.prompt, wireSchema, { signal, onProgress: (p) => emit('status', { stage: 'generating', ...p }) });
           if (hosted) {
             debug.estimatedInputTokenUpperBound=debug.inputTokens;
@@ -102,11 +102,13 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           }
           await inspectGeneration(generated.value);
           const validWire = new Ajv({ strict: true }).compile(wireSchema)(generated.value);
+          const unsure = validWire && generated.value.status === 'unsure';
+          if (hosted && validWire) debug.selectionStatus = generated.value.status;
           let checked = validWire ? validateGrounding(expandDraft(generated.value, selected.sources, question), selected.sources, validate) : { status: 'abstained', reason: 'The response failed the answer contract.', blocks: [] };
           let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
           // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
           if (hosted && checked.status === 'answered' && !unanswered) {
-            const [verdict, product] = await Promise.all([checkAnswer(checker, question, checked.blocks, { signal }), checkProduct(checker, question, { signal })]);
+            const [verdict, product] = await Promise.all([checkAnswer(checker, question, checked.blocks, { signal, unsure }), checkProduct(checker, question, { signal })]);
             unanswered = product.reason ?? verdict.reason;
             debug.answerCheck = verdict.diagnostics; debug.productCheck = product.diagnostics;
           }

@@ -17,22 +17,25 @@ export function passageChoices(sources) {
   }));
 }
 
-export function compactSchema(sources, question = '') {
+// With `unsure`, the model names passages even when it doubts they are enough. "abstained" stays
+// valid for a refusal by the provider, but hostedSelectionSchema doesn't offer it to the model.
+export function compactSchema(sources, question = '', { unsure = false } = {}) {
   const plan = selectionPlan(sources, question);
   const ids = [...plan.selectable, ...plan.required].map((choice) => choice.selectionId);
   const limit = Math.max(0, 6 - plan.required.length);
+  const statuses = unsure ? ['answered', 'unsure', 'abstained'] : ['answered', 'abstained'];
   // When all slots are reserved, ask only for answerability. A zero-length
   // constrained selection array caused hosted output-limit failures. The server
   // still releases only validated complete atoms after an answered status.
-  if (!limit) return { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: ['answered', 'abstained'] } } };
+  if (!limit) return { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: statuses } } };
   return {
     type: 'object', additionalProperties: false, required: ['status', 'selections'],
     properties: {
-      status: { type: 'string', enum: ['answered', 'abstained'] },
+      status: { type: 'string', enum: statuses },
       selections: { type: 'array', maxItems: limit, uniqueItems: true, items: { type: 'string', ...(ids.length ? { enum: ids } : { const: '__no_available_passage__' }) } },
     },
     allOf: [
-      { if: { properties: { status: { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: plan.required.length ? 0 : 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
+      { if: { properties: { status: unsure ? { enum: ['answered', 'unsure'] } : { const: 'answered' } } }, then: { properties: { selections: { type: 'array', minItems: plan.required.length ? 0 : 1, ...(ids.length ? {} : { maxItems: 0 }) } } } },
       { if: { properties: { status: { const: 'abstained' } } }, then: { properties: { selections: { type: 'array', maxItems: 0 } } } },
     ],
   };
@@ -158,7 +161,7 @@ export function expandDraft(draft, sources, question = '') {
   const covered = [...fields, ...plan.required.filter(choice => !ids.has(choice.selectionId))];
   if (covered.length > 6) return { status:'abstained',reason:'The requested complete passages exceed the answer block limit.',blocks:[] };
   const shown = new Set(covered.map(choice => choice.selectionId));
-  return { status: draft.status, reason: '', blocks: covered.map((choice) => {
+  return { status: 'answered', reason: '', blocks: covered.map((choice) => {
     if (choice.kind === 'code') return { text: choice.text, citations: [{ sourceId: choice.sourceId, quote: choice.text }] };
     const source = sourceMap.get(choice.sourceId);
     const heading = source.headingPath?.at(-1) ?? 'Selected documentation';

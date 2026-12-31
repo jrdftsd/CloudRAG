@@ -35,12 +35,12 @@ test('a question that is only half answered is declined', async t => {
 
 test('the saved replies are decided as they were in the trials', async () => {
   const usage = { inputTokens: 1, outputTokens: 1 }, inTurn = values => { let index = 0; return { generate: async () => ({ value: values[index++], usage }) }; };
-  const passed = async needed => {
+  const passed = async unsure => {
     const ids = { good: [], bad: [] };
-    for (const { id, group, question, tries } of trial.cases) if (group !== 'partial' && !(await checkAnswer(inTurn(tries.map(({ parts }) => ({ parts }))), question, [], { needed })).reason) ids[group === 'good' ? 'good' : 'bad'].push(id);
+    for (const { id, group, question, tries } of trial.cases) if (group !== 'partial' && !(await checkAnswer(inTurn(tries.map(({ parts }) => ({ parts }))), question, [], { unsure })).reason) ids[group === 'good' ? 'good' : 'bad'].push(id);
     return ids;
   };
-  const two = await passed(2), three = await passed(3);
+  const two = await passed(false), three = await passed(true);
   assert.deepEqual(two.bad, ['B01']); assert.equal(two.good.length, 129 - 5);
   assert.deepEqual(three.bad, []); assert.equal(three.good.length, 129 - 8);
   const asked = repeats.products.map(entry => ({ ...entry, values: [...(entry.first ? [entry.first] : []), ...entry.again.map(reply => reply.value)] })), declined = [];
