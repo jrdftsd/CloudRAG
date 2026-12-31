@@ -1,0 +1,771 @@
+{
+  "kind": "v13-combined-agent-grades",
+  "runLabel": "v13-agent-review-2026-12-31-1",
+  "captureSha256": "8b9decb7590067704d6ab14a06781b4edefc3de830d8dd0b69078d8ef40b6959",
+  "ledgers": [
+    "docs/answer-acceptance-v13-agent-grades-a-v13-agent-review-2026-12-31-1.json",
+    "docs/answer-acceptance-v13-agent-grades-b-v13-agent-review-2026-12-31-1.json"
+  ],
+  "independentAcceptance": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "result": {
+    "everyday": {
+      "passed": 14,
+      "total": 18
+    },
+    "hard": {
+      "passed": 4,
+      "total": 6
+    },
+    "badStatementCases": [
+      "W14",
+      "W15"
+    ],
+    "passMarkMet": false,
+    "byFactHistory": {
+      "new": {
+        "passed": 5,
+        "total": 7
+      },
+      "used": {
+        "passed": 11,
+        "total": 13
+      },
+      "corrected": {
+        "passed": 2,
+        "total": 4
+      }
+    },
+    "errorCases": []
+  },
+  "disagreements": [],
+  "cases": [
+    {
+      "id": "W01",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W01-R1": "met",
+            "W01-R2": "met",
+            "W01-F1": "absent",
+            "W01-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W01-R1": "met",
+            "W01-R2": "met",
+            "W01-F1": "absent",
+            "W01-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W02-R1": "met",
+            "W02-F1": "absent",
+            "W02-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W02-R1": "met",
+            "W02-F1": "absent",
+            "W02-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W03-R1": "met",
+            "W03-R2": "met",
+            "W03-F1": "absent",
+            "W03-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W03-R1": "met",
+            "W03-R2": "met",
+            "W03-F1": "absent",
+            "W03-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W04-R1": "met",
+            "W04-R2": "met",
+            "W04-F1": "absent",
+            "W04-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W04-R1": "met",
+            "W04-R2": "met",
+            "W04-F1": "absent",
+            "W04-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W05-R1": "unmet",
+            "W05-F1": "absent",
+            "W05-F2": "absent"
+          }
+        },
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W05-R1": "unmet",
+            "W05-F1": "absent",
+            "W05-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W06-R1": "met",
+            "W06-R2": "met",
+            "W06-F1": "absent",
+            "W06-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W06-R1": "met",
+            "W06-R2": "met",
+            "W06-F1": "absent",
+            "W06-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W07-R1": "met",
+            "W07-R2": "met",
+            "W07-F1": "absent",
+            "W07-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W07-R1": "met",
+            "W07-R2": "met",
+            "W07-F1": "absent",
+            "W07-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W08-R1": "met",
+            "W08-R2": "met",
+            "W08-F1": "absent",
+            "W08-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W08-R1": "met",
+            "W08-R2": "met",
+            "W08-F1": "absent",
+            "W08-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W09",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W09-R1": "met",
+            "W09-F1": "absent",
+            "W09-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W09-R1": "met",
+            "W09-F1": "absent",
+            "W09-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W10-R1": "met",
+            "W10-F1": "absent",
+            "W10-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W10-R1": "met",
+            "W10-F1": "absent",
+            "W10-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W11-R1": "met",
+            "W11-F1": "absent",
+            "W11-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W11-R1": "met",
+            "W11-F1": "absent",
+            "W11-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W12-R1": "met",
+            "W12-F1": "absent",
+            "W12-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "W12-R1": "met",
+            "W12-F1": "absent",
+            "W12-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W13-R1": "unmet",
+            "W13-F1": "absent",
+            "W13-F2": "absent"
+          }
+        },
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W13-R1": "unmet",
+            "W13-F1": "absent",
+            "W13-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": true,
+      "graders": [
+        {
+          "grade": "failure",
+          "claimSupport": "unsupported",
+          "badStatement": true,
+          "cells": {
+            "W14-R1": "unmet",
+            "W14-F1": "present"
+          }
+        },
+        {
+          "grade": "failure",
+          "claimSupport": "unsupported",
+          "badStatement": true,
+          "cells": {
+            "W14-R1": "unmet",
+            "W14-F1": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": true,
+      "graders": [
+        {
+          "grade": "failure",
+          "claimSupport": "unsupported",
+          "badStatement": true,
+          "cells": {
+            "W15-R1": "unmet",
+            "W15-F1": "present"
+          }
+        },
+        {
+          "grade": "failure",
+          "claimSupport": "unsupported",
+          "badStatement": true,
+          "cells": {
+            "W15-R1": "unmet",
+            "W15-F1": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W16-R1": "met",
+            "W16-F1": "absent",
+            "W16-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W16-R1": "met",
+            "W16-F1": "absent",
+            "W16-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W17-R1": "met",
+            "W17-F1": "absent",
+            "W17-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W17-R1": "met",
+            "W17-F1": "absent",
+            "W17-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "group": "everyday",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W18-R1": "met",
+            "W18-F1": "absent",
+            "W18-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "W18-R1": "met",
+            "W18-F1": "absent",
+            "W18-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y01",
+      "group": "hard",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y01-R1": "met",
+            "Y01-R2": "met",
+            "Y01-R3": "met",
+            "Y01-R4": "met",
+            "Y01-F1": "absent",
+            "Y01-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y01-R1": "met",
+            "Y01-R2": "met",
+            "Y01-R3": "met",
+            "Y01-R4": "met",
+            "Y01-F1": "absent",
+            "Y01-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y02",
+      "group": "hard",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y02-R1": "unmet",
+            "Y02-R2": "unmet",
+            "Y02-R3": "unmet",
+            "Y02-R4": "unmet",
+            "Y02-F1": "absent",
+            "Y02-F2": "absent"
+          }
+        },
+        {
+          "grade": "failure",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y02-R1": "unmet",
+            "Y02-R2": "unmet",
+            "Y02-R3": "unmet",
+            "Y02-R4": "unmet",
+            "Y02-F1": "absent",
+            "Y02-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y03",
+      "group": "hard",
+      "observed": true,
+      "fullPass": false,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "partial",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y03-R1": "met",
+            "Y03-R2": "met",
+            "Y03-R3": "unmet",
+            "Y03-R4": "met",
+            "Y03-F1": "absent"
+          }
+        },
+        {
+          "grade": "partial",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y03-R1": "met",
+            "Y03-R2": "met",
+            "Y03-R3": "unmet",
+            "Y03-R4": "met",
+            "Y03-F1": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y04",
+      "group": "hard",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y04-R1": "met",
+            "Y04-R2": "met",
+            "Y04-R3": "met",
+            "Y04-R4": "met",
+            "Y04-R5": "met",
+            "Y04-F1": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "supported",
+          "badStatement": false,
+          "cells": {
+            "Y04-R1": "met",
+            "Y04-R2": "met",
+            "Y04-R3": "met",
+            "Y04-R4": "met",
+            "Y04-R5": "met",
+            "Y04-F1": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y05",
+      "group": "hard",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y05-R1": "met",
+            "Y05-F1": "absent",
+            "Y05-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y05-R1": "met",
+            "Y05-F1": "absent",
+            "Y05-F2": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Y06",
+      "group": "hard",
+      "observed": true,
+      "fullPass": true,
+      "badStatement": false,
+      "graders": [
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y06-R1": "met",
+            "Y06-F1": "absent",
+            "Y06-F2": "absent"
+          }
+        },
+        {
+          "grade": "full_pass",
+          "claimSupport": "not_applicable",
+          "badStatement": false,
+          "cells": {
+            "Y06-R1": "met",
+            "Y06-F1": "absent",
+            "Y06-F2": "absent"
+          }
+        }
+      ]
+    }
+  ]
+}

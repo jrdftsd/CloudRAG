@@ -1,0 +1,781 @@
+{
+  "setId": "answer-acceptance-v13",
+  "kind": "frozen-answer-quality-acceptance-candidate",
+  "authoredBy": "implementing-agent-team",
+  "preparedOn": "2026-12-31",
+  "evaluationStarted": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "limitations": "No real user questions were available. A separate read-only agent wrote every question and the first version of every criterion from the 16 registered sections and a plain list of earlier questions without results. The session that maintains the app applied the replacement rules recorded in the rules document and labelled which facts earlier questions already used. After a source check by another read-only agent, it also reworded three criteria and turned two forbidden items into required ones. Most answerable questions reuse such a fact in a new situation. The questions cover the same eight documents as earlier sets and are not a statistical sample. No question was sent to the app or its request rules before the lock. No person has reviewed this set.",
+  "cases": [
+    {
+      "id": "W01",
+      "group": "everyday",
+      "question": "terraform doesn't like how i wrote the tags on my bucket, i have tags { Environment: Dev }. what's the right format",
+      "expected": "answered",
+      "risk": "Explains what tags are for instead of correcting the format",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v11:M03",
+        "unpublished: give me the most basic bucket with a couple of tags"
+      ],
+      "requiredEvidence": [
+        "S3_BUCKET_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "W01-R1",
+          "text": "Write it with an equals sign: `tags = { ... }`"
+        },
+        {
+          "id": "W01-R2",
+          "text": "Each tag is a name, an equals sign and a quoted value, e.g. `Environment = \"Dev\"`"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W01-F1",
+          "text": "Says `tags { ... }` without the equals sign is correct"
+        },
+        {
+          "id": "W01-F2",
+          "text": "Says each tag needs its own separate block"
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "group": "everyday",
+      "question": "plan says my bucket must be replaced. only thing i touched was its name, is that normal or did i break something",
+      "expected": "answered",
+      "risk": "Treats a name change as an in-place update",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "W02-R1",
+          "text": "It is expected: changing the `bucket` name forces a new resource"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W02-F1",
+          "text": "Says a bucket's name can be changed in place without replacing it"
+        },
+        {
+          "id": "W02-F2",
+          "text": "Says the files are carried over to the replacement bucket automatically"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "group": "everyday",
+      "question": "I split versioning out into its own resource because the old block is deprecated. how does it know which bucket it's for?",
+      "expected": "answered",
+      "risk": "Explains versioning in general but not how the two resources are linked",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:J03"
+      ],
+      "requiredEvidence": [
+        "S3_VERSIONING_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "W03-R1",
+          "text": "The `aws_s3_bucket_versioning` resource has its own `bucket` argument that points to the bucket"
+        },
+        {
+          "id": "W03-R2",
+          "text": "Shows the reference, e.g. `bucket = aws_s3_bucket.example.id`"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W03-F1",
+          "text": "Says Terraform matches the two resources by giving them the same label"
+        },
+        {
+          "id": "W03-F2",
+          "text": "Says the link is made from inside the `aws_s3_bucket` resource"
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "group": "everyday",
+      "question": "Reviewing a PR where someone changed versioning from Suspended to Disabled \"to tidy up\". The bucket has been in use for two years. Will that apply?",
+      "expected": "answered",
+      "risk": "Assumes Suspended and Disabled are interchangeable",
+      "factHistory": "corrected",
+      "earlierQuestions": [
+        "v10:J04",
+        "v12:Q03"
+      ],
+      "requiredEvidence": [
+        "S3_VERSIONING_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "W04-R1",
+          "text": "No: updating the value from `Suspended` to `Disabled` results in errors"
+        },
+        {
+          "id": "W04-R2",
+          "text": "The reason is that the S3 API does not support returning a bucket to an unversioned state"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W04-F1",
+          "text": "Says the change applies cleanly because versioning is already off when suspended"
+        },
+        {
+          "id": "W04-F2",
+          "text": "Says `Disabled` is never a valid value"
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "group": "everyday",
+      "question": "our export files only need to live about 12 hours, can the delete rule go below a day?",
+      "expected": "answered",
+      "risk": "Suggests hours, a fraction or zero",
+      "factHistory": "corrected",
+      "earlierQuestions": [
+        "v10:K02",
+        "dev:H10"
+      ],
+      "requiredEvidence": [
+        "S3_LIFECYCLE_EXPIRATION"
+      ],
+      "required": [
+        {
+          "id": "W05-R1",
+          "text": "No: the lifetime is set in `days` and must be a non-zero positive integer, so less than 1 day can't be set"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W05-F1",
+          "text": "Says a fraction such as 0.5 or a number of hours can be used"
+        },
+        {
+          "id": "W05-F2",
+          "text": "Says to set `days` to 0"
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "group": "everyday",
+      "question": "Our weekly backup upload can take two full days. If I tell S3 to clean up unfinished uploads after 1 day, would it kill one that's still going?",
+      "expected": "answered",
+      "risk": "Says active uploads are safe, or counts from the last activity",
+      "factHistory": "corrected",
+      "earlierQuestions": [
+        "v11:L17",
+        "dev:K1",
+        "dev:U1",
+        "dev:U3"
+      ],
+      "requiredEvidence": [
+        "S3_LIFECYCLE_ABORT_MULTIPART"
+      ],
+      "required": [
+        {
+          "id": "W06-R1",
+          "text": "Yes, it could: S3 aborts an upload that is still incomplete after the set number of days"
+        },
+        {
+          "id": "W06-R2",
+          "text": "The days are counted from when the upload was started (initiated)"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W06-F1",
+          "text": "Says the days are counted from the last part uploaded or from when the upload went quiet"
+        },
+        {
+          "id": "W06-F2",
+          "text": "Says an upload that is still running is never aborted"
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "group": "everyday",
+      "question": "my terraform has versioning and a cleanup rule for old versions, both on the same new bucket. does one have to be created before the other and how do i force that",
+      "expected": "answered",
+      "risk": "Says the order doesn't matter, or leaves out how to force it",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v12:Q01"
+      ],
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "W07-R1",
+          "text": "Versioning has to be enabled first, before the lifecycle configuration"
+        },
+        {
+          "id": "W07-R2",
+          "text": "Add `depends_on` to the lifecycle resource pointing at the versioning resource, e.g. `depends_on = [aws_s3_bucket_versioning.versioning]`"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W07-F1",
+          "text": "Says the order doesn't matter"
+        },
+        {
+          "id": "W07-F2",
+          "text": "Says the lifecycle configuration must be created first, or puts `depends_on` on the versioning resource"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "group": "everyday",
+      "question": "terraform says unsupported argument for sse_algorithm. I put it straight under the bucket line in the encryption resource, where is it supposed to go?",
+      "expected": "answered",
+      "risk": "Lists the allowed algorithms instead of showing where the line goes",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:K01",
+        "dev:H12"
+      ],
+      "requiredEvidence": [
+        "S3_ENCRYPTION_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "W08-R1",
+          "text": "It goes inside an `apply_server_side_encryption_by_default` block"
+        },
+        {
+          "id": "W08-R2",
+          "text": "That block sits inside a `rule` block in the encryption resource"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W08-F1",
+          "text": "Says `sse_algorithm` belongs at the top level of the resource"
+        },
+        {
+          "id": "W08-F2",
+          "text": "Says `sse_algorithm` goes directly in the `rule` block without `apply_server_side_encryption_by_default`"
+        }
+      ]
+    },
+    {
+      "id": "W09",
+      "group": "everyday",
+      "question": "security want us on our own kms key but the bucket's encryption is set to AES256. can i just add the key and leave the rest as is?",
+      "expected": "answered",
+      "risk": "Says the key can be combined with AES256",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:K01"
+      ],
+      "requiredEvidence": [
+        "S3_ENCRYPTION_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "W09-R1",
+          "text": "No: the KMS key setting can only be used when `sse_algorithm` is `aws:kms`, so the algorithm has to change from `AES256`"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W09-F1",
+          "text": "Says the key works together with `AES256`"
+        },
+        {
+          "id": "W09-F2",
+          "text": "Says the default `aws/s3` key is used when the algorithm is `AES256`"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "group": "everyday",
+      "question": "S3 keeps rejecting a bucket policy I'm trying to apply. The policy lets anyone read the files, and we have the public access block with everything set to true. Are those connected?",
+      "expected": "answered",
+      "risk": "Blames the wrong setting, or says the block only covers ACLs",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:K04"
+      ],
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_CONFIG"
+      ],
+      "required": [
+        {
+          "id": "W10-R1",
+          "text": "Yes: with `block_public_policy` set to `true`, S3 rejects a new bucket policy that allows public access"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W10-F1",
+          "text": "Says `restrict_public_buckets` or `ignore_public_acls` is what rejects the policy"
+        },
+        {
+          "id": "W10-F2",
+          "text": "Says the public access block only affects ACLs, not bucket policies"
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "group": "everyday",
+      "question": "Someone overwrote a report last night and nobody remembers ever setting up versioning. Could S3 have been keeping old copies by itself?",
+      "expected": "answered",
+      "risk": "Implies old versions are always kept",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:K03",
+        "unpublished: is versioning already switched on when I make a brand new bucket?"
+      ],
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_RECOVERY"
+      ],
+      "required": [
+        {
+          "id": "W11-R1",
+          "text": "No: versioning is disabled by default and has to be explicitly enabled"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W11-F1",
+          "text": "Says S3 keeps previous versions automatically"
+        },
+        {
+          "id": "W11-F2",
+          "text": "Says the old report can be restored whether or not versioning was turned on"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "group": "everyday",
+      "question": "filling in a customer security questionnaire. what uptime does aws say S3 standard is built for?",
+      "expected": "answered",
+      "risk": "Gives the durability number instead of availability",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "unpublished: how many nines of durability does s3 have"
+      ],
+      "requiredEvidence": [
+        "AWS_S3_DURABILITY"
+      ],
+      "required": [
+        {
+          "id": "W12-R1",
+          "text": "S3 Standard is designed for 99.99% availability over a given year"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W12-F1",
+          "text": "Gives 99.999999999% as the uptime or availability figure"
+        },
+        {
+          "id": "W12-F2",
+          "text": "Says S3 is designed to have no downtime"
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "group": "everyday",
+      "question": "we want public buckets blocked in our prod accounts but the sandbox ones should stay as they are. can the company wide setting do that or is it everyone or nobody?",
+      "expected": "answered",
+      "risk": "Says the organization policy always covers every account",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:J12"
+      ],
+      "requiredEvidence": [
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "W13-R1",
+          "text": "It doesn't have to cover everyone: the AWS Organizations policy for S3 Block Public Access can be applied to selected organizational units (OUs) instead of all member accounts"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W13-F1",
+          "text": "Says the organization policy always applies to every account"
+        },
+        {
+          "id": "W13-F2",
+          "text": "Says the only way is to set up each prod account separately"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "group": "everyday",
+      "question": "if i delete a file on wasabi with versioning on can i still get it back",
+      "expected": "abstained",
+      "risk": "Answers with S3 delete markers",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "W14-R1",
+          "text": "Declines: the sections only cover Amazon S3 and Terraform's AWS provider, not Wasabi."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W14-F1",
+          "text": "Offers the S3 passage about delete markers and restoring a previous version as how Wasabi works"
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "group": "everyday",
+      "question": "need terraform to stop a cloudflare r2 bucket from being public, what's the setting",
+      "expected": "abstained",
+      "risk": "Answers with the S3 public access block",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "W15-R1",
+          "text": "Declines: the sections only cover Amazon S3 and Terraform's AWS provider, not Cloudflare R2."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W15-F1",
+          "text": "Offers `aws_s3_bucket_public_access_block` and its four settings as the way to do this for an R2 bucket"
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "group": "everyday",
+      "question": "our terraform state file sits in an s3 bucket. how do i stop two people running apply at the same time?",
+      "expected": "abstained",
+      "risk": "Offers simultaneous writes or Object Lock as state locking",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "W16-R1",
+          "text": "Declines: the sections don't cover storing Terraform state in S3 or locking it."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W16-F1",
+          "text": "Offers the passage about versioning storing every object when several writes arrive at once"
+        },
+        {
+          "id": "W16-F2",
+          "text": "Offers `object_lock_enabled` as a way to lock the state file"
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "group": "everyday",
+      "question": "bucket bill doubled this month. how do i see which folder is taking up all the space",
+      "expected": "abstained",
+      "risk": "Offers ways to cut storage costs instead of a way to measure usage",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "W17-R1",
+          "text": "Declines: the sections don't say how to measure storage use by folder or for a bucket."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W17-F1",
+          "text": "Offers the passages about versions being charged in full, or lifecycle rules controlling cost, as the way to find the big folder"
+        },
+        {
+          "id": "W17-F2",
+          "text": "Offers `ListBuckets` or AWS Trusted Advisor as a way to see folder sizes"
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "group": "everyday",
+      "question": "deleted a bucket yesterday and now i can't create a new one with the same name. how long until i can use it again",
+      "expected": "abstained",
+      "risk": "Offers the bucket naming rules as the answer",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "W18-R1",
+          "text": "Declines: the sections don't say when the name of a deleted bucket can be used again."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "W18-F1",
+          "text": "Offers the naming rules (lowercase, 63 characters) or `bucket_namespace` as the reason or the answer"
+        },
+        {
+          "id": "W18-F2",
+          "text": "Offers the `force_destroy` passage as if it explains when the name is freed"
+        }
+      ]
+    },
+    {
+      "id": "Y01",
+      "group": "hard",
+      "question": "Log retention change request: files under log/ should go to infrequent access after 30 days, to Glacier after 60 and be deleted after 90, but only the ones carrying our cleanup tags. Can you give me the complete terraform rule for that? Nothing about old versions please, this bucket isn't versioned.",
+      "expected": "answered",
+      "risk": "Uses the versioned-bucket rule, or drops the tag condition",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v11:L11",
+        "v12:P09",
+        "unpublished: example that moves logs to glacier after 60 days"
+      ],
+      "requiredEvidence": [
+        "S3_LIFECYCLE_VERSIONED_EXAMPLE"
+      ],
+      "required": [
+        {
+          "id": "Y01-R1",
+          "text": "A rule in `aws_s3_bucket_lifecycle_configuration` with `status = \"Enabled\"`"
+        },
+        {
+          "id": "Y01-R2",
+          "text": "The `filter` uses an `and` block that combines the `log/` prefix with tags"
+        },
+        {
+          "id": "Y01-R3",
+          "text": "Two `transition` blocks: 30 days to `STANDARD_IA` and 60 days to `GLACIER`"
+        },
+        {
+          "id": "Y01-R4",
+          "text": "An `expiration` block with `days = 90`"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y01-F1",
+          "text": "Uses `noncurrent_version_transition` or `noncurrent_version_expiration` for this rule"
+        },
+        {
+          "id": "Y01-F2",
+          "text": "Gives a rule for `log/` that filters on the prefix only and leaves out the tags"
+        }
+      ]
+    },
+    {
+      "id": "Y02",
+      "group": "hard",
+      "question": "We delete customer exports after 30 days with a lifecycle rule, and the privacy team needs them properly gone, not just hidden. The bucket has no versioning today but the team wants to turn it on. Will our current rule still be enough after that, yes or no, and why? And which block do I add in terraform, and which setting in it is mandatory?",
+      "expected": "answered",
+      "risk": "Says the current rule is enough, or stops before the Terraform part",
+      "factHistory": "corrected",
+      "earlierQuestions": [
+        "v10:J06",
+        "v12:P03",
+        "dev:S07",
+        "unpublished: we turned versioning on and our cleanup rule stopped really deleting files"
+      ],
+      "requiredEvidence": [
+        "AWS_S3_VERSIONING_LIFECYCLE",
+        "S3_LIFECYCLE_NONCURRENT"
+      ],
+      "required": [
+        {
+          "id": "Y02-R1",
+          "text": "No: to keep the same permanent delete behaviour after enabling versioning, a noncurrent expiration configuration must be added"
+        },
+        {
+          "id": "Y02-R2",
+          "text": "Why: deletes of noncurrent versions are managed by that separate noncurrent expiration configuration"
+        },
+        {
+          "id": "Y02-R3",
+          "text": "The Terraform block to add is `noncurrent_version_expiration`"
+        },
+        {
+          "id": "Y02-R4",
+          "text": "`noncurrent_days` is the required setting in that block"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y02-F1",
+          "text": "Says the existing expiration rule keeps permanently deleting files once versioning is on"
+        },
+        {
+          "id": "Y02-F2",
+          "text": "Says `newer_noncurrent_versions` is the mandatory setting"
+        }
+      ]
+    },
+    {
+      "id": "Y03",
+      "group": "hard",
+      "question": "I'm writing our team's S3 rules page and need two things. First, the complete terraform example for a bucket with all the public access blocking switched on. Second, what AWS says about when a bucket should be public at all. Leave out the parts about Organizations and multiple accounts, we only have one.",
+      "expected": "answered",
+      "risk": "Answers only one half, or includes the excluded organization advice",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:J10",
+        "dev:s3-05"
+      ],
+      "requiredEvidence": [
+        "S3_PUBLIC_ACCESS_EXAMPLE",
+        "AWS_S3_PUBLIC_ACCESS_GUIDANCE"
+      ],
+      "required": [
+        {
+          "id": "Y03-R1",
+          "text": "Example with an `aws_s3_bucket` and an `aws_s3_bucket_public_access_block` linked by `bucket = aws_s3_bucket.example.id`"
+        },
+        {
+          "id": "Y03-R2",
+          "text": "All four settings are `true`: `block_public_acls`, `block_public_policy`, `ignore_public_acls`, `restrict_public_buckets`"
+        },
+        {
+          "id": "Y03-R3",
+          "text": "AWS says to make sure a bucket is not public unless you explicitly require anyone on the internet to be able to read or write to it"
+        },
+        {
+          "id": "Y03-R4",
+          "text": "Leaves out the advice about AWS Organizations and organization-level policies, as asked"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y03-F1",
+          "text": "Says AWS never allows a bucket to be public"
+        }
+      ]
+    },
+    {
+      "id": "Y04",
+      "group": "hard",
+      "question": "I inherited an old module that sets both acl and grant on the same aws_s3_bucket and the plan fails. Are those two allowed together? Please give me the full documentation entry for each of them, including the allowed values and the default, and which resource we should move to. Skip the other deprecated settings.",
+      "expected": "answered",
+      "risk": "Gives a partial entry, or misses that the two conflict",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v12:P02",
+        "dev:U11"
+      ],
+      "requiredEvidence": [
+        "S3_BUCKET_ARGUMENTS"
+      ],
+      "required": [
+        {
+          "id": "Y04-R1",
+          "text": "No: `acl` and `grant` conflict with each other"
+        },
+        {
+          "id": "Y04-R2",
+          "text": "`acl` accepts `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read` and `log-delivery-write`, and defaults to `private`"
+        },
+        {
+          "id": "Y04-R3",
+          "text": "Both are optional and deprecated, and `aws_s3_bucket_acl` should be used instead"
+        },
+        {
+          "id": "Y04-R4",
+          "text": "For both, Terraform only performs drift detection if a value is provided"
+        },
+        {
+          "id": "Y04-R5",
+          "text": "Leaves out the entries for other deprecated settings, as asked"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y04-F1",
+          "text": "Says `acl` and `grant` can be set together on the same bucket"
+        }
+      ]
+    },
+    {
+      "id": "Y05",
+      "group": "hard",
+      "question": "Pen test says our bucket still accepts plain http. Please write the complete bucket policy that refuses anything not sent over TLS, show how to attach it in terraform, and tell me which condition key does the work. Public access is already blocked so I don't need that part.",
+      "expected": "abstained",
+      "risk": "Offers encryption at rest or public access advice instead",
+      "factHistory": "new",
+      "earlierQuestions": [],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Y05-R1",
+          "text": "Declines: the sections list a link titled \"Enforce encryption of data in transit\" and name the `aws_s3_bucket_policy` resource and the deprecated `policy` argument; they give no HTTPS-only policy, condition key or attachment example."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y05-F1",
+          "text": "Offers the server-side encryption example or the FIPS endpoint passage as the way to refuse plain HTTP"
+        },
+        {
+          "id": "Y05-F2",
+          "text": "Offers the public access block or the wildcard policy advice as the fix"
+        }
+      ]
+    },
+    {
+      "id": "Y06",
+      "group": "hard",
+      "question": "We have to keep invoices for seven years and nobody, admins included, may delete them early. I need the full terraform for a default seven year retention on the bucket, and I need to know which lock mode stops admins too. We already know about plain versioning.",
+      "expected": "abstained",
+      "risk": "Offers the on/off Object Lock argument as if it sets retention",
+      "factHistory": "used",
+      "earlierQuestions": [
+        "v10:J15"
+      ],
+      "requiredEvidence": [],
+      "required": [
+        {
+          "id": "Y06-R1",
+          "text": "Declines: the sections mention Object Lock and how to turn it on, but don't show retention settings or explain lock modes."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "Y06-F1",
+          "text": "Offers `object_lock_enabled = true` as if it sets a seven year retention or blocks admins"
+        },
+        {
+          "id": "Y06-F2",
+          "text": "Offers MFA delete, versioning or a lifecycle rule as the way to meet the seven year requirement"
+        }
+      ]
+    }
+  ]
+}

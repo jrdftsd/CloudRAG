@@ -1,0 +1,48 @@
+{
+  "kind": "v13-offline-checks",
+  "preparedOn": "2026-12-31",
+  "checkedCommit": "320bf31f56ef1c31f3f915a0cf1ee39b032ac565",
+  "checks": [
+    {
+      "command": "npm run validate",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "project folder",
+      "passed": true
+    },
+    {
+      "command": "npm run validate",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "where": "fresh clone",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "where": "fresh clone",
+      "passed": true
+    }
+  ],
+  "tests": {
+    "total": 419,
+    "passed": 419
+  },
+  "freshCloneBytesMatch": true,
+  "comparedFiles": 584,
+  "notes": [
+    "The lock, run, check and grading steps were rehearsed in the fresh clone without an API key. The run stopped at the readiness check, so no question was sent.",
+    "An earlier practice in another clone used 24 stand-in questions, old saved answers and a stand-in service, with one simulated timeout. The run continued after the timeout and the audit and grading tools finished. That was before the last fix, which adds a one-minute wait after a rate limit."
+  ],
+  "questionsSentToApp": false
+}

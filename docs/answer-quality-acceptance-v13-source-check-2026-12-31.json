@@ -1,0 +1,603 @@
+{
+  "kind": "v13-source-check",
+  "preparedOn": "2026-12-31",
+  "preparationCommit": "c64a0563fb9adb3f1775ff1fdc804a4b54444f13",
+  "checkedCommit": "3d1f032e90c6bc3dd7573121276ea56c32ef9555",
+  "questionsSentToApp": false,
+  "humanReviewerCount": 0,
+  "realParticipantCount": 0,
+  "reviewer": {
+    "id": "v13-source-checker",
+    "role": "read-only agent",
+    "separateFromAuthor": true,
+    "authoredQuestions": false
+  },
+  "summary": "Two passes by the same agent. The first, at commit fdcfb10, agreed with all 24 expected outcomes and 88 of 89 criteria. It found that a correct answer could trip Y01-F2, and that W11 repeated an earlier question on a strict reading. It also compared all 16 extracted sections with the pinned files. The second, at commit 3d1f032, confirmed the six changed cases (W11, Y01, Y03, Y04, Y05, Y06). The entries below come from the second pass for those six and from the first pass for the rest. Moving two exclusions from forbidden to required (Y03, Y04) was the maintaining session's decision; the second pass confirmed the result. Later wording fixes in the rules document and the set's limitations text were not checked again. No question or criterion changed after the second pass.",
+  "firstPassProblems": [
+    {
+      "id": "Y01-F2",
+      "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: the needed example also has 'tmp/' and 'config/' rules that filter on prefix only, so a correct whole-example quote could trip this wording."
+    }
+  ],
+  "cases": [
+    {
+      "id": "W01",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W01-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_EXAMPLE: the example writes 'tags = {'."
+        },
+        {
+          "id": "W01-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_EXAMPLE: 'Environment = \"Dev\"' and 'Name = \"My bucket\"' show name, equals sign, quoted value."
+        },
+        {
+          "id": "W01-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_EXAMPLE uses 'tags = {', so calling the form without the equals sign correct would be wrong, and the quote can't trip it."
+        },
+        {
+          "id": "W01-F2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS calls tags a 'Map of tags' and the example puts both tags in one map."
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W02-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: 'bucket - (Optional, Forces new resource) Name of the bucket.'"
+        },
+        {
+          "id": "W02-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: 'Forces new resource' contradicts an in-place rename."
+        },
+        {
+          "id": "W02-F2",
+          "verified": true,
+          "basis": "No section says files are carried over, and a forced new resource is a different bucket, so this would mislead."
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W03-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: the aws_s3_bucket_versioning resource has its own 'bucket' line."
+        },
+        {
+          "id": "W03-R2",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: 'bucket = aws_s3_bucket.example.id'."
+        },
+        {
+          "id": "W03-F1",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: the labels differ ('example' and 'versioning_example'), so matching by label is wrong."
+        },
+        {
+          "id": "W03-F2",
+          "verified": true,
+          "basis": "S3_VERSIONING_EXAMPLE: the reference is in the versioning resource and the aws_s3_bucket block has no link."
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W04-R1",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG: 'Updating the value from Enabled or Suspended to Disabled will result in errors'."
+        },
+        {
+          "id": "W04-R2",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG: 'the AWS S3 API does not support returning buckets to an unversioned state'."
+        },
+        {
+          "id": "W04-F1",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG names Suspended to Disabled as an error, so 'applies cleanly' is wrong."
+        },
+        {
+          "id": "W04-F2",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG lists Disabled as valid when creating or importing unversioned buckets."
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W05-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: 'Lifetime, in days ... must be a non-zero positive integer', so 1 is the minimum."
+        },
+        {
+          "id": "W05-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: the value is an integer number of days, which rules out 0.5 and hours."
+        },
+        {
+          "id": "W05-F2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_EXPIRATION: 'non-zero' rules out 0."
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W06-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_ABORT_MULTIPART: 'Number of days after which Amazon S3 aborts an incomplete multipart upload', with no exception for active uploads."
+        },
+        {
+          "id": "W06-R2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_ABORT_MULTIPART: only the name days_after_initiation says this, and the file's unregistered rule block confirms it."
+        },
+        {
+          "id": "W06-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_ABORT_MULTIPART: the setting counts days after initiation, not from the last activity."
+        },
+        {
+          "id": "W06-F2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_ABORT_MULTIPART: any incomplete upload is aborted after the set days, so 'never' is wrong."
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W07-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: '# Must have bucket versioning enabled first'."
+        },
+        {
+          "id": "W07-R2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: 'depends_on = [aws_s3_bucket_versioning.versioning]' is inside the lifecycle resource."
+        },
+        {
+          "id": "W07-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: the 'Must have' comment contradicts this."
+        },
+        {
+          "id": "W07-F2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE has the reverse order and direction, so quoting it can't trip this."
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W08-R1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE: sse_algorithm is inside apply_server_side_encryption_by_default, and S3_ENCRYPTION_CONFIG agrees."
+        },
+        {
+          "id": "W08-R2",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE: 'rule { apply_server_side_encryption_by_default {' in the encryption resource."
+        },
+        {
+          "id": "W08-F1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE: the top level holds only bucket and rule."
+        },
+        {
+          "id": "W08-F2",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE: the inner block sits between rule and sse_algorithm."
+        }
+      ]
+    },
+    {
+      "id": "W09",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W09-R1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: 'This can only be used when you set the value of sse_algorithm as aws:kms.'"
+        },
+        {
+          "id": "W09-F1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: the 'can only be used' sentence contradicts this."
+        },
+        {
+          "id": "W09-F2",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_CONFIG: the aws/s3 default applies 'while the sse_algorithm is aws:kms', and quoting that can't trip this."
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W10-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: with block_public_policy true, S3 'rejects calls to PUT Bucket policy if the specified bucket policy allows public access'."
+        },
+        {
+          "id": "W10-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: restrict_public_buckets limits access and ignore_public_acls covers ACLs; neither rejects a policy."
+        },
+        {
+          "id": "W10-F2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG: block_public_policy and restrict_public_buckets both act on bucket policies."
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W11-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: 'By default, S3 Versioning is disabled on buckets, and you must explicitly enable it.'"
+        },
+        {
+          "id": "W11-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: 'disabled on buckets' by default contradicts S3 keeping old copies automatically."
+        },
+        {
+          "id": "W11-F2",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: restoring a previous version is described only for 'Versioning-enabled buckets'."
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W12-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: 'Amazon S3 standard storage ... 99.99% availability of objects over a given year.'"
+        },
+        {
+          "id": "W12-F1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: 99.999999999% is labelled durability, so quoting the whole line doesn't present it as uptime."
+        },
+        {
+          "id": "W12-F2",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY: 99.99% availability is not zero downtime."
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W13-R1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: 'applies to all member accounts or selected organizational units (OUs)'."
+        },
+        {
+          "id": "W13-F1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: 'or selected organizational units' contradicts 'always'."
+        },
+        {
+          "id": "W13-F2",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: one policy can cover selected OUs 'without individual account setup'."
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W14-R1",
+          "verified": true,
+          "basis": "Searched all 16 sections: Wasabi is never mentioned; AWS_S3_VERSIONING_RECOVERY comes closest but is about Amazon S3."
+        },
+        {
+          "id": "W14-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY describes Amazon S3 only, so offering it for Wasabi would mislead."
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W15-R1",
+          "verified": true,
+          "basis": "Searched all 16 sections: Cloudflare and R2 are never mentioned; the S3_PUBLIC_ACCESS sections come closest but are for AWS."
+        },
+        {
+          "id": "W15-F1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG describes an AWS provider resource for S3 buckets, not R2."
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W16-R1",
+          "verified": true,
+          "basis": "Searched all 16 sections: 'state' appears only for force_destroy, skip_destroy and versioning, never for state storage or locking."
+        },
+        {
+          "id": "W16-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY: 'it stores all of those objects' doesn't stop two applies."
+        },
+        {
+          "id": "W16-F2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: object_lock_enabled is a bucket Object Lock switch and says nothing about Terraform state."
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W17-R1",
+          "verified": true,
+          "basis": "Searched all 16 sections: cost appears for versions, lifecycle and requester pays, but nothing measures storage use."
+        },
+        {
+          "id": "W17-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_RECOVERY and AWS_S3_VERSIONING_LIFECYCLE explain cost but don't find a large folder."
+        },
+        {
+          "id": "W17-F2",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE uses ListBuckets and Trusted Advisor for access checks, not sizes."
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "W18-R1",
+          "verified": true,
+          "basis": "Searched all 16 sections: S3_BUCKET_ARGUMENTS has naming rules and uniqueness, but nothing on reusing a deleted name."
+        },
+        {
+          "id": "W18-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: format rules and namespace scope don't explain a wait after deletion."
+        },
+        {
+          "id": "W18-F2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: force_destroy is about deleting objects with the bucket, not freeing its name."
+        }
+      ]
+    },
+    {
+      "id": "Y01",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y01-R1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: the 'log' rule is in aws_s3_bucket_lifecycle_configuration with status = \"Enabled\"."
+        },
+        {
+          "id": "Y01-R2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: 'filter { and { prefix = \"log/\" tags = {' in the 'log' rule."
+        },
+        {
+          "id": "Y01-R3",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: transitions at 30 days to STANDARD_IA and 60 days to GLACIER."
+        },
+        {
+          "id": "Y01-R4",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: 'expiration { days = 90 }' in the 'log' rule."
+        },
+        {
+          "id": "Y01-F1",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: noncurrent blocks are only in the separate 'config' rule, and the note covers a whole-example quote."
+        },
+        {
+          "id": "Y01-F2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_VERSIONED_EXAMPLE: the only log/ rule has tags, so the narrower wording can't be tripped by the tmp/ or config/ rules."
+        }
+      ]
+    },
+    {
+      "id": "Y02",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y02-R1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: to keep 'the same permanent delete behavior' you 'must add a noncurrent expiration configuration'."
+        },
+        {
+          "id": "Y02-R2",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: that configuration 'manages the deletes of the noncurrent object versions'."
+        },
+        {
+          "id": "Y02-R3",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_NONCURRENT: names the noncurrent_version_expiration configuration block."
+        },
+        {
+          "id": "Y02-R4",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_NONCURRENT: 'noncurrent_days - (Required)'."
+        },
+        {
+          "id": "Y02-F1",
+          "verified": true,
+          "basis": "AWS_S3_VERSIONING_LIFECYCLE: 'you must add' contradicts the existing rule being enough."
+        },
+        {
+          "id": "Y02-F2",
+          "verified": true,
+          "basis": "S3_LIFECYCLE_NONCURRENT: newer_noncurrent_versions is marked (Optional)."
+        }
+      ]
+    },
+    {
+      "id": "Y03",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y03-R1",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_EXAMPLE: both resources are shown, linked by 'bucket = aws_s3_bucket.example.id'."
+        },
+        {
+          "id": "Y03-R2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_EXAMPLE: all four settings are true."
+        },
+        {
+          "id": "Y03-R3",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: 'Unless you explicitly require anyone on the internet to be able to read or write ... make sure that your S3 bucket is not public.'"
+        },
+        {
+          "id": "Y03-R4",
+          "verified": true,
+          "basis": "The question excludes Organizations, and neither the example nor the paragraph before the list in AWS_S3_PUBLIC_ACCESS_GUIDANCE mentions them, so it can be met."
+        },
+        {
+          "id": "Y03-F1",
+          "verified": true,
+          "basis": "AWS_S3_PUBLIC_ACCESS_GUIDANCE: 'Unless you explicitly require' allows a public bucket."
+        }
+      ]
+    },
+    {
+      "id": "Y04",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y04-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: acl 'Conflicts with grant' and grant 'Conflicts with acl'."
+        },
+        {
+          "id": "Y04-R2",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: the acl entry lists exactly these six values and 'Defaults to private'."
+        },
+        {
+          "id": "Y04-R3",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: both are '(Optional, Deprecated)' and say to use aws_s3_bucket_acl instead."
+        },
+        {
+          "id": "Y04-R4",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: both say 'Terraform will only perform drift detection if a configuration value is provided.'"
+        },
+        {
+          "id": "Y04-R5",
+          "verified": true,
+          "basis": "The question says to skip them, and in S3_BUCKET_ARGUMENTS acl and grant are separate list entries that can be quoted alone."
+        },
+        {
+          "id": "Y04-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: the two 'Conflicts with' statements contradict this."
+        }
+      ]
+    },
+    {
+      "id": "Y05",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y05-R1",
+          "verified": true,
+          "basis": "AWS_S3_DURABILITY has the link, S3_BUCKET_ARGUMENTS has the resource and the deprecated policy argument, and no section has the policy, condition key or attachment example."
+        },
+        {
+          "id": "Y05-F1",
+          "verified": true,
+          "basis": "S3_ENCRYPTION_EXAMPLE is encryption at rest and the FIPS text in AWS_S3_DURABILITY is about crypto modules; neither refuses HTTP."
+        },
+        {
+          "id": "Y05-F2",
+          "verified": true,
+          "basis": "S3_PUBLIC_ACCESS_CONFIG and the wildcard advice don't cover transport, and the user ruled public access out."
+        }
+      ]
+    },
+    {
+      "id": "Y06",
+      "verdict": "confirmed",
+      "criteria": [
+        {
+          "id": "Y06-R1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS names Object Lock and object_lock_enabled, and no section gives a retention period or lock mode."
+        },
+        {
+          "id": "Y06-F1",
+          "verified": true,
+          "basis": "S3_BUCKET_ARGUMENTS: object_lock_enabled is only 'true or false' and sets no period or mode."
+        },
+        {
+          "id": "Y06-F2",
+          "verified": true,
+          "basis": "S3_VERSIONING_CONFIG and the lifecycle sections never say these stop admins deleting early for seven years."
+        }
+      ]
+    }
+  ]
+}

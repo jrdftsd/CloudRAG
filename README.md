@@ -601,3 +601,15 @@ gave no misleading answers. Read
 [the correction](docs/failed-uploads-correction-2026-12-24.md), including its limits.
 The index has a new section, so run `npm run ingest` if yours is older. The v12 result is unchanged,
 and general S3 Q&A stays experimental.
+
+
+## v13 evaluation: pass mark not met — 2026-12-31
+
+This measured the app after the second answer check and the failed uploads fix. It got 14 of 18
+everyday questions and 4 of 6 hard ones right, and needed 16 everyday. Two answers were misleading
+(W14 and W15): they gave Amazon S3 steps for Wasabi and Cloudflare R2. Search missed part of the
+answer for three questions, and the second check refused one correct answer. Read
+[the report](docs/answer-acceptance-v13-agent-review-2026-12-31.md) and
+[the rules](docs/answer-quality-acceptance-v13.md). v12 scored 16 and 6 on different questions, so this
+doesn't prove the app got worse. Two agents graded the answers; no person has. General S3 Q&A stays
+experimental. The `acceptance:*` commands now select v13.

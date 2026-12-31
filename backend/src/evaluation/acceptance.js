@@ -10,6 +10,7 @@ import { COMMAND_REQUEST_PROTOCOL } from '../generation/commandRequest.js';
 import { OBSERVATION_REQUEST_PROTOCOL } from '../generation/observationRequest.js';
 import { SCOPE_REQUEST_PROTOCOL } from '../generation/scopeRequest.js';
 import { SUBJECT_REQUEST_PROTOCOL } from '../generation/subjectRequest.js';
+import { ANSWER_CHECK_PROTOCOL } from '../generation/answerCheck.js';
 
 import { V7_BASE_COMMIT, V7_PREPARED_ON, V7_PROTOCOLS, V7_PREPARATION_PATHS, V7_PREFLIGHT_PATH,
   v7RequiredPaths, v7DevelopmentQuestionHistory, validateV7Composition, validateV7Preflight, verifyV7CandidateFiles, verifyV7AgentAPreparation, reserveV7Capture } from './acceptanceV7.js';
@@ -30,6 +31,9 @@ import { V11_SET_ID, V11_SET_PATH, V11_LOCK_PATH, V11_RUBRIC_PATH, V11_PREPARED_
 
 import { V12_SET_ID, V12_SET_PATH, V12_LOCK_PATH, V12_RUBRIC_PATH, V12_PREPARED_ON, V12_PROTOCOLS, v12RequiredPaths,
   v12DevelopmentQuestionHistory, validateV12Composition, verifyV12Binding, reserveV12Capture } from './acceptanceV12.js';
+
+import { V13_SET_ID, V13_SET_PATH, V13_LOCK_PATH, V13_RUBRIC_PATH, V13_PREPARED_ON, V13_PROTOCOLS, v13RequiredPaths,
+  v13DevelopmentQuestionHistory, validateV13Composition, verifyV13Binding, reserveV13Capture, v13MayContinue } from './acceptanceV13.js';
 
 export const ACCEPTANCE_SET_PATH = 'evaluation/answer-acceptance-v1.json';
 export const ACCEPTANCE_LOCK_PATH = 'evaluation/answer-acceptance-v1.lock.json';
@@ -182,8 +186,11 @@ const V6_FROZEN_PATHS = [...V5_FROZEN_PATHS,
   'docs/requested-document-context-regression-2026-10-08-1.json',
   'docs/requested-document-context-regression-grades-2026-10-08.json',
 ];
-const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6', 'answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID, V11_SET_ID, V12_SET_ID]);
+const HTTP_CAPTURE_SETS = new Set(['answer-acceptance-v4', 'answer-acceptance-v5', 'answer-acceptance-v6', 'answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID, V11_SET_ID, V12_SET_ID, V13_SET_ID]);
 const ACCEPTANCE_SETS = Object.freeze({
+  [V13_SET_ID]: Object.freeze({ setPath: V13_SET_PATH, lockPath: V13_LOCK_PATH,
+    rubricPath: V13_RUBRIC_PATH, preparationLabel: 'preparation-v13', preparedOn: V13_PREPARED_ON,
+    ...V13_PROTOCOLS, priorSetPaths: Array.from({ length: 12 }, (_, index) => `evaluation/answer-acceptance-v${index + 1}.json`), historicalPaths: [] }),
   [V12_SET_ID]: Object.freeze({ setPath: V12_SET_PATH, lockPath: V12_LOCK_PATH,
     rubricPath: V12_RUBRIC_PATH, preparationLabel: 'preparation-v12', preparedOn: V12_PREPARED_ON,
     ...V12_PROTOCOLS, priorSetPaths: Array.from({ length: 11 }, (_, index) => `evaluation/answer-acceptance-v${index + 1}.json`), historicalPaths: [] }),
@@ -233,7 +240,7 @@ const ACCEPTANCE_SETS = Object.freeze({
     historicalPaths: [...HISTORICAL_ACCEPTANCE_PATHS, ...HISTORICAL_V2_PATHS, ...HISTORICAL_V3_PATHS, ...HISTORICAL_SYNTHETIC_PATHS, ...HISTORICAL_V4_PATHS, ...HISTORICAL_V5_PATHS] }),
 });
 function acceptanceSet(setId) {
-  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11 or v12 set.');
+  if (!Object.hasOwn(ACCEPTANCE_SETS, setId)) throw new Error('Unknown acceptance set. Use the trusted v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12 or v13 set.');
   return ACCEPTANCE_SETS[setId];
 }
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -244,6 +251,7 @@ export function acceptanceProtocolIdentity(setId, {
   answerProtocol = SELECTION_PROTOCOL, answerContextProtocol = ANSWER_CONTEXT_PROTOCOL,
   commandRequestProtocol = COMMAND_REQUEST_PROTOCOL, observationRequestProtocol = OBSERVATION_REQUEST_PROTOCOL,
   scopeRequestProtocol = SCOPE_REQUEST_PROTOCOL, subjectRequestProtocol = SUBJECT_REQUEST_PROTOCOL,
+  answerCheckProtocol = ANSWER_CHECK_PROTOCOL,
 } = {}) {
   const selected = acceptanceSet(setId);
   if (answerProtocol !== selected.answerProtocol) throw new Error('Acceptance requires its frozen answer protocol.');
@@ -255,8 +263,9 @@ export function acceptanceProtocolIdentity(setId, {
       if (observationRequestProtocol !== selected.observationRequestProtocol) throw new Error('Acceptance requires its frozen observation-request protocol.');
       if (selected.scopeRequestProtocol && scopeRequestProtocol !== selected.scopeRequestProtocol) throw new Error('Acceptance requires its frozen scope-request protocol.');
       if (selected.subjectRequestProtocol && subjectRequestProtocol !== selected.subjectRequestProtocol) throw new Error('Acceptance requires its frozen subject-request protocol.');
+      if (selected.answerCheckProtocol && answerCheckProtocol !== selected.answerCheckProtocol) throw new Error('Acceptance requires its frozen answer-check protocol.');
       return { answerProtocol, answerContextProtocol, commandRequestProtocol, observationRequestProtocol, ...(selected.scopeRequestProtocol ? { scopeRequestProtocol } : {}),
-        ...(selected.subjectRequestProtocol ? { subjectRequestProtocol } : {}) };
+        ...(selected.subjectRequestProtocol ? { subjectRequestProtocol } : {}), ...(selected.answerCheckProtocol ? { answerCheckProtocol } : {}) };
     }
     return { answerProtocol, answerContextProtocol, commandRequestProtocol };
   }
@@ -295,6 +304,10 @@ export async function acceptanceQuestionHistory(setId, baseline) {
     const normalizedPrior = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
     developmentQuestions.push(...(await v12DevelopmentQuestionHistory()).filter(question => !normalizedPrior.has(normalizedQuestion(question))));
   }
+  if (setId === V13_SET_ID) {
+    const normalizedPrior = new Set(priorAcceptanceQuestions.map(normalizedQuestion));
+    developmentQuestions.push(...(await v13DevelopmentQuestionHistory()).filter(question => !normalizedPrior.has(normalizedQuestion(question))));
+  }
   return { developmentQuestions, priorAcceptanceQuestions };
 }
 
@@ -331,20 +344,21 @@ export function validateAcceptanceSpec(spec, { evidenceIds = [], developmentQues
   if (setId === V10_SET_ID) validateV10Composition(spec);
   if (setId === V11_SET_ID) validateV11Composition(spec);
   if (setId === V12_SET_ID) validateV12Composition(spec);
+  if (setId === V13_SET_ID) validateV13Composition(spec);
   return { cases: ids.size, criteria: criteria.size };
 }
 
 function frozenPath(rootDirectory, path, lockPath) {
   const privateDirectories = new Set(['node_modules', '.local', '.git', '.aws', '.codex', '.agents', '.scratch', 'secrets', 'credentials']);
   const parts = typeof path === 'string' ? path.toLowerCase().split('/') : [];
-  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json', 'evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH].includes(lockPath);
+  const v4 = ['evaluation/answer-acceptance-v4.lock.json', 'evaluation/answer-acceptance-v5.lock.json', 'evaluation/answer-acceptance-v6.lock.json', 'evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH, V13_LOCK_PATH].includes(lockPath);
   const attributes = v4 && ['.gitattributes', 'frontend/.gitattributes'].includes(path);
   const publicRoot = parts.length > 1 && ['config', 'data', 'docs', 'evaluation', 'backend',
     ...(v4 ? ['frontend'] : [])].includes(parts[0]);
-  const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '') || ([V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH].includes(lockPath) && path === 'compose.db.yaml');
+  const publicPackage = /^(?:package|package-lock)\.json$/.test(path ?? '') || ([V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH, V13_LOCK_PATH].includes(lockPath) && path === 'compose.db.yaml');
   const extension = /\.(?:json|js|md|yaml|yml|txt|hcl)$/i.test(path ?? '') ||
-    (['evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH].includes(lockPath) && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
-    (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? '')) || ([V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH].includes(lockPath) && path === 'docs/development-skill-flow.html');
+    (['evaluation/answer-acceptance-v7.lock.json', 'evaluation/answer-acceptance-v8.lock.json', 'evaluation/answer-acceptance-v9.lock.json', V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH, V13_LOCK_PATH].includes(lockPath) && (/\.ps1$/i.test(path ?? '') || path === 'data/tokenizers/qwen2.5-coder-7b-instruct/LICENSE')) ||
+    (v4 && parts[0] === 'frontend' && /\.(?:jsx|css|html)$/i.test(path ?? '')) || ([V10_LOCK_PATH, V11_LOCK_PATH, V12_LOCK_PATH, V13_LOCK_PATH].includes(lockPath) && path === 'docs/development-skill-flow.html');
   if (!nonempty(path) || (!publicRoot && !publicPackage && !attributes) || (!extension && !attributes) ||
       path.includes('\\') || path.includes(':') || isAbsolute(path) || parts.some(part => !part || (part.startsWith('.') && !(attributes && part === '.gitattributes'))) ||
       parts.some(part => part.startsWith('.env') || privateDirectories.has(part) || /(?:^|[._-])(?:secrets?|credentials?)(?:[._-]|$)/.test(part)) ||
@@ -384,6 +398,7 @@ export async function acceptanceRequiredPaths(setId = 'answer-acceptance-v1', { 
   if (setId === V10_SET_ID) return v10RequiredPaths({ candidateCommit });
   if (setId === V11_SET_ID) return v11RequiredPaths({ candidateCommit });
   if (setId === V12_SET_ID) return v12RequiredPaths({ candidateCommit });
+  if (setId === V13_SET_ID) return v13RequiredPaths({ candidateCommit });
   const requiredPaths = [selected.setPath, selected.rubricPath, ...SHARED_FROZEN_PATHS,
     ...(setId !== 'answer-acceptance-v1' ? [`evaluation/${setId}-review-template.json`, ...selected.historicalPaths] : []),
     ...(setId === 'answer-acceptance-v3' ? ['backend/src/generation/answerContext.js',
@@ -418,7 +433,7 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   const summary = validateAcceptanceSpec(spec, { evidenceIds: baseline.registry.evidence.map(entry => entry.evidenceId),
     developmentQuestions, priorAcceptanceQuestions, setId });
   const profile = await readJson(resolve(root, ACCEPTANCE_PROFILE_PATH));
-  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== (['answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID, V11_SET_ID, V12_SET_ID].includes(setId) ? '3.3.0' : '3.1.0') || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
+  if (profile.provider !== 'openai' || profile.model !== 'gpt-4.1-mini-2025-04-14' || profile.promptVersion !== (['answer-acceptance-v7', 'answer-acceptance-v8', 'answer-acceptance-v9', V10_SET_ID, V11_SET_ID, V12_SET_ID, V13_SET_ID].includes(setId) ? '3.3.0' : '3.1.0') || profile.topK !== 5) throw new Error('Acceptance requires the tested hosted profile.');
   const protocolIdentity = acceptanceProtocolIdentity(setId);
   let v7Identity = {};
   if (setId === 'answer-acceptance-v7') {
@@ -500,6 +515,8 @@ export async function verifyAcceptance(setId = 'answer-acceptance-v1') {
   if (setId === V11_SET_ID) v7Identity = { ...await verifyV11Binding(lock, spec, protocolIdentity),
     profileSha256: hash(await readFile(resolve(root, ACCEPTANCE_PROFILE_PATH))) };
   if (setId === V12_SET_ID) v7Identity = { ...await verifyV12Binding(lock, spec, protocolIdentity),
+    profileSha256: hash(await readFile(resolve(root, ACCEPTANCE_PROFILE_PATH))) };
+  if (setId === V13_SET_ID) v7Identity = { ...await verifyV13Binding(lock, spec, protocolIdentity),
     profileSha256: hash(await readFile(resolve(root, ACCEPTANCE_PROFILE_PATH))) };
   const labels = new Set(spec.cases.flatMap(entry => entry.requiredEvidence));
   const goldEvidence = [];
@@ -632,8 +649,9 @@ export async function createAcceptanceHttpTransport({ service, inspectSelections
 
 // Only the question reaches transport. Frozen expected statuses, gold and
 // criteria remain in the recorder/reviewer path and never enter HTTP input.
+// A run stops at its first error unless mayContinue allows that error code.
 export async function captureAcceptanceSequence(spec, { transport, validators, resetSelections = () => {},
-  onTransport = async () => {}, onObservation = async () => {} } = {}) {
+  onTransport = async () => {}, onObservation = async () => {}, mayContinue } = {}) {
   const cases = []; let stoppedBecause;
   for (const entry of spec.cases) {
     let observation;
@@ -650,8 +668,9 @@ export async function captureAcceptanceSequence(spec, { transport, validators, r
           mechanical: { expectedStatusMatches: response.result.status === entry.expected, schemaValid: true,
             terminalTransportValid: true } };
       } catch (error) {
-        stoppedBecause = safeAcceptanceTransportCode(error);
-        observation = { id: entry.id, question: entry.question, expected: entry.expected, status: 'error', code: stoppedBecause,
+        const code = safeAcceptanceTransportCode(error), runContinued = mayContinue ? await mayContinue(code) : false;
+        if (!runContinued) stoppedBecause = code;
+        observation = { id: entry.id, question: entry.question, expected: entry.expected, status: 'error', code, ...(mayContinue ? { runContinued } : {}),
           ...(error.transport ? { transport: error.transport, transportPath } : {}), ...(error.events ? { events: error.events } : {}),
           ...(error.selection ? { selection: error.selection } : {}) };
       }
@@ -670,6 +689,7 @@ async function captureAcceptanceHttp(label, setId) {
   if (setId === V10_SET_ID) await reserveV10Capture(verified.identity, label);
   if (setId === V11_SET_ID) await reserveV11Capture(verified.identity, label);
   if (setId === V12_SET_ID) await reserveV12Capture(verified.identity, label);
+  if (setId === V13_SET_ID) await reserveV13Capture(verified.identity, label);
   const directory = await reserveAcceptanceRun(label), caseDirectory = resolve(directory, 'cases');
   await mkdir(caseDirectory);
   await writeNewJson(resolve(directory, 'packet.json'), packet(verified));
@@ -689,6 +709,7 @@ async function captureAcceptanceHttp(label, setId) {
     capture.readiness = await transport.ready();
     stage = 'requests';
     Object.assign(capture, await captureAcceptanceSequence(verified.spec, { transport, validators,
+      ...(setId === V13_SET_ID ? { mayContinue: code => v13MayContinue(code, () => transport.ready()) } : {}),
       resetSelections: () => { selections = []; }, onObservation: save,
       onTransport: (id, value) => writeNewJson(resolve(caseDirectory, `${id}-transport.json`), value) }));
   } catch (error) {
@@ -769,12 +790,12 @@ export async function captureAcceptance(label, setId = 'answer-acceptance-v1') {
 
 export function parseAcceptanceArguments(arguments_) {
   const args = [...arguments_];
-  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6', '--v7': 'answer-acceptance-v7', '--v8': 'answer-acceptance-v8', '--v9': 'answer-acceptance-v9', '--v10': V10_SET_ID, '--v11': V11_SET_ID, '--v12': V12_SET_ID };
+  const flagSets = { '--v2': 'answer-acceptance-v2', '--v3': 'answer-acceptance-v3', '--v4': 'answer-acceptance-v4', '--v5': 'answer-acceptance-v5', '--v6': 'answer-acceptance-v6', '--v7': 'answer-acceptance-v7', '--v8': 'answer-acceptance-v8', '--v9': 'answer-acceptance-v9', '--v10': V10_SET_ID, '--v11': V11_SET_ID, '--v12': V12_SET_ID, '--v13': V13_SET_ID };
   const setId = Object.hasOwn(flagSets, args[0]) ? flagSets[args.shift()] : 'answer-acceptance-v1';
   const [command, label, ...extra] = args;
   if (extra.length || !['verify', 'prepare', 'capture'].includes(command) || (command !== 'capture' && label !== undefined) ||
       (command === 'capture' && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(label ?? ''))) {
-    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] or --v7 or --v8 or --v9 or --v10 or --v11 or --v12 before verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
+    throw new Error('Use [--v2|--v3|--v4|--v5|--v6] or --v7 or --v8 or --v9 or --v10 or --v11 or --v12 or --v13 before verify, prepare, or capture <new-label>. Capture invokes the paid hosted provider.');
   }
   return { command, label, setId };
 }
