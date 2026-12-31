@@ -625,3 +625,12 @@ of 30 right passes a mark of 16 of 18 only a little over half the time.
 General S3 Q&A stays experimental, and all records and safety rules above still apply. The owner will try
 the app with real questions. If it then feels too limited, ask the owner whether the model may write short
 answers in its own words. Don't add more rules for it.
+
+
+## Short README — 2027-01-01
+
+The README is now a short overview for visitors. The earlier one moved to
+[the project history](docs/project-history.md). Add new results there, not to the README, and change the
+README only when what it says is no longer true. The project's own code is under the MIT license. Third-party
+files keep their own licenses, listed in [NOTICE.md](NOTICE.md); update it when you add or remove one.
+`data/NOTICE.md` is covered by old evaluation locks, so leave it as it is.
