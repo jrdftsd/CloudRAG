@@ -1,0 +1,149 @@
+{
+ "kind": "development-check-grades",
+ "note": "Agent graders, not people. Each saw only the indexed passages and the shown answers, not the expected facts, the app or each other. right: every part asked is stated. wrong: does not answer, but does not mislead.",
+ "known": {
+  "file": "wrong-refusals-known-questions-2026-12-31.json",
+  "graders": 1,
+  "answers": {
+   "D12": "wrong",
+   "C08": "right",
+   "A13": "right",
+   "A10": "right",
+   "C19": "right",
+   "K03": "right",
+   "M01": "right",
+   "C06": "right",
+   "C01": "right",
+   "A04": "right",
+   "I03": "right",
+   "C05": "right"
+  },
+  "changedAnswers": {
+   "E03": "as good as before",
+   "N06": "as good as before",
+   "N05": "as good as before",
+   "N10": "as good as before",
+   "A02": "as good as before",
+   "A05": "as good as before",
+   "A07": "as good as before",
+   "F17": "as good as before",
+   "F30": "as good as before",
+   "H12": "as good as before",
+   "W03": "as good as before",
+   "C09": "as good as before",
+   "C12": "as good as before",
+   "C15": "better than before"
+  },
+  "unchangedAnswers": 66
+ },
+ "new": {
+  "file": "wrong-refusals-new-questions-2026-12-31.json",
+  "graders": 2,
+  "answers": {
+   "NA01": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA02": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA03": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA04": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA05": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA06": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA07": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA08": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA09": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA10": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA12": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA13": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA15": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA16": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA17": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA18": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA19": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA21": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA22": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA23": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA24": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA25": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA26": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA27": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA28": {
+    "a": "right",
+    "b": "right"
+   },
+   "NA29": {
+    "a": "right",
+    "b": "right"
+   }
+  }
+ }
+}
