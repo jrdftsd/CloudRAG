@@ -613,3 +613,14 @@ answer for three questions, and the second check refused one correct answer. Rea
 [the rules](docs/answer-quality-acceptance-v13.md). v12 scored 16 and 6 on different questions, so this
 doesn't prove the app got worse. Two agents graded the answers; no person has. General S3 Q&A stays
 experimental. The `acceptance:*` commands now select v13.
+
+
+## Other products declined — 2026-12-31
+
+The app now declines questions about products other than Amazon S3, such as Wasabi or Cloudflare R2,
+even if nobody listed them. A short extra OpenAI request checks which product each question is about.
+Questions about S3 that only mention another tool are still answered. In a trial with 30 unseen
+questions about other products, S3 answers dropped from five to none. The local profile doesn't have
+this check. Read [the correction](docs/other-products-correction-2026-12-31.md), including a wrong answer
+with a different cause. The v13 result is unchanged, and measuring the changed app needs a new question
+set. General S3 Q&A stays experimental.

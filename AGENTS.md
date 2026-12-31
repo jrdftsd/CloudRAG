@@ -549,3 +549,20 @@ continue after an error on one question, and facts may be reused if they are lab
 `corrected`. Only one answerable v13 question used a new fact. Practice the whole procedure in a throwaway
 clone before locking, because the tools can't change afterwards. Human reviewers and participants remain
 zero, and general S3 Q&A stays experimental.
+
+
+## Other products declined — 2026-12-31
+
+Read [the correction](docs/other-products-correction-2026-12-31.md) before changing the answer check or
+the product check. The app now uses answer-check-1.3.0. With the OpenAI profile, a separate request
+that sees only the question says whether it is about Amazon S3 or another product (`checkProduct` in
+`answerCheck.js`), and the app declines the others. It needs no list, so don't add product names to one
+for this. A failed check is an error, never an answer. Keep the model's product name on the server. Test
+the wording again, on both sides, before changing it or the model: S3 questions that only mention another
+tool must still be answered. The first check, `scopeReason`, the answer check's wording, prompts, models,
+documents, index and search are unchanged. Local Qwen has neither check. Keep the trial and the
+development run unchanged. P05 from v12 is now declined, a known cost. E03 in the development run got a
+wrong answer because search missed the public access example and the answer check approved the `acl`
+setting; that is a separate problem. The next evaluation's audit should expect up to three model requests
+per question, `debug.productCheck` and the new message. v13 keeps its result, and its questions are known
+test cases now; lock a different set before measuring this app.

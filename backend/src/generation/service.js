@@ -13,7 +13,7 @@ import { retrieveAnswerContext, ANSWER_CONTEXT_PROTOCOL } from './answerContext.
 import { COMMAND_REQUEST_PROTOCOL } from './commandRequest.js';
 import { observationRequestReason, OBSERVATION_REQUEST_PROTOCOL } from './observationRequest.js';
 import { missingSubjectReason, SUBJECT_REQUEST_PROTOCOL } from './subjectRequest.js';
-import { exampleOnlyReason, checkAnswer, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
+import { exampleOnlyReason, checkAnswer, checkProduct, ANSWER_CHECK_PROTOCOL } from './answerCheck.js';
 import { scopeReason, scopeSettings, documentedSettings, isFinalScopeRefusal, passesSecondLook } from './scopeRequest.js';
 
 export async function createAnswerService({ inspectGeneration = async () => {}, generationConfigPath = 'config/generation.local.json', retrievalRuntime = { context, assertReady, withCollectionLock } } = {}) {
@@ -102,8 +102,9 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
           // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
           if (hosted && checked.status === 'answered' && !unanswered) {
-            const verdict = await checkAnswer(generator, question, checked.blocks, { signal });
-            unanswered = verdict.reason; debug.answerCheck = verdict.diagnostics;
+            const [verdict, product] = await Promise.all([checkAnswer(generator, question, checked.blocks, { signal }), checkProduct(generator, question, { signal })]);
+            unanswered = product.reason ?? verdict.reason;
+            debug.answerCheck = verdict.diagnostics; debug.productCheck = product.diagnostics;
           }
           if (unanswered) checked = { status: 'abstained', reason: unanswered, blocks: [] };
           signal?.throwIfAborted();
