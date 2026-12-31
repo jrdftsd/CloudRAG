@@ -606,3 +606,22 @@ test's E03 mistake. The next evaluation's lock should record the new versions, a
 to seven model requests per question, `debug.selectionStatus`, and `needed` and `tries` in the check
 records. v13 keeps its result, and every question here is a known test case now; lock a different set before
 measuring this app.
+
+
+## Answer tuning stopped — 2027-01-01
+
+The owner stopped tuning the S3 answers. Don't start another evaluation, question set or answer fix on
+your own, and don't suggest one as the next step. Where earlier sections say to lock a different question
+set before measuring the app, that is how to do it if the owner asks, not work that is waiting.
+Fix an answer only when:
+- it is misleading, or
+- the owner or another real person ran into a refusal or wrong answer that got in their way, or
+- the app would stop working otherwise, for example because OpenAI retires the model.
+Keep such a fix small: test it on both sides, as the sections above describe, and stop there. A miss that
+only a made-up test question shows is not a reason to change the app.
+Why: we locked 14 question sets from October to December 2026. Most of them found a few new misses, each
+fix then needed another set, and there was no agreed point to stop. The sets are also too small for their pass mark: an app that gets 26
+of 30 right passes a mark of 16 of 18 only a little over half the time.
+General S3 Q&A stays experimental, and all records and safety rules above still apply. The owner will try
+the app with real questions. If it then feels too limited, ask the owner whether the model may write short
+answers in its own words. Don't add more rules for it.
