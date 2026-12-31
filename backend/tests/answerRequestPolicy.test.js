@@ -449,7 +449,7 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const { hash } = await import('../scripts/validateBaseline.js');
   const identity = { config, schema, prompt: HOSTED_SYSTEM, protocol: 'source-selections-1.4.0',
     answerContextProtocol: 'document-scoped-context-1.1.0', commandRequestProtocol: COMMAND_REQUEST_PROTOCOL,
-    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.3.0', question: entry.question,
+    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.4.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
   assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.7.0', subjectRequestProtocol: 'subject-request-1.1.0' })));

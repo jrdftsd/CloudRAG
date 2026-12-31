@@ -38,12 +38,12 @@ test('a question about S3 that names another tool is still answered', async t =>
 test('the product is judged from the question alone, with the tested wording', async t => {
   const { ask, requests } = await open(t, { raw: ranked(saved('W14')), choose: first });
   const { result } = await ask(S3_QUESTION);
-  assert.deepEqual(requests.map(request => request.kind).sort(), ['check', 'choose', 'product']);
+  assert.deepEqual(requests.map(request => request.kind).sort(), ['check', 'choose', 'parts', 'product']);
   const sent = requests.find(request => request.kind === 'product');
   assert.equal(sent.instructions, trial.prompt); assert.deepEqual(sent.schema, trial.schema); assert.deepEqual(sent.input, { question: S3_QUESTION });
   // The product name is the model's own unverified text, so it stays on the server.
   assert.equal(result.debug.productCheck.about, 's3'); assert.deepEqual(Object.keys(result.debug.productCheck), ['about', 'usage']);
-  assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.3.0');
+  assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.4.0');
 });
 
 test('another product is the reason shown even when the passages also fall short', async t => {
@@ -70,8 +70,8 @@ test('a declined question about another product is not saved, and an answered on
   let about = 'other';
   const { ask, requests } = await open(t, { raw: ranked(saved('W14')), choose: first, product: () => ({ product: 'x', about }) });
   const asked = async question => { const before = requests.length; await ask(question); return requests.length - before; };
-  assert.deepEqual([await asked(saved('W14').question), await asked(saved('W14').question)], [3, 3]);
-  about = 's3'; assert.deepEqual([await asked(S3_QUESTION), await asked(S3_QUESTION)], [3, 0]);
+  assert.deepEqual([await asked(saved('W14').question), await asked(saved('W14').question)], [4, 4]);
+  about = 's3'; assert.deepEqual([await asked(S3_QUESTION), await asked(S3_QUESTION)], [4, 0]);
 });
 
 test('stopping during the product check shows no answer', async t => {
