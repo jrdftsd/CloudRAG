@@ -566,3 +566,22 @@ wrong answer because search missed the public access example and the answer chec
 setting; that is a separate problem. The next evaluation's audit should expect up to three model requests
 per question, `debug.productCheck` and the new message. v13 keeps its result, and its questions are known
 test cases now; lock a different set before measuring this app.
+
+
+## Search misses fixed, and GPT-6 Luna — 2026-12-31
+
+Read [the correction](docs/search-misses-correction-2026-12-31.md) before changing the OpenAI model, its
+reasoning effort, the answer check or which passages the model gets. The app now uses `gpt-6-luna`,
+because OpenAI shuts down `gpt-4.1-mini-2025-04-14` on 2027-01-14, with document-scoped-context-1.7.0 and
+answer-check-1.5.0. The hosted model gets every indexed passage, best match first, after the raw top five
+and fetched passages. This works because the index is small. Local Qwen still gets only the top passages.
+Choosing passages uses reasoning effort `none`; both checks use `low`, their own settings under `checks` in
+`config/generation.openai.json`. Test the wording of both checks again, on both sides, before changing it,
+the model or the effort. The model has no dated version, so OpenAI can change it without the app noticing.
+Two pass marks were missed and the owner accepted that: the app gave no misleading answers but declined 7 of
+20 new questions it could answer. The model's choosing, the answer check and the product check each
+caused some, so there is no single fix. Keep all trials and runs unchanged. `docs/hosted-inference.md` is
+lock-bound and still names the old model; for the model, limits and prices, use the correction. The next
+evaluation must allow `gpt-6-luna` in `acceptance.js`, and its lock should record the model, both efforts,
+the 131,072 limit and the new rule versions. v13 keeps its result, and every question here is a known test
+case now; lock a different set before measuring this app.

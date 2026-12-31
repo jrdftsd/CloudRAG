@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { root } from '../scripts/validateBaseline.js';
-import { APPROVED, chunks, open, point } from './answerServiceHarness.js';
+import { REFUSED, chunks, open, point } from './answerServiceHarness.js';
 
 const read = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 const trial = await read('docs/other-products-trial-2026-12-31.json');
@@ -43,12 +43,12 @@ test('the product is judged from the question alone, with the tested wording', a
   assert.equal(sent.instructions, trial.prompt); assert.deepEqual(sent.schema, trial.schema); assert.deepEqual(sent.input, { question: S3_QUESTION });
   // The product name is the model's own unverified text, so it stays on the server.
   assert.equal(result.debug.productCheck.about, 's3'); assert.deepEqual(Object.keys(result.debug.productCheck), ['about', 'usage']);
-  assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.3.0');
+  assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.5.0');
 });
 
 test('another product is the reason shown even when the passages also fall short', async t => {
   let about;
-  const { ask } = await open(t, { raw: ranked(saved('W14')), choose: first, check: () => ({ ...APPROVED, verdict: 'not_answered' }), product: () => ({ product: 'x', about }) });
+  const { ask } = await open(t, { raw: ranked(saved('W14')), choose: first, check: () => REFUSED, product: () => ({ product: 'x', about }) });
   about = 'other'; assertWithheld(await ask(saved('W14').question), OTHER_PRODUCT);
   about = 's3'; assertWithheld(await ask(S3_QUESTION), 'The passages found don\'t answer this question.');
 });

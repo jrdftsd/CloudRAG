@@ -51,7 +51,7 @@ const RECOVER = 'someone deleted a file by mistake, can we get it back';
 
 // The real service with the pinned passages; only the network and search are replaced.
 async function service(t, { score, ready = true }) {
-  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-6-luna';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
   const calls = { opened: 0, searches: 0, fetches: 0, model: 0 };

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { root } from '../scripts/validateBaseline.js';
-import { APPROVED, chunks, open as openService, point } from './answerServiceHarness.js';
+import { APPROVED, REFUSED, chunks, open as openService, point } from './answerServiceHarness.js';
 
 const original = JSON.parse(await readFile(resolve(root, 'docs/answer-acceptance-v12-results-v12-agent-review-2026-12-23-1.json')));
 const P07 = original.cases.find(entry => entry.id === 'P07');
@@ -57,7 +57,7 @@ const EXAMPLE_ONLY = /show an example/;
 test('P07 is declined when the model picks only the example, and no answer text is sent', async t => {
   const { result, events } = await respond(t, P07.question, RAW, pick('code'));
   assert.equal(result.status, 'abstained'); assert.match(result.reason, EXAMPLE_ONLY); assert.equal(result.answer, result.reason); assert.deepEqual(result.blocks, []);
-  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.3.0');
+  assert.ok(result.sources.length); assert.ok(!events.includes('delta')); assert.equal(result.debug.answerCheckProtocol, 'answer-check-1.5.0');
 });
 
 const UNSET = ['What is the default for the S3 public access block settings?', 'Are the S3 public access settings true or false by default?', 'What happens if I leave out block_public_acls on my S3 bucket?',
@@ -108,7 +108,7 @@ test('every saved right answer made only of code is kept', async () => {
   }
 });
 
-const trial = JSON.parse(await readFile(resolve(root, 'docs/answer-check-trial-2026-12-24.json')));
+const { prompt } = JSON.parse(await readFile(resolve(root, 'docs/stricter-answer-check-second-trial-2026-12-31.json')));
 const VERSIONING = 'How do I turn on versioning for my DigitalOcean Spaces bucket?';
 const first = input => ({ status: 'answered', selections: [input.evidence[0].passages[0].selectionId] });
 const UNANSWERED = /don't answer this question/;
@@ -117,14 +117,14 @@ test('chosen passages are checked with the tested wording before they are shown'
   const { ask, requests } = await open(t, { choose: first }), { result, events } = await ask(VERSIONING);
   assert.equal(result.status, 'answered'); assert.ok(events.includes('delta'));
   assert.deepEqual(requests.map(request => request.kind), ['choose', 'check', 'product']);
-  assert.equal(requests[1].instructions, trial.prompt);
+  assert.equal(requests[1].instructions, prompt);
   assert.deepEqual(requests[1].input, { question: VERSIONING, passages: result.blocks.map(block => block.text) });
   // The model's own words about its verdict are unverified, so they stay on the server.
-  assert.equal(result.debug.answerCheck.verdict, 'answered'); assert.equal(result.debug.answerCheck.usage.inputTokens, 10); assert.deepEqual(Object.keys(result.debug.answerCheck), ['verdict', 'usage']);
+  assert.equal(result.debug.answerCheck.verdict, 'answered'); assert.equal(result.debug.answerCheck.usage.inputTokens, 10); assert.deepEqual(Object.keys(result.debug.answerCheck), ['verdict', 'parts', 'missing', 'usage']);
 });
 
 test('passages that do not answer the question are never shown or saved for reuse', async t => {
-  const { ask, requests } = await open(t, { choose: first, check: () => ({ asked: 'another product', evidence: '', verdict: 'not_answered' }) });
+  const { ask, requests } = await open(t, { choose: first, check: () => REFUSED });
   for (const round of [1, 2]) {
     const { result, events } = await ask(VERSIONING);
     assert.equal(result.status, 'abstained'); assert.match(result.reason, UNANSWERED); assert.equal(result.answer, result.reason);
@@ -136,10 +136,10 @@ test('passages that do not answer the question are never shown or saved for reus
 test('a check that fails is an error, never an answer, and the next question still works', async t => {
   let reply;
   const { ask } = await open(t, { choose: first, check: () => reply });
-  const model = 'gpt-4.1-mini-2025-04-14', done = { model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 } };
+  const model = 'gpt-6-luna', done = { model, status: 'completed', usage: { input_tokens: 10, output_tokens: 5 } };
   for (const [value, code] of [[new Response('{}', { status: 500 }), 'PROVIDER_FAILED'], [new Response('{}', { status: 429 }), 'API_RATE_LIMITED'],
     [Response.json({ ...done, status: 'incomplete' }), 'OUTPUT_LIMIT'], [Response.json({ ...done, output: [{ content: [{ type: 'refusal', refusal: 'no' }] }] }), 'INVALID_RESPONSE'],
-    [{ asked: 'x', evidence: 'x', verdict: 'maybe' }, 'INVALID_RESPONSE'], [{ verdict: 'answered' }, 'INVALID_RESPONSE'], [{ ...APPROVED, extra: 1 }, 'INVALID_RESPONSE']]) {
+    [{ parts: [{ asked: 'x', quote: 'x', status: 'maybe' }] }, 'INVALID_RESPONSE'], [{ parts: [{ status: 'stated' }] }, 'INVALID_RESPONSE'], [{ parts: [] }, 'INVALID_RESPONSE'], [{ ...APPROVED, extra: 1 }, 'INVALID_RESPONSE']]) {
     reply = value;
     const { result, events, error } = await ask(VERSIONING);
     assert.equal(result, undefined); assert.equal(error.code, code); assert.ok(!events.includes('delta') && !events.includes('done'), code);

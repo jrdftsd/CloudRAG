@@ -32,7 +32,7 @@ for (const evidence of baseline.registry.evidence) {
 const recovery = chunks.find(chunk => chunk.pointId === q12.result.sources[0].pointId);
 assert.ok(recovery);
 const validate = new Ajv({ strict: true }).compile(JSON.parse(await readFile(resolve(root, 'backend/schemas/GeneratedAnswer.schema.json'), 'utf8')));
-const model = 'gpt-4.1-mini-2025-04-14';
+const model = 'gpt-6-luna';
 const nativeFetch = globalThis.fetch;
 
 async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, selectorValue } = {}) {
@@ -59,7 +59,7 @@ async function fixture(t, { readinessError, cancelDuringValidation, rawPoints, s
   const ctx = { baseline, chunks, expected: { datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId },
     provider: { async embedQuery(_question, { signal }) { calls.embeddings++; signal?.throwIfAborted(); return [1]; } },
     store: { async query(_vector, profile, topK, { signal }) {
-      calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, 5);
+      calls.queries++; signal?.throwIfAborted(); assert.equal(profile, q12.result.debug.embeddingConfigId); assert.equal(topK, chunks.length);
       return rawPoints ?? [{ id: recovery.pointId, score: 0.75, payload: recovery }];
     }, async queryDocument(_vector, _profile, documentId, limit = 3, { pointIds, signal } = {}) {
       calls.documentQueries++;
@@ -449,10 +449,10 @@ test('v8 field reservations survive mocked service and buffered HTTP SSE; cache 
   const { hash } = await import('../scripts/validateBaseline.js');
   const identity = { config, schema, prompt: HOSTED_SYSTEM, protocol: 'source-selections-1.4.0',
     answerContextProtocol: 'document-scoped-context-1.1.0', commandRequestProtocol: COMMAND_REQUEST_PROTOCOL,
-    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.3.0', question: entry.question,
+    observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: 'subject-request-1.0.0', answerCheckProtocol: 'answer-check-1.5.0', question: entry.question,
     datasetId: q12.result.debug.datasetId, embeddingConfigId: q12.result.debug.embeddingConfigId };
   assert.notEqual(keys[0], hash(JSON.stringify(identity)));
-  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.6.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
+  assert.equal(keys[0], hash(JSON.stringify({ ...identity, protocol: 'source-selections-1.8.0', answerContextProtocol: 'document-scoped-context-1.7.0', subjectRequestProtocol: 'subject-request-1.1.0' })));
   assert.equal((await service.answer(entry.question)).cache.hit, true); assert.equal(calls.generations, 1);
   modelStatus = 'abstained';
   const no = await service.answer(entry.question + ' Explain only the source.');

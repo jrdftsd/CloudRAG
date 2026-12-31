@@ -1,9 +1,11 @@
 {
   "provider": "openai",
-  "model": "gpt-4.1-mini-2025-04-14",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "none",
+  "checks": { "reasoningEffort": "low", "maxOutputTokens": 2000 },
   "promptVersion": "3.3.0",
   "inputBudgetMethod": "utf8-upper-bound-v1",
-  "contextTokens": 32768,
+  "contextTokens": 131072,
   "maxOutputTokens": 800,
   "topK": 5,
   "timeoutMs": 30000

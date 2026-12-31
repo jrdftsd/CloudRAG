@@ -17,8 +17,8 @@ export function hostedSelectionSchema(schema) {
 export class OpenAiGenerationProvider {
   #apiKey;
   constructor({config,apiKey,fetchImpl=fetch}) {
-    if(config.provider!=='openai'||!/^gpt-4\.1-mini-\d{4}-\d{2}-\d{2}$/.test(config.model??'')||config.inputBudgetMethod!=='utf8-upper-bound-v1')throw new GenerationError('INVALID_CONFIG','OpenAI requires an explicit supported model snapshot and input-budget method.');
-    if(!Number.isSafeInteger(config.contextTokens)||config.contextTokens<2048||config.contextTokens>32768||!Number.isSafeInteger(config.maxOutputTokens)||config.maxOutputTokens<1||config.maxOutputTokens>=config.contextTokens||!Number.isSafeInteger(config.timeoutMs)||config.timeoutMs<1)throw new GenerationError('INVALID_CONFIG','Invalid hosted generation limits.');
+    if(config.provider!=='openai'||config.model!=='gpt-6-luna'||!['none','low'].includes(config.reasoningEffort)||config.inputBudgetMethod!=='utf8-upper-bound-v1')throw new GenerationError('INVALID_CONFIG','OpenAI requires a tested model, reasoning effort and input-budget method.');
+    if(!Number.isSafeInteger(config.contextTokens)||config.contextTokens<2048||config.contextTokens>131072||!Number.isSafeInteger(config.maxOutputTokens)||config.maxOutputTokens<1||config.maxOutputTokens>=config.contextTokens||!Number.isSafeInteger(config.timeoutMs)||config.timeoutMs<1)throw new GenerationError('INVALID_CONFIG','Invalid hosted generation limits.');
     if(typeof apiKey!=='string'||!apiKey.trim())throw new GenerationError('API_KEY_MISSING','OPENAI_API_KEY is missing.');
     this.#apiKey=apiKey; this.config=structuredClone(config); this.fetch=fetchImpl;
   }
@@ -36,7 +36,7 @@ export class OpenAiGenerationProvider {
   async verify(signal) {
     try {
       const result=await this.#request(`models/${this.config.model}`,null,signal?AbortSignal.any([signal,AbortSignal.timeout(10000)]):AbortSignal.timeout(10000));
-      if(result.id!==this.config.model)throw new GenerationError('MODEL_IDENTITY_MISMATCH','OpenAI model snapshot differs from the profile.');
+      if(result.id!==this.config.model)throw new GenerationError('MODEL_IDENTITY_MISMATCH','OpenAI model differs from the profile.');
     }catch(error){if(error instanceof GenerationError)throw error;throw new GenerationError(signal?.aborted?'CLIENT_CANCELLED':'PROVIDER_FAILED','OpenAI model verification failed.');}
   }
   async generate(prompt,schema,{signal}={}) {
@@ -48,8 +48,9 @@ export class OpenAiGenerationProvider {
     const started=performance.now();
     try {
       await this.verify(combined);
-      const result=await this.#request('responses',{model:this.config.model,...prompt,store:false,stream:false,truncation:'disabled',max_output_tokens:this.config.maxOutputTokens,temperature:0,text:{format:{type:'json_schema',name:'cloudrag_selections',strict:true,schema:hostedSelectionSchema(schema)}}},combined);
-      if(result.model!==this.config.model)throw new GenerationError('MODEL_IDENTITY_MISMATCH','OpenAI response snapshot differs from the profile.');
+      // The API rejects temperature when the model reasons first.
+      const result=await this.#request('responses',{model:this.config.model,...prompt,store:false,stream:false,truncation:'disabled',max_output_tokens:this.config.maxOutputTokens,reasoning:{effort:this.config.reasoningEffort},...(this.config.reasoningEffort==='none'?{temperature:0}:{}),text:{format:{type:'json_schema',name:'cloudrag_selections',strict:true,schema:hostedSelectionSchema(schema)}}},combined);
+      if(result.model!==this.config.model)throw new GenerationError('MODEL_IDENTITY_MISMATCH','OpenAI response model differs from the profile.');
       if(result.status!=='completed')throw new GenerationError(result.status==='incomplete'?'OUTPUT_LIMIT':'PROVIDER_FAILED','OpenAI did not complete the structured response.');
       const inputTokens=result.usage?.input_tokens,outputTokens=result.usage?.output_tokens;
       if(!Number.isSafeInteger(inputTokens)||inputTokens<1||inputTokens>bound||!Number.isSafeInteger(outputTokens)||outputTokens<0||outputTokens>this.config.maxOutputTokens)throw new GenerationError('TOKEN_BUDGET_MISMATCH','OpenAI token usage exceeds the validated budget.');

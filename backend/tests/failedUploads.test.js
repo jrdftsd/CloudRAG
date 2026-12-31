@@ -17,7 +17,7 @@ const UPLOADS = 'S3_LIFECYCLE_ABORT_MULTIPART', ABORTS = '* `days_after_initiati
 // The real service with the pinned passages; only the network and search are replaced.
 // search lists passages as "EVIDENCE_ID#chunk", best first; near does the same for a search inside one document.
 async function respond(t, question, search, near = []) {
-  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-4.1-mini-2025-04-14';
+  const previousKey = process.env.OPENAI_API_KEY, model = 'gpt-6-luna';
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
   let input = null;

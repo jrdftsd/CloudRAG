@@ -25,7 +25,7 @@ async function service(t, { raw = [], choose = () => ({ status: 'abstained', sel
   const previousKey = process.env.OPENAI_API_KEY;
   process.env.OPENAI_API_KEY = 'test-only-placeholder';
   t.after(() => { if (previousKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previousKey; });
-  const calls = { opened: 0, searches: 0, model: 0 }, model = 'gpt-4.1-mini-2025-04-14';
+  const calls = { opened: 0, searches: 0, model: 0 }, model = 'gpt-6-luna';
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (String(url).endsWith(`/models/${model}`)) return Response.json({ id: model });
     const approval = approvedCheck(options.body, model);

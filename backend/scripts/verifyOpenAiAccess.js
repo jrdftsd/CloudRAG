@@ -1,8 +1,8 @@
-import { writeFile, access } from 'node:fs/promises';
+import { readFile, writeFile, access } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { root } from './validateBaseline.js';
 
-const model='gpt-4.1-mini-2025-04-14';
+const {model}=JSON.parse(await readFile(resolve(root,'config/generation.openai.json'),'utf8'));
 const [label,...extra]=process.argv.slice(2);
 if(extra.length||(label!==undefined&&!/^[a-z0-9-]+$/.test(label)))throw Error('Provide an optional new report label.');
 const reportPath=resolve(root,label?`docs/openai-access-verification-${label}.json`:'docs/openai-access-verification.json');
@@ -27,7 +27,7 @@ try {
   status:{type:'string',enum:['answered','abstained']},selections:{type:'array',items:{type:'string'}}
  }};
  const response=await call('responses',{
-  model,store:false,stream:false,truncation:'disabled',max_output_tokens:64,temperature:0,
+  model,store:false,stream:false,truncation:'disabled',max_output_tokens:64,reasoning:{effort:'none'},temperature:0,
   input:'Credential/schema preflight only. Return status abstained and an empty selections list. No other text.',
   text:{format:{type:'json_schema',name:'cloudrag_preflight',strict:true,schema}}
  });

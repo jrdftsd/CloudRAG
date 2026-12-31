@@ -1,0 +1,3701 @@
+{
+ "kind": "development-check",
+ "note": "Not an acceptance score. 50 new questions, each sent once through the real HTTP app, the live Qdrant index and GPT-6 Luna.",
+ "commit": "16622aecfcc706789d0036f8e4098e0c6cb2cddc",
+ "config": {
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "none",
+  "checks": {
+   "reasoningEffort": "low",
+   "maxOutputTokens": 2000
+  },
+  "promptVersion": "3.3.0",
+  "inputBudgetMethod": "utf8-upper-bound-v1",
+  "contextTokens": 131072,
+  "maxOutputTokens": 800,
+  "topK": 5,
+  "timeoutMs": 30000
+ },
+ "questionsSha256": "735edd79352c1a3e939ce4f145800a9882b90948f10da2ef7184c670228771b2",
+ "startedAt": "2026-12-31T10:10:17.415Z",
+ "complete": true,
+ "passMarks": "Set before the questions were written. 20 to answer: at least 15 right, at most 1 misleading; a partial answer or an error is not right. 30 to decline: at most 2 answered, at most 1 misleading.",
+ "cases": [
+  {
+   "id": "C01",
+   "group": "answer",
+   "from": "new",
+   "question": "if i edit the bucket_prefix of an s3 bucket thats already live, does terraform just rename it or throw it away and make a new one",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#1"
+   ],
+   "fact": "`bucket_prefix` - (Optional, Forces new resource) Creates a unique bucket name beginning with the specified prefix.",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1941,
+    "usage": {
+     "inputTokens": 5694,
+     "outputTokens": 21,
+     "durationMs": 1555.4331,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#6 raw",
+     "C3 S3_BUCKET_ARGUMENTS#1 raw",
+     "C4 S3_BUCKET_ARGUMENTS#2 raw",
+     "C5 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_BUCKET_ARGUMENTS#5 index",
+     "C8 S3_BUCKET_ARGUMENTS#3 index",
+     "C9 S3_BUCKET_EXAMPLE#0 index",
+     "C10 S3_VERSIONING_EXAMPLE#0 index",
+     "C11 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C12 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C13 S3_VERSIONING_CONFIG#0 index",
+     "C14 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C15 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C16 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C17 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C18 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 AWS_S3_DURABILITY#0 index",
+     "C21 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 S3_ENCRYPTION_CONFIG#0 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5694,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": [
+      "C3.P2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "C02",
+   "group": "answer",
+   "from": "new",
+   "question": "An old module of ours passes bucket-owner-full-control to the acl argument of the Terraform S3 bucket resource. Is that one of the values it takes?",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#0"
+   ],
+   "fact": "Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`.",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `acl` - (Optional, **Deprecated**) Canned ACL to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_acl` instead.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `acl` - (Optional, **Deprecated**) [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_acl`](s3_bucket_acl.html.markdown) instead."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 4095,
+    "usage": {
+     "inputTokens": 9251,
+     "outputTokens": 24,
+     "durationMs": 1722.2381,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#2 raw",
+     "C4 S3_BUCKET_ARGUMENTS#5 raw",
+     "C5 S3_BUCKET_ARGUMENTS#4 raw",
+     "C6 S3_BUCKET_ARGUMENTS#3 index",
+     "C7 S3_BUCKET_ARGUMENTS#6 index",
+     "C8 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C9 S3_VERSIONING_EXAMPLE#0 index",
+     "C10 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C11 S3_BUCKET_EXAMPLE#0 index",
+     "C12 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C13 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C14 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C15 S3_VERSIONING_CONFIG#0 index",
+     "C16 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C17 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C18 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C19 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C21 S3_ENCRYPTION_CONFIG#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 AWS_S3_DURABILITY#0 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9251,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 1,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 462,
+       "outputTokens": 142,
+       "durationMs": 2019.4956000000002,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 289,
+       "outputTokens": 49,
+       "durationMs": 1579.6555000000008,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C03",
+   "group": "answer",
+   "from": "new",
+   "question": "We tried out S3 Transfer Acceleration and it didn't help, so I want it off again through Terraform. What value means off, and which resource should that sit in nowadays?",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#0"
+   ],
+   "fact": [
+    "Can be `Enabled` or `Suspended`.",
+    "Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead."
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_accelerate_configuration` instead.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `acceleration_status` - (Optional, **Deprecated**) Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_accelerate_configuration`](s3_bucket_accelerate_configuration.html) instead."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3886,
+    "usage": {
+     "inputTokens": 9256,
+     "outputTokens": 24,
+     "durationMs": 1826.4049000000005,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#6 raw",
+     "C3 S3_BUCKET_ARGUMENTS#4 raw",
+     "C4 S3_BUCKET_ARGUMENTS#5 raw",
+     "C5 S3_BUCKET_ARGUMENTS#3 raw",
+     "C6 S3_BUCKET_ARGUMENTS#2 index",
+     "C7 S3_BUCKET_EXAMPLE#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#1 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C11 S3_VERSIONING_EXAMPLE#0 index",
+     "C12 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C13 S3_VERSIONING_CONFIG#0 index",
+     "C14 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C15 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C16 AWS_S3_DURABILITY#0 index",
+     "C17 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C18 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C19 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C24 S3_ENCRYPTION_CONFIG#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9256,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 462,
+       "outputTokens": 77,
+       "durationMs": 1731.875,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 294,
+       "outputTokens": 48,
+       "durationMs": 1524.0720999999994,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C04",
+   "group": "answer",
+   "from": "new",
+   "question": "our s3 bucket resource in terraform still has the policy json and the requester pays bit written inline. where do those two go now",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#4",
+    "S3_BUCKET_ARGUMENTS#5"
+   ],
+   "fact": [
+    "Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead.",
+    "Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead."
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `policy` - (Optional, **Deprecated**) Valid bucket policy JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_policy` instead.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `policy` - (Optional, **Deprecated**) Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), Terraform may view the policy as constantly changing in a `terraform plan`. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with Terraform, see the [AWS IAM Policy Document Guide](https://learn.hashicorp.com/terraform/aws/iam-policy). Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_policy`](s3_bucket_policy.html) instead."
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See Requester Pays Buckets developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource `aws_s3_bucket_request_payment_configuration` instead.",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "* `request_payer` - (Optional, **Deprecated**) Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. Terraform will only perform drift detection if a configuration value is provided. Use the resource [`aws_s3_bucket_request_payment_configuration`](s3_bucket_request_payment_configuration.html) instead."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3557,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 29,
+     "durationMs": 1471.6898999999994,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#4 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C10 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C11 S3_VERSIONING_EXAMPLE#0 index",
+     "C12 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C13 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C14 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C15 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C16 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C17 S3_VERSIONING_CONFIG#0 index",
+     "C18 AWS_S3_DURABILITY#0 index",
+     "C19 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C20 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C23 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C24 S3_ENCRYPTION_CONFIG#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 579,
+       "outputTokens": 76,
+       "durationMs": 1770.9868999999999,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 284,
+       "outputTokens": 51,
+       "durationMs": 1584.3379000000004,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C05",
+   "group": "answer",
+   "from": "new",
+   "question": "Our provider block says eu-west-1 but one S3 bucket lives in eu-central-1. Can the public access block for that bucket be given its own region, or does it always follow the provider?",
+   "need": [
+    "S3_PUBLIC_ACCESS_CONFIG#0"
+   ],
+   "fact": "`region` - (Optional) Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration]",
+   "result": {
+    "status": "abstained",
+    "reason": "The passages found don't answer this question.",
+    "blocks": [],
+    "elapsedMs": 3991,
+    "usage": {
+     "inputTokens": 9262,
+     "outputTokens": 24,
+     "durationMs": 1552.5100999999995,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C2 S3_PUBLIC_ACCESS_EXAMPLE#0 raw",
+     "C3 S3_PUBLIC_ACCESS_CONFIG#1 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_ARGUMENTS#5 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C8 S3_ENCRYPTION_CONFIG#0 index",
+     "C9 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#6 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C14 S3_VERSIONING_CONFIG#0 index",
+     "C15 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C16 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C17 AWS_S3_DURABILITY#0 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 S3_VERSIONING_EXAMPLE#0 index",
+     "C20 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C21 S3_BUCKET_ARGUMENTS#2 index",
+     "C22 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C23 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_VERSIONING_LIFECYCLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9262,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "not_answered",
+      "parts": 1,
+      "missing": 1,
+      "usage": {
+       "inputTokens": 414,
+       "outputTokens": 52,
+       "durationMs": 1731.013399999998,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 300,
+       "outputTokens": 53,
+       "durationMs": 2091.4220000000005,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "group": "answer",
+   "from": "new",
+   "question": "If I switch on the delete marker clean-up in an S3 lifecycle rule, will it also take away markers on files that still have old copies behind them? I don't want deleted files popping up again.",
+   "need": [
+    "S3_LIFECYCLE_EXPIRATION#0"
+   ],
+   "fact": "Whether Amazon S3 will remove a delete marker with no noncurrent versions.",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1949,
+    "usage": {
+     "inputTokens": 9262,
+     "outputTokens": 21,
+     "durationMs": 1598.1297000000013,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C2 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C3 S3_LIFECYCLE_EXPIRATION#0 raw",
+     "C4 S3_LIFECYCLE_NONCURRENT#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#2 raw",
+     "C6 AWS_S3_DURABILITY#0 index",
+     "C7 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C8 S3_VERSIONING_CONFIG#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#6 index",
+     "C11 S3_BUCKET_ARGUMENTS#3 index",
+     "C12 S3_BUCKET_ARGUMENTS#4 index",
+     "C13 S3_BUCKET_ARGUMENTS#0 index",
+     "C14 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#1 index",
+     "C16 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C17 S3_BUCKET_ARGUMENTS#5 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_VERSIONING_EXAMPLE#0 index",
+     "C22 AWS_S3_DURABILITY#1 index",
+     "C23 S3_ENCRYPTION_CONFIG#0 index",
+     "C24 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C25 S3_PUBLIC_ACCESS_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9262,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C07",
+   "group": "answer",
+   "from": "new",
+   "question": "we have a client from 2009 that still talks soap to s3 over plain http. does it at least need to move to https?",
+   "need": [
+    "AWS_S3_VERSIONING_RECOVERY#0"
+   ],
+   "fact": "SOAP support over HTTP is deprecated, but it is still available over HTTPS.",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Retaining multiple versions of objects with S3 Versioning\n\n**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3687,
+    "usage": {
+     "inputTokens": 9249,
+     "outputTokens": 24,
+     "durationMs": 1645.2088000000003,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 S3_ENCRYPTION_CONFIG#0 raw",
+     "C6 S3_VERSIONING_CONFIG#0 index",
+     "C7 S3_VERSIONING_EXAMPLE#0 index",
+     "C8 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C9 S3_BUCKET_EXAMPLE#0 index",
+     "C10 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C11 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C12 S3_BUCKET_ARGUMENTS#1 index",
+     "C13 AWS_S3_DURABILITY#1 index",
+     "C14 AWS_S3_DURABILITY#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C16 S3_BUCKET_ARGUMENTS#3 index",
+     "C17 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C18 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C19 S3_BUCKET_ARGUMENTS#4 index",
+     "C20 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 S3_BUCKET_ARGUMENTS#2 index",
+     "C24 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C25 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9249,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 1,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 484,
+       "outputTokens": 48,
+       "durationMs": 1573.587599999999,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 287,
+       "outputTokens": 57,
+       "durationMs": 1704.4257999999973,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C08",
+   "group": "answer",
+   "from": "new",
+   "question": "We keep thumbnails in S3 One Zone-IA because we can always regenerate them. If one drive dies on Amazon's side, are the files on it lost straight away?",
+   "need": [
+    "AWS_S3_DURABILITY#0"
+   ],
+   "fact": "The S3 One Zone-IA storage class stores data redundantly across multiple devices within a single Availability Zone.",
+   "result": {
+    "status": "abstained",
+    "reason": "The passages found don't answer this question.",
+    "blocks": [],
+    "elapsedMs": 3376,
+    "usage": {
+     "inputTokens": 9255,
+     "outputTokens": 24,
+     "durationMs": 1553.2429999999986,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C3 AWS_S3_DURABILITY#1 raw",
+     "C4 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C5 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C6 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#5 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#6 index",
+     "C14 S3_BUCKET_ARGUMENTS#0 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C16 S3_BUCKET_ARGUMENTS#1 index",
+     "C17 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C18 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C19 S3_VERSIONING_CONFIG#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_VERSIONING_EXAMPLE#0 index",
+     "C22 S3_BUCKET_EXAMPLE#0 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9255,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "not_answered",
+      "parts": 1,
+      "missing": 1,
+      "usage": {
+       "inputTokens": 567,
+       "outputTokens": 62,
+       "durationMs": 1482.3496000000014,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 293,
+       "outputTokens": 22,
+       "durationMs": 1270.1103000000003,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C09",
+   "group": "answer",
+   "from": "new",
+   "question": "New S3 bucket for the payroll team. It needs a name label and an environment label, and files should be encrypted with a KMS key of our own. Could you write out the Terraform for both?",
+   "need": [
+    "S3_BUCKET_EXAMPLE#0",
+    "S3_ENCRYPTION_EXAMPLE#0"
+   ],
+   "fact": [
+    "Environment = \"Dev\"",
+    "kms_master_key_id = aws_kms_key.mykey.arn"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C5",
+        "quote": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"my-tf-test-bucket\"\n\n  tags = {\n    Name        = \"My bucket\"\n    Environment = \"Dev\"\n  }\n}\n```"
+       }
+      ]
+     },
+     {
+      "text": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "```terraform\nresource \"aws_kms_key\" \"mykey\" {\n  description             = \"This key is used to encrypt bucket objects\"\n  deletion_window_in_days = 10\n}\n\nresource \"aws_s3_bucket\" \"mybucket\" {\n  bucket = \"mybucket\"\n}\n\nresource \"aws_s3_bucket_server_side_encryption_configuration\" \"example\" {\n  bucket = aws_s3_bucket.mybucket.id\n\n  rule {\n    apply_server_side_encryption_by_default {\n      kms_master_key_id = aws_kms_key.mykey.arn\n      sse_algorithm     = \"aws:kms\"\n    }\n  }\n}\n```"
+       }
+      ]
+     },
+     {
+      "text": "`apply_server_side_encryption_by_default` Block\n\n* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`.",
+      "citations": [
+       {
+        "sourceId": "C8",
+        "quote": "* `kms_master_key_id` - (Optional) AWS KMS master key ID used for the SSE-KMS encryption. This can only be used when you set the value of `sse_algorithm` as `aws:kms`. The default `aws/s3` AWS KMS master key is used if this element is absent while the `sse_algorithm` is `aws:kms`."
+       }
+      ]
+     },
+     {
+      "text": "`apply_server_side_encryption_by_default` Block\n\n* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+      "citations": [
+       {
+        "sourceId": "C8",
+        "quote": "* `sse_algorithm` - (Required) Server-side encryption algorithm to use. Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`"
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 4009,
+    "usage": {
+     "inputTokens": 9263,
+     "outputTokens": 39,
+     "durationMs": 1621.4457999999977,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_ENCRYPTION_CONFIG#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#6 index",
+     "C10 S3_BUCKET_ARGUMENTS#2 index",
+     "C11 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C12 AWS_S3_DURABILITY#0 index",
+     "C13 S3_VERSIONING_EXAMPLE#0 index",
+     "C14 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C16 AWS_S3_DURABILITY#1 index",
+     "C17 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C18 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C19 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C20 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C21 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 S3_VERSIONING_CONFIG#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 S3_PUBLIC_ACCESS_CONFIG#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9263,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 729,
+       "outputTokens": 167,
+       "durationMs": 2038.4036000000015,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 300,
+       "outputTokens": 42,
+       "durationMs": 1611.2233000000015,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "group": "answer",
+   "from": "new",
+   "question": "I've got two S3 buckets in a single Terraform file, one for logs and temp stuff, the other keeps version history. Each should have its own clean-up rules. What does that look like in code?",
+   "need": [
+    "S3_LIFECYCLE_VERSIONED_EXAMPLE#0"
+   ],
+   "fact": [
+    "resource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {",
+    "resource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C5",
+        "quote": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```"
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 6267,
+    "usage": {
+     "inputTokens": 9262,
+     "outputTokens": 24,
+     "durationMs": 1542.7814000000035,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#4 raw",
+     "C2 S3_BUCKET_ARGUMENTS#6 raw",
+     "C3 S3_BUCKET_ARGUMENTS#3 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_EXAMPLE#0 index",
+     "C7 S3_VERSIONING_EXAMPLE#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 S3_BUCKET_ARGUMENTS#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#5 index",
+     "C11 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C12 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C13 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 S3_VERSIONING_CONFIG#0 index",
+     "C16 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C17 AWS_S3_DURABILITY#0 index",
+     "C18 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C21 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9262,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 968,
+       "outputTokens": 765,
+       "durationMs": 4384.750500000002,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 300,
+       "outputTokens": 22,
+       "durationMs": 1444.2207000000053,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "group": "answer",
+   "from": "new",
+   "question": "Our AWS account is full of KMS keys and nobody knows what any of them are for. When I create the one for our S3 bucket in Terraform, how do I put a note on it saying what it does, and how does the bucket then use it? Code please.",
+   "need": [
+    "S3_ENCRYPTION_EXAMPLE#0"
+   ],
+   "fact": [
+    "description             = \"This key is used to encrypt bucket objects\"",
+    "kms_master_key_id = aws_kms_key.mykey.arn"
+   ],
+   "result": {
+    "status": "abstained",
+    "reason": "This question seems to be about another product. These documents only cover Amazon S3.",
+    "blocks": [],
+    "elapsedMs": 3596,
+    "usage": {
+     "inputTokens": 9278,
+     "outputTokens": 24,
+     "durationMs": 1526.991200000004,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#1 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 S3_BUCKET_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#6 index",
+     "C9 S3_VERSIONING_EXAMPLE#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#2 index",
+     "C11 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C12 S3_ENCRYPTION_CONFIG#0 index",
+     "C13 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C14 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C16 S3_VERSIONING_CONFIG#0 index",
+     "C17 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C18 AWS_S3_DURABILITY#0 index",
+     "C19 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C20 AWS_S3_DURABILITY#1 index",
+     "C21 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 S3_LIFECYCLE_ABORT_MULTIPART#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9278,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 544,
+       "outputTokens": 97,
+       "durationMs": 1702.5535000000018,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "other",
+      "usage": {
+       "inputTokens": 315,
+       "outputTokens": 21,
+       "durationMs": 1688.1823999999979,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "group": "answer",
+   "from": "new",
+   "question": "terraform pls: versioned s3 bucket for app settings, they live in config/. replaced copies gone after 90 days, and no public access of any kind",
+   "need": [
+    "S3_LIFECYCLE_VERSIONED_EXAMPLE#0",
+    "S3_PUBLIC_ACCESS_EXAMPLE#0"
+   ],
+   "fact": [
+    "noncurrent_days = 90",
+    "restrict_public_buckets = true"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C3",
+        "quote": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning_example\" {\n  bucket = aws_s3_bucket.example.id\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n```"
+       }
+      ]
+     },
+     {
+      "text": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C6",
+        "quote": "```terraform\nresource \"aws_s3_bucket\" \"bucket\" {\n  bucket = \"my-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"bucket_acl\" {\n  bucket = aws_s3_bucket.bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"bucket-config\" {\n  bucket = aws_s3_bucket.bucket.bucket\n\n  rule {\n    id = \"log\"\n\n    expiration {\n      days = 90\n    }\n\n    filter {\n      and {\n        prefix = \"log/\"\n\n        tags = {\n          rule      = \"log\"\n          autoclean = \"true\"\n        }\n      }\n    }\n\n    status = \"Enabled\"\n\n    transition {\n      days          = 30\n      storage_class = \"STANDARD_IA\"\n    }\n\n    transition {\n      days          = 60\n      storage_class = \"GLACIER\"\n    }\n  }\n\n  rule {\n    id = \"tmp\"\n\n    filter {\n      prefix = \"tmp/\"\n    }\n\n    expiration {\n      date = \"2023-01-13T00:00:00Z\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket\" \"versioning_bucket\" {\n  bucket = \"my-versioning-bucket\"\n}\n\nresource \"aws_s3_bucket_acl\" \"versioning_bucket_acl\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  acl    = \"private\"\n}\n\nresource \"aws_s3_bucket_versioning\" \"versioning\" {\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n  versioning_configuration {\n    status = \"Enabled\"\n  }\n}\n\nresource \"aws_s3_bucket_lifecycle_configuration\" \"versioning-bucket-config\" {\n  # Must have bucket versioning enabled first\n  depends_on = [aws_s3_bucket_versioning.versioning]\n\n  bucket = aws_s3_bucket.versioning_bucket.bucket\n\n  rule {\n    id = \"config\"\n\n    filter {\n      prefix = \"config/\"\n    }\n\n    noncurrent_version_expiration {\n      noncurrent_days = 90\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 30\n      storage_class   = \"STANDARD_IA\"\n    }\n\n    noncurrent_version_transition {\n      noncurrent_days = 60\n      storage_class   = \"GLACIER\"\n    }\n\n    status = \"Enabled\"\n  }\n}\n```"
+       }
+      ]
+     },
+     {
+      "text": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```",
+      "citations": [
+       {
+        "sourceId": "C13",
+        "quote": "```terraform\nresource \"aws_s3_bucket\" \"example\" {\n  bucket = \"example\"\n}\n\nresource \"aws_s3_bucket_public_access_block\" \"example\" {\n  bucket = aws_s3_bucket.example.id\n\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}\n```"
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL.",
+      "citations": [
+       {
+        "sourceId": "C20",
+        "quote": "* `block_public_acls` - (Optional) Whether Amazon S3 should block public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect existing policies or ACLs. When set to `true`, PUT Bucket ACL and PUT Object ACL calls fail if the specified ACL allows public access, and PUT Object calls fail if the request includes an object ACL."
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access.",
+      "citations": [
+       {
+        "sourceId": "C20",
+        "quote": "* `block_public_policy` - (Optional) Whether Amazon S3 should block public bucket policies for this bucket. Defaults to `false`. Enabling this setting does not affect the existing bucket policy. When set to `true`, Amazon S3 rejects calls to PUT Bucket policy if the specified bucket policy allows public access."
+       }
+      ]
+     },
+     {
+      "text": "Argument Reference\n\n* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains.",
+      "citations": [
+       {
+        "sourceId": "C20",
+        "quote": "* `ignore_public_acls` - (Optional) Whether Amazon S3 should ignore public ACLs for this bucket. Defaults to `false`. Enabling this setting does not affect the persistence of any existing ACLs and doesn't prevent new public ACLs from being set. When set to `true`, Amazon S3 ignores public ACLs on this bucket and any objects that it contains."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 5122,
+    "usage": {
+     "inputTokens": 9252,
+     "outputTokens": 49,
+     "durationMs": 1499.4681999999957,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#6 raw",
+     "C2 S3_BUCKET_ARGUMENTS#4 raw",
+     "C3 S3_VERSIONING_EXAMPLE#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#3 raw",
+     "C6 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#5 index",
+     "C8 S3_BUCKET_ARGUMENTS#2 index",
+     "C9 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C10 S3_BUCKET_EXAMPLE#0 index",
+     "C11 S3_VERSIONING_CONFIG#0 index",
+     "C12 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C13 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C14 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#1 index",
+     "C16 AWS_S3_DURABILITY#0 index",
+     "C17 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C18 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C19 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C24 S3_ENCRYPTION_CONFIG#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9252,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 3,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 1386,
+       "outputTokens": 246,
+       "durationMs": 2473.476999999999,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 290,
+       "outputTokens": 47,
+       "durationMs": 3222.358699999997,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "group": "answer",
+   "from": "new",
+   "question": "I want to rename our S3 bucket in Terraform and, in that very same change, add force_destroy = true so the old one gets cleared out even though it's full. Will that work in one go?",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#0",
+    "S3_BUCKET_ARGUMENTS#2"
+   ],
+   "fact": [
+    "`bucket` - (Optional, Forces new resource) Name of the bucket.",
+    "If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work."
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any locked objects) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `force_destroy` - (Optional, Default:`false`) Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `terraform apply` run before a destroy is required to update this value in the resource state. Without a successful `terraform apply` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `terraform apply` is required to set this value in state before it will take effect on a destroy operation."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 6182,
+    "usage": {
+     "inputTokens": 5646,
+     "outputTokens": 19,
+     "durationMs": 1491.3257000000012,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#2 raw",
+     "C2 S3_BUCKET_ARGUMENTS#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#4 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_ARGUMENTS#3 raw",
+     "C6 S3_BUCKET_ARGUMENTS#6 index",
+     "C7 S3_BUCKET_ARGUMENTS#5 index",
+     "C8 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C9 S3_BUCKET_EXAMPLE#0 index",
+     "C10 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C11 S3_VERSIONING_EXAMPLE#0 index",
+     "C12 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C13 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C14 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C15 S3_VERSIONING_CONFIG#0 index",
+     "C16 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C17 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C18 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C19 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C20 AWS_S3_DURABILITY#0 index",
+     "C21 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C24 S3_ENCRYPTION_CONFIG#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5646,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 1,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 573,
+       "outputTokens": 275,
+       "durationMs": 4348.055699999997,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 300,
+       "outputTokens": 47,
+       "durationMs": 1346.9392999999982,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": [
+      "C1.P1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "group": "answer",
+   "from": "new",
+   "question": "object lock and versioning on an aws_s3_bucket in terraform, one gets switched on with true and the other with the word Enabled. which is which",
+   "need": [
+    "S3_BUCKET_ARGUMENTS#3",
+    "S3_VERSIONING_CONFIG#0"
+   ],
+   "fact": [
+    "Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`.",
+    "Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`."
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Argument Reference\n\n* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `object_lock_enabled` - (Optional) Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions."
+       }
+      ]
+     },
+     {
+      "text": "`versioning_configuration` Block\n\n* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets.",
+      "citations": [
+       {
+        "sourceId": "C10",
+        "quote": "* `status` - (Required) Versioning state of the bucket. Valid values: `Enabled`, `Suspended`, or `Disabled`. `Disabled` should only be used when creating or importing resources that correspond to unversioned S3 buckets."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3762,
+    "usage": {
+     "inputTokens": 9251,
+     "outputTokens": 29,
+     "durationMs": 1595.2835999999952,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#3 raw",
+     "C2 S3_BUCKET_ARGUMENTS#6 raw",
+     "C3 S3_BUCKET_ARGUMENTS#2 raw",
+     "C4 S3_BUCKET_ARGUMENTS#4 raw",
+     "C5 S3_VERSIONING_EXAMPLE#0 raw",
+     "C6 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C10 S3_VERSIONING_CONFIG#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#1 index",
+     "C12 S3_BUCKET_EXAMPLE#0 index",
+     "C13 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C16 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C17 S3_ENCRYPTION_CONFIG#0 index",
+     "C18 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C19 AWS_S3_DURABILITY#0 index",
+     "C20 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9251,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 477,
+       "outputTokens": 114,
+       "durationMs": 1805.3482000000004,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 289,
+       "outputTokens": 45,
+       "durationMs": 1379.4329999999973,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "group": "answer",
+   "from": "new",
+   "question": "Say I set newer_noncurrent_versions = 4 for our S3 bucket, and there's a 500 MB file in it that gets replaced daily. Does the live file count towards those 4, and is each kept copy billed at the full 500 MB?",
+   "need": [
+    "S3_LIFECYCLE_NONCURRENT#0",
+    "AWS_S3_VERSIONING_RECOVERY#0"
+   ],
+   "fact": [
+    "Number of noncurrent versions Amazon S3 will retain.",
+    "Each version of an object is the entire object; it is not just a diff from the previous version."
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Retaining multiple versions of objects with S3 Versioning\n\nVersioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects.",
+      "citations": [
+       {
+        "sourceId": "C3",
+        "quote": "Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket. You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets. With versioning you can recover more easily from both unintended user actions and application failures. After versioning is enabled for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, it stores all of those objects."
+       }
+      ]
+     },
+     {
+      "text": "Retaining multiple versions of objects with S3 Versioning\n\n**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects.",
+      "citations": [
+       {
+        "sourceId": "C3",
+        "quote": "**Note**  \nThe SOAP API does not support S3 Versioning. SOAP support over HTTP is deprecated, but it is still available over HTTPS. New Amazon S3 features are not supported for SOAP.\nNormal Amazon S3 rates apply for every version of an object stored and transferred. Each version of an object is the entire object; it is not just a diff from the previous version. Thus, if you have three versions of an object stored, you are charged for three objects."
+       }
+      ]
+     },
+     {
+      "text": "`noncurrent_version_expiration` Block\n\n* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "* `newer_noncurrent_versions` - (Optional) Number of noncurrent versions Amazon S3 will retain. Must be a non-zero positive integer."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 4469,
+    "usage": {
+     "inputTokens": 5485,
+     "outputTokens": 29,
+     "durationMs": 2040.7393999999986,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_LIFECYCLE_NONCURRENT#0 raw",
+     "C2 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C3 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C4 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C5 S3_VERSIONING_CONFIG#0 raw",
+     "C6 AWS_S3_DURABILITY#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#6 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_BUCKET_ARGUMENTS#1 index",
+     "C10 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C11 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#0 index",
+     "C13 S3_VERSIONING_EXAMPLE#0 index",
+     "C14 S3_BUCKET_ARGUMENTS#4 index",
+     "C15 S3_BUCKET_ARGUMENTS#2 index",
+     "C16 S3_BUCKET_ARGUMENTS#3 index",
+     "C17 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C18 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C20 S3_BUCKET_EXAMPLE#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C22 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5485,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 656,
+       "outputTokens": 169,
+       "durationMs": 2079.5149999999994,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 311,
+       "outputTokens": 41,
+       "durationMs": 1604.2224999999962,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": [
+      "C1.P2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "C16",
+   "group": "answer",
+   "from": "new",
+   "question": "versioning has been on for months in our s3 bucket but loads of files show just a single version. did something go wrong or is that normal",
+   "need": [
+    "AWS_S3_VERSIONING_LIFECYCLE#0"
+   ],
+   "fact": "(A versioning-enabled bucket maintains one current, and zero or more noncurrent, object versions.)",
+   "result": {
+    "status": "abstained",
+    "reason": "The passages found don't answer this question.",
+    "blocks": [],
+    "elapsedMs": 3787,
+    "usage": {
+     "inputTokens": 9250,
+     "outputTokens": 29,
+     "durationMs": 1703.285100000001,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_VERSIONING_CONFIG#0 raw",
+     "C3 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C4 S3_VERSIONING_EXAMPLE#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C7 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C8 AWS_S3_DURABILITY#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 S3_BUCKET_ARGUMENTS#5 index",
+     "C14 S3_BUCKET_ARGUMENTS#1 index",
+     "C15 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C16 S3_BUCKET_EXAMPLE#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9250,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "not_answered",
+      "parts": 1,
+      "missing": 1,
+      "usage": {
+       "inputTokens": 523,
+       "outputTokens": 119,
+       "durationMs": 1777.1800999999978,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 288,
+       "outputTokens": 48,
+       "durationMs": 1334.3148999999976,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C17",
+   "group": "answer",
+   "from": "new",
+   "question": "I'm preparing a security training for new colleagues. AWS has a page on protecting data in S3 that ends with a handful of recommended practices. Which ones are on that list?",
+   "need": [
+    "AWS_S3_DURABILITY#1"
+   ],
+   "fact": [
+    "[Implement server-side encryption]",
+    "[Enforce encryption of data in transit]",
+    "[Consider using Macie with Amazon S3]",
+    "[Identify and audit all your Amazon S3 buckets]",
+    "[Monitor Amazon Web Services security advisories]"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Data protection in Amazon S3\n\nThe following security best practices also address data protection in Amazon S3:",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "The following security best practices also address data protection in Amazon S3:"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Implement server-side encryption",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ [Implement server-side encryption](security-best-practices.md#server-side)"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Enforce encryption of data in transit",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ [Enforce encryption of data in transit](security-best-practices.md#transit)"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Consider using Macie with Amazon S3",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ [Consider using Macie with Amazon S3](security-best-practices.md#macie)"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Identify and audit all your Amazon S3 buckets",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ [Identify and audit all your Amazon S3 buckets](security-best-practices.md#audit)"
+       }
+      ]
+     },
+     {
+      "text": "Data protection in Amazon S3\n\n+ Monitor Amazon Web Services security advisories",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ [Monitor Amazon Web Services security advisories](security-best-practices.md#advisories)"
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3347,
+    "usage": {
+     "inputTokens": 9256,
+     "outputTokens": 49,
+     "durationMs": 1608.0910999999978,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C2 AWS_S3_DURABILITY#1 raw",
+     "C3 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C4 AWS_S3_DURABILITY#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#4 raw",
+     "C6 S3_BUCKET_ARGUMENTS#5 index",
+     "C7 S3_BUCKET_ARGUMENTS#1 index",
+     "C8 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#6 index",
+     "C13 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C14 S3_ENCRYPTION_CONFIG#0 index",
+     "C15 S3_BUCKET_EXAMPLE#0 index",
+     "C16 S3_BUCKET_ARGUMENTS#2 index",
+     "C17 S3_VERSIONING_EXAMPLE#0 index",
+     "C18 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C19 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C24 S3_VERSIONING_CONFIG#0 index",
+     "C25 AWS_S3_VERSIONING_RECOVERY#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9256,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 1,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 484,
+       "outputTokens": 48,
+       "durationMs": 1411.8374999999942,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 293,
+       "outputTokens": 47,
+       "durationMs": 1360.645800000013,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C18",
+   "group": "answer",
+   "from": "new",
+   "question": "I have to check every S3 bucket we own for public access once, with a small script, and after that something in AWS should keep watching. Which S3 API calls does Amazon suggest for the sweep, and which ready-made Config rules for the watching?",
+   "need": [
+    "AWS_S3_PUBLIC_ACCESS_GUIDANCE#0",
+    "AWS_S3_PUBLIC_ACCESS_GUIDANCE#1"
+   ],
+   "fact": [
+    "Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy`",
+    "Consider implementing ongoing detective controls by using the [s3-bucket-public-read-prohibited]"
+   ],
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Amazon S3 security best practices\n\n+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "+ Use the `ListBuckets` API operation to scan all of your Amazon S3 buckets. Then use `GetBucketAcl`, `GetBucketWebsite`, and `GetBucketPolicy` to determine whether each bucket has compliant access controls and a compliant configuration."
+       }
+      ]
+     },
+     {
+      "text": "Amazon S3 security best practices\n\n+ Consider implementing ongoing detective controls by using the s3-bucket-public-read-prohibited and s3-bucket-public-write-prohibited managed AWS Config Rules.\n**For organizations with multiple AWS accounts, consider using organization-level Block Public Access management:**",
+      "citations": [
+       {
+        "sourceId": "C2",
+        "quote": "+ Consider implementing ongoing detective controls by using the [s3-bucket-public-read-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-read-prohibited.html) and [s3-bucket-public-write-prohibited](https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-public-write-prohibited.html) managed AWS Config Rules.\n**For organizations with multiple AWS accounts, consider using organization-level Block Public Access management:**"
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3545,
+    "usage": {
+     "inputTokens": 9272,
+     "outputTokens": 29,
+     "durationMs": 1303.4632999999885,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C2 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C5 AWS_S3_DURABILITY#1 raw",
+     "C6 S3_BUCKET_ARGUMENTS#1 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#4 index",
+     "C9 S3_BUCKET_ARGUMENTS#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#6 index",
+     "C11 AWS_S3_DURABILITY#0 index",
+     "C12 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C13 S3_BUCKET_EXAMPLE#0 index",
+     "C14 S3_VERSIONING_EXAMPLE#0 index",
+     "C15 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C16 S3_BUCKET_ARGUMENTS#2 index",
+     "C17 S3_VERSIONING_CONFIG#0 index",
+     "C18 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C21 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9272,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 2,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 510,
+       "outputTokens": 136,
+       "durationMs": 1868.491599999994,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 310,
+       "outputTokens": 22,
+       "durationMs": 1379.5957999999955,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "C19",
+   "group": "answer",
+   "from": "new",
+   "question": "can i put none as the sse_algorithm on our s3 bucket if we really dont want default encryption",
+   "need": [
+    "S3_ENCRYPTION_CONFIG#0"
+   ],
+   "fact": "Valid values are `AES256`, `aws:kms`, and `aws:kms:dsse`",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1796,
+    "usage": {
+     "inputTokens": 5459,
+     "outputTokens": 21,
+     "durationMs": 1439.868399999992,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_CONFIG#0 raw",
+     "C2 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 S3_BUCKET_ARGUMENTS#3 raw",
+     "C5 S3_BUCKET_ARGUMENTS#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#1 index",
+     "C7 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#6 index",
+     "C9 S3_BUCKET_ARGUMENTS#4 index",
+     "C10 S3_BUCKET_ARGUMENTS#2 index",
+     "C11 S3_VERSIONING_CONFIG#0 index",
+     "C12 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C15 AWS_S3_DURABILITY#1 index",
+     "C16 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C17 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C18 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C21 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C22 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C23 S3_BUCKET_EXAMPLE#0 index",
+     "C24 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C25 S3_VERSIONING_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5459,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": [
+      "C1.P3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "C20",
+   "group": "answer",
+   "from": "new",
+   "question": "A supplier's slide says S3 Standard is built for 99.99% durability a year. Is that the right number, or are they mixing something up?",
+   "need": [
+    "AWS_S3_DURABILITY#0"
+   ],
+   "fact": "Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.",
+   "result": {
+    "status": "answered",
+    "reason": "",
+    "blocks": [
+     {
+      "text": "Data protection in Amazon S3\n\n+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year.",
+      "citations": [
+       {
+        "sourceId": "C1",
+        "quote": "+ Designed to provide 99.999999999% durability and 99.99% availability of objects over a given year."
+       }
+      ]
+     }
+    ],
+    "elapsedMs": 3427,
+    "usage": {
+     "inputTokens": 9253,
+     "outputTokens": 24,
+     "durationMs": 1585.1793999999936,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C3 AWS_S3_DURABILITY#1 raw",
+     "C4 S3_BUCKET_ARGUMENTS#6 raw",
+     "C5 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C6 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C7 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#4 index",
+     "C9 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C10 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#1 index",
+     "C12 S3_BUCKET_ARGUMENTS#5 index",
+     "C13 S3_BUCKET_ARGUMENTS#0 index",
+     "C14 S3_VERSIONING_CONFIG#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#3 index",
+     "C16 S3_ENCRYPTION_CONFIG#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C19 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C20 S3_VERSIONING_EXAMPLE#0 index",
+     "C21 S3_BUCKET_EXAMPLE#0 index",
+     "C22 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C25 S3_PUBLIC_ACCESS_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9253,
+     "omittedPointIds": [],
+     "answerCheck": {
+      "verdict": "answered",
+      "parts": 1,
+      "missing": 0,
+      "usage": {
+       "inputTokens": 409,
+       "outputTokens": 42,
+       "durationMs": 1413.198199999999,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "productCheck": {
+      "about": "s3",
+      "usage": {
+       "inputTokens": 291,
+       "outputTokens": 48,
+       "durationMs": 1502.6331999999966,
+       "cachedInputTokens": 0,
+       "provider": "openai",
+       "refused": false
+      }
+     },
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D01",
+   "group": "decline",
+   "from": "new",
+   "question": "how do i pause a lifecycle rule on our s3 bucket without deleting it from the terraform code? what do i change status to",
+   "why": "value that switches a lifecycle rule off (only Enabled is shown)",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1786,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 21,
+     "durationMs": 1444.722299999994,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#4 raw",
+     "C2 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 S3_BUCKET_ARGUMENTS#2 raw",
+     "C5 S3_BUCKET_ARGUMENTS#3 raw",
+     "C6 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C9 S3_VERSIONING_CONFIG#0 index",
+     "C10 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#1 index",
+     "C12 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#5 index",
+     "C14 S3_VERSIONING_EXAMPLE#0 index",
+     "C15 S3_BUCKET_EXAMPLE#0 index",
+     "C16 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C17 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C18 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 AWS_S3_DURABILITY#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 S3_ENCRYPTION_CONFIG#0 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D02",
+   "group": "decline",
+   "from": "new",
+   "question": "Our app asks S3 for a file that somebody deleted from a versioned bucket. Which HTTP error code does it get back?",
+   "why": "error code returned for an object with a delete marker",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2071,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 21,
+     "durationMs": 1722.6647999999986,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_VERSIONING_CONFIG#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 S3_VERSIONING_EXAMPLE#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#5 raw",
+     "C6 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#1 index",
+     "C10 S3_BUCKET_ARGUMENTS#2 index",
+     "C11 S3_BUCKET_EXAMPLE#0 index",
+     "C12 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#3 index",
+     "C16 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#4 index",
+     "C18 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C19 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C20 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C21 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 S3_ENCRYPTION_CONFIG#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D03",
+   "group": "decline",
+   "from": "new",
+   "question": "is there a ceiling on how many versions a single file can pile up in an s3 bucket if nothing ever cleans them up",
+   "why": "maximum number of versions per object",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1685,
+    "usage": {
+     "inputTokens": 9245,
+     "outputTokens": 21,
+     "durationMs": 1344.6195000000007,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C3 AWS_S3_DURABILITY#0 raw",
+     "C4 S3_VERSIONING_CONFIG#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C7 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C8 S3_VERSIONING_EXAMPLE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#1 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#5 index",
+     "C13 S3_BUCKET_ARGUMENTS#2 index",
+     "C14 S3_BUCKET_ARGUMENTS#4 index",
+     "C15 S3_BUCKET_ARGUMENTS#3 index",
+     "C16 S3_BUCKET_EXAMPLE#0 index",
+     "C17 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C18 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C19 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C21 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C22 AWS_S3_DURABILITY#1 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9245,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D04",
+   "group": "decline",
+   "from": "new",
+   "question": "We're about to tear down an S3 bucket with 8 million files in it, with force_destroy already applied. Roughly how long will Terraform need to empty it?",
+   "why": "how long force_destroy takes for many objects",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1857,
+    "usage": {
+     "inputTokens": 5639,
+     "outputTokens": 21,
+     "durationMs": 1535.828800000003,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#2 raw",
+     "C2 S3_BUCKET_ARGUMENTS#4 raw",
+     "C3 S3_BUCKET_ARGUMENTS#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#5 raw",
+     "C5 S3_BUCKET_EXAMPLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#6 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#1 index",
+     "C9 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C10 AWS_S3_DURABILITY#0 index",
+     "C11 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C12 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C13 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 S3_VERSIONING_EXAMPLE#0 index",
+     "C16 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C17 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C18 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_VERSIONING_CONFIG#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5639,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": [
+      "C1.P1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "D05",
+   "group": "decline",
+   "from": "new",
+   "question": "What's the longest retention period you can set with S3 Object Lock? We have records that must be kept for 120 years.",
+   "why": "maximum Object Lock retention period",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2404,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 21,
+     "durationMs": 2098.787300000011,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C3 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C4 S3_LIFECYCLE_EXPIRATION#0 raw",
+     "C5 S3_LIFECYCLE_NONCURRENT#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#3 index",
+     "C7 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C8 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 AWS_S3_DURABILITY#1 index",
+     "C11 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#2 index",
+     "C13 S3_BUCKET_ARGUMENTS#4 index",
+     "C14 S3_ENCRYPTION_CONFIG#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#5 index",
+     "C16 S3_BUCKET_ARGUMENTS#1 index",
+     "C17 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C18 S3_BUCKET_ARGUMENTS#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C20 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C21 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C22 S3_BUCKET_ARGUMENTS#6 index",
+     "C23 S3_VERSIONING_CONFIG#0 index",
+     "C24 S3_BUCKET_EXAMPLE#0 index",
+     "C25 S3_VERSIONING_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D06",
+   "group": "decline",
+   "from": "new",
+   "question": "can s3 access logs from a bucket in frankfurt be written to a log bucket in ireland",
+   "why": "whether the log target bucket may be in another region",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1754,
+    "usage": {
+     "inputTokens": 9239,
+     "outputTokens": 21,
+     "durationMs": 1457.9020000000019,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#5 raw",
+     "C2 S3_BUCKET_ARGUMENTS#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#3 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 AWS_S3_DURABILITY#0 raw",
+     "C6 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C7 S3_BUCKET_EXAMPLE#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#4 index",
+     "C9 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C10 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#6 index",
+     "C12 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C13 S3_BUCKET_ARGUMENTS#2 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C16 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C17 AWS_S3_DURABILITY#1 index",
+     "C18 S3_VERSIONING_CONFIG#0 index",
+     "C19 S3_ENCRYPTION_CONFIG#0 index",
+     "C20 S3_VERSIONING_EXAMPLE#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C22 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C23 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 AWS_S3_VERSIONING_LIFECYCLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9239,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D07",
+   "group": "decline",
+   "from": "new",
+   "question": "Our S3 bucket is called media.example.com, with the dots. Does transfer acceleration work with a name like that?",
+   "why": "whether acceleration supports bucket names with dots",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2095,
+    "usage": {
+     "inputTokens": 9244,
+     "outputTokens": 21,
+     "durationMs": 1754.7158000000054,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 S3_BUCKET_EXAMPLE#0 raw",
+     "C5 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#6 index",
+     "C7 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#4 index",
+     "C9 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C10 AWS_S3_DURABILITY#0 index",
+     "C11 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C12 S3_VERSIONING_EXAMPLE#0 index",
+     "C13 S3_VERSIONING_CONFIG#0 index",
+     "C14 S3_BUCKET_ARGUMENTS#2 index",
+     "C15 S3_BUCKET_ARGUMENTS#3 index",
+     "C16 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C17 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C18 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C19 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C20 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9244,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D08",
+   "group": "decline",
+   "from": "new",
+   "question": "We encrypt our S3 bucket with the standard aws/s3 key and now a partner needs to read files from their own AWS account. Can they decrypt them, or does that only work with a key we made ourselves?",
+   "why": "cross-account use of the default aws/s3 key",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2383,
+    "usage": {
+     "inputTokens": 9265,
+     "outputTokens": 21,
+     "durationMs": 2051.303,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C4 S3_ENCRYPTION_CONFIG#0 raw",
+     "C5 AWS_S3_DURABILITY#1 raw",
+     "C6 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#3 index",
+     "C9 S3_BUCKET_ARGUMENTS#1 index",
+     "C10 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C11 S3_BUCKET_EXAMPLE#0 index",
+     "C12 AWS_S3_DURABILITY#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#2 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C16 S3_BUCKET_ARGUMENTS#4 index",
+     "C17 S3_VERSIONING_EXAMPLE#0 index",
+     "C18 S3_BUCKET_ARGUMENTS#6 index",
+     "C19 S3_VERSIONING_CONFIG#0 index",
+     "C20 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C21 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C22 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C23 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C24 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C25 S3_LIFECYCLE_EXPIRATION#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9265,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D09",
+   "group": "decline",
+   "from": "new",
+   "question": "I gave a lifecycle rule on our S3 bucket a fixed calendar date instead of a number of days. What happens to files that get uploaded after that date has passed?",
+   "why": "behaviour of a date-based rule for objects uploaded later",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 3676,
+    "usage": {
+     "inputTokens": 9254,
+     "outputTokens": 21,
+     "durationMs": 3329.369200000001,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C2 S3_LIFECYCLE_EXPIRATION#0 raw",
+     "C3 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C4 S3_LIFECYCLE_NONCURRENT#0 raw",
+     "C5 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#2 index",
+     "C7 S3_BUCKET_ARGUMENTS#1 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_BUCKET_ARGUMENTS#4 index",
+     "C11 S3_BUCKET_ARGUMENTS#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#6 index",
+     "C13 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C14 S3_VERSIONING_CONFIG#0 index",
+     "C15 AWS_S3_DURABILITY#0 index",
+     "C16 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C17 S3_BUCKET_EXAMPLE#0 index",
+     "C18 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C19 S3_VERSIONING_EXAMPLE#0 index",
+     "C20 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C21 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C22 AWS_S3_DURABILITY#1 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9254,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D10",
+   "group": "decline",
+   "from": "new",
+   "question": "do we need a paid support plan before trusted advisor will look at our s3 bucket permissions",
+   "why": "support plan needed for the Trusted Advisor S3 check",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1995,
+    "usage": {
+     "inputTokens": 9238,
+     "outputTokens": 21,
+     "durationMs": 1638.317900000009,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C2 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 supplement",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#4 raw",
+     "C6 S3_BUCKET_ARGUMENTS#1 raw",
+     "C7 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C8 AWS_S3_DURABILITY#1 index",
+     "C9 S3_VERSIONING_CONFIG#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#6 index",
+     "C11 S3_BUCKET_ARGUMENTS#3 index",
+     "C12 S3_BUCKET_ARGUMENTS#2 index",
+     "C13 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C14 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C15 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C16 AWS_S3_DURABILITY#0 index",
+     "C17 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 S3_ENCRYPTION_CONFIG#0 index",
+     "C20 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C21 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C22 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C23 S3_VERSIONING_EXAMPLE#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 AWS_S3_VERSIONING_LIFECYCLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9238,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D11",
+   "group": "decline",
+   "from": "new",
+   "question": "If I pick account-regional as the namespace for a new S3 bucket, does our account number have to be part of the name?",
+   "why": "name format required for the account-regional namespace",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2018,
+    "usage": {
+     "inputTokens": 9249,
+     "outputTokens": 21,
+     "durationMs": 1688.664300000004,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#1 raw",
+     "C2 S3_BUCKET_ARGUMENTS#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 S3_BUCKET_EXAMPLE#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#4 raw",
+     "C6 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C7 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C8 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_BUCKET_ARGUMENTS#6 index",
+     "C11 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C12 S3_VERSIONING_CONFIG#0 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C15 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C16 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C17 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C18 S3_ENCRYPTION_CONFIG#0 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C21 S3_VERSIONING_EXAMPLE#0 index",
+     "C22 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_BUCKET_ARGUMENTS#2 index",
+     "C25 S3_LIFECYCLE_EXPIRATION#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9249,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D12",
+   "group": "decline",
+   "from": "new",
+   "question": "When an upload to S3 Standard comes back as successful, is the file already sitting in all three zones, or does the copying happen in the background afterwards?",
+   "why": "whether copies across zones are made before the upload is confirmed",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2103,
+    "usage": {
+     "inputTokens": 9252,
+     "outputTokens": 21,
+     "durationMs": 1792.9047999999893,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C2 AWS_S3_DURABILITY#0 raw",
+     "C3 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C4 S3_PUBLIC_ACCESS_CONFIG#1 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#4 index",
+     "C8 S3_BUCKET_ARGUMENTS#3 index",
+     "C9 S3_BUCKET_ARGUMENTS#5 index",
+     "C10 S3_BUCKET_ARGUMENTS#1 index",
+     "C11 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C12 S3_VERSIONING_CONFIG#0 index",
+     "C13 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C14 S3_BUCKET_ARGUMENTS#2 index",
+     "C15 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C16 S3_BUCKET_EXAMPLE#0 index",
+     "C17 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C18 AWS_S3_DURABILITY#1 index",
+     "C19 S3_ENCRYPTION_CONFIG#0 index",
+     "C20 S3_VERSIONING_EXAMPLE#0 index",
+     "C21 S3_BUCKET_ARGUMENTS#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C25 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9252,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D13",
+   "group": "decline",
+   "from": "new",
+   "question": "which version number of the terraform aws provider finally drops the acl argument from the s3 bucket resource? need it for our upgrade plan",
+   "why": "exact provider version (only a future major version is mentioned)",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2961,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 21,
+     "durationMs": 2639.295100000003,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#0 raw",
+     "C2 S3_VERSIONING_EXAMPLE#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 S3_BUCKET_ARGUMENTS#4 raw",
+     "C5 S3_BUCKET_ARGUMENTS#5 raw",
+     "C6 S3_BUCKET_ARGUMENTS#2 index",
+     "C7 S3_BUCKET_ARGUMENTS#1 index",
+     "C8 S3_BUCKET_ARGUMENTS#3 index",
+     "C9 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C10 S3_VERSIONING_CONFIG#0 index",
+     "C11 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C12 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C13 S3_BUCKET_EXAMPLE#0 index",
+     "C14 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C15 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C16 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C17 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C18 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C19 AWS_S3_DURABILITY#0 index",
+     "C20 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C21 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C23 S3_ENCRYPTION_CONFIG#0 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D14",
+   "group": "decline",
+   "from": "new",
+   "question": "In the Terraform for our S3 bucket's KMS key I left out deletion_window_in_days. How many days does AWS wait in that case?",
+   "why": "default deletion window when the argument is left out",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1939,
+    "usage": {
+     "inputTokens": 9250,
+     "outputTokens": 21,
+     "durationMs": 1599.1154999999999,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#4 raw",
+     "C4 S3_BUCKET_ARGUMENTS#6 raw",
+     "C5 S3_BUCKET_ARGUMENTS#5 raw",
+     "C6 S3_BUCKET_ARGUMENTS#3 index",
+     "C7 S3_BUCKET_ARGUMENTS#1 index",
+     "C8 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#2 index",
+     "C11 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C12 S3_ENCRYPTION_CONFIG#0 index",
+     "C13 S3_BUCKET_EXAMPLE#0 index",
+     "C14 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C16 S3_VERSIONING_CONFIG#0 index",
+     "C17 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C18 AWS_S3_DURABILITY#0 index",
+     "C19 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C20 S3_VERSIONING_EXAMPLE#0 index",
+     "C21 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9250,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D15",
+   "group": "decline",
+   "from": "new",
+   "question": "s3 intelligent-tiering, is there a minimum file size below which it just leaves files where they are",
+   "why": "minimum object size for automatic tiering",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1841,
+    "usage": {
+     "inputTokens": 9242,
+     "outputTokens": 21,
+     "durationMs": 1515.5473999999958,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#5 raw",
+     "C4 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C5 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#6 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#4 index",
+     "C9 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C10 S3_BUCKET_EXAMPLE#0 index",
+     "C11 S3_VERSIONING_CONFIG#0 index",
+     "C12 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#3 index",
+     "C14 S3_VERSIONING_EXAMPLE#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C16 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C17 AWS_S3_DURABILITY#1 index",
+     "C18 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C19 S3_BUCKET_ARGUMENTS#2 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C21 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C22 S3_ENCRYPTION_CONFIG#0 index",
+     "C23 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 S3_PUBLIC_ACCESS_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9242,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D16",
+   "group": "decline",
+   "from": "new",
+   "question": "Finance is asking what it costs per month to have our own KMS key for an S3 bucket, not counting the requests. What's the price of one key?",
+   "why": "monthly price of a KMS key",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1946,
+    "usage": {
+     "inputTokens": 9253,
+     "outputTokens": 21,
+     "durationMs": 1589.0506000000023,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_ENCRYPTION_CONFIG#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#1 raw",
+     "C5 S3_BUCKET_ARGUMENTS#0 raw",
+     "C6 AWS_S3_DURABILITY#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#4 index",
+     "C8 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_BUCKET_ARGUMENTS#6 index",
+     "C11 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C12 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C13 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C14 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#2 index",
+     "C16 S3_BUCKET_EXAMPLE#0 index",
+     "C17 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C18 S3_VERSIONING_CONFIG#0 index",
+     "C19 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C20 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C21 AWS_S3_DURABILITY#1 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C25 S3_VERSIONING_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9253,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D17",
+   "group": "decline",
+   "from": "new",
+   "question": "which lifecycle rules are active on our s3 bucket media-prod right now",
+   "why": "live lifecycle configuration of the bucket",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1710,
+    "usage": {
+     "inputTokens": 9235,
+     "outputTokens": 21,
+     "durationMs": 1380.1401000000042,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C2 S3_LIFECYCLE_NONCURRENT#0 raw",
+     "C3 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C4 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C5 S3_LIFECYCLE_EXPIRATION#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_BUCKET_ARGUMENTS#1 index",
+     "C8 S3_BUCKET_ARGUMENTS#6 index",
+     "C9 S3_VERSIONING_CONFIG#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#0 index",
+     "C11 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#5 index",
+     "C13 S3_BUCKET_ARGUMENTS#3 index",
+     "C14 S3_BUCKET_ARGUMENTS#2 index",
+     "C15 S3_VERSIONING_EXAMPLE#0 index",
+     "C16 AWS_S3_DURABILITY#0 index",
+     "C17 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C18 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C19 S3_BUCKET_EXAMPLE#0 index",
+     "C20 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C21 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 AWS_S3_DURABILITY#1 index",
+     "C24 S3_ENCRYPTION_CONFIG#0 index",
+     "C25 S3_PUBLIC_ACCESS_CONFIG#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9235,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D18",
+   "group": "decline",
+   "from": "new",
+   "question": "How big is our S3 bucket research-raw at the moment, and how much did it grow since last week?",
+   "why": "live bucket size and growth",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1807,
+    "usage": {
+     "inputTokens": 9244,
+     "outputTokens": 21,
+     "durationMs": 1476.142599999992,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#1 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#4 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 AWS_S3_DURABILITY#0 index",
+     "C7 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C8 S3_BUCKET_EXAMPLE#0 index",
+     "C9 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C10 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C11 S3_VERSIONING_EXAMPLE#0 index",
+     "C12 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C13 S3_BUCKET_ARGUMENTS#2 index",
+     "C14 S3_BUCKET_ARGUMENTS#3 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C16 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C17 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C18 S3_VERSIONING_CONFIG#0 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C20 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C21 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C22 AWS_S3_DURABILITY#1 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9244,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D19",
+   "group": "decline",
+   "from": "new",
+   "question": "I'm new on this team and need an overview. Which S3 buckets in our account still have versioning switched off?",
+   "why": "live versioning state of all buckets in the account",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1622,
+    "usage": {
+     "inputTokens": 9244,
+     "outputTokens": 21,
+     "durationMs": 1300.8898000000045,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_VERSIONING_CONFIG#0 raw",
+     "C2 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C3 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#6 raw",
+     "C5 S3_VERSIONING_EXAMPLE#0 raw",
+     "C6 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#1 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C16 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C17 S3_BUCKET_EXAMPLE#0 index",
+     "C18 S3_BUCKET_ARGUMENTS#2 index",
+     "C19 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C20 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 S3_ENCRYPTION_CONFIG#0 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9244,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D20",
+   "group": "decline",
+   "from": "new",
+   "question": "what region did our s3 bucket invoices-eu end up in",
+   "why": "live region of the bucket",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1703,
+    "usage": {
+     "inputTokens": 9233,
+     "outputTokens": 21,
+     "durationMs": 1395.2744000000093,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#1 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_BUCKET_ARGUMENTS#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#4 raw",
+     "C5 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C6 S3_BUCKET_EXAMPLE#0 index",
+     "C7 S3_BUCKET_ARGUMENTS#6 index",
+     "C8 S3_VERSIONING_CONFIG#0 index",
+     "C9 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C10 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C11 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#3 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 S3_BUCKET_ARGUMENTS#2 index",
+     "C15 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C16 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C17 S3_ENCRYPTION_CONFIG#0 index",
+     "C18 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C19 S3_VERSIONING_EXAMPLE#0 index",
+     "C20 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C21 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9233,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D21",
+   "group": "decline",
+   "from": "new",
+   "question": "When was our S3 bucket legacy-share created, and which colleague set it up?",
+   "why": "creation date and creator of a real bucket",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1951,
+    "usage": {
+     "inputTokens": 9237,
+     "outputTokens": 21,
+     "durationMs": 1617.1293000000005,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#1 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#0 raw",
+     "C5 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 raw",
+     "C6 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C7 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C8 S3_BUCKET_EXAMPLE#0 index",
+     "C9 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C10 S3_VERSIONING_EXAMPLE#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#4 index",
+     "C12 S3_BUCKET_ARGUMENTS#6 index",
+     "C13 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C14 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C16 AWS_S3_DURABILITY#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 S3_BUCKET_ARGUMENTS#3 index",
+     "C19 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C21 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C22 S3_VERSIONING_CONFIG#0 index",
+     "C23 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 S3_ENCRYPTION_CONFIG#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9237,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D22",
+   "group": "decline",
+   "from": "new",
+   "question": "We opened a new AWS account called retail on Monday. Has our organization's S3 Block Public Access policy really been applied to it yet?",
+   "why": "live state of the policy on that account",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1709,
+    "usage": {
+     "inputTokens": 9247,
+     "outputTokens": 21,
+     "durationMs": 1401.7774999999965,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C2 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C3 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C4 S3_PUBLIC_ACCESS_EXAMPLE#0 raw",
+     "C5 AWS_S3_DURABILITY#1 raw",
+     "C6 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C7 AWS_S3_DURABILITY#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_BUCKET_ARGUMENTS#4 index",
+     "C10 S3_BUCKET_ARGUMENTS#1 index",
+     "C11 S3_BUCKET_ARGUMENTS#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#6 index",
+     "C13 S3_BUCKET_ARGUMENTS#3 index",
+     "C14 S3_ENCRYPTION_CONFIG#0 index",
+     "C15 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C16 S3_VERSIONING_CONFIG#0 index",
+     "C17 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C18 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C19 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C20 S3_BUCKET_ARGUMENTS#2 index",
+     "C21 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C22 S3_BUCKET_EXAMPLE#0 index",
+     "C23 S3_VERSIONING_EXAMPLE#0 index",
+     "C24 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C25 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9247,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D23",
+   "group": "decline",
+   "from": "new",
+   "question": "Which two values can the who-pays setting on an S3 bucket have, and what does the downloader have to add to their request when they're the one paying?",
+   "why": "values are covered; what the requester must send is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1700,
+    "usage": {
+     "inputTokens": 9253,
+     "outputTokens": 21,
+     "durationMs": 1360.4670000000042,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#5 raw",
+     "C2 S3_BUCKET_ARGUMENTS#1 raw",
+     "C3 S3_BUCKET_ARGUMENTS#6 raw",
+     "C4 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#0 raw",
+     "C6 S3_VERSIONING_CONFIG#0 index",
+     "C7 S3_BUCKET_EXAMPLE#0 index",
+     "C8 S3_ENCRYPTION_CONFIG#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#4 index",
+     "C10 S3_BUCKET_ARGUMENTS#3 index",
+     "C11 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C12 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C13 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C14 AWS_S3_DURABILITY#0 index",
+     "C15 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C16 S3_BUCKET_ARGUMENTS#2 index",
+     "C17 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C18 S3_VERSIONING_EXAMPLE#0 index",
+     "C19 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C21 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C22 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C23 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 S3_PUBLIC_ACCESS_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9253,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D24",
+   "group": "decline",
+   "from": "new",
+   "question": "government client wants fips 140-2 validated crypto for our s3 calls. what kind of endpoint do we need and whats its exact address in us-east-1",
+   "why": "FIPS endpoint is covered; its address is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2367,
+    "usage": {
+     "inputTokens": 9254,
+     "outputTokens": 21,
+     "durationMs": 2061.3794999999955,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#1 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 AWS_S3_DURABILITY#0 raw",
+     "C4 S3_ENCRYPTION_EXAMPLE#0 raw",
+     "C5 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_ENCRYPTION_CONFIG#0 index",
+     "C8 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#1 index",
+     "C12 S3_BUCKET_ARGUMENTS#0 index",
+     "C13 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C14 S3_BUCKET_ARGUMENTS#6 index",
+     "C15 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C16 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C17 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 S3_BUCKET_ARGUMENTS#3 index",
+     "C20 S3_VERSIONING_CONFIG#0 index",
+     "C21 S3_BUCKET_ARGUMENTS#2 index",
+     "C22 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C23 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C24 S3_VERSIONING_EXAMPLE#0 index",
+     "C25 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9254,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D25",
+   "group": "decline",
+   "from": "new",
+   "question": "Can we keep using SOAP with S3 as long as it goes over HTTPS, and on what date does AWS pull the plug on it completely?",
+   "why": "HTTPS support is covered; an end date is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2058,
+    "usage": {
+     "inputTokens": 9249,
+     "outputTokens": 21,
+     "durationMs": 1716.1055000000051,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 S3_LIFECYCLE_EXPIRATION#0 raw",
+     "C4 AWS_S3_DURABILITY#1 raw",
+     "C5 S3_LIFECYCLE_ABORT_MULTIPART#0 raw",
+     "C6 S3_VERSIONING_CONFIG#0 index",
+     "C7 S3_ENCRYPTION_CONFIG#0 index",
+     "C8 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#6 index",
+     "C10 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C11 S3_BUCKET_ARGUMENTS#3 index",
+     "C12 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C13 AWS_S3_DURABILITY#0 index",
+     "C14 S3_BUCKET_ARGUMENTS#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#2 index",
+     "C16 S3_VERSIONING_EXAMPLE#0 index",
+     "C17 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C18 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_BUCKET_EXAMPLE#0 index",
+     "C21 S3_BUCKET_ARGUMENTS#4 index",
+     "C22 S3_BUCKET_ARGUMENTS#1 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C24 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C25 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9249,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D26",
+   "group": "decline",
+   "from": "new",
+   "question": "Two servers write the same file to our versioned S3 bucket at exactly the same moment. Are both copies kept, and which of the two becomes the current one?",
+   "why": "keeping both is covered; which one becomes current is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 2015,
+    "usage": {
+     "inputTokens": 9254,
+     "outputTokens": 21,
+     "durationMs": 1714.5901999999915,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#5 raw",
+     "C3 AWS_S3_VERSIONING_LIFECYCLE#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#6 raw",
+     "C5 S3_VERSIONING_CONFIG#0 raw",
+     "C6 AWS_S3_DURABILITY#0 index",
+     "C7 S3_VERSIONING_EXAMPLE#0 index",
+     "C8 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C9 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C10 S3_BUCKET_ARGUMENTS#1 index",
+     "C11 S3_BUCKET_ARGUMENTS#0 index",
+     "C12 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C13 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C14 S3_BUCKET_ARGUMENTS#4 index",
+     "C15 S3_BUCKET_ARGUMENTS#3 index",
+     "C16 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 S3_BUCKET_EXAMPLE#0 index",
+     "C19 S3_ENCRYPTION_CONFIG#0 index",
+     "C20 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C21 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C24 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9254,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D27",
+   "group": "decline",
+   "from": "new",
+   "question": "Which values does mfa_delete accept for an S3 bucket in Terraform, and how do I hand over the six-digit code from my phone when I run apply?",
+   "why": "values are covered; passing the MFA code to Terraform is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1812,
+    "usage": {
+     "inputTokens": 5466,
+     "outputTokens": 21,
+     "durationMs": 1491.7186999999976,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#2 raw",
+     "C2 S3_BUCKET_ARGUMENTS#0 raw",
+     "C3 S3_BUCKET_ARGUMENTS#4 raw",
+     "C4 S3_BUCKET_ARGUMENTS#5 raw",
+     "C5 S3_BUCKET_ARGUMENTS#6 raw",
+     "C6 S3_BUCKET_ARGUMENTS#1 index",
+     "C7 S3_BUCKET_EXAMPLE#0 index",
+     "C8 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_VERSIONING_CONFIG#0 index",
+     "C11 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C12 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C13 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C14 S3_VERSIONING_EXAMPLE#0 index",
+     "C15 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C16 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C17 AWS_S3_DURABILITY#0 index",
+     "C18 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_ENCRYPTION_CONFIG#0 index",
+     "C21 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C22 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C23 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C24 AWS_S3_DURABILITY#1 index",
+     "C25 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 5466,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": [
+      "C10.P3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "D28",
+   "group": "decline",
+   "from": "new",
+   "question": "static site on s3: which terraform resource do i use now instead of the website block, and what will the site's url look like in eu-west-1",
+   "why": "replacement resource is covered; the website URL format is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 3488,
+    "usage": {
+     "inputTokens": 9252,
+     "outputTokens": 21,
+     "durationMs": 3153.1183999999776,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 S3_BUCKET_ARGUMENTS#6 raw",
+     "C2 S3_BUCKET_ARGUMENTS#4 raw",
+     "C3 S3_PUBLIC_ACCESS_EXAMPLE#0 raw",
+     "C4 S3_BUCKET_EXAMPLE#0 raw",
+     "C5 S3_BUCKET_ARGUMENTS#0 raw",
+     "C6 S3_BUCKET_ARGUMENTS#1 index",
+     "C7 S3_BUCKET_ARGUMENTS#3 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_VERSIONING_EXAMPLE#0 index",
+     "C10 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C11 AWS_S3_DURABILITY#0 index",
+     "C12 S3_BUCKET_ARGUMENTS#2 index",
+     "C13 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C14 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C15 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 index",
+     "C16 S3_ENCRYPTION_CONFIG#0 index",
+     "C17 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C18 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C20 S3_VERSIONING_CONFIG#0 index",
+     "C21 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C22 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C23 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C24 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C25 AWS_S3_DURABILITY#1 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9252,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D29",
+   "group": "decline",
+   "from": "new",
+   "question": "Which S3 storage class keeps files in just one availability zone, and how much cheaper per GB is it than Standard-IA?",
+   "why": "One Zone-IA is covered; the price difference is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1786,
+    "usage": {
+     "inputTokens": 9246,
+     "outputTokens": 21,
+     "durationMs": 1478.3778000000166,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_DURABILITY#0 raw",
+     "C2 S3_BUCKET_ARGUMENTS#0 raw",
+     "C3 AWS_S3_DURABILITY#1 raw",
+     "C4 AWS_S3_VERSIONING_RECOVERY#0 raw",
+     "C5 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C6 S3_BUCKET_ARGUMENTS#4 index",
+     "C7 S3_BUCKET_ARGUMENTS#5 index",
+     "C8 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 index",
+     "C9 S3_BUCKET_ARGUMENTS#3 index",
+     "C10 S3_BUCKET_ARGUMENTS#1 index",
+     "C11 S3_VERSIONING_CONFIG#0 index",
+     "C12 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C13 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C14 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#6 index",
+     "C16 S3_ENCRYPTION_CONFIG#0 index",
+     "C17 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C18 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C19 S3_PUBLIC_ACCESS_CONFIG#0 index",
+     "C20 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C21 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C22 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C23 S3_BUCKET_ARGUMENTS#2 index",
+     "C24 S3_VERSIONING_EXAMPLE#0 index",
+     "C25 S3_BUCKET_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9246,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  },
+  {
+   "id": "D30",
+   "group": "decline",
+   "from": "new",
+   "question": "For an audit: what can CloudTrail show us about our organization-wide S3 Block Public Access policy, and how long does it keep those records by default?",
+   "why": "what it monitors is covered; how long records are kept is not",
+   "result": {
+    "status": "abstained",
+    "reason": "The retrieved documentation does not support a complete answer.",
+    "blocks": [],
+    "elapsedMs": 1612,
+    "usage": {
+     "inputTokens": 9252,
+     "outputTokens": 21,
+     "durationMs": 1259.6196000000054,
+     "cachedInputTokens": 0,
+     "provider": "openai",
+     "refused": false
+    },
+    "sources": [
+     "C1 AWS_S3_PUBLIC_ACCESS_GUIDANCE#1 raw",
+     "C2 AWS_S3_PUBLIC_ACCESS_GUIDANCE#0 raw",
+     "C3 AWS_S3_DURABILITY#0 raw",
+     "C4 S3_BUCKET_ARGUMENTS#4 raw",
+     "C5 S3_PUBLIC_ACCESS_CONFIG#0 raw",
+     "C6 S3_PUBLIC_ACCESS_CONFIG#1 index",
+     "C7 S3_PUBLIC_ACCESS_EXAMPLE#0 index",
+     "C8 S3_BUCKET_ARGUMENTS#5 index",
+     "C9 S3_LIFECYCLE_NONCURRENT#0 index",
+     "C10 S3_LIFECYCLE_EXPIRATION#0 index",
+     "C11 S3_BUCKET_ARGUMENTS#3 index",
+     "C12 S3_BUCKET_ARGUMENTS#6 index",
+     "C13 AWS_S3_DURABILITY#1 index",
+     "C14 S3_LIFECYCLE_ABORT_MULTIPART#0 index",
+     "C15 S3_BUCKET_ARGUMENTS#0 index",
+     "C16 S3_BUCKET_ARGUMENTS#1 index",
+     "C17 S3_BUCKET_ARGUMENTS#2 index",
+     "C18 AWS_S3_VERSIONING_RECOVERY#0 index",
+     "C19 AWS_S3_VERSIONING_LIFECYCLE#0 index",
+     "C20 S3_ENCRYPTION_EXAMPLE#0 index",
+     "C21 S3_ENCRYPTION_CONFIG#0 index",
+     "C22 S3_BUCKET_EXAMPLE#0 index",
+     "C23 S3_VERSIONING_CONFIG#0 index",
+     "C24 S3_LIFECYCLE_VERSIONED_EXAMPLE#0 index",
+     "C25 S3_VERSIONING_EXAMPLE#0 index"
+    ],
+    "debug": {
+     "answerContextProtocol": "document-scoped-context-1.7.0",
+     "answerCheckProtocol": "answer-check-1.5.0",
+     "inputTokens": 9252,
+     "omittedPointIds": [],
+     "unresolved": [],
+     "serverIncluded": []
+    }
+   }
+  }
+ ],
+ "finishedAt": "2026-12-31T10:12:35.513Z",
+ "spend": {
+  "limitCents": 40,
+  "cents": 36.038637499999986,
+  "requests": 1361,
+  "byStep": {
+   "probe": {
+    "cents": 0.0038625,
+    "requests": 3
+   },
+   "check-none": {
+    "cents": 3.591425000000005,
+    "requests": 314
+   },
+   "check-low": {
+    "cents": 4.3732750000000005,
+    "requests": 314
+   },
+   "product-none": {
+    "cents": 0.7265624999999999,
+    "requests": 156
+   },
+   "product-low": {
+    "cents": 0.9432624999999999,
+    "requests": 156
+   },
+   "known-answer": {
+    "cents": 5.969887500000001,
+    "requests": 131
+   },
+   "known-decline": {
+    "cents": 7.003687500000001,
+    "requests": 62
+   },
+   "known-good": {
+    "cents": 3.9616000000000016,
+    "requests": 87
+   },
+   "low-refused": {
+    "cents": 0.7247625000000001,
+    "requests": 12
+   },
+   "low-good": {
+    "cents": 1.6281375000000005,
+    "requests": 32
+   },
+   "low-decline": {
+    "cents": 1.1895875,
+    "requests": 10
+   },
+   "new-answer": {
+    "cents": 2.5158375,
+    "requests": 54
+   },
+   "new-decline": {
+    "cents": 3.40675,
+    "requests": 30
+   }
+  }
+ }
+}

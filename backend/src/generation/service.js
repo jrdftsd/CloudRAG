@@ -29,6 +29,8 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
   const hosted = config.provider === 'openai';
   const counter = hosted ? { revision:'utf8-upper-bound-v1',countTokens:hostedInputUpperBound } : await loadGenerationCounter();
   const generator = hosted ? new OpenAiGenerationProvider({config,apiKey:process.env.OPENAI_API_KEY}) : new OllamaGenerationProvider({ config, countTokens: counter.countTokens, tokenizerRevision: counter.revision, baseUrl: process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11434' });
+  // The checks read more carefully than choosing passages needs, so the config gives them their own settings.
+  const checker = hosted ? new OpenAiGenerationProvider({ config: { ...config, ...config.checks }, apiKey: process.env.OPENAI_API_KEY }) : null;
   const cache = new AnswerCache();
   const info = Object.freeze({ provider: config.provider, model: config.model });
   let busy = false;
@@ -74,9 +76,11 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
             await emit('done', result); return result;
           }
           const vector = await ctx.provider.embedQuery(question, { signal });
-          const points = await ctx.store.query(vector, ctx.expected.embeddingConfigId, config.topK, { signal });
+          // The hosted model has room for the whole index; the local one gets only the top results.
+          const ranked = await ctx.store.query(vector, ctx.expected.embeddingConfigId, hosted ? Math.max(config.topK, ctx.chunks.length) : config.topK, { signal });
+          const points = ranked.slice(0, config.topK);
           if (needsSecondLook && !passesSecondLook(points)) return await abstain(scoped);
-          const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, ctx, signal });
+          const answerContext = await retrieveAnswerContext({ question, vector, rawPoints: points, rankedPoints: hosted ? ranked : [], ctx, signal });
           const selected = selectSources(answerContext.points, question, config, counter.countTokens,hosted ? makeHostedPrompt : undefined);
           for (const source of selected.sources) source.retrievalOrigin = answerContext.diagnostics.sourceOrigins.find((origin) => origin.pointId === source.pointId)?.origin ?? 'raw';
           const debug = { answerProtocol: SELECTION_PROTOCOL, answerContextProtocol: ANSWER_CONTEXT_PROTOCOL, commandRequestProtocol: COMMAND_REQUEST_PROTOCOL, observationRequestProtocol: OBSERVATION_REQUEST_PROTOCOL, subjectRequestProtocol: SUBJECT_REQUEST_PROTOCOL, answerCheckProtocol: ANSWER_CHECK_PROTOCOL, topK: config.topK, embeddingConfigId: ctx.expected.embeddingConfigId, datasetId: ctx.expected.datasetId, inputTokens: counter.countTokens(selected.prompt), omittedPointIds: selected.omitted, rankings: points.map((p) => ({ pointId: p.id, score: p.score, evidenceId: p.payload.evidenceId })), answerContext: { ...answerContext.diagnostics, includedPointIds: selected.sources.map((source) => source.pointId), budgetOmittedPointIds: selected.omitted } };
@@ -102,7 +106,7 @@ export async function createAnswerService({ inspectGeneration = async () => {}, 
           let unanswered = checked.status === 'answered' ? exampleOnlyReason(question, checked.blocks) : null;
           // Hosted only: the local model wrongly refused too many right answers when it was tried as the checker.
           if (hosted && checked.status === 'answered' && !unanswered) {
-            const [verdict, product] = await Promise.all([checkAnswer(generator, question, checked.blocks, { signal }), checkProduct(generator, question, { signal })]);
+            const [verdict, product] = await Promise.all([checkAnswer(checker, question, checked.blocks, { signal }), checkProduct(checker, question, { signal })]);
             unanswered = product.reason ?? verdict.reason;
             debug.answerCheck = verdict.diagnostics; debug.productCheck = product.diagnostics;
           }

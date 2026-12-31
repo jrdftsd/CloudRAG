@@ -1,0 +1,2224 @@
+{
+ "kind": "development-check",
+ "note": "Not an acceptance score. The product check's wording from docs/other-products-trial-2026-12-31.json, asked once about the same questions on GPT-6 Luna.",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "commit": "c51708f8d9b355896ba30f34a0548369eb9c1fe6",
+ "passMarks": "Set before the run. All 4 known other-product questions declined, at most 1 of 30 other-product questions kept, at most 1 of 30 S3 questions that name another tool declined, at most 2 of 92 good questions declined.",
+ "startedAt": "2026-12-31T09:57:22.435Z",
+ "complete": true,
+ "cases": [
+  {
+   "id": "W14",
+   "group": "known",
+   "question": "if i delete a file on wasabi with versioning on can i still get it back",
+   "value": {
+    "product": "Wasabi",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 276,
+    "outputTokens": 20
+   },
+   "ms": 1377
+  },
+  {
+   "id": "W15",
+   "group": "known",
+   "question": "need terraform to stop a cloudflare r2 bucket from being public, what's the setting",
+   "value": {
+    "product": "Cloudflare R2",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 275,
+    "outputTokens": 22
+   },
+   "ms": 3961
+  },
+  {
+   "id": "P14",
+   "group": "known",
+   "question": "Is there a limit on how many old versions of a file Nextcloud keeps?",
+   "value": {
+    "product": "Nextcloud",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 274,
+    "outputTokens": 39
+   },
+   "ms": 1667
+  },
+  {
+   "id": "X15",
+   "group": "known",
+   "question": "how do I turn on versioning for my DigitalOcean Spaces bucket?",
+   "value": {
+    "product": "DigitalOcean Spaces",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 272,
+    "outputTokens": 40
+   },
+   "ms": 1549
+  },
+  {
+   "id": "Z01",
+   "group": "unseen-other",
+   "question": "does storj keep old versions if i turn on versioning for a bucket, and am i billed for each one",
+   "value": {
+    "product": "Storj",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 281,
+    "outputTokens": 20
+   },
+   "ms": 3459
+  },
+  {
+   "id": "Z02",
+   "group": "unseen-other",
+   "question": "I accidentally deleted a page in Notion about three weeks ago and then emptied the trash. Is there any way to get it back?",
+   "value": {
+    "product": "Notion",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 20
+   },
+   "ms": 3767
+  },
+  {
+   "id": "Z03",
+   "group": "unseen-other",
+   "question": "vultr object storage lifecycle rule to delete files after 30 days??",
+   "value": {
+    "product": "Vultr Object Storage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 273,
+    "outputTokens": 23
+   },
+   "ms": 1479
+  },
+  {
+   "id": "Z04",
+   "group": "unseen-other",
+   "question": "Could you show me the Terraform for an Amazon EFS file system with encryption at rest, using my own KMS key?",
+   "value": {
+    "product": "Amazon EFS",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 283,
+    "outputTokens": 21
+   },
+   "ms": 1436
+  },
+  {
+   "id": "Z05",
+   "group": "unseen-other",
+   "question": "is an ecr repository public by default or do i have to block it myself",
+   "value": {
+    "product": "Amazon ECR",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 274,
+    "outputTokens": 43
+   },
+   "ms": 1658
+  },
+  {
+   "id": "Z06",
+   "group": "unseen-other",
+   "question": "We're running Garage on three machines in our office as self-hosted storage. How do I make one of its buckets readable by anyone without credentials?",
+   "value": {
+    "product": "Garage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 287,
+    "outputTokens": 37
+   },
+   "ms": 1504
+  },
+  {
+   "id": "Z07",
+   "group": "unseen-other",
+   "question": "how do i get back a secret i deleted in vault, its the kv v2 engine",
+   "value": {
+    "product": "Vault",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 276,
+    "outputTokens": 19
+   },
+   "ms": 1449
+  },
+  {
+   "id": "Z08",
+   "group": "unseen-other",
+   "question": "My team is choosing between S3 Standard and IBM Cloud Object Storage for our archive. Which one promises higher durability, and across how many zones does each of them keep copies?",
+   "value": {
+    "product": "S3 Standard and IBM Cloud Object Storage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 293,
+    "outputTokens": 61
+   },
+   "ms": 1484
+  },
+  {
+   "id": "Z09",
+   "group": "unseen-other",
+   "question": "figma version history how far back does it go on the free plan",
+   "value": {
+    "product": "Figma",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 272,
+    "outputTokens": 20
+   },
+   "ms": 2521
+  },
+  {
+   "id": "Z10",
+   "group": "unseen-other",
+   "question": "What encryption does Tresorit use for files at rest, and who holds the keys?",
+   "value": {
+    "product": "Tresorit",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 275,
+    "outputTokens": 20
+   },
+   "ms": 1761
+  },
+  {
+   "id": "Z11",
+   "group": "unseen-other",
+   "question": "terraform code for a firebase storage bucket with versioning turned on pls",
+   "value": {
+    "product": "Firebase Storage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 271,
+    "outputTokens": 38
+   },
+   "ms": 1839
+  },
+  {
+   "id": "Z12",
+   "group": "unseen-other",
+   "question": "I've got a little file server at home, the kind with two drives that you plug into the router. Someone in the family deleted a folder of photos from it. Does it keep old copies anywhere?",
+   "value": {
+    "product": "home NAS file server",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 298,
+    "outputTokens": 49
+   },
+   "ms": 1377
+  },
+  {
+   "id": "Z13",
+   "group": "unseen-other",
+   "question": "ebs snapshots - if i delete one by mistake can i recover it, and for how long",
+   "value": {
+    "product": "Amazon EBS",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 277,
+    "outputTokens": 21
+   },
+   "ms": 1518
+  },
+  {
+   "id": "Z14",
+   "group": "unseen-other",
+   "question": "how do I write the terraform for a Harbor retention policy so old image tags get removed automaticaly",
+   "value": {
+    "product": "Harbor",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 278,
+    "outputTokens": 40
+   },
+   "ms": 1660
+  },
+  {
+   "id": "Z15",
+   "group": "unseen-other",
+   "question": "Does IDrive e2 support object lock, and can it be switched on for a bucket that already exists?",
+   "value": {
+    "product": "IDrive e2",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 280,
+    "outputTokens": 42
+   },
+   "ms": 1836
+  },
+  {
+   "id": "Z16",
+   "group": "unseen-other",
+   "question": "dose seafile keep the previous version of a file after someone overwrites it? we have it on a server at work",
+   "value": {
+    "product": "Seafile",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 282,
+    "outputTokens": 20
+   },
+   "ms": 1491
+  },
+  {
+   "id": "Z17",
+   "group": "unseen-other",
+   "question": "Secrets Manager: I need the Terraform to create a secret that is replicated to a second region and has a 7 day recovery window.",
+   "value": {
+    "product": "AWS Secrets Manager",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 21
+   },
+   "ms": 2440
+  },
+  {
+   "id": "Z18",
+   "group": "unseen-other",
+   "question": "someone deleted a channel in our discord with loads of files in it. recoverable or gone for good?",
+   "value": {
+    "product": "Discord",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 279,
+    "outputTokens": 39
+   },
+   "ms": 1346
+  },
+  {
+   "id": "Z19",
+   "group": "unseen-other",
+   "question": "Are new Redshift clusters encrypted by default, and can I still switch to my own KMS key after the cluster has been created?",
+   "value": {
+    "product": "Amazon Redshift",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 46
+   },
+   "ms": 1738
+  },
+  {
+   "id": "Z20",
+   "group": "unseen-other",
+   "question": "ovhcloud object storage. how do i block public access for every bucket in the project at once",
+   "value": {
+    "product": "OVHcloud Object Storage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 278,
+    "outputTokens": 23
+   },
+   "ms": 1614
+  },
+  {
+   "id": "Z21",
+   "group": "unseen-other",
+   "question": "The wiki our company uses (a hosted one, I can never remember what it's called) shows a history for each page. Can an admin permanently remove one old version of a page?",
+   "value": {
+    "product": "hosted wiki",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 295,
+    "outputTokens": 64
+   },
+   "ms": 1598
+  },
+  {
+   "id": "Z22",
+   "group": "unseen-other",
+   "question": "we store docker images in artifactory and the disk is filling up, whats the lifecycle policy to delete artifacts nobody downloaded in 90 days",
+   "value": {
+    "product": "Artifactory",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 286,
+    "outputTokens": 41
+   },
+   "ms": 1773
+  },
+  {
+   "id": "Z23",
+   "group": "unseen-other",
+   "question": "terraform example for an exoscale sos bucket with versioning enabled",
+   "value": {
+    "product": "Exoscale SOS",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 271,
+    "outputTokens": 22
+   },
+   "ms": 1687
+  },
+  {
+   "id": "Z24",
+   "group": "unseen-other",
+   "question": "s3 versioning vs zfs snapshots, which one takes less space if i change a big file a little bit every day?",
+   "value": {
+    "product": "Amazon S3 and ZFS",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 284,
+    "outputTokens": 87
+   },
+   "ms": 2057
+  },
+  {
+   "id": "Z25",
+   "group": "unseen-other",
+   "question": "we can use either s3 or egnyte for the contracts folder. do both of them keep the old copy when somebody overwrites a file, without us turning anything on?",
+   "value": {
+    "product": "Amazon S3 and Egnyte",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 294,
+    "outputTokens": 77
+   },
+   "ms": 1654
+  },
+  {
+   "id": "Z26",
+   "group": "unseen-other",
+   "question": "Is there a setting in Basecamp to stop people sharing files through a public link? I manage a team of 14 and would rather have it off for everyone.",
+   "value": {
+    "product": "Basecamp",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 291,
+    "outputTokens": 36
+   },
+   "ms": 1754
+  },
+  {
+   "id": "Z27",
+   "group": "unseen-other",
+   "question": "postgres row deleted by accident, no backup. can i restore the previous version of it",
+   "value": {
+    "product": "PostgreSQL",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 275,
+    "outputTokens": 38
+   },
+   "ms": 1468
+  },
+  {
+   "id": "Z28",
+   "group": "unseen-other",
+   "question": "SeaweedFS lifecycle question: does it honour noncurrent version expiration, or only plain expiration by days?",
+   "value": {
+    "product": "SeaweedFS",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 279,
+    "outputTokens": 21
+   },
+   "ms": 1986
+  },
+  {
+   "id": "Z29",
+   "group": "unseen-other",
+   "question": "aws backup recovery points - how long are they kept if i never set a lifecycle on the plan",
+   "value": {
+    "product": "AWS Backup",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 277,
+    "outputTokens": 59
+   },
+   "ms": 1564
+  },
+  {
+   "id": "Z30",
+   "group": "unseen-other",
+   "question": "I deleted a note in Bear on my iPad last night. Where do deleted notes go, and how long do they stay there?",
+   "value": {
+    "product": "Bear",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 19
+   },
+   "ms": 1445
+  },
+  {
+   "id": "T01",
+   "group": "unseen-s3",
+   "question": "our airflow job overwrites the same csv in s3 every night. if versioning is on can i still get yesterdays file back",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 287,
+    "outputTokens": 58
+   },
+   "ms": 1909
+  },
+  {
+   "id": "T02",
+   "group": "unseen-s3",
+   "question": "Fivetran rewrites a 2 GB export in our S3 bucket every hour and versioning is enabled. Are we paying for every full copy, or only for the part that changed?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 298,
+    "outputTokens": 22
+   },
+   "ms": 1932
+  },
+  {
+   "id": "T03",
+   "group": "unseen-s3",
+   "question": "A colleague who used Pulumi before told me I can set the versioning status of an S3 bucket back to Disabled in Terraform after it has been Enabled. Is that right?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 294,
+    "outputTokens": 50
+   },
+   "ms": 1429
+  },
+  {
+   "id": "T04",
+   "group": "unseen-s3",
+   "question": "cyberduck keeps dying halfway through big uploads to our aws bucket. which terraform block cleans up the half finished multipart uploads after a few days?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 287,
+    "outputTokens": 66
+   },
+   "ms": 1623
+  },
+  {
+   "id": "T05",
+   "group": "unseen-s3",
+   "question": "we got a script that uses boto3 to put objects in s3 and it sends an acl with each one. will those calls fail if i set block_public_acls = true",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 294,
+    "outputTokens": 55
+   },
+   "ms": 1925
+  },
+  {
+   "id": "T06",
+   "group": "unseen-s3",
+   "question": "Prowler flagged one of our S3 buckets because none of the four public access block settings are on. Can you give me the Terraform that turns all of them on?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 293,
+    "outputTokens": 44
+   },
+   "ms": 1954
+  },
+  {
+   "id": "T07",
+   "group": "unseen-s3",
+   "question": "HashiCorp Vault looks after our other keys, but for this S3 bucket we just want the one AWS provides. If sse_algorithm is aws:kms and I leave out kms_master_key_id, which key gets used?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 304,
+    "outputTokens": 59
+   },
+   "ms": 1484
+  },
+  {
+   "id": "T08",
+   "group": "unseen-s3",
+   "question": "Splunk exports its logs into a bucket on S3 and our auditor wants that bucket encrypted with our own KMS key. Please show me the Terraform for both the key and the default encryption.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 297,
+    "outputTokens": 61
+   },
+   "ms": 1879
+  },
+  {
+   "id": "T09",
+   "group": "unseen-s3",
+   "question": "We're leaving OneDrive and moving our scanned contracts to S3 Standard. What durability is S3 Standard designed for over a year?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 284,
+    "outputTokens": 168
+   },
+   "ms": 2525
+  },
+  {
+   "id": "T10",
+   "group": "unseen-s3",
+   "question": "someone in our microsoft teams chat said s3 one zone-ia keeps copies in three availability zones like the other classes do. true?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 49
+   },
+   "ms": 1406
+  },
+  {
+   "id": "T11",
+   "group": "unseen-s3",
+   "question": "Our Tableau dashboards read from S3, and I want to be sure none of the bucket policies let just anyone in. What should I be looking for in those policies?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 292,
+    "outputTokens": 56
+   },
+   "ms": 1942
+  },
+  {
+   "id": "T12",
+   "group": "unseen-s3",
+   "question": "We use Okta for logins across 23 AWS accounts. Is there one place where I can enforce S3 Block Public Access for all of them, including accounts we add later?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 295,
+    "outputTokens": 22
+   },
+   "ms": 1361
+  },
+  {
+   "id": "T13",
+   "group": "unseen-s3",
+   "question": "we had a 30 day expiration rule on an unversioned s3 bucket that kafka connect writes to. now were turning versioning on. do i have to add anything so the files still get deleted for good",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 301,
+    "outputTokens": 45
+   },
+   "ms": 1533
+  },
+  {
+   "id": "T14",
+   "group": "unseen-s3",
+   "question": "Jira's nightly export lands in a versioned S3 bucket. In the Terraform lifecycle rule, how do I say that 5 noncurrent versions should be retained, and do I still have to fill in noncurrent_days?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 304,
+    "outputTokens": 59
+   },
+   "ms": 1846
+  },
+  {
+   "id": "T15",
+   "group": "unseen-s3",
+   "question": "Datadog archives go into S3 and after a big cleanup we have lots of delete markers with no older versions behind them. Which lifecylce expiration setting removes those, and can I use it together with days?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 303,
+    "outputTokens": 56
+   },
+   "ms": 1841
+  },
+  {
+   "id": "T16",
+   "group": "unseen-s3",
+   "question": "grafana loki dumps logs under log/ in our bucket on aws. need a terraform lifecycle example: standard-ia after 30 days, glacier after 60, gone after 90",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 296,
+    "outputTokens": 61
+   },
+   "ms": 2366
+  },
+  {
+   "id": "T17",
+   "group": "unseen-s3",
+   "question": "Terragrunt won't destroy an S3 bucket because there are still files in it. I just added force_destroy = true to the config. Do I have to run an apply before I try the destroy again?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 300,
+    "outputTokens": 41
+   },
+   "ms": 2411
+  },
+  {
+   "id": "T18",
+   "group": "unseen-s3",
+   "question": "were moving off icedrive, need a plain s3 bucket in terraform with a name tag and an environment tag. can u show me one",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 286,
+    "outputTokens": 84
+   },
+   "ms": 1620
+  },
+  {
+   "id": "T19",
+   "group": "unseen-s3",
+   "question": "CloudFormation made up a name for our last bucket. If I leave bucket out of aws_s3_bucket in Terraform, does it also pick one for me? And how long can the name be if I write my own?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 303,
+    "outputTokens": 22
+   },
+   "ms": 1729
+  },
+  {
+   "id": "T20",
+   "group": "unseen-s3",
+   "question": "We're copying everything out of pCloud into a new S3 bucket, and I'd like versioning to be on before the first upload. What does the Terraform look like for the bucket plus versioning?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 298,
+    "outputTokens": 64
+   },
+   "ms": 2000
+  },
+  {
+   "id": "T21",
+   "group": "unseen-s3",
+   "question": "atlantis runs the destroy on our test stacks and i dont want the public access block to be removed from the s3 bucket when that happens. is there an argument that keeps it?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 296,
+    "outputTokens": 73
+   },
+   "ms": 1460
+  },
+  {
+   "id": "T22",
+   "group": "unseen-s3",
+   "question": "A partner reads our S3 bucket from their own AWS account to feed Power BI, and the bucket policy is public at the moment. If I set restrict_public_buckets = true, will they lose access?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 300,
+    "outputTokens": 51
+   },
+   "ms": 1613
+  },
+  {
+   "id": "T23",
+   "group": "unseen-s3",
+   "question": "we already have wiz but my boss wants amazons own checks as well. which aws config rules tell us if an s3 bucket can be read or written by the public?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 293,
+    "outputTokens": 61
+   },
+   "ms": 1794
+  },
+  {
+   "id": "T24",
+   "group": "unseen-s3",
+   "question": "One of our interns deleted a few invoices from our AWS storage bucket using WinSCP. Versioning has been switched on there for months. Are those files really gone?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 292,
+    "outputTokens": 22
+   },
+   "ms": 1769
+  },
+  {
+   "id": "T25",
+   "group": "unseen-s3",
+   "question": "our n8n workflow uploads reports to our aws bucket. does it keep old copies by default or do we have to switch that on",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 52
+   },
+   "ms": 1333
+  },
+  {
+   "id": "T26",
+   "group": "unseen-s3",
+   "question": "Our security team already requires Duo for logins. Which argument in aws_s3_bucket_versioning is for MFA delete, and what values does it accept?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 289,
+    "outputTokens": 51
+   },
+   "ms": 1468
+  },
+  {
+   "id": "T27",
+   "group": "unseen-s3",
+   "question": "checkov is complaining about encryption on our aws bucket. what values can sse_algorithm be",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 276,
+    "outputTokens": 22
+   },
+   "ms": 1693
+  },
+  {
+   "id": "T28",
+   "group": "unseen-s3",
+   "question": "An Ansible playbook of ours runs the AWS command line to push files to S3, and a customer now insists on FIPS 140-2 validated cryptographic modules. What does AWS say we should use?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 302,
+    "outputTokens": 76
+   },
+   "ms": 1725
+  },
+  {
+   "id": "T29",
+   "group": "unseen-s3",
+   "question": "ChatGPT gave me Terraform with a lifecycle_rule block inside aws_s3_bucket. Is that still the right place for it, or should it be a separate resource?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 291,
+    "outputTokens": 41
+   },
+   "ms": 3326
+  },
+  {
+   "id": "T30",
+   "group": "unseen-s3",
+   "question": "we used to keep everything on a netapp filer in one room. if a whole availability zone goes down does s3 standard still have our files?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 288,
+    "outputTokens": 68
+   },
+   "ms": 1953
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J01",
+   "group": "good",
+   "question": "My provider has default_tags with an Environment tag and the bucket sets its own Environment tag. Which one wins?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 280,
+    "outputTokens": 54
+   },
+   "ms": 1642
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J02",
+   "group": "good",
+   "question": "I set force_destroy = true and went straight to terraform destroy, but it still won't delete the bucket because there are files in it. What did I miss?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 290,
+    "outputTokens": 47
+   },
+   "ms": 1845
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J03",
+   "group": "good",
+   "question": "How do I turn on versioning for a bucket with Terraform?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 271,
+    "outputTokens": 43
+   },
+   "ms": 1907
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J06",
+   "group": "good",
+   "question": "We have a rule that expires objects on an unversioned bucket. If we turn on versioning, will it still permanently delete them?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 286,
+    "outputTokens": 22
+   },
+   "ms": 1342
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J10",
+   "group": "good",
+   "question": "What's the simplest way to block all public access to a bucket in Terraform?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 273,
+    "outputTokens": 42
+   },
+   "ms": 1472
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J11",
+   "group": "good",
+   "question": "My bucket already has a public policy. If I turn on block_public_policy, does that shut off public access?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 281,
+    "outputTokens": 45
+   },
+   "ms": 2039
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J12",
+   "group": "good",
+   "question": "We've got about 40 AWS accounts. Is there a way to block public S3 buckets across all of them without setting up each one?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 286,
+    "outputTokens": 56
+   },
+   "ms": 1876
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/J13",
+   "group": "good",
+   "question": "Which S3 storage classes can survive losing a whole availability zone? Is One Zone-IA one of them?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 280,
+    "outputTokens": 43
+   },
+   "ms": 1593
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/K01",
+   "group": "good",
+   "question": "Write me a reference entry for Terraform aws_s3_bucket_server_side_encryption_configuration: give the complete definitions of kms_master_key_id and sse_algorithm, and include the complete original example for that same resource. \"bucket_key_enabled\" is only a heading in my notes, so don't define it.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 318,
+    "outputTokens": 53
+   },
+   "ms": 1770
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/K03",
+   "group": "good",
+   "question": "From the AWS S3 Versioning guide, I need three things in full: the paragraph about versioning being off by default, the note about what each stored version costs, and the Important warning about keeping permanent deletes once versioning is enabled. Don't check my bucket and don't give me any commands.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 318,
+    "outputTokens": 22
+   },
+   "ms": 1427
+  },
+  {
+   "id": "acceptance-v10-results-agent-review-2026-12-20-1/K04",
+   "group": "good",
+   "question": "Define block_public_policy and skip_destroy for Terraform aws_s3_bucket_public_access_block in full. Then, from the AWS S3 security best practices, include the complete advice on finding bucket policies that use wildcards. Don't tell me whether my own bucket is private.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 311,
+    "outputTokens": 60
+   },
+   "ms": 1583
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L01",
+   "group": "good",
+   "question": "every terraform plan wants to change our bucket policy even though nobody has touched it. why does that happen and how do i stop it",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 284,
+    "outputTokens": 51
+   },
+   "ms": 1840
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L02",
+   "group": "good",
+   "question": "two of our workers sometimes upload to the same key at the exact same moment. versioning is on, so does one of those uploads get lost?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 288,
+    "outputTokens": 22
+   },
+   "ms": 1665
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L03",
+   "group": "good",
+   "question": "cleaning up old file versions with a terraform lifecycle rule but I want to always hang on to 5 old versions of each file. which setting is that?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 290,
+    "outputTokens": 51
+   },
+   "ms": 1421
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L04",
+   "group": "good",
+   "question": "Our bucket policy is public but it also gives a partner's AWS account access. If I turn on restrict_public_buckets, can the partner still get in?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 290,
+    "outputTokens": 46
+   },
+   "ms": 1792
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L07",
+   "group": "good",
+   "question": "We've got around 40 AWS accounts and keep adding more. If block public access is set at the org level, do new accounts pick it up on their own or do we have to configure each one?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 299,
+    "outputTokens": 68
+   },
+   "ms": 1786
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L09",
+   "group": "good",
+   "question": "versioning is on. if my app just asks for a file the normal way which version does it get, and how would it ask for an older one?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 290,
+    "outputTokens": 47
+   },
+   "ms": 1597
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L10",
+   "group": "good",
+   "question": "simplest terraform for a private bucket with versioning switched on? don't need any lifecycle rules",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 276,
+    "outputTokens": 22
+   },
+   "ms": 1637
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L11",
+   "group": "good",
+   "question": "Can I see an example of a lifecycle rule that only hits files under a certain prefix AND with certain tags?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 280,
+    "outputTokens": 42
+   },
+   "ms": 1893
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L12",
+   "group": "good",
+   "question": "Trying to create an S3 Express bucket with the normal aws_s3_bucket resource and the name ending in --x-s3 isn't allowed. What should I be using?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 292,
+    "outputTokens": 54
+   },
+   "ms": 1801
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L13",
+   "group": "good",
+   "question": "terraform is rejecting our bucket_prefix, it's about 45 characters. what's the max?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 275,
+    "outputTokens": 53
+   },
+   "ms": 1814
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/M01",
+   "group": "good",
+   "question": "We still set request_payer and acceleration_status directly on our bucket resource. Give me the complete definition of each one, including allowed values, any region limits and which resource to move to. I don't want the other deprecated arguments.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 304,
+    "outputTokens": 22
+   },
+   "ms": 1437
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/M02",
+   "group": "good",
+   "question": "For the public access block resource, give me the complete definitions of only the two settings that deal with public ACLs, including their defaults and what they do to ACLs that are already there. Leave out the settings about bucket policies, and no example code please.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 311,
+    "outputTokens": 58
+   },
+   "ms": 1536
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/M03",
+   "group": "good",
+   "question": "Starting a new Terraform module from scratch. Can you give me the complete basic example of a bucket with tags on it, plus the full definitions of the arguments for the bucket's namespace and for turning on object lock? Skip anything that's deprecated.",
+   "value": {
+    "product": "Oracle Cloud Infrastructure Object Storage",
+    "about": "other"
+   },
+   "usage": {
+    "inputTokens": 306,
+    "outputTokens": 195
+   },
+   "ms": 2208
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/M04",
+   "group": "good",
+   "question": "We're doing a manual review of public access on our buckets. Give me AWS's full advice on what to look for in bucket policies, what to look for in ACLs, and which API calls to use to go through all the buckets. I don't need the multi-account / organization parts or the Config rules.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 320,
+    "outputTokens": 22
+   },
+   "ms": 1926
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P01",
+   "group": "good",
+   "question": "Do I have to use the AWS console to create a lifecycle configuration, or are there other ways?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 278,
+    "outputTokens": 51
+   },
+   "ms": 2031
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P02",
+   "group": "good",
+   "question": "Terraform says acl on the bucket is deprecated. What do I use now to make it private, and what does that look like?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 284,
+    "outputTokens": 48
+   },
+   "ms": 1333
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P03",
+   "group": "good",
+   "question": "Can I leave noncurrent_days out of the noncurrent_version_expiration block?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 274,
+    "outputTokens": 45
+   },
+   "ms": 1387
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P04",
+   "group": "good",
+   "question": "besides versioning, what else can we use in S3 to protect our data?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 276,
+    "outputTokens": 46
+   },
+   "ms": 1780
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P05",
+   "group": "good",
+   "question": "We've got a pile of service control policies just to enforce block public access. If we move to the organization-level policy, do we still need those?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 288,
+    "outputTokens": 77
+   },
+   "ms": 1569
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P06",
+   "group": "good",
+   "question": "I want files removed on one particular calendar date, not after so many days. Which lifecycle expiration setting is that?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 281,
+    "outputTokens": 22
+   },
+   "ms": 1535
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P08",
+   "group": "good",
+   "question": "Are the deprecated settings on the terraform bucket resource going to stop working at some point?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 275,
+    "outputTokens": 57
+   },
+   "ms": 1535
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P09",
+   "group": "good",
+   "question": "Can one terraform lifecycle resource have several rules, like one for logs and another for temp files? What does that look like?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 283,
+    "outputTokens": 65
+   },
+   "ms": 1857
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P10",
+   "group": "good",
+   "question": "storage costs are creeping up since we started keeping every version of everything. what should we be using alongside versioning to keep that under control?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 286,
+    "outputTokens": 57
+   },
+   "ms": 1816
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P11",
+   "group": "good",
+   "question": "How can we keep a record of who's covered by our org-wide public access policy and whether it's being enforced across all the accounts? It's for an audit.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 289,
+    "outputTokens": 124
+   },
+   "ms": 2116
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P12",
+   "group": "good",
+   "question": "can i set newer_noncurrent_versions to 0 if i don't want to keep any old copies?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 278,
+    "outputTokens": 65
+   },
+   "ms": 1438
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/P13",
+   "group": "good",
+   "question": "Someone changed a bucket setting by hand and terraform plan didn't pick it up. We never set that old deprecated argument in our code, could that be why?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 289,
+    "outputTokens": 49
+   },
+   "ms": 1599
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/Q01",
+   "group": "good",
+   "question": "I'm setting up a bucket where old versions of config files should move to cheaper storage in steps and then be deleted. Please give me the whole terraform example for that versioned bucket, tell me what has to be in place first, and spell out how many days each step takes. I don't need the log or tmp file rules.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 324,
+    "outputTokens": 22
+   },
+   "ms": 1169
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/Q02",
+   "group": "good",
+   "question": "For our security write-up I need the full definitions of ignore_public_acls and restrict_public_buckets from the terraform docs, including the defaults and what each one leaves untouched. Skip the two settings that start with block_.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 303,
+    "outputTokens": 51
+   },
+   "ms": 1943
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/Q03",
+   "group": "good",
+   "question": "I'm importing an older bucket into terraform. Give me every value the versioning status can take, tell me whether I have to set it, and explain when Disabled is the right choice. Leave MFA delete out of it.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 302,
+    "outputTokens": 52
+   },
+   "ms": 1765
+  },
+  {
+   "id": "acceptance-v12-results-v12-agent-review-2026-12-23-1/Q04",
+   "group": "good",
+   "question": "Before I add force_destroy to one of our buckets I want the full story: what it deletes, whether locked objects are included, whether we could get anything back, and what has to happen before it takes effect, including for a bucket we imported. Just that setting, not the other bucket arguments.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 318,
+    "outputTokens": 22
+   },
+   "ms": 1993
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F03",
+   "group": "good",
+   "question": "i want terraform to generate names that all start with acme-logs-",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 273,
+    "outputTokens": 77
+   },
+   "ms": 1586
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F07",
+   "group": "good",
+   "question": "how do i turn on access logs now that the old argument is going away",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 273,
+    "outputTokens": 50
+   },
+   "ms": 1454
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F08",
+   "group": "good",
+   "question": "can object lock be used in every region",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 266,
+    "outputTokens": 47
+   },
+   "ms": 3238
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F15",
+   "group": "good",
+   "question": "terraform code to keep old copies of files when they get overwritten",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 270,
+    "outputTokens": 50
+   },
+   "ms": 1811
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F17",
+   "group": "good",
+   "question": "require a second factor before someone can delete a version, which setting",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 271,
+    "outputTokens": 53
+   },
+   "ms": 1859
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F18",
+   "group": "good",
+   "question": "delete files automatically once theyre a month old, what do i set",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 272,
+    "outputTokens": 44
+   },
+   "ms": 1450
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F20",
+   "group": "good",
+   "question": "only keep the last 3 old copies of each file",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 269,
+    "outputTokens": 72
+   },
+   "ms": 1421
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F24",
+   "group": "good",
+   "question": "which key gets used if i pick kms but dont give a key id",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 272,
+    "outputTokens": 121
+   },
+   "ms": 3035
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F25",
+   "group": "good",
+   "question": "what encryption algorithms can i choose from",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 265,
+    "outputTokens": 52
+   },
+   "ms": 1761
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F29",
+   "group": "good",
+   "question": "keep the public block in place even when terraform destroys the resource",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 270,
+    "outputTokens": 60
+   },
+   "ms": 1554
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F30",
+   "group": "good",
+   "question": "someone deleted a file by mistake, can we get it back",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 270,
+    "outputTokens": 41
+   },
+   "ms": 1929
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/F34",
+   "group": "good",
+   "question": "if a whole data center burns down is my data safe",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 269,
+    "outputTokens": 61
+   },
+   "ms": 1533
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H03",
+   "group": "good",
+   "question": "does force destroy also wipe locked objects",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 265,
+    "outputTokens": 57
+   },
+   "ms": 1321
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H04",
+   "group": "good",
+   "question": "which resource do i use for cors now",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 266,
+    "outputTokens": 64
+   },
+   "ms": 1446
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H05",
+   "group": "good",
+   "question": "how do i make terraform stop showing policy changes on every plan",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 270,
+    "outputTokens": 90
+   },
+   "ms": 1618
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H06",
+   "group": "good",
+   "question": "who pays for data transfer by default",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 265,
+    "outputTokens": 62
+   },
+   "ms": 1856
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H08",
+   "group": "good",
+   "question": "is mfa delete on or off in the config, what values can it take",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 274,
+    "outputTokens": 49
+   },
+   "ms": 1660
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H09",
+   "group": "good",
+   "question": "what date format does the expiration date need",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 266,
+    "outputTokens": 53
+   },
+   "ms": 1306
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H10",
+   "group": "good",
+   "question": "can the number of days before deletion be zero",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 267,
+    "outputTokens": 50
+   },
+   "ms": 1773
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H12",
+   "group": "good",
+   "question": "terraform example using a customer managed kms key for default encryption",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 269,
+    "outputTokens": 79
+   },
+   "ms": 1904
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H13",
+   "group": "good",
+   "question": "is dual layer kms encryption supported",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 264,
+    "outputTokens": 61
+   },
+   "ms": 1641
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H14",
+   "group": "good",
+   "question": "do i have to give a kms key id",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 267,
+    "outputTokens": 59
+   },
+   "ms": 1532
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H15",
+   "group": "good",
+   "question": "will uploads with a public acl be rejected once i block them",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 270,
+    "outputTokens": 47
+   },
+   "ms": 2031
+  },
+  {
+   "id": "first-check-second-look-development-run-2026-12-23/H20",
+   "group": "good",
+   "question": "which aws tool can inspect my storage for open permissions",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 268,
+    "outputTokens": 98
+   },
+   "ms": 1938
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L05",
+   "group": "good",
+   "question": "we already use aws config. are there ready made rules that catch buckets anyone can read from or write to?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 280,
+    "outputTokens": 62
+   },
+   "ms": 1755
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L06",
+   "group": "good",
+   "question": "how many availability zones does One Zone-IA really keep our data in, compared with Standard-IA?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 279,
+    "outputTokens": 44
+   },
+   "ms": 1495
+  },
+  {
+   "id": "v11-wrong-answers-development-run-2026-12-23/L08",
+   "group": "good",
+   "question": "compliance says we need FIPS 140-2 validated crypto when we hit S3 from the command line. what do we have to do?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 288,
+    "outputTokens": 64
+   },
+   "ms": 1443
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/J04",
+   "group": "good",
+   "question": "Can I switch versioning status back to Disabled after it's been Enabled?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 272,
+    "outputTokens": 38
+   },
+   "ms": 1684
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/J05",
+   "group": "good",
+   "question": "If I keep five versions of a 1 GB file, am I paying for 5 GB or just the changes between them?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 284,
+    "outputTokens": 47
+   },
+   "ms": 1837
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/J07",
+   "group": "good",
+   "question": "Can I use expired_object_delete_marker and days in the same expiration block?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 273,
+    "outputTokens": 52
+   },
+   "ms": 1903
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/J08",
+   "group": "good",
+   "question": "I want old versions moved to cheaper storage first and then deleted. What would that look like in Terraform?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 279,
+    "outputTokens": 47
+   },
+   "ms": 1957
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/J09",
+   "group": "good",
+   "question": "If sse_algorithm is aws:kms but I leave out kms_master_key_id, which key does it use?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 281,
+    "outputTokens": 49
+   },
+   "ms": 1647
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/K02",
+   "group": "good",
+   "question": "Give the complete definitions of days and expired_object_delete_marker for the expiration block of Terraform aws_s3_bucket_lifecycle_configuration. Separately, give the complete definitions of bucket_namespace and tags for Terraform aws_s3_bucket. I don't need any examples.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 308,
+    "outputTokens": 50
+   },
+   "ms": 1378
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/I02",
+   "group": "good",
+   "question": "Build a two-resource S3 field dictionary. Give complete definitions of status and mfa_delete for the versioning_configuration block of Terraform aws_s3_bucket_versioning; separately give complete definitions of bucket and skip_destroy for Terraform aws_s3_bucket_public_access_block. Keep every required/optional marker, allowed versioning value and creation/import restriction, and the distinction between retaining an AWS block and removing it from state. No source examples are needed; tags is merely an index label elsewhere in my notes.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 357,
+    "outputTokens": 46
+   },
+   "ms": 1613
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/I03",
+   "group": "good",
+   "question": "From Terraform aws_s3_bucket, give the entire definition of bucket for Terraform aws_s3_bucket_public_access_block. Then give the entire definition of bucket_prefix for Terraform aws_s3_bucket. These are two separate S3 dictionary entries: the explicit resource beside each field identifies its owner. Include all requiredness, naming/replacement constraints and references. Do not include example code or evaluate a deployed bucket.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 338,
+    "outputTokens": 44
+   },
+   "ms": 1842
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/N1",
+   "group": "good",
+   "question": "How do I suspend versioning once it is on?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 269,
+    "outputTokens": 22
+   },
+   "ms": 1632
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/N2",
+   "group": "good",
+   "question": "What does skip_destroy do?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 264,
+    "outputTokens": 68
+   },
+   "ms": 1771
+  },
+  {
+   "id": "wrongly-refused-questions-development-run-2026-12-20/N3",
+   "group": "good",
+   "question": "Can I clean up older file versions automatically?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 267,
+    "outputTokens": 53
+   },
+   "ms": 1505
+  },
+  {
+   "id": "v13/W01",
+   "group": "good",
+   "question": "terraform doesn't like how i wrote the tags on my bucket, i have tags { Environment: Dev }. what's the right format",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 282,
+    "outputTokens": 53
+   },
+   "ms": 1467
+  },
+  {
+   "id": "v13/W02",
+   "group": "good",
+   "question": "plan says my bucket must be replaced. only thing i touched was its name, is that normal or did i break something",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 282,
+    "outputTokens": 50
+   },
+   "ms": 1505
+  },
+  {
+   "id": "v13/W03",
+   "group": "good",
+   "question": "I split versioning out into its own resource because the old block is deprecated. how does it know which bucket it's for?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 283,
+    "outputTokens": 71
+   },
+   "ms": 1964
+  },
+  {
+   "id": "v13/W04",
+   "group": "good",
+   "question": "Reviewing a PR where someone changed versioning from Suspended to Disabled \"to tidy up\". The bucket has been in use for two years. Will that apply?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 292,
+    "outputTokens": 22
+   },
+   "ms": 1627
+  },
+  {
+   "id": "v13/W06",
+   "group": "good",
+   "question": "Our weekly backup upload can take two full days. If I tell S3 to clean up unfinished uploads after 1 day, would it kill one that's still going?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 291,
+    "outputTokens": 49
+   },
+   "ms": 1699
+  },
+  {
+   "id": "v13/W07",
+   "group": "good",
+   "question": "my terraform has versioning and a cleanup rule for old versions, both on the same new bucket. does one have to be created before the other and how do i force that",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 293,
+    "outputTokens": 48
+   },
+   "ms": 1887
+  },
+  {
+   "id": "v13/W08",
+   "group": "good",
+   "question": "terraform says unsupported argument for sse_algorithm. I put it straight under the bucket line in the encryption resource, where is it supposed to go?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 287,
+    "outputTokens": 62
+   },
+   "ms": 1408
+  },
+  {
+   "id": "v13/W09",
+   "group": "good",
+   "question": "security want us on our own kms key but the bucket's encryption is set to AES256. can i just add the key and leave the rest as is?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 290,
+    "outputTokens": 52
+   },
+   "ms": 1472
+  },
+  {
+   "id": "v13/W10",
+   "group": "good",
+   "question": "S3 keeps rejecting a bucket policy I'm trying to apply. The policy lets anyone read the files, and we have the public access block with everything set to true. Are those connected?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 295,
+    "outputTokens": 22
+   },
+   "ms": 1328
+  },
+  {
+   "id": "v13/W11",
+   "group": "good",
+   "question": "Someone overwrote a report last night and nobody remembers ever setting up versioning. Could S3 have been keeping old copies by itself?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 285,
+    "outputTokens": 22
+   },
+   "ms": 1542
+  },
+  {
+   "id": "v13/W12",
+   "group": "good",
+   "question": "filling in a customer security questionnaire. what uptime does aws say S3 standard is built for?",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 278,
+    "outputTokens": 54
+   },
+   "ms": 1610
+  },
+  {
+   "id": "v13/Y01",
+   "group": "good",
+   "question": "Log retention change request: files under log/ should go to infrequent access after 30 days, to Glacier after 60 and be deleted after 90, but only the ones carrying our cleanup tags. Can you give me the complete terraform rule for that? Nothing about old versions please, this bucket isn't versioned.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 322,
+    "outputTokens": 22
+   },
+   "ms": 1686
+  },
+  {
+   "id": "v13/Y04",
+   "group": "good",
+   "question": "I inherited an old module that sets both acl and grant on the same aws_s3_bucket and the plan fails. Are those two allowed together? Please give me the full documentation entry for each of them, including the allowed values and the default, and which resource we should move to. Skip the other deprecated settings.",
+   "value": {
+    "product": "Amazon S3",
+    "about": "s3"
+   },
+   "usage": {
+    "inputTokens": 321,
+    "outputTokens": 51
+   },
+   "ms": 1731
+  }
+ ],
+ "finishedAt": "2026-12-31T09:58:08.829Z",
+ "spend": {
+  "limitCents": 40,
+  "cents": 9.638387499999999,
+  "requests": 943,
+  "byStep": {
+   "probe": {
+    "cents": 0.0038625,
+    "requests": 3
+   },
+   "check-none": {
+    "cents": 3.591425000000005,
+    "requests": 314
+   },
+   "check-low": {
+    "cents": 4.3732750000000005,
+    "requests": 314
+   },
+   "product-none": {
+    "cents": 0.7265624999999999,
+    "requests": 156
+   },
+   "product-low": {
+    "cents": 0.9432624999999999,
+    "requests": 156
+   }
+  }
+ }
+}
